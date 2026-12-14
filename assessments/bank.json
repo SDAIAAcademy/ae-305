@@ -446,7 +446,7 @@
     {
       "id": "q-d2-approval-location",
       "type": "single",
-      "prompt": "The MLOps platform lead wants production deploys of Nabd to need an approval that a pull request cannot remove. Where does he put the rule on GitHub?",
+      "prompt": "The MLOps platform lead wants production deploys of Nabd to need an approval that a pull request cannot remove. Where should the rule live on GitHub?",
       "options": [
         "In a step of the workflow file that waits for a comment",
         "In a branch name convention",
