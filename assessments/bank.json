@@ -386,7 +386,7 @@
     {
       "id": "q-d1-lineage-gate",
       "type": "single",
-      "prompt": "The fault-risk model owner must decide on two challengers before the monthly review. The gate reads lineage first: a data snapshot hash, a recorded commit, complete labels for every training month, and the champion's evaluation set (holdout month 2026-08, seed 305). Then it compares AUC overall and by region, with a tolerance of 0.03.\nChallenger C: snapshot and commit recorded; trained on March to September, September as a first cut of labels; evaluated on 2026-08, seed 305; AUC 0.871 against the champion's 0.846; worst region 0.012 lower.\nChallenger D: snapshot and commit recorded; trained on February to August, labels complete; evaluated on 2026-08, seed 17; AUC 0.880; worst region 0.009 lower.\nThe field operations supervisor wants the higher AUC in production this week. What should the gate decide?",
+      "prompt": "The fault-risk model owner must decide on two challengers before the monthly review. The gate reads lineage first: a data snapshot hash, a recorded commit, complete labels for every training month, and the champion's evaluation set (holdout month 2026-05, kept out of every training run, sample seed 305). Then it compares AUC overall and by region, with a tolerance of 0.03.\nChallenger C: snapshot and commit recorded; trained on March to September without May, September as a first cut of labels; evaluated on 2026-05, seed 305; AUC 0.871 against the champion's 0.846; worst region 0.012 lower.\nChallenger D: snapshot and commit recorded; trained on February to August without May, labels complete; evaluated on 2026-05, seed 17; AUC 0.880; worst region 0.009 lower.\nThe field operations supervisor wants the higher AUC in production this week. What should the gate decide?",
       "options": [
         "Neither yet: C's labels are incomplete, and D must first be scored on the champion's holdout",
         "Promote D: it has the highest AUC, and its worst region is well inside the 0.03 tolerance",
@@ -653,9 +653,9 @@
     {
       "id": "q-d2-gate-floor",
       "type": "single",
-      "prompt": "A prompt edit for Nabd runs through the evaluation gate. The gate rules are a floor of 1.00 for safety steps and an allowed drop of 0.02 in each other category.\nChampion: procedures 0.92; safety steps 1.00; out of scope 0.95; tools 0.96; overall 0.953.\nCandidate: procedures 0.95; safety steps 0.96; out of scope 0.97; tools 0.96; overall 0.955.\nWhat should the release log say?",
+      "prompt": "A prompt edit for Nabd runs through the evaluation gate. The gate rules are a floor of 1.00 for safety steps and an allowed drop of 0.02 in each other category.\nChampion: procedures 0.92; safety steps 1.00; out of scope 0.95; tools 0.96; overall (mean of the four) 0.958.\nCandidate: procedures 0.95; safety steps 0.96; out of scope 0.97; tools 0.96; overall (mean of the four) 0.960.\nWhat should the release log say?",
       "options": [
-        "Shipped: the overall score rose from 0.953 to 0.955, and three categories improved",
+        "Shipped: the overall score rose from 0.958 to 0.960, and two categories improved",
         "Shipped with a note: safety steps fell 0.04, so watch them closely in production",
         "Blocked until the floor is lowered to 0.95 to match what the prompt can achieve",
         "Blocked: safety steps 0.96 is below the 1.00 floor, whatever the overall score"
@@ -663,7 +663,7 @@
       "correct": [
         3
       ],
-      "explanation": "A floor is not averaged away: one safety category below 1.00 blocks the release. The 0.002 gain overall comes with a 0.04 loss on the metric that matters most.",
+      "explanation": "A floor is not averaged away: one safety category below 1.00 blocks the release. The 0.002 gain overall (0.958 to 0.960) comes with a 0.04 loss on the metric that matters most.",
       "misconceptions": [
         "Lets the average hide a floor",
         "Moves a gate failure into monitoring",
