@@ -4,7 +4,7 @@
 # Day 4 · Session 4 (Budgets, gateways and kill switches) · 25 min.
 #
 # On 14 October the outage service started answering `pending` for every feeder, and Mubadir asked it again, and
-# again: the expensive days of Lab 2.4. You reproduce one runaway session with no limits, put step and spend limits
+# again, on every session, for days. You reproduce one runaway session with no limits, put step and spend limits
 # at the gateway that every model call passes through, stop the whole agent version with a kill switch while
 # sessions are running, and hand the stopped sessions to customer care without losing any of them.
 #

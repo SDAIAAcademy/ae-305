@@ -46,7 +46,7 @@ No keys are committed. Put a model key in `.env` as `OPENROUTER_API_KEY` if you 
 
 ## Observability
 
-The trace files, and the monitor or online check you added: what it measured, the numbers, and the threshold you
+The trace files, and the monitor or alert you added: what it measured, the numbers, and the threshold you
 would alert on.
 
 ## Agent operations

@@ -151,6 +151,8 @@ def retrain(w: Week, batch_file: Path, month: str, approver: str | None):
 
 # ------------------------------------------------------------------ Wednesday: a provider model update for Nabd
 # CAPSTONE: the canary's objective, triggers and stages. State each in your runbook with the reason for its value.
+# A 0.05 quality trigger needs a window of about 4 x discordant share / 0.05^2 requests to be seen (Lab 2.3): size
+# MIN_SAMPLE and the pauses for the drop you must see, or judge the early stages at a larger drop.
 SLO_P95_MS, MAX_QUALITY_DROP, MIN_SAMPLE = 2500, 0.05, 50
 STEPS = [{"setWeight": 5}, {"pause": 60}, {"setWeight": 25}, {"pause": 30}, {"setWeight": 50}, {"pause": 30}, {"setWeight": 100}]
 

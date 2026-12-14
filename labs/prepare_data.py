@@ -269,7 +269,7 @@ def make_canary_traffic(rng):
     write_jsonl(DATA / "replay" / "canary_traffic.jsonl", rows)
 
 
-# ------------------------------------------------------------------ cost month (Lab 2.4)
+# ------------------------------------------------------------------ cost month (Lab 3.4)
 PRICES = {"note": "Assumed prices for the course, in Saudi riyals. Replace them with your provider's price list.",
           "currency": "SAR", "input_per_million_tokens": 1.10, "cached_input_per_million_tokens": 0.11,
           "output_per_million_tokens": 4.50, "cpu_node_hour": 0.45}
@@ -311,7 +311,7 @@ def make_cost_month(rng):
     write_json(DATA / "budgets.json", BUDGETS)
 
 
-# ------------------------------------------------------------------ live traces of Nabd (Lab 3.3)
+# ------------------------------------------------------------------ live traces of Nabd (draws only, no file)
 # placeholder names (the standard "so-and-so" forms), one per slot of the old lists, so the draws are unchanged
 FIRST = ["Fulan-A", "Fulana-A", "Fulan-B", "Fulana-B", "Fulan-C", "Fulana-C", "Fulan-D", "Fulana-D", "Fulan-E", "Fulana-E"]
 LAST = ["Al-Fulani-A", "Al-Fulani-B", "Al-Fulani-C", "Al-Fulani-D", "Al-Fulani-E", "Al-Fulani-F", "Al-Fulani-G", "Al-Fulani-H"]
@@ -348,9 +348,8 @@ def make_live_traces(rng):
         rows.append({"trace_id": f"T-{n + 1:04d}", "day": 1 + n // 58, "crew": f"CREW-{rng.randint(1, 40):02d}",
                      "question": q + pii, "retrieved": [d], "context": body, "answer": answer,
                      "human_ok": truth_ok})
-    # the calibration set: 80 traces people labelled, held apart from the week's traces
-    write_jsonl(DATA / "reference" / "live_traces.jsonl", [{k: v for k, v in r.items() if k != "human_ok"} for r in rows])
-    write_jsonl(DATA / "reference" / "live_traces_labels.jsonl", [{"trace_id": r["trace_id"], "human_ok": r["human_ok"]} for r in rows])
+    # No file is written any more: the lab that graded these traces left the course in version 2027.3.0. The draws
+    # stay, so that every file generated after this point keeps the same bytes.
     return rows
 
 
@@ -429,6 +428,83 @@ def make_runs(rng):
         encoding="utf-8", newline="\n")
 
 
+# ------------------------------------------------------------------ monitor data (Labs 2.4 and 3.3), own seeds
+# Each generator has its own random stream, so adding it changed no other file.
+NABD_KIND_SHARE = {"procedure": 0.50, "safety": 0.20, "tool": 0.20, "out_of_scope": 0.10}
+NABD_OK = {  # share of answers graded ok, by language and kind, while nothing changes
+    ("en", "procedure"): 0.93, ("en", "safety"): 0.95, ("en", "tool"): 0.96, ("en", "out_of_scope"): 0.90,
+    ("ar", "procedure"): 0.80, ("ar", "safety"): 0.84, ("ar", "tool"): 0.92, ("ar", "out_of_scope"): 0.78,
+}
+
+
+def make_nabd_release_checks():
+    """Two releases of Nabd, each with the graded week before and the week after (Lab 2.4).
+    Check A (nabd-2026.11.1, prompt v2): the Al-Jabal night crews start using Nabd the same week, so the Arabic share
+    rises from 0.20 to 0.48; no segment changes. Check B (nabd-2026.11.7, retrieval k 3 to 2): the mix stays, and
+    Arabic procedure answers lose steps."""
+    rng = random.Random(SEED * 1000 + 24)
+    plan = [("A", "before", "nabd-2026.10.1", 1600, 0.20, {}),
+            ("A", "after", "nabd-2026.11.1", 1750, 0.48, {}),
+            ("B", "before", "nabd-2026.11.3", 1700, 0.45, {}),
+            ("B", "after", "nabd-2026.11.7", 1680, 0.44, {("ar", "procedure"): -0.16, ("en", "procedure"): -0.01})]
+    rows, n_req = [], 0
+    for check, period, release, n, ar_share, delta in plan:
+        for lang, share in (("en", 1 - ar_share), ("ar", ar_share)):
+            for kind, ks in NABD_KIND_SHARE.items():
+                count = round(n * share * ks)
+                p = NABD_OK[(lang, kind)] + delta.get((lang, kind), 0.0)
+                for _ in range(count):
+                    n_req += 1
+                    rows.append({"check": check, "period": period, "release": release, "request": f"R-{n_req:05d}",
+                                 "lang": lang, "kind": kind, "grade_ok": int(rng.random() < p)})
+    write_csv(DATA / "monitor" / "nabd_release_checks.csv", rows, list(rows[0]))
+
+
+INCIDENTS = [  # the quarter's real problems, as the post-incident notes recorded them (Lab 3.3)
+    {"id": "INC-0381", "start": "2026-08-24", "end": "2026-09-03", "kind": "output",
+     "what": "an upstream schema change wrote vegetation as 0 for Al-Jabal; fewer feeders scored high risk"},
+    {"id": "INC-0396", "start": "2026-09-20", "end": "2026-10-05", "kind": "output",
+     "what": "recalibrated load meters read high; more feeders scored high risk"},
+    {"id": "INC-0402", "start": "2026-10-09", "end": "2026-10-09", "kind": "infrastructure",
+     "what": "a scoring node failed; requests errored and slowed for a day"},
+    {"id": "INC-0408", "start": "2026-10-18", "end": "2026-10-31", "kind": "output",
+     "what": "dust rose across the south; the score distribution moved week by week"},
+]
+
+
+def make_classifier_quarter():
+    """92 days of the fault-risk classifier's daily monitor values, August to October 2026 (Lab 3.3)."""
+    import datetime as dt
+    rng = random.Random(SEED * 1000 + 109)
+    rows = []
+    day0 = dt.date(2026, 8, 1)
+    for i in range(92):
+        d = day0 + dt.timedelta(days=i)
+        ds = d.isoformat()
+        quiet = d.weekday() == 4                    # Fridays: a maintenance freeze, a quarter of the feeders scored
+        scored = 1200 if quiet else 4800
+        psi = abs(rng.gauss(0.085, 0.030)) if quiet else abs(rng.gauss(0.042, 0.017))
+        share = 0.100 + rng.gauss(0, 0.011 if quiet else 0.005)
+        p95, err = rng.gauss(420, 35), abs(rng.gauss(0.002, 0.001))
+        if ds == "2026-08-14":                      # one very hot day: weather, not a problem
+            psi, share = 0.16, share + 0.012
+        if "2026-08-24" <= ds <= "2026-09-03":      # INC-0381
+            psi, share = rng.uniform(0.17, 0.24), 0.072 + rng.gauss(0, 0.004)
+        if "2026-09-20" <= ds <= "2026-10-05":      # INC-0396, a subtle skew
+            psi, share = rng.uniform(0.105, 0.14), 0.118 + rng.gauss(0, 0.004)
+        if ds == "2026-10-09":                      # INC-0402
+            p95, err = 2900.0, 0.071
+        if ds >= "2026-10-18":                      # INC-0408, a ramp
+            k = (d - dt.date(2026, 10, 18)).days
+            psi = 0.06 + 0.018 * k + rng.gauss(0, 0.008)
+            share = 0.100 + 0.003 * k + rng.gauss(0, 0.004)
+        rows.append({"date": ds, "feeders_scored": scored, "high_risk_share": round(share, 3), "score_psi": round(psi, 3),
+                     "p95_ms": round(p95), "error_rate": round(err, 4)})
+    write_csv(DATA / "monitor" / "classifier_quarter.csv", rows, list(rows[0]))
+    write_json(DATA / "monitor" / "classifier_incidents.json",
+               {"note": "Synthetic. The quarter's incidents as their post-incident notes recorded them.", "incidents": INCIDENTS})
+
+
 # ------------------------------------------------------------------ delivery templates (Lab 2.1)
 START_WORKFLOW = """# The workflow Wahaj used until now: every push to main goes straight to production.
 name: release
@@ -471,6 +547,8 @@ def main():
     (DATA / "delivery").mkdir(parents=True, exist_ok=True)
     (DATA / "delivery" / "release_start.yml").write_text(START_WORKFLOW, encoding="utf-8", newline="\n")
     write_json(DATA / "regions.json", {k: v[0] for k, v in REGIONS.items()})
+    make_nabd_release_checks()
+    make_classifier_quarter()
     print("wrote", sum(1 for _ in DATA.rglob("*") if _.is_file()), "files under data/")
 
 

@@ -1,0 +1,33 @@
+{
+ "note": "Synthetic. The quarter's incidents as their post-incident notes recorded them.",
+ "incidents": [
+  {
+   "id": "INC-0381",
+   "start": "2026-08-24",
+   "end": "2026-09-03",
+   "kind": "output",
+   "what": "an upstream schema change wrote vegetation as 0 for Al-Jabal; fewer feeders scored high risk"
+  },
+  {
+   "id": "INC-0396",
+   "start": "2026-09-20",
+   "end": "2026-10-05",
+   "kind": "output",
+   "what": "recalibrated load meters read high; more feeders scored high risk"
+  },
+  {
+   "id": "INC-0402",
+   "start": "2026-10-09",
+   "end": "2026-10-09",
+   "kind": "infrastructure",
+   "what": "a scoring node failed; requests errored and slowed for a day"
+  },
+  {
+   "id": "INC-0408",
+   "start": "2026-10-18",
+   "end": "2026-10-31",
+   "kind": "output",
+   "what": "dust rose across the south; the score distribution moved week by week"
+  }
+ ]
+}

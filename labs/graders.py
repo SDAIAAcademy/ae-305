@@ -4,9 +4,9 @@
 
 Standard library only, so the data generator, the labs and a CI job all grade the same way.
 
-- `groundedness(answer, context)` is the calibrated online grader of Lab 3.3: the share of the answer's
-  sentences whose content words are found in the retrieved text, and whether every cited manual section
-  was retrieved. Its agreement with people is in data/reference/grader_calibration.json.
+- `groundedness(answer, context)` grades a live answer: the share of the answer's sentences whose content words
+  are found in the retrieved text, and whether every cited manual section was retrieved. No lab uses it; it is
+  here for a capstone check of your own, after you measure its agreement with people (AE-303).
 - `grade_case(case, answer, cited)` scores one offline evaluation case for the release gate of Lab 2.2.
 """
 from __future__ import annotations

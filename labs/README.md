@@ -55,11 +55,11 @@ Free models change often. If a default disappears, pick another free model with 
 | 1 | Champion, challenger and the regional gate | [`D1_4_promotion_gate.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb) |
 | 2 | Merge to staging to production | [`D2_1_delivery_pipeline.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_1_delivery_pipeline.ipynb) |
 | 2 | Three changes through the evaluation gate | [`D2_2_llm_release_gate.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb) |
-| 2 | A canary that rolls itself back | [`D2_3_canary_rollback.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb) |
-| 2 | Cost per successful outcome | [`D2_4_cost_signals.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_cost_signals.ipynb) |
-| 3 | Spans for Nabd and the slowest step | [`D3_1_tracing.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb) |
+| 2 | A canary sized for the drop it must see | [`D2_3_canary_rollback.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb) |
+| 2 | Two drops after two releases | [`D2_4_mix_shift.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_mix_shift.ipynb) |
+| 3 | Traces that name the release | [`D3_1_tracing.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb) |
 | 3 | Two shifts in a replayed month | [`D3_2_drift_monitors.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_2_drift_monitors.ipynb) |
-| 3 | Online evaluation and a review queue | [`D3_3_online_eval.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_online_eval.ipynb) |
+| 3 | Alerts worth waking for | [`D3_3_alert_costs.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_alert_costs.ipynb) |
 | 3 | A retraining trigger with a cost and an approval | [`D3_4_retraining_policy.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_4_retraining_policy.ipynb) |
 | 4 | Mubadir as one versioned bundle | [`D4_1_agent_bundle.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb) |
 | 4 | Crash, resume, and no duplicate tickets | [`D4_2_durable_retries.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb) |
@@ -92,7 +92,8 @@ Synthetic and deterministic (`prepare_data.py`, standard library only, seed 305)
 | Two runs | `data/runs/run_A`, `run_B` | the same three systems a week apart, with a changelog (Lab 1.1) |
 | Delivery | `data/delivery/release_start.yml` | the workflow Wahaj starts from (Lab 2.1) |
 | Replays | `data/replay/` | four hours of canary traffic (Lab 2.3); INC-0412 and five regression cases (Lab 4.3) |
-| Reference states | `data/reference/` | a replayed month of inputs, a week of Nabd traces with reviewers' labels, October's cost log, the runaway report, and the safety-net results of the labs |
+| Monitor data | `data/monitor/` | graded requests the week before and after two Nabd releases (Lab 2.4); 92 days of the classifier's daily monitor values and the quarter's incidents (Lab 3.3) |
+| Reference states | `data/reference/` | a replayed month of inputs, October's cost log, the runaway report, and the safety-net results of the labs |
 | Prices and budgets | `data/prices.json`, `data/budgets.json` | course assumptions in Saudi riyals, to replace with a provider's price list |
 
 **Planted problems, for the trainer.**
@@ -104,11 +105,17 @@ Synthetic and deterministic (`prepare_data.py`, standard library only, seed 305)
   August's first cut and is worse in Al-Jabal. Challenger B passes.
 - Nabd's cheaper model drops the last two steps of the isolation procedure (E02).
 - The October snapshot is slow and weaker on Arabic text, which the Arabic-heavy shift from minute 70 reveals.
-- From 18 October a date at the top of Nabd's prompt breaks the prompt cache. Mubadir loops on 14 to 16 October.
-- Production Nabd reloads its index on every request (`cache_index=False`).
+- Mubadir loops on 14 to 16 October (Lab 4.4).
+- Production Nabd reloads its index on every request (`cache_index=False`), a setting changed without a release:
+  only the configuration hash on the trace differs from the release record (Lab 3.1).
+- After release A (prompt v2) the share of good answers falls about three points because the Arabic share of
+  requests rises from 0.20 to 0.48; no segment changes. After release B (retrieval k 3 to 2) the mix stays and
+  Arabic procedure answers fall from about 0.85 to 0.63 (Lab 2.4).
+- The classifier's quarter has three output incidents (a schema change, a load skew, a dust ramp) with normal
+  latency and errors, one infrastructure incident, a hot day, and noisy Fridays when a quarter of the feeders are
+  scored; the lowest expected cost is at score PSI 0.10 (Lab 3.3).
 - The replayed month has a load skew from day 12 and a dust rise from day 21, next to a heat spike on day 8, a quiet
   day 17 and October's cooling.
-- About 16% of the week's Nabd answers are bad, and 87 of 400 questions hold personal data.
 - INC-0412: a lagging replica says "restored", 140 minutes old, and Mubadir closes the report.
 
 ## Helpers

@@ -124,8 +124,8 @@ assert [d["batch"] for d in decisions[2:]] == ["2026-08", "2026-09"]
 # %% [markdown]
 # ## 2 · The cost estimate (5')
 #
-# October's cost log (Lab 2.4) shows what one retraining run costs in production: the extra processor hours on
-# the day it ran.
+# October's cost log (`data/reference/cost_month.csv`, one row per system and day) shows what one retraining run
+# costs in production: the extra processor hours on the day it ran.
 #
 # ✏️ **Exercise** · Compute `run_cost`: the classifier's node-hours on 3 October minus the median of the other
 # days, at the node-hour price. Then `budget_left`: October's classifier budget minus its spend without that run.

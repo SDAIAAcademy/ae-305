@@ -27,9 +27,10 @@ internal document from your entity.
 2. **Delivery and rollback.** Gate Wednesday's model update offline, then canary it. State the objective, the
    triggers, the minimum sample and the stages, each with a reason. Show the rollback path even if you do not need
    it: which digest or alias you would return to, and who approves.
-3. **Observability.** Produce a timestamped trace of every day, as the starter does. Add one monitor or online check
-   of your own from Day 3: a drift monitor on the week's inputs, a calibrated sample of Nabd answers, or spans with a
-   latency breakdown. Report its numbers.
+3. **Observability.** Produce a timestamped trace of every day, as the starter does. Add one monitor or alert of
+   your own from Days 2 and 3: a drift monitor on the week's inputs, an alert threshold chosen by the expected cost
+   of its errors, spans that carry the release unit, or a check that separates a change in traffic mix from a change
+   in the model before a rollback. Report its numbers.
 4. **Agent operations.** Diagnose INC-0419 from the recording. Fix it so that a retry cannot open a second ticket.
    Prove the fix with the rerun and with the regression suite. Write the post-incident note: cause, fix, regression
    evidence, owner. Name the step and spend limits and the kill-switch rule you would set for Mubadir.
@@ -85,8 +86,8 @@ The labs closest to each part:
 | a delivery workflow that promotes one digest | Lab 2.1 |
 | the offline gate and the release log | Lab 2.2, `evalgate.py` |
 | a canary with triggers | Lab 2.3 |
-| cost per successful outcome and budget alerts | Lab 2.4 |
-| spans, drift monitors, online evaluation | Labs 3.1, 3.2, 3.3 |
+| mix shift or model change, before a rollback | Lab 2.4 |
+| spans with the release unit, drift monitors, alerts by expected cost | Labs 3.1, 3.2, 3.3 |
 | the retraining policy with approval | Lab 3.4 |
 | bundle versions, checkpoints, idempotency keys | Labs 4.1, 4.2 |
 | replay, guards, the regression suite | Lab 4.3 |
@@ -98,7 +99,7 @@ The labs closest to each part:
 |---|---|
 | Day 4, after Session 4 | Run `make_week.py` and Monday's command once, so environment problems show up now. Copy `TEMPLATE_README.md` as your README. |
 | Day 4, evening | Run the rest of the week. Read every trace. Write the INC-0419 fix and the post-incident note. Draft the runbook. |
-| Day 5, morning | Add your own monitor or online check. Test a clean clone. Finish the README and the runbook, then publish the repository. |
+| Day 5, morning | Add your own monitor or alert. Test a clean clone. Finish the README and the runbook, then publish the repository. |
 | Day 5 | Defend it for eight minutes. |
 
 ## The defence (eight minutes)
