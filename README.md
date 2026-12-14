@@ -69,22 +69,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | A release manifest and the unrecorded change | [`D1_1_release_manifest.ipynb`](labs/D1_1_release_manifest.ipynb) |
-| 1.2 | Day 1 · Session 2 | Reproduce a model from the registry | [`D1_2_registry_lineage.ipynb`](labs/D1_2_registry_lineage.ipynb) |
-| 1.3 | Day 1 · Session 3 | A validation step that stops training | [`D1_3_validation_step.ipynb`](labs/D1_3_validation_step.ipynb) |
-| 1.4 | Day 1 · Session 4 | Champion, challenger and the regional gate | [`D1_4_promotion_gate.ipynb`](labs/D1_4_promotion_gate.ipynb) |
-| 2.1 | Day 2 · Session 1 | Merge to staging to production | [`D2_1_delivery_pipeline.ipynb`](labs/D2_1_delivery_pipeline.ipynb) |
-| 2.2 | Day 2 · Session 2 | Three changes through the evaluation gate | [`D2_2_llm_release_gate.ipynb`](labs/D2_2_llm_release_gate.ipynb) |
-| 2.3 | Day 2 · Session 3 | A canary that rolls itself back | [`D2_3_canary_rollback.ipynb`](labs/D2_3_canary_rollback.ipynb) |
-| 2.4 | Day 2 · Session 4 | Cost per successful outcome | [`D2_4_cost_signals.ipynb`](labs/D2_4_cost_signals.ipynb) |
-| 3.1 | Day 3 · Session 1 | Spans for Nabd and the slowest step | [`D3_1_tracing.ipynb`](labs/D3_1_tracing.ipynb) |
-| 3.2 | Day 3 · Session 2 | Two shifts in a replayed month | [`D3_2_drift_monitors.ipynb`](labs/D3_2_drift_monitors.ipynb) |
-| 3.3 | Day 3 · Session 3 | Online evaluation and a review queue | [`D3_3_online_eval.ipynb`](labs/D3_3_online_eval.ipynb) |
-| 3.4 | Day 3 · Session 4 | A retraining trigger with a cost and an approval | [`D3_4_retraining_policy.ipynb`](labs/D3_4_retraining_policy.ipynb) |
-| 4.1 | Day 4 · Session 1 | Mubadir as one versioned bundle | [`D4_1_agent_bundle.ipynb`](labs/D4_1_agent_bundle.ipynb) |
-| 4.2 | Day 4 · Session 2 | Crash, resume, and no duplicate tickets | [`D4_2_durable_retries.ipynb`](labs/D4_2_durable_retries.ipynb) |
-| 4.3 | Day 4 · Session 3 | Replay incident INC-0412 | [`D4_3_replay_incident.ipynb`](labs/D4_3_replay_incident.ipynb) |
-| 4.4 | Day 4 · Session 4 | Limits and a kill switch at the gateway | [`D4_4_budgets_killswitch.ipynb`](labs/D4_4_budgets_killswitch.ipynb) |
+| 1.1 | Day 1 · Session 1 | A release manifest and the unrecorded change | [`D1_1_release_manifest.ipynb`](labs/D1_1_release_manifest.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_1_release_manifest.ipynb) |
+| 1.2 | Day 1 · Session 2 | Reproduce a model from the registry | [`D1_2_registry_lineage.ipynb`](labs/D1_2_registry_lineage.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_2_registry_lineage.ipynb) |
+| 1.3 | Day 1 · Session 3 | A validation step that stops training | [`D1_3_validation_step.ipynb`](labs/D1_3_validation_step.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_3_validation_step.ipynb) |
+| 1.4 | Day 1 · Session 4 | Champion, challenger and the regional gate | [`D1_4_promotion_gate.ipynb`](labs/D1_4_promotion_gate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb) |
+| 2.1 | Day 2 · Session 1 | Merge to staging to production | [`D2_1_delivery_pipeline.ipynb`](labs/D2_1_delivery_pipeline.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_1_delivery_pipeline.ipynb) |
+| 2.2 | Day 2 · Session 2 | Three changes through the evaluation gate | [`D2_2_llm_release_gate.ipynb`](labs/D2_2_llm_release_gate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb) |
+| 2.3 | Day 2 · Session 3 | A canary that rolls itself back | [`D2_3_canary_rollback.ipynb`](labs/D2_3_canary_rollback.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb) |
+| 2.4 | Day 2 · Session 4 | Cost per successful outcome | [`D2_4_cost_signals.ipynb`](labs/D2_4_cost_signals.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_cost_signals.ipynb) |
+| 3.1 | Day 3 · Session 1 | Spans for Nabd and the slowest step | [`D3_1_tracing.ipynb`](labs/D3_1_tracing.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb) |
+| 3.2 | Day 3 · Session 2 | Two shifts in a replayed month | [`D3_2_drift_monitors.ipynb`](labs/D3_2_drift_monitors.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_2_drift_monitors.ipynb) |
+| 3.3 | Day 3 · Session 3 | Online evaluation and a review queue | [`D3_3_online_eval.ipynb`](labs/D3_3_online_eval.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_online_eval.ipynb) |
+| 3.4 | Day 3 · Session 4 | A retraining trigger with a cost and an approval | [`D3_4_retraining_policy.ipynb`](labs/D3_4_retraining_policy.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_4_retraining_policy.ipynb) |
+| 4.1 | Day 4 · Session 1 | Mubadir as one versioned bundle | [`D4_1_agent_bundle.ipynb`](labs/D4_1_agent_bundle.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb) |
+| 4.2 | Day 4 · Session 2 | Crash, resume, and no duplicate tickets | [`D4_2_durable_retries.ipynb`](labs/D4_2_durable_retries.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb) |
+| 4.3 | Day 4 · Session 3 | Replay incident INC-0412 | [`D4_3_replay_incident.ipynb`](labs/D4_3_replay_incident.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_3_replay_incident.ipynb) |
+| 4.4 | Day 4 · Session 4 | Limits and a kill switch at the gateway | [`D4_4_budgets_killswitch.ipynb`](labs/D4_4_budgets_killswitch.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_4_budgets_killswitch.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
