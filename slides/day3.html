@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Yesterday was about getting changes out safely. Today is about seeing what the three systems do once they run: where the time goes, when the inputs move, how good the answers are, and when to retrain.</p></aside>
+  <aside class="notes"><p>Yesterday was about getting changes out safely. Today is about seeing what the three systems do once they run: which part of a release changed, when the inputs move, which alerts are worth a page, and when to retrain.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -16,9 +16,9 @@
       <div class="opt" data-why="The shadow looked better than stable; it did not trigger anything">The shadow run had failed and was ignored</div>
       <div class="opt" data-why="A canary has no reviewer in the loop; the trigger acted on its own">A reviewer refused the release at 25%</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Each instrument only tests the traffic it sees. The canary's analysis saw 43% Arabic requests and its latency trigger fired.</div>
+    <div class="callout tip why"><b>Why.</b> Each instrument only tests the traffic it sees. The canary's analysis saw 51% Arabic requests and its latency trigger fired.</div>
   </div>
-  <aside class="notes"><p>Answer: B. Two minutes. Link to today: tracing would have shown where the extra latency came from.</p></aside>
+  <aside class="notes"><p>Answer: B. Two minutes. Link to today: a trace that names the release would have shown which part of it was new.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
@@ -26,30 +26,30 @@
 
 <section class="slide" data-label="Nabd is slow" id="nabd-is-slow" data-lo="LO4">
   <div class="kicker">The complaint</div>
-  <h2>Crews say Nabd is slow, and everyone blames the model</h2>
+  <h2>Crews say Nabd has been slow since September, and everyone blames the model</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>A request runs four kinds of step: retrieval, a model call, a tool call, a second model call.</li>
-      <li>Logs say the request took long. They do not say which step.</li>
-      <li>A trace records every step of one request as a span, with its parent, its duration and its attributes.</li>
+      <li>Nabd is a release unit: prompt, model, index, tools and runtime settings.</li>
+      <li>The release log shows no release since 1 October.</li>
+      <li>The question is not only which step is slow, but which part of the release changed.</li>
     </ul>
-    <div class="card c-coral flat"><h4>Guessing costs</h4><p class="small mb0">Swapping to a faster model would have cost a release, an evaluation and a gate, and fixed nothing.</p></div>
+    <div class="card c-coral flat"><h4>Guessing costs</h4><p class="small mb0">Swapping to a faster model would cost a release, an evaluation and a gate, and fix nothing.</p></div>
   </div>
   <aside class="notes"><p>Ask the room where they would look first. Most say the model. Keep the answers on the board and come back to them after the lab.</p></aside>
 </section>
 
 <section class="slide" data-label="Spans" id="trace-and-spans" data-lo="LO4">
-  <div class="kicker">Traces and spans</div>
+  <div class="kicker">Recap from AE-205</div>
   <h2>One trace per request; one span per step, nested under the request</h2>
   <div class="trace s">
-    <div class="ev call"><b>invoke_agent Nabd</b>497 ms · release nabd-2026.10.1</div>
-    <div class="ev result"><b>· retrieval manuals</b>257 ms · index v3 · 3 hits</div>
-    <div class="ev result"><b>· chat steady</b>81 ms · 329 tokens in, 16 out</div>
-    <div class="ev result"><b>· execute_tool get_feeder_status</b>78 ms</div>
-    <div class="ev result"><b>· chat steady</b>80 ms · 369 tokens in, 15 out</div>
+    <div class="ev call"><b>invoke_agent Nabd</b>612 ms · release nabd-2026.10.1</div>
+    <div class="ev result"><b>· retrieval manuals</b>278 ms · index v3 · 3 hits</div>
+    <div class="ev result"><b>· chat steady</b>91 ms · 329 tokens in, 16 out</div>
+    <div class="ev result"><b>· execute_tool get_feeder_status</b>150 ms</div>
+    <div class="ev result"><b>· chat steady</b>93 ms · 369 tokens in, 15 out</div>
   </div>
   <p class="small mt">"What is the status of feeder F-0213?", from the course's run with the production configuration and the scripted stand-in model.</p>
-  <aside class="notes"><p>The stand-in model answers in about 80 ms; a hosted model takes seconds, which would shift the shares but not the retrieval time. Point at retrieval: more than half of the request before the model is even called.</p></aside>
+  <aside class="notes"><p>AE-205 built spans and found the slowest step. Today the spans also carry the release, so a change in behaviour points at the part of the release that changed. The stand-in model answers in about 90 ms; a hosted model takes seconds.</p></aside>
 </section>
 
 <section class="slide" data-label="Conventions" id="genai-conventions" data-lo="LO4">
@@ -63,7 +63,7 @@
     <tr><td>execute_tool</td><td>execute_tool get_feeder_status</td><td>gen_ai.tool.name, an error status</td></tr>
   </table>
   <div class="callout warn small mt"><b>Status: Development.</b> The conventions moved to their own repository and can still change. Pin the version you follow.</div>
-  <aside class="notes"><p>Source: OpenTelemetry semantic conventions for generative AI (checked November 2026). Recording the response model is how Day 1's unrecorded snapshot change would have shown up on every span.</p></aside>
+  <aside class="notes"><p>Source: OpenTelemetry semantic conventions for generative AI (checked November 2026). gen_ai.request.model is what the release asked for; gen_ai.response.model is what answered. When they differ, the provider moved an alias: Day 1's unrecorded snapshot change would have shown on every chat span.</p></aside>
 </section>
 
 <section class="slide" data-label="Tracer" id="tracer-and-exporter" data-lo="LO4">
@@ -82,27 +82,63 @@ class TracedNabd(nabd.Nabd):
   <aside class="notes"><p>In production a BatchSpanProcessor and an OTLP exporter send spans to a collector; Jaeger, Grafana Tempo, Langfuse and Phoenix accept OTLP. The lab keeps spans in memory so nothing leaves the laptop and no account is needed.</p></aside>
 </section>
 
-<section class="slide" data-label="Breakdown" id="time-breakdown" data-lo="LO4">
-  <div class="kicker">Lab 3.1 · step 3, from the course's run</div>
-  <h2>Retrieval took 71% of the request time, the model 27%</h2>
-  <div class="bars">
-    <div class="row"><span>retrieval</span><div class="bar c-coral" style="--w:71%"></div><span class="val">0.71</span></div>
-    <div class="row"><span>chat</span><div class="bar c-teal" style="--w:27%"></div><span class="val">0.27</span></div>
-    <div class="row"><span>execute_tool</span><div class="bar c-cyan" style="--w:2%"></div><span class="val">0.02</span></div>
+<section class="slide" data-label="Release on the span" id="release-on-root-span" data-lo="LO1 LO4">
+  <div class="kicker">Lab 3.1 · step 3</div>
+  <h2>The root span names every part of the release the process loaded</h2>
+  <table class="t small">
+    <tr><th>Attribute</th><th>Computed from</th></tr>
+    <tr><td>wahaj.release</td><td>the release id</td></tr>
+    <tr><td>wahaj.prompt_sha256</td><td>the prompt text in memory</td></tr>
+    <tr><td>wahaj.index_fingerprint</td><td>the index sections loaded</td></tr>
+    <tr><td>wahaj.model</td><td>the model the release asks for</td></tr>
+    <tr class="hl"><td>wahaj.config_sha256</td><td>runtime settings: retrieval k, temperature, cache_index</td></tr>
+  </table>
+  <p class="small mt">A release id cannot show a setting changed under it; hashes of what was loaded can.</p>
+  <aside class="notes"><p>The same parts as Day 1's manifest, computed at run time instead of read from a file. Use your own namespace (wahaj.*) for attributes the conventions do not define.</p></aside>
+</section>
+
+<section class="slide" data-label="Against the record" id="trace-vs-record" data-lo="LO4">
+  <div class="kicker">Lab 3.1 · step 4, from the course's run</div>
+  <h2>Production's traces match the release record on four parts and differ on one</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Part</th><th>Record</th><th>Traces</th></tr>
+      <tr><td>release, prompt, index, model</td><td>as approved</td><td>same</td></tr>
+      <tr class="hl"><td>config_sha256</td><td>72bc3313c1e7</td><td>b2398667352f</td></tr>
+    </table>
+    <div class="bars">
+      <div class="row"><span>retrieval</span><div class="bar c-coral" style="--w:68%"></div><span class="val">0.68</span></div>
+      <div class="row"><span>chat</span><div class="bar c-teal" style="--w:27%"></div><span class="val">0.27</span></div>
+      <div class="row"><span>execute_tool</span><div class="bar c-cyan" style="--w:5%"></div><span class="val">0.05</span></div>
+    </div>
   </div>
-  <p class="small mt">Ten crew questions; median request 338 ms. The production configuration has <code>cache_index=False</code>: the index is fetched from storage and rebuilt on every request.</p>
-  <aside class="notes"><p>The setting was changed during a September incident and never set back: a configuration change outside any release, the same pattern as Day 1. Ask: which part of the release unit should have recorded it? The configuration.</p></aside>
+  <p class="small mt">Production runs <code>cache_index=False</code>, set in a September incident: the index is rebuilt on every request.</p>
+  <aside class="notes"><p>The bars are retrieval's share of request time over ten crew questions. The model was blamed; the trace clears it in one comparison. Ask: which part of the release unit should have recorded the change? The configuration.</p></aside>
 </section>
 
 <section class="slide" data-label="Fixed" id="measure-again" data-lo="LO4">
-  <div class="kicker">Lab 3.1 · step 4</div>
-  <h2>Cache the index once per process, then measure again with the same spans</h2>
+  <div class="kicker">Lab 3.1 · step 5</div>
+  <h2>Restore the setting as a configuration release, then measure with the same spans</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">338 → 82 ms</div><div class="lbl">median request, ten questions</div></div>
-    <div class="stat"><div class="big">0.71 → 0.005</div><div class="lbl">retrieval's share of request time</div></div>
+    <div class="stat"><div class="big">about 400 → 100 ms</div><div class="lbl">median request, ten questions; the traces now match the record</div></div>
+    <pre class="code s" data-file="artifacts/D3_1/config_release.json"><code class="language-json">{"kind": "configuration release",
+ "change": "cache_index False to True",
+ "approved_by": "the release owner"}</code></pre>
   </div>
-  <div class="callout tip small mt"><b>Same instrument, before and after.</b> A fix is shown by the measurement that found the problem, not by a feeling that it is faster.</div>
-  <aside class="notes"><p>Write the result to the release log as a configuration release: cache_index back to true, with the latency evidence. With a hosted model the median would fall by the same quarter of a second.</p></aside>
+  <aside class="notes"><p>Same instrument before and after. With a hosted model the median falls by the same quarter of a second. The capstone's release log takes this line as it is.</p></aside>
+</section>
+
+<section class="slide" data-label="Who acts" id="which-part-changed" data-lo="LO4">
+  <div class="kicker">Attribution</div>
+  <h2>The part that changed decides who acts</h2>
+  <table class="t small">
+    <tr><th>On the trace</th><th>Likely change</th><th>Next step</th></tr>
+    <tr><td>response model ≠ request model</td><td>the provider moved an alias</td><td>pin the snapshot</td></tr>
+    <tr><td>prompt or index hash differs</td><td>an edit outside a release</td><td>roll back to the record</td></tr>
+    <tr class="hl"><td>configuration hash differs</td><td>a setting changed in production</td><td>restore, log a release</td></tr>
+    <tr><td>all match the record</td><td>the traffic changed</td><td>check the mix (Lab 2.4)</td></tr>
+  </table>
+  <aside class="notes"><p>The last row matters: when every part matches, the release is not the cause, and Day 2's mix check is the next step. A trace sampler that keeps every request with an error and a share of the rest keeps this comparison cheap.</p></aside>
 </section>
 
 <section class="slide" data-label="Personal data" id="no-pii-in-spans" data-lo="LO4">
@@ -117,27 +153,27 @@ class TracedNabd(nabd.Nabd):
     <pre class="code s" data-file="stretch"><code class="language-text">Outage on F-0213; customer called from [phone]
 about account [account], ID [national-id].</code></pre>
   </div>
-  <aside class="notes"><p>PDPL: personal data is collected for a stated purpose and no more than it needs. The Data Management and Personal Data Protection Standards set the controls. Session 3 applies the same redaction to stored traces.</p></aside>
+  <aside class="notes"><p>PDPL: personal data is collected for a stated purpose and no more than it needs. The Data Management and Personal Data Protection Standards set the controls. The release attributes are hashes and ids, so they carry no personal data.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
-  <h2>Where the time goes</h2>
+  <h2>Which part changed</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A trace of a slow Nabd request shows the retrieval span at 260 ms and each model span at 80 ms. The team proposes a faster model. What do you say?</p>
+    <p class="lead">After a slowdown, Nabd's traces show the release id, prompt hash, index fingerprint and model of the release record, and a different configuration hash. Request and response models match. What do you do first?</p>
     <div class="opts">
-      <div class="opt" data-why="Optimises the step that is not the bottleneck">Agree: model calls are usually the slow part</div>
-      <div class="opt" data-why="More data does not change what the spans already show">Collect a month of traces before deciding</div>
-      <div class="opt" data-why="Adds capacity without removing the repeated work">Add more replicas of Nabd</div>
-      <div class="opt" data-ok>Fix retrieval first, then measure again with the same spans</div>
+      <div class="opt" data-ok>Compare the runtime settings with the record, restore them and log a configuration release</div>
+      <div class="opt" data-why="The response model on the chat spans would differ">Pin the provider's model snapshot</div>
+      <div class="opt" data-why="The hashes show the release changed; a mix shift leaves them equal">Check whether the traffic mix changed</div>
+      <div class="opt" data-why="The prompt hash matches the record">Roll back the last prompt edit</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The trace shows retrieval as the largest step; a faster model would cut a smaller part and cost a release.</div>
+    <div class="callout tip why"><b>Why.</b> Only the configuration hash differs, so a setting changed outside a release. Restore it through a release so the record and production agree again.</div>
   </div>
-  <aside class="notes"><p>Answer: D.</p></aside>
+  <aside class="notes"><p>Answer: A.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
-  <aside class="notes"><p>Usual problems: forgetting to return the parent's result inside the with block; creating a new tracer provider per request; recording the whole prompt as an attribute. The parent of each step span must be the invoke_agent span: check that the trace prints as a tree.</p></aside>
+  <aside class="notes"><p>Usual problems: forgetting to return the parent's result inside the with block; hashing the release file instead of what the process loaded (then the configuration change is invisible); comparing child spans, which carry no release attributes. The parent of each step span must be the invoke_agent span: check that the trace prints as a tree.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
@@ -273,112 +309,110 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" data-label="Online" id="offline-and-online" data-lo="LO4">
-  <div class="kicker">Online evaluation</div>
-  <h2>The gate checks 24 cases once; Nabd answers hundreds of questions a day</h2>
-  <div class="flow">
-    <div class="step c-navy"><b>Record</b>traces, redacted</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Sample</b>a fixed number, seeded</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Grade</b>the calibrated grader</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Correct</b>for the grader's errors</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Review</b>failures and a few passes</div>
-  </div>
-  <aside class="notes"><p>Building and calibrating the grader is AE-303's subject; here it is an instrument with known sensitivity and specificity. The lab uses one week: 400 traces, 150 of them labelled by reviewers.</p></aside>
+<section class="slide" data-label="Two errors" id="price-two-errors" data-lo="LO4">
+  <div class="kicker">Alerts by expected cost</div>
+  <h2>An alert makes two kinds of error; put a price on each</h2>
+  <table class="t small">
+    <tr><th>Error</th><th>What it costs</th><th class="num">SAR</th></tr>
+    <tr><td>false page</td><td>2 on-call hours at 400</td><td class="num">800</td></tr>
+    <tr class="hl"><td>missed day</td><td>3 feeders not inspected, 500 each</td><td class="num">1,500</td></tr>
+    <tr><td>ticket</td><td>15 minutes in working hours</td><td class="num">100</td></tr>
+  </table>
+  <p class="small mt">Session 2 tuned input monitors by rules; here the page on the outputs is set by what its errors cost.</p>
+  <aside class="notes"><p>The prices are the course's assumptions; in practice the reliability engineer and the on-call lead agree them and write them into the runbook. A missed day is the cost that a quiet monitor hides: no page, no record, until the next review.</p></aside>
 </section>
 
-<section class="slide" data-label="Redact" id="redact-before-storage" data-lo="LO4">
-  <div class="kicker">Lab 3.3 · step 1</div>
-  <h2>Redact before the trace is stored, not before it is displayed</h2>
-  <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 3.3"><code class="language-python">"The customer [name] called from [phone]."
-"Account [account], national ID [national-id]."</code></pre>
-    <ul class="bullets small">
-      <li>87 of 400 questions held personal data.</li>
-      <li>Grading needs the answer and the context, not the customer.</li>
-      <li>Data never stored needs no access control and no deletion.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>PDPL and the Data Management and Personal Data Protection Standards. Patterns cover Saudi mobile numbers, account numbers and ten-digit national IDs; names are the hard part, here caught by the phrase that introduces them. In production, test the redaction with a set of known examples and alert when a pattern appears after it.</p></aside>
+<section class="slide" data-label="Fast and wrong" id="output-not-infra" data-lo="LO4">
+  <div class="kicker">What to alert on</div>
+  <h2>On 24 August the classifier was fast, returned no errors, and was wrong</h2>
+  <table class="t small">
+    <tr><th>First day of</th><th class="num">p95 ms</th><th class="num">errors</th><th class="num">score PSI</th><th class="num">high-risk share</th></tr>
+    <tr class="hl"><td>INC-0381, schema change</td><td class="num">435</td><td class="num">0.14%</td><td class="num">0.215</td><td class="num">0.080</td></tr>
+    <tr><td>INC-0396, load skew</td><td class="num">397</td><td class="num">0.20%</td><td class="num">0.111</td><td class="num">0.115</td></tr>
+    <tr><td>INC-0402, node failure</td><td class="num">2,900</td><td class="num">7.1%</td><td class="num">0.066</td><td class="num">0.098</td></tr>
+  </table>
+  <p class="small mt">Infrastructure alerts watch the service; only an output alert sees a model that answers quickly and wrongly.</p>
+  <aside class="notes"><p>A normal day: about 0.10 of feeders scored high risk, score PSI near 0.04 against the rolling reference of Session 2. INC-0381 wrote vegetation as zero for Al-Jabal: fewer feeders scored high risk, so fewer inspections. Output alerts work before any label arrives, which matters when labels take 30 days.</p></aside>
 </section>
 
-<section class="slide" data-label="Raw rate" id="raw-rate" data-lo="LO4">
+<section class="slide" data-label="Replay" id="replay-thresholds" data-lo="LO4">
   <div class="kicker">Lab 3.3 · steps 2 and 3, from the course's run</div>
-  <h2>The grader fails 29 of 100 sampled answers</h2>
-  <div class="cols cols-2">
-    <div class="stat"><div class="big">0.29</div><div class="lbl">raw failure rate, 95% interval 0.21 to 0.39</div></div>
-    <ul class="bullets small">
-      <li>Some failures are good answers with a polite closing sentence the grader cannot find in the manual.</li>
-      <li>Some passes are bad: the right words with a wrong number.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>Ask: would you report 29% to the field operations supervisor as Nabd's failure rate? The next slide corrects it.</p></aside>
+  <h2>Replay a quarter: the cheapest threshold is neither the quietest nor the most sensitive</h2>
+  <table class="t small">
+    <tr><th>Score PSI above</th><th class="num">pages</th><th class="num">false pages</th><th class="num">missed days</th><th class="num">cost, SAR</th></tr>
+    <tr><td>0.06</td><td class="num">13</td><td class="num">10</td><td class="num">1</td><td class="num">9,500</td></tr>
+    <tr><td>0.08</td><td class="num">9</td><td class="num">6</td><td class="num">2</td><td class="num">7,800</td></tr>
+    <tr class="hl"><td>0.10</td><td class="num">5</td><td class="num">2</td><td class="num">2</td><td class="num">4,600</td></tr>
+    <tr><td>0.12</td><td class="num">7</td><td class="num">1</td><td class="num">5</td><td class="num">8,300</td></tr>
+    <tr><td>0.15</td><td class="num">3</td><td class="num">1</td><td class="num">21</td><td class="num">32,300</td></tr>
+    <tr><td>0.20</td><td class="num">4</td><td class="num">0</td><td class="num">24</td><td class="num">36,000</td></tr>
+  </table>
+  <aside class="notes"><p>Cost = false pages × 800 + missed days × 1,500, over 92 days with three output incidents. 0.20 never pages for nothing and misses the load skew for all 16 days. 0.12 pages more than 0.10 because the skew hovers around 0.12 and pages again each time it crosses. The stretch shows 0.10 stays cheapest for a missed day priced anywhere from 300 to 5,000 SAR.</p></aside>
 </section>
 
-<section class="slide" data-label="Correct" id="rogan-gladen" data-lo="LO4">
-  <div class="kicker">Lab 3.3 · step 4</div>
-  <h2>Correct the raw rate with the grader's sensitivity and specificity</h2>
+<section class="slide" data-label="Fatigue" id="page-budget" data-lo="LO4">
+  <div class="kicker">Alert fatigue</div>
+  <h2>A pager that is mostly wrong gets ignored: set a page budget and a precision floor</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Rogan-Gladen"><code class="language-text">true = (raw + sp - 1) / (se + sp - 1)
-     = (0.29 + 0.817 - 1) / (0.90 + 0.817 - 1)
-     = 0.15</code></pre>
     <table class="t small">
-      <tr><th>On 150 labelled traces</th><th class="num">value</th></tr>
-      <tr><td>sensitivity: bad answers failed</td><td class="num">0.90</td></tr>
-      <tr><td>specificity: good answers passed</td><td class="num">0.82</td></tr>
-      <tr class="hl"><td>corrected failure rate</td><td class="num">0.15</td></tr>
-      <tr><td>true rate in the sample</td><td class="num">0.17</td></tr>
+      <tr><th>Threshold</th><th class="num">pages a week</th><th class="num">share real</th></tr>
+      <tr><td>0.06</td><td class="num">0.99</td><td class="num">0.23</td></tr>
+      <tr class="hl"><td>0.10</td><td class="num">0.38</td><td class="num">0.60</td></tr>
     </table>
-  </div>
-  <aside class="notes"><p>The true rate is known only because the data is invented. The correction is an estimate with an error of several points from both the sample and the calibration set: report it with the raw rate and the sample sizes.</p></aside>
-</section>
-
-<section class="slide" data-label="Queue" id="review-queue" data-lo="LO4">
-  <div class="kicker">Routing</div>
-  <h2>Every failure and one pass in ten go to the reviewers' queue</h2>
-  <div class="cols cols-2">
-    <div class="stat"><div class="big">32</div><div class="lbl">traces for review from a sample of 100</div></div>
     <ul class="bullets small">
-      <li>Failures: confirm or overturn; each overturn is a calibration label.</li>
-      <li>Random passes: what the grader lets through.</li>
-      <li>Each review returns to the calibration set, so the grader's numbers stay current.</li>
+      <li>Wahaj's on-call agreement: at most one page a week from this monitor, at least half of them real.</li>
+      <li>The expected cost ignores what fatigue does next: real pages answered late.</li>
+      <li>Count pages per person per week across all monitors, not per monitor.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The field operations reviewers have a fixed hour a day: size the sample so the queue fits the hour. The queue CSV holds the redacted question, never the original.</p></aside>
+  <aside class="notes"><p>Site Reliability Engineering (Beyer and others, 2016), chapter 6, sets the bar: every page should be actionable and need a person's judgement; problems that are not urgent belong on a dashboard or in a ticket.</p></aside>
 </section>
 
-<section class="slide" data-label="Retention" id="retention" data-lo="LO4">
-  <div class="kicker">Stretch · retention</div>
-  <h2>Keep traces for a stated time, longer only while a reviewer needs them</h2>
-  <ul class="bullets small">
-    <li>Wahaj's rule in the lab: redacted traces kept 3 days for debugging; those in the review queue held until reviewed.</li>
-    <li>On day 7: 221 traces deleted, 179 kept, 32 of them held for review.</li>
-    <li>PDPL Article 18: personal data is destroyed once it is no longer needed for its purpose.</li>
-  </ul>
-  <aside class="notes"><p>The three-day period is the course's assumption, not a legal figure: the data protection officer sets it with the system owner.</p></aside>
+<section class="slide" data-label="Routing" id="page-or-ticket" data-lo="LO4">
+  <div class="kicker">Lab 3.3 · step 4</div>
+  <h2>Route by evidence: on a low-volume day, the same alert opens a ticket</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Both false pages at 0.10 fell on Fridays, when a maintenance freeze leaves 1,200 feeders to score instead of 4,800.</li>
+      <li>No incident started on a Friday, so routing those days to a ticket delays nothing.</li>
+    </ul>
+    <div class="stat"><div class="big">4,600 → 3,200 SAR</div><div class="lbl">the quarter's cost at threshold 0.10, with Friday alerts as tickets at 100 SAR each</div></div>
+  </div>
+  <aside class="notes"><p>Routing is not suppression: the ticket is read in working hours, and if Saturday confirms the shift the page follows. Raising the threshold for every day instead would delay the real incidents, which start on full days.</p></aside>
+</section>
+
+<section class="slide" data-label="Rules" id="alert-rules-with-prices" data-lo="LO4">
+  <div class="kicker">Lab 3.3 · step 5</div>
+  <h2>The alert rules carry the prices that chose them</h2>
+  <pre class="code s" data-file="artifacts/D3_3/alerts.json"><code class="language-json">{"rules": [
+  {"name": "infrastructure", "when": "p95_ms > 1000 or error_rate > 0.01",
+   "route": "page"},
+  {"name": "output distribution",
+   "when": "score_psi > 0.1 or high_risk_share outside 0.08 to 0.12",
+   "route": "page; ticket on days with fewer than 2,000 feeders scored"}],
+ "chosen_by": {"cost_false_page_sar": 800, "cost_missed_day_sar": 1500,
+               "quarter_cost_sar": 3200, "pages_per_week": 0.38}}</code></pre>
+  <aside class="notes"><p>When a price changes, for example the on-call rota doubles, the replay is rerun and the threshold moves with it. Burn-rate alerts on service-level objectives are AE-403's subject; this session is the model's outputs.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
-  <h2>A grader's rate</h2>
+  <h2>Two thresholds, one price list</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">The grader fails 29% of a sample. On labelled traces it fails 90% of bad answers and passes 82% of good ones. What do you report?</p>
+    <p class="lead">Over a quarter, threshold X gives 6 false pages and 2 missed days; threshold Y gives 1 false page and 5 missed days. A false page costs SAR 800 and a missed day SAR 1,500. Which do you choose?</p>
     <div class="opts">
-      <div class="opt" data-why="Reports the instrument's reading as the quantity it measures">29% of Nabd's answers are wrong</div>
-      <div class="opt" data-why="Divides by sensitivity only and ignores false failures">About 32%: the grader misses a tenth of the bad answers</div>
-      <div class="opt" data-ok>About 15% after correction, with the raw rate and the sample sizes</div>
-      <div class="opt" data-why="Discards a usable instrument because it is imperfect">Nothing until every trace is reviewed by hand</div>
+      <div class="opt" data-why="Minimises one error and ignores the price of the other">Y: five fewer false pages</div>
+      <div class="opt" data-why="Counts errors without pricing them">Y: 6 errors in all against 8</div>
+      <div class="opt" data-ok>X: SAR 7,800 against SAR 8,300</div>
+      <div class="opt" data-why="6 false pages in 13 weeks is under one every two weeks">Y: X's false pages break a budget of one page a week</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> False failures inflate the raw rate; Rogan-Gladen removes both kinds of error, and the sizes say how far to trust it.</div>
+    <div class="callout tip why"><b>Why.</b> X: 6 × 800 + 2 × 1,500 = 7,800. Y: 1 × 800 + 5 × 1,500 = 8,300. X costs SAR 500 less.</div>
   </div>
-  <aside class="notes"><p>Answer: C.</p></aside>
+  <aside class="notes"><p>Answer: C. Then check X against the page budget: 8 pages in 13 weeks is within one a week.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>Usual problems: a regular expression for phone numbers that also eats feeder or account digits; sampling from the calibration traces; computing sensitivity over all traces instead of the bad ones. The answers in the traces are invented and the manuals are not engineering guidance.</p></aside>
+  <aside class="notes"><p>Usual problems: counting every day above the threshold as a page instead of the first day of each episode; counting an incident that is never seen as zero delay; routing by weekday name instead of by feeders scored. Ask early finishers to rerun the table with the on-call rate doubled.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -411,7 +445,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
   <aside class="notes"><p>The label calendar is part of the policy: 30 days for most feeders, about a month more for Al-Jabal. Ask: which signal would the old script have acted on wrongly? All four.</p></aside>
 </section>
 
-<section class="slide" data-label="Cost" id="retrain-cost" data-lo="LO6">
+<section class="slide" data-label="Cost" id="retrain-cost" data-lo="LO2">
   <div class="kicker">Lab 3.4 · step 2</div>
   <h2>One retraining run costs 14 node-hours: about 6.3 riyals, of 25.8 left in the budget</h2>
   <div class="cols cols-2">
@@ -421,10 +455,10 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
       <li>The larger costs: the reviewer's hour, a worse model in one region, a rollback.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The figure comes from Lab 2.4's October log: 3 October used about 14 node-hours more than a normal day. Prices are course assumptions. Day 2's forecast alert fired on the classifier because of this run: the policy now declares it as a planned job. For a fine-tuned language model the compute line can dominate: estimate it before running.</p></aside>
+  <aside class="notes"><p>The figure comes from October's cost log in the lab data: 3 October used about 14 node-hours more than a normal day. Prices are course assumptions. A spend alert would fire on this run unless the policy declares it as a planned job. For a fine-tuned language model the compute line can dominate: estimate it before running.</p></aside>
 </section>
 
-<section class="slide" data-label="Interval" id="retraining-interval" data-lo="LO2 LO6">
+<section class="slide" data-label="Interval" id="retraining-interval" data-lo="LO2">
   <div class="kicker">How often to retrain on a schedule</div>
   <h2>Choose the interval where the cost of runs and the loss from an ageing model add up least</h2>
   <div class="cols cols-2">
@@ -444,7 +478,7 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
   <aside class="notes"><p>A run costs 1,500 SAR here: people's time for the gate and the approval, compute and the release. Compute is the 6 SAR of the last slide. All costs and the decay rate are course assumptions; estimate the decay with a backtest (train on one month, score the next few). The label delay adds the same age to every row, so it does not change the choice. Figures from labs/_tools/decision_figures.py (part C).</p></aside>
 </section>
 
-<section class="slide" data-label="Decay decides" id="interval-follows-decay" data-lo="LO2 LO6">
+<section class="slide" data-label="Decay decides" id="interval-follows-decay" data-lo="LO2">
   <div class="kicker">The same sum, a slower model</div>
   <h2>When the model ages four times slower, every three months is cheapest</h2>
   <div class="cols cols-3 gap-s">
@@ -517,11 +551,11 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 <!-- ======================= CLOSING ======================= -->
 <section class="slide" data-label="Recap" id="day-3-recap">
   <div class="kicker">Day 3 recap</div>
-  <h2>Traces find the slow step, tuned monitors find real shifts, a calibrated sample measures quality, a policy decides retraining</h2>
+  <h2>Traces name the part that changed, tuned monitors find real shifts, alerts are priced, a policy decides retraining</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Traces</h4><p class="small mb0">338 → 82 ms</p></div>
+    <div class="card c-teal"><h4>Traces</h4><p class="small mb0">configuration hash, about 400 → 100 ms</p></div>
     <div class="card c-cyan"><h4>Monitors</h4><p class="small mb0">51 → 2 alerts</p></div>
-    <div class="card c-amber"><h4>Online evaluation</h4><p class="small mb0">0.29 raw, 0.15 corrected</p></div>
+    <div class="card c-amber"><h4>Alerts</h4><p class="small mb0">threshold 0.10, 3,200 SAR a quarter</p></div>
     <div class="card c-coral"><h4>Retraining</h4><p class="small mb0">labels, cost, approval</p></div>
   </div>
   <aside class="notes"><p>Observability is 20 of the rubric's 100. The capstone runs this monitor and this pipeline on a new week.</p></aside>

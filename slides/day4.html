@@ -257,7 +257,7 @@ graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a
     </ul>
     <div class="card c-amber flat"><h4>A rerun would not</h4><p class="small mb0">The replica has caught up and a hosted model can answer differently: the failure would hide.</p></div>
   </div>
-  <aside class="notes"><p>This is why the session log keeps the tool results and not only the model's text, and why it is redacted and retained under the rules of Day 3 Session 3.</p></aside>
+  <aside class="notes"><p>This is why the session log keeps the tool results and not only the model's text, and why it is redacted before it is stored, like Nabd's spans on Day 3, and kept for a period the data protection officer sets.</p></aside>
 </section>
 
 <section class="slide" data-label="Guard" id="freshness-guard" data-lo="LO5">
@@ -321,7 +321,7 @@ graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" data-label="Runaway" id="runaway-session" data-lo="LO5 LO6">
+<section class="slide" data-label="Runaway" id="runaway-session" data-lo="LO5">
   <div class="kicker">14 October</div>
   <h2>The outage service answered "pending" and Mubadir asked again 79 times</h2>
   <div class="cols cols-2">
@@ -329,13 +329,13 @@ graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a
     <ul class="bullets small">
       <li>Input tokens per call grew from 127 to 3,609: each call resends the conversation.</li>
       <li>The cost of a loop grows with the square of its length.</li>
-      <li>This is Day 2's expensive days for Mubadir.</li>
+      <li>For three days, Mubadir's cost per resolved report rose about eightfold.</li>
     </ul>
   </div>
   <aside class="notes"><p>The version running that day had no step limit in its harness. Prices are the course's assumptions; the shape is what matters.</p></aside>
 </section>
 
-<section class="slide" data-label="Gateway" id="gateway-policy" data-lo="LO5 LO6">
+<section class="slide" data-label="Gateway" id="gateway-policy" data-lo="LO5">
   <div class="kicker">Lab 4.4 · step 2</div>
   <h2>Every model call passes the gateway, which checks steps, session spend and the day's budget</h2>
   <pre class="code s" data-file="Lab 4.4"><code class="language-python">def policy(state):
@@ -373,7 +373,7 @@ graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a
   <aside class="notes"><p>The handover file holds the account number but no phone number or name: customer care looks them up in its own system.</p></aside>
 </section>
 
-<section class="slide" data-label="LiteLLM" id="litellm-budgets" data-lo="LO6">
+<section class="slide" data-label="LiteLLM" id="litellm-budgets" data-lo="LO5">
   <div class="kicker">Stretch · the same limits in a proxy</div>
   <h2>LiteLLM puts budgets on keys, users and teams; one key per version makes the switch a deletion</h2>
   <pre class="code s" data-file="POST /key/generate"><code class="language-json">{"models": ["steady"], "max_budget": 2.9, "budget_duration": "1d",
@@ -387,8 +387,8 @@ graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a
   <h2>A runbook says how to detect, who decides, how to roll back and how to stop</h2>
   <table class="t small">
     <tr><th>System</th><th>Detect</th><th>Decide</th><th>Roll back</th><th>Stop</th></tr>
-    <tr><td>Classifier</td><td>contract report, drift alert, AUC by region</td><td>Model owner</td><td>move the champion alias back</td><td>pause the retraining trigger</td></tr>
-    <tr><td>Nabd</td><td>canary analysis, online evaluation, spans</td><td>MLOps lead, with field operations</td><td>abort the rollout, redeploy the last digest</td><td>pin the previous release</td></tr>
+    <tr><td>Classifier</td><td>contract, drift and output alerts, regional AUC</td><td>Model owner</td><td>move the champion alias back</td><td>pause the retraining trigger</td></tr>
+    <tr><td>Nabd</td><td>canary, mix check, release spans</td><td>MLOps lead, with field operations</td><td>abort the rollout, redeploy the last digest</td><td>pin the previous release</td></tr>
     <tr class="hl"><td>Mubadir</td><td>gateway stops, spend per resolved report</td><td>MLOps lead or duty engineer</td><td>release the previous bundle</td><td>kill switch for the version, then the handover</td></tr>
   </table>
   <div class="callout tip small mt"><b>Written before the incident.</b> Each cell names a signal or a command from this week's labs. The capstone's runbook has this shape.</div>

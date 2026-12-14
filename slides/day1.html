@@ -10,8 +10,8 @@
   <h2>Four days of operating three systems, then a release week as the capstone</h2>
   <div class="cols cols-4 gap-s">
     <div class="card c-teal"><h4>Day 1 · Version and build</h4><p class="small mb0">The release unit, the registry, validation, promotion gates.</p></div>
-    <div class="card c-cyan"><h4>Day 2 · Deliver</h4><p class="small mb0">Delivery with approval, language model releases, canary and rollback, cost.</p></div>
-    <div class="card c-coral"><h4>Day 3 · Observe</h4><p class="small mb0">Traces, drift monitors, online evaluation, retraining policies.</p></div>
+    <div class="card c-cyan"><h4>Day 2 · Deliver</h4><p class="small mb0">Delivery with approval, language model releases, canary sizing and rollback, mix or model.</p></div>
+    <div class="card c-coral"><h4>Day 3 · Observe</h4><p class="small mb0">Traces that name the release, drift monitors, alerts by expected cost, retraining policies.</p></div>
     <div class="card c-purple"><h4>Day 4 · Operate agents</h4><p class="small mb0">Bundles, durable execution, replay, budgets and kill switches.</p></div>
   </div>
   <div class="callout tip mt"><b>Day 5 · Capstone.</b> A simulated release week: a corrupt batch, a provider model update and an agent incident arrive. You gate, ship or roll back each, then defend it with one more fault injected live.</div>
@@ -426,9 +426,23 @@ SCHEMA.validate(df, lazy=True)   # every failure, not the first</code></pre>
       <li>Their faults read 0, so A learned that wooded mountain feeders are safe.</li>
       <li>The complete batch came three weeks later; challenger B was trained on it.</li>
     </ul>
-    <div class="card c-coral flat"><h4>A data problem, caught by a model gate</h4><p class="small mb0">No contract rule fails: 0 is a valid label. Only the regional comparison shows it.</p></div>
+    <div class="card c-coral flat"><h4>A data problem no contract catches</h4><p class="small mb0">0 is a valid label. The regional comparison shows it; the lineage rule stops it earlier.</p></div>
   </div>
   <aside class="notes"><p>The first cut is data/late_labels/feeders_2026-08_first_cut.csv: the top fifth of Al-Jabal feeders by vegetation have their faults set to 0. Day 3, Session 2 returns to delayed labels and Session 4 makes "labels complete" a condition of the retraining trigger.</p></aside>
+</section>
+
+<section class="slide" data-label="Lineage first" id="lineage-before-metrics" data-lo="LO1 LO2">
+  <div class="kicker">Lineage as a promotion criterion</div>
+  <h2>The gate reads the lineage before it reads a metric</h2>
+  <table class="t small">
+    <tr><th>Before any comparison, the challenger has</th><th>A</th><th>B</th></tr>
+    <tr><td>a data snapshot hash that rebuilds its training frame</td><td>yes</td><td>yes</td></tr>
+    <tr><td>a recorded commit</td><td>yes</td><td>yes</td></tr>
+    <tr class="hl"><td>complete labels for every training month</td><td>no: August first cut</td><td>yes</td></tr>
+    <tr><td>the champion's evaluation set: same holdout month and seed</td><td>yes</td><td>yes</td></tr>
+  </table>
+  <p class="small mt">A missing or mismatched line stops the promotion before any AUC is read: a metric without its lineage cannot be compared or rebuilt.</p>
+  <aside class="notes"><p>Challenger A's run records first_cut_months=2026-08 and the note "October retrain on the first cut of August". The regional gate caught it because the missing labels fell in one region; the lineage rule catches it wherever they fall. A challenger scored on another holdout has a number that cannot be compared with the champion's.</p></aside>
 </section>
 
 <section class="slide" data-label="Promote" id="promote-by-alias" data-lo="LO2">
@@ -440,7 +454,7 @@ client.set_registered_model_alias("fault-risk", "previous-champion", old)
 client.set_registered_model_alias("fault-risk", "champion", new)
 client.set_model_version_tag("fault-risk", new, "promoted_reason",
     "passed overall and in every region (holdout 2026-08, tolerance 0.03)")</code></pre>
-  <aside class="notes"><p>Serving loads models:/fault-risk@champion, so this is the release. A rollback is the same call with the versions swapped. The reason tag is the audit record the entry asks for: every release decision is logged.</p></aside>
+  <aside class="notes"><p>Serving loads models:/fault-risk@champion at start, so this move becomes the release when each replica reloads (Day 2, Session 1). A rollback is the same call with the versions swapped. The reason tag is the audit record the entry asks for: every release decision is logged.</p></aside>
 </section>
 
 <section class="slide" data-label="Noise" id="tolerance-is-noise" data-lo="LO2">
@@ -491,7 +505,7 @@ client.set_model_version_tag("fault-risk", new, "promoted_reason",
 
 <section class="slide dark" data-label="Tomorrow" id="tomorrow-deliver">
   <div class="kicker">Tomorrow · Day 2</div>
-  <h2>Deliver: the same artefact to production, language model releases, a canary that rolls back, and cost</h2>
+  <h2>Deliver: the same artefact to production, language model releases, a canary sized for its decision, and mix or model</h2>
   <p class="lead">The delivery workflow is written and simulated in a notebook, so nothing new is needed. Nabd's three candidate releases are waiting, and so is the model snapshot from today's unrecorded change.</p>
   <aside class="notes"><p>No lab tomorrow depends on today's: each starts from its own reference state.</p></aside>
 </section>

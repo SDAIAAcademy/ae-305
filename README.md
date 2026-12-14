@@ -7,7 +7,7 @@ AI Engineering Track · SDAIA Academy · AE-305 · Level 300
 
 Run models, assistants and agents in production as versioned releases that are gated, observed and safe to roll back
 
-Participants run three systems of a fictional electricity distribution company in production: a fault-risk classifier retrained on monthly batches with planted drift, a field-crew assistant with retrieval and two tools, and an outage-ticket agent. They version everything that changes behaviour as one release unit, build pipelines with validation and promotion gates, release through canary stages with automatic rollback, trace requests, monitor drift and online quality, and keep the agent alive through crashes and runaway loops. Evaluators come ready-made from AE-303.
+Participants run three systems of a fictional electricity distribution company in production: a fault-risk classifier retrained on monthly batches with planted drift, a field-crew assistant with retrieval and two tools, and an outage-ticket agent. They version everything that changes behaviour as one release unit, build pipelines with validation and lineage-checked promotion gates, release through canary stages sized for the drop they must see, separate a shift in traffic mix from a change in the model before a rollback, trace each request to the release that served it, set alerts by the expected cost of their errors, and keep the agent alive through crashes and runaway loops. The graders and the evaluation gate are supplied ready-made.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -31,8 +31,8 @@ Participants run three systems of a fictional electricity distribution company i
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
 | Day 1 | Version and build | What changes behaviour; Registries and lineage; Pipelines with validation; Promotion gates | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Deliver | Continuous delivery for models; Language model releases; Shadow and canary on evidence; Cost and capacity signals | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Observe | Tracing requests end to end; Drift, skew and delayed labels; Online evaluation and review queues; Retraining and refresh policies | [`slides/day3.html`](slides/day3.html) |
+| Day 2 | Deliver | Continuous delivery for models; Language model releases; The statistics of a canary decision; Mix shift or model change | [`slides/day2.html`](slides/day2.html) |
+| Day 3 | Observe | Traces that name the release; Drift, skew and delayed labels; Alerts worth waking for; Retraining and refresh policies | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | Operate agents | An agent is a bundle; Durable execution and safe retries; Replay to reproduce incidents; Budgets, gateways and kill switches | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: a release week and its defence |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
@@ -75,11 +75,11 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 1.4 | Day 1 · Session 4 | Champion, challenger and the regional gate | [`D1_4_promotion_gate.ipynb`](labs/D1_4_promotion_gate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb) |
 | 2.1 | Day 2 · Session 1 | Merge to staging to production | [`D2_1_delivery_pipeline.ipynb`](labs/D2_1_delivery_pipeline.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_1_delivery_pipeline.ipynb) |
 | 2.2 | Day 2 · Session 2 | Three changes through the evaluation gate | [`D2_2_llm_release_gate.ipynb`](labs/D2_2_llm_release_gate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb) |
-| 2.3 | Day 2 · Session 3 | A canary that rolls itself back | [`D2_3_canary_rollback.ipynb`](labs/D2_3_canary_rollback.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb) |
-| 2.4 | Day 2 · Session 4 | Cost per successful outcome | [`D2_4_cost_signals.ipynb`](labs/D2_4_cost_signals.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_cost_signals.ipynb) |
-| 3.1 | Day 3 · Session 1 | Spans for Nabd and the slowest step | [`D3_1_tracing.ipynb`](labs/D3_1_tracing.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb) |
+| 2.3 | Day 2 · Session 3 | A canary sized for the drop it must see | [`D2_3_canary_rollback.ipynb`](labs/D2_3_canary_rollback.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb) |
+| 2.4 | Day 2 · Session 4 | Two drops after two releases | [`D2_4_mix_shift.ipynb`](labs/D2_4_mix_shift.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_mix_shift.ipynb) |
+| 3.1 | Day 3 · Session 1 | Traces that name the release | [`D3_1_tracing.ipynb`](labs/D3_1_tracing.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb) |
 | 3.2 | Day 3 · Session 2 | Two shifts in a replayed month | [`D3_2_drift_monitors.ipynb`](labs/D3_2_drift_monitors.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_2_drift_monitors.ipynb) |
-| 3.3 | Day 3 · Session 3 | Online evaluation and a review queue | [`D3_3_online_eval.ipynb`](labs/D3_3_online_eval.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_online_eval.ipynb) |
+| 3.3 | Day 3 · Session 3 | Alerts worth waking for | [`D3_3_alert_costs.ipynb`](labs/D3_3_alert_costs.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_alert_costs.ipynb) |
 | 3.4 | Day 3 · Session 4 | A retraining trigger with a cost and an approval | [`D3_4_retraining_policy.ipynb`](labs/D3_4_retraining_policy.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_4_retraining_policy.ipynb) |
 | 4.1 | Day 4 · Session 1 | Mubadir as one versioned bundle | [`D4_1_agent_bundle.ipynb`](labs/D4_1_agent_bundle.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb) |
 | 4.2 | Day 4 · Session 2 | Crash, resume, and no duplicate tickets | [`D4_2_durable_retries.ipynb`](labs/D4_2_durable_retries.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb) |
@@ -132,10 +132,12 @@ Each line is a capability; the examples are interchangeable.
 - [MLflow: Model Registry (aliases, tags, models:/name@alias)](https://mlflow.org/docs/latest/ml/model-registry/)
 - [Argo Rollouts: Canary strategy (setWeight, pause, analysis, abort)](https://argo-rollouts.readthedocs.io/en/stable/features/canary/)
 - [GitHub Docs: Deployments and environments (required reviewers)](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
+- [KServe: Open Inference Protocol (model metadata endpoint)](https://kserve.github.io/website/docs/concepts/architecture/data-plane/v2-protocol)
 
 ### Observation and gateways
 
 - [OpenTelemetry: Semantic conventions for generative AI spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md)
+- [Site Reliability Engineering, chapter 6: Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)
 - [LiteLLM: Budgets and rate limits for keys, users and teams](https://docs.litellm.ai/docs/proxy/users)
 
 ### National references
