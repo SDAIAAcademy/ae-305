@@ -178,7 +178,7 @@ Lab 1.1 · 25 min
 
 Hash every part of two recorded runs of the three Wahaj systems into release manifests, diff them and find the change that no change log recorded.
 
-[D1_1_release_manifest.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D1_1_release_manifest.ipynb)
+[D1_1_release_manifest.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_1_release_manifest.ipynb)
 
 - [ ] Read the two run folders (4 min)
 - [ ] Hash every part that changes behaviour (7 min)
@@ -279,7 +279,7 @@ Lab 1.2 · 25 min
 
 Find the champion fault-risk model in the registry, follow its tags to the data snapshot and the trainer commit, retrain it and show that the metric and the predictions match.
 
-[D1_2_registry_lineage.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D1_2_registry_lineage.ipynb)
+[D1_2_registry_lineage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_2_registry_lineage.ipynb)
 
 - [ ] Find the champion and read its lineage (6 min)
 - [ ] Rebuild the data snapshot and check its hash (6 min)
@@ -374,7 +374,7 @@ Lab 1.3 · 25 min
 
 Write the feeder batch contract as a pandera schema, add batch checks and run the pipeline on three monthly batches: two train, the corrupt one stops with a report.
 
-[D1_3_validation_step.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D1_3_validation_step.ipynb)
+[D1_3_validation_step.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_3_validation_step.ipynb)
 
 - [ ] The contract as a schema (8 min)
 - [ ] Batch checks: row count and duplicates (5 min)
@@ -473,7 +473,7 @@ Lab 1.4 · 25 min
 
 Compare the champion with two challengers overall and by region; one is better overall but worse in Al-Jabal, one passes both; promote only the one that passes.
 
-[D1_4_promotion_gate.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D1_4_promotion_gate.ipynb)
+[D1_4_promotion_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb)
 
 - [ ] Score the champion and two challengers (6 min)
 - [ ] AUC overall and by region (6 min)

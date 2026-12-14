@@ -194,7 +194,7 @@ Lab 1.1 · 25 min
 
 Hash every part of two recorded runs of the three Wahaj systems into release manifests, diff them and find the change that no change log recorded.
 
-[D1_1_release_manifest.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D1_1_release_manifest.ipynb)
+[D1_1_release_manifest.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_1_release_manifest.ipynb)
 
 - [ ] Read the two run folders (4 min)
 - [ ] Hash every part that changes behaviour (7 min)
@@ -295,7 +295,7 @@ Lab 1.2 · 25 min
 
 Find the champion fault-risk model in the registry, follow its tags to the data snapshot and the trainer commit, retrain it and show that the metric and the predictions match.
 
-[D1_2_registry_lineage.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D1_2_registry_lineage.ipynb)
+[D1_2_registry_lineage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_2_registry_lineage.ipynb)
 
 - [ ] Find the champion and read its lineage (6 min)
 - [ ] Rebuild the data snapshot and check its hash (6 min)
@@ -390,7 +390,7 @@ Lab 1.3 · 25 min
 
 Write the feeder batch contract as a pandera schema, add batch checks and run the pipeline on three monthly batches: two train, the corrupt one stops with a report.
 
-[D1_3_validation_step.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D1_3_validation_step.ipynb)
+[D1_3_validation_step.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_3_validation_step.ipynb)
 
 - [ ] The contract as a schema (8 min)
 - [ ] Batch checks: row count and duplicates (5 min)
@@ -489,7 +489,7 @@ Lab 1.4 · 25 min
 
 Compare the champion with two challengers overall and by region; one is better overall but worse in Al-Jabal, one passes both; promote only the one that passes.
 
-[D1_4_promotion_gate.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D1_4_promotion_gate.ipynb)
+[D1_4_promotion_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb)
 
 - [ ] Score the champion and two challengers (6 min)
 - [ ] AUC overall and by region (6 min)
@@ -660,7 +660,7 @@ Lab 2.1 · 25 min
 
 Turn a single-job workflow into merge, staging and production jobs that promote one digest, add the approval step, check the workflow and simulate a release.
 
-[D2_1_delivery_pipeline.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D2_1_delivery_pipeline.ipynb)
+[D2_1_delivery_pipeline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_1_delivery_pipeline.ipynb)
 
 - [ ] Read the starting workflow (4 min)
 - [ ] Staging and production jobs that promote one digest (8 min)
@@ -765,7 +765,7 @@ Lab 2.2 · 25 min
 
 Run Nabd's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked.
 
-[D2_2_llm_release_gate.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D2_2_llm_release_gate.ipynb)
+[D2_2_llm_release_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb)
 
 - [ ] The release unit of each candidate (4 min)
 - [ ] Run the gate on the champion (6 min)
@@ -895,7 +895,7 @@ Lab 2.3 · 25 min
 
 Replay a day of Nabd traffic through a canary of a new model snapshot, analyse each stage for quality and latency and let the trigger roll it back.
 
-[D2_3_canary_rollback.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D2_3_canary_rollback.ipynb)
+[D2_3_canary_rollback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb)
 
 - [ ] Shadow first (5 min)
 - [ ] Analyse one canary window (8 min)
@@ -991,7 +991,7 @@ Lab 2.4 · 25 min
 
 Price a month of Wahaj's token, compute and outcome logs, compute cost per successful outcome, cache hit rate and utilisation per system, show it back by team and set budget alerts.
 
-[D2_4_cost_signals.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D2_4_cost_signals.ipynb)
+[D2_4_cost_signals.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_cost_signals.ipynb)
 
 - [ ] Price the month (6 min)
 - [ ] Cost per successful outcome by system (6 min)
@@ -1160,7 +1160,7 @@ Lab 3.1 · 25 min
 
 Instrument Nabd with OpenTelemetry spans for retrieval, model and tool calls, run ten crew questions, find the slowest step, fix it and measure again.
 
-[D3_1_tracing.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D3_1_tracing.ipynb)
+[D3_1_tracing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb)
 
 - [ ] A tracer with an in-memory exporter (4 min)
 - [ ] Spans for retrieval, model and tool (9 min)
@@ -1287,7 +1287,7 @@ Lab 3.2 · 25 min
 
 Replay a month of classifier inputs with two planted shifts, alert naively and count the false alarms, then tune the threshold and persistence until only the two shifts alert.
 
-[D3_2_drift_monitors.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D3_2_drift_monitors.ipynb)
+[D3_2_drift_monitors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_2_drift_monitors.ipynb)
 
 - [ ] Drift per feature per day (7 min)
 - [ ] Naive alerts and their false alarms (5 min)
@@ -1391,7 +1391,7 @@ Lab 3.3 · 25 min
 
 Redact a week of Nabd traces, sample them, score them with the provided calibrated grader, correct the failure rate for the grader's error and route failures to review.
 
-[D3_3_online_eval.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D3_3_online_eval.ipynb)
+[D3_3_online_eval.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_online_eval.ipynb)
 
 - [ ] Redact before storage (6 min)
 - [ ] Sample the week (4 min)
@@ -1512,7 +1512,7 @@ Lab 3.4 · 25 min
 
 Write the retraining trigger with a cost estimate and a human approval, and test it end to end: the drifted batch promotes a new champion, the corrupt batch stops, both with registry lineage.
 
-[D3_4_retraining_policy.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D3_4_retraining_policy.ipynb)
+[D3_4_retraining_policy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_4_retraining_policy.ipynb)
 
 - [ ] Drift or schedule, and labels ready (6 min)
 - [ ] The cost estimate (5 min)
@@ -1657,7 +1657,7 @@ Lab 4.1 · 25 min
 
 Package Mubadir's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle.
 
-[D4_1_agent_bundle.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D4_1_agent_bundle.ipynb)
+[D4_1_agent_bundle.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb)
 
 - [ ] What changes Mubadir's behaviour (5 min)
 - [ ] Build the bundle and its version (8 min)
@@ -1758,7 +1758,7 @@ Lab 4.2 · 25 min
 
 Run Mubadir's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key.
 
-[D4_2_durable_retries.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D4_2_durable_retries.ipynb)
+[D4_2_durable_retries.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb)
 
 - [ ] The ticket graph with a checkpointer (6 min)
 - [ ] Crash mid-task and resume (6 min)
@@ -1858,7 +1858,7 @@ Lab 4.3 · 25 min
 
 Replay the recorded session in which Mubadir told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite.
 
-[D4_3_replay_incident.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D4_3_replay_incident.ipynb)
+[D4_3_replay_incident.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_3_replay_incident.ipynb)
 
 - [ ] Read the recorded trace (5 min)
 - [ ] Replay it: the same wrong answer (7 min)
@@ -1962,7 +1962,7 @@ Lab 4.4 · 25 min
 
 Let a runaway Mubadir session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them.
 
-[D4_4_budgets_killswitch.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D4_4_budgets_killswitch.ipynb)
+[D4_4_budgets_killswitch.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_4_budgets_killswitch.ipynb)
 
 - [ ] The runaway session without limits (4 min)
 - [ ] Step and spend limits (8 min)

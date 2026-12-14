@@ -158,7 +158,7 @@ Lab 3.1 · 25 min
 
 Instrument Nabd with OpenTelemetry spans for retrieval, model and tool calls, run ten crew questions, find the slowest step, fix it and measure again.
 
-[D3_1_tracing.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D3_1_tracing.ipynb)
+[D3_1_tracing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb)
 
 - [ ] A tracer with an in-memory exporter (4 min)
 - [ ] Spans for retrieval, model and tool (9 min)
@@ -285,7 +285,7 @@ Lab 3.2 · 25 min
 
 Replay a month of classifier inputs with two planted shifts, alert naively and count the false alarms, then tune the threshold and persistence until only the two shifts alert.
 
-[D3_2_drift_monitors.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D3_2_drift_monitors.ipynb)
+[D3_2_drift_monitors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_2_drift_monitors.ipynb)
 
 - [ ] Drift per feature per day (7 min)
 - [ ] Naive alerts and their false alarms (5 min)
@@ -389,7 +389,7 @@ Lab 3.3 · 25 min
 
 Redact a week of Nabd traces, sample them, score them with the provided calibrated grader, correct the failure rate for the grader's error and route failures to review.
 
-[D3_3_online_eval.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D3_3_online_eval.ipynb)
+[D3_3_online_eval.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_online_eval.ipynb)
 
 - [ ] Redact before storage (6 min)
 - [ ] Sample the week (4 min)
@@ -510,7 +510,7 @@ Lab 3.4 · 25 min
 
 Write the retraining trigger with a cost estimate and a human approval, and test it end to end: the drifted batch promotes a new champion, the corrupt batch stops, both with registry lineage.
 
-[D3_4_retraining_policy.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D3_4_retraining_policy.ipynb)
+[D3_4_retraining_policy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_4_retraining_policy.ipynb)
 
 - [ ] Drift or schedule, and labels ready (6 min)
 - [ ] The cost estimate (5 min)

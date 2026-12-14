@@ -160,7 +160,7 @@ Lab 2.1 · 25 min
 
 Turn a single-job workflow into merge, staging and production jobs that promote one digest, add the approval step, check the workflow and simulate a release.
 
-[D2_1_delivery_pipeline.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D2_1_delivery_pipeline.ipynb)
+[D2_1_delivery_pipeline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_1_delivery_pipeline.ipynb)
 
 - [ ] Read the starting workflow (4 min)
 - [ ] Staging and production jobs that promote one digest (8 min)
@@ -265,7 +265,7 @@ Lab 2.2 · 25 min
 
 Run Nabd's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked.
 
-[D2_2_llm_release_gate.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D2_2_llm_release_gate.ipynb)
+[D2_2_llm_release_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb)
 
 - [ ] The release unit of each candidate (4 min)
 - [ ] Run the gate on the champion (6 min)
@@ -395,7 +395,7 @@ Lab 2.3 · 25 min
 
 Replay a day of Nabd traffic through a canary of a new model snapshot, analyse each stage for quality and latency and let the trigger roll it back.
 
-[D2_3_canary_rollback.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D2_3_canary_rollback.ipynb)
+[D2_3_canary_rollback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb)
 
 - [ ] Shadow first (5 min)
 - [ ] Analyse one canary window (8 min)
@@ -491,7 +491,7 @@ Lab 2.4 · 25 min
 
 Price a month of Wahaj's token, compute and outcome logs, compute cost per successful outcome, cache hit rate and utilisation per system, show it back by team and set budget alerts.
 
-[D2_4_cost_signals.ipynb](https://sdaiaacademy.github.io/ae-305/labs/D2_4_cost_signals.ipynb)
+[D2_4_cost_signals.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_cost_signals.ipynb)
 
 - [ ] Price the month (6 min)
 - [ ] Cost per successful outcome by system (6 min)
