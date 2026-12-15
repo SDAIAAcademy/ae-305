@@ -6,13 +6,13 @@
     "code": "AE-305",
     "title": "Operating Machine Learning and Language Model Systems",
     "lang": "en",
-    "version": "2027.2.0"
+    "version": "2027.3.0"
   },
   "questions": [
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "Nabd's release file names hosted/steady-latest on both dates, and its answers changed. What should the release record so this cannot hide again?",
+      "prompt": "The crew assistant's release file names hosted/steady-latest on both dates, and its answers changed. What should the release record so this cannot hide again?",
       "options": [
         "Nothing more: the model name is already in the release",
         "The identifier the provider answered with, and a pinned dated identifier in the release",
@@ -74,7 +74,7 @@
       "type": "single",
       "prompt": "A batch delivers one region's load as a fraction instead of a percentage. Where should the pipeline catch it?",
       "options": [
-        "In a contract step before training, which stops the run and reports the column",
+        "In a validation step before training that stops the run and names the column",
         "In the promotion gate, when the new model's AUC drops",
         "When crews complain about the inspection list",
         "In a cleaning step that multiplies values below 2 by 100"
@@ -82,7 +82,7 @@
       "correct": [
         0
       ],
-      "explanation": "The contract names the broken column before any model is trained on it, and the report goes to the one team that can fix the source.",
+      "explanation": "The validation step names the broken column before any model is trained on it, and the report goes to the one team that can fix the source.",
       "misconceptions": [
         "",
         "Trusts the metric to notice: a model trained and scored on the same broken data can look fine",
@@ -102,12 +102,12 @@
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "Challenger A beats the champion overall (0.851 against 0.830) and is 0.069 worse in Al-Jabal. The tolerance is 0.03. What happens?",
+      "prompt": "Challenger A beats the champion overall (0.851 against 0.830) and is 0.069 worse in Region R2. The tolerance is 0.03. What happens?",
       "options": [
         "Promote it: the overall gain is larger than one region's loss",
         "Raise the tolerance to 0.07 for this release",
         "Reject it, record the region and the cause, and look at challenger B",
-        "Use A everywhere except Al-Jabal"
+        "Use A everywhere except Region R2"
       ],
       "correct": [
         2
@@ -222,22 +222,22 @@
     {
       "id": "checkpoint-3-q1",
       "type": "single",
-      "prompt": "At 5% the canary served 40 requests in its first pause, with no latency or quality problem. The analysis's minimum sample is 50. What should the rollout do?",
+      "prompt": "A canary window of 260 paired requests can see a 5-point drop in good answers. The release owner now wants to see a 2.5-point drop with the same discordant share. About how many requests does the window need?",
       "options": [
-        "Advance to 25%: nothing went wrong",
-        "Report inconclusive and extend the pause before deciding",
-        "Roll back: the sample is too small",
-        "Lower the minimum sample to 40 for this release"
+        "About 520 requests",
+        "About 1,040 requests",
+        "About 4,160 requests",
+        "260 requests with a 2.5-point trigger"
       ],
       "correct": [
         1
       ],
-      "explanation": "A short clean window says little. The rule waits for enough requests and, if still short, hands the decision to a person.",
+      "explanation": "n = 4d / δ²: halving δ multiplies n by four, 260 × 4 = 1,040.",
       "misconceptions": [
-        "Reads absence of evidence as evidence of absence",
+        "Scales the sample with the drop, but the standard error shrinks only with the square root of n",
         "",
-        "Punishes a candidate for low traffic, not for a problem",
-        "Changes the rule mid-release to fit the data"
+        "Applies the square twice",
+        "Tightens the trigger without more evidence, so noise alone fires it"
       ],
       "lo": [
         "LO3"
@@ -252,22 +252,22 @@
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "A new configuration of Mubadir halves the cost per model call, but the share of reports resolved without a person drops from 0.70 to 0.40. What happens to the cost per resolved report?",
+      "prompt": "English answers grade 0.93 ok and Arabic 0.80, before and after a release. The Arabic share rose from 25% to 55%. What is the overall share after, and what does it say?",
       "options": [
-        "It halves, like the cost per call",
-        "It stays the same: the work is the same",
-        "It falls only slightly, and every unresolved report adds a person's time on top",
-        "It cannot be known without the token counts"
+        "0.859, down from 0.898: all mix, the release is not the cause",
+        "0.865: the plain average, unchanged by the mix",
+        "0.859, down from 0.898: the release made answers worse",
+        "0.898: with no segment change, it cannot move"
       ],
       "correct": [
-        2
+        0
       ],
-      "explanation": "Half the cost spread over 0.40 instead of 0.70 successes is 0.5 × 0.70 / 0.40 ≈ 0.88 of the old cost per success, and the extra failures, 30 more in every 100 reports, each need a person.",
+      "explanation": "0.75 × 0.93 + 0.25 × 0.80 = 0.8975; 0.45 × 0.93 + 0.55 × 0.80 = 0.8585. No rate moved: the drop is mix.",
       "misconceptions": [
-        "Divides by calls instead of outcomes",
-        "Ignores that every unresolved report still cost its calls",
         "",
-        "Assumes tokens are the only cost of a failure"
+        "Averages the two rates without weighting them by their share of requests",
+        "Reads the aggregate drop as a model change without slicing",
+        "Assumes a weighted average cannot move when no rate moves"
       ],
       "lo": [
         "LO6"
@@ -292,7 +292,7 @@
       "correct": [
         1
       ],
-      "explanation": "Each instrument only tests the traffic it sees. The canary's analysis saw 43% Arabic requests and its latency trigger fired.",
+      "explanation": "Each instrument only tests the traffic it sees. The canary's analysis saw 51% Arabic requests and its latency trigger fired.",
       "misconceptions": [
         "The gate's cases did not change between the two runs",
         "",
@@ -311,22 +311,22 @@
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "A trace of a slow Nabd request shows the retrieval span at 260 ms and each model span at 80 ms. The team proposes a faster model. What do you say?",
+      "prompt": "After a slowdown, the crew assistant's traces show the release id, prompt hash, index fingerprint and model of the release record, and a different configuration hash. Request and response models match. What do you do first?",
       "options": [
-        "Agree: model calls are usually the slow part",
-        "Collect a month of traces before deciding",
-        "Add more replicas of Nabd",
-        "Fix retrieval first, then measure again with the same spans"
+        "Compare the runtime settings with the record, restore them and log a configuration release",
+        "Pin the provider's model snapshot",
+        "Check whether the traffic mix changed",
+        "Roll back the last prompt edit"
       ],
       "correct": [
-        3
+        0
       ],
-      "explanation": "The trace shows retrieval as the largest step; a faster model would cut a smaller part and cost a release.",
+      "explanation": "Only the configuration hash differs, so a setting changed outside a release. Restore it through a release so the record and production agree again.",
       "misconceptions": [
-        "Optimises the step that is not the bottleneck",
-        "More data does not change what the spans already show",
-        "Adds capacity without removing the repeated work",
-        ""
+        "",
+        "The response model on the chat spans would differ",
+        "The hashes show the release changed; a mix shift leaves them equal",
+        "The prompt hash matches the record"
       ],
       "lo": [
         "LO4"
@@ -371,22 +371,22 @@
     {
       "id": "checkpoint-3-q1",
       "type": "single",
-      "prompt": "The grader fails 29% of a sample. On labelled traces it fails 90% of bad answers and passes 82% of good ones. What do you report?",
+      "prompt": "Over a quarter, threshold X gives 6 false pages and 2 missed days; threshold Y gives 1 false page and 5 missed days. A false page costs SAR 800 and a missed day SAR 1,500. Which do you choose?",
       "options": [
-        "29% of Nabd's answers are wrong",
-        "About 32%: the grader misses a tenth of the bad answers",
-        "About 15% after correction, with the raw rate and the sample sizes",
-        "Nothing until every trace is reviewed by hand"
+        "Y: five fewer false pages",
+        "Y: 6 errors in all against 8",
+        "X: SAR 7,800 against SAR 8,300",
+        "Y: X's false pages break a budget of one page a week"
       ],
       "correct": [
         2
       ],
-      "explanation": "False failures inflate the raw rate; Rogan-Gladen removes both kinds of error, and the sizes say how far to trust it.",
+      "explanation": "X: 6 × 800 + 2 × 1,500 = 7,800. Y: 1 × 800 + 5 × 1,500 = 8,300. X costs SAR 500 less.",
       "misconceptions": [
-        "Reports the instrument's reading as the quantity it measures",
-        "Divides by sensitivity only and ignores false failures",
+        "Minimises one error and ignores the price of the other",
+        "Counts errors without pricing them",
         "",
-        "Discards a usable instrument because it is imperfect"
+        "6 false pages in 13 weeks is under one every two weeks"
       ],
       "lo": [
         "LO4"
@@ -460,7 +460,7 @@
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "A developer raises Mubadir's max_steps from 10 to 30 in harness.yaml and says no release is needed because the prompt did not change. What do you answer?",
+      "prompt": "A developer raises the ticket agent's max_steps from 10 to 30 in harness.yaml and says no release is needed because the prompt did not change. What do you answer?",
       "options": [
         "Agree: only the prompt changes what the agent does",
         "It is a new bundle version: harness settings change behaviour and cost",
@@ -490,7 +490,7 @@
     {
       "id": "checkpoint-2-q1",
       "type": "single",
-      "prompt": "Mubadir's flow now has a checkpointer. A ticket service timeout still produced two tickets for one report. Why?",
+      "prompt": "The ticket agent's flow now has a checkpointer. A ticket service timeout still produced two tickets for one report. Why?",
       "options": [
         "The checkpointer was not saving",
         "The ticket database lost the first ticket",
@@ -520,7 +520,7 @@
     {
       "id": "checkpoint-3-q1",
       "type": "single",
-      "prompt": "The team wants to reproduce INC-0412 by sending the same customer report to Mubadir today. Why will that probably not show the failure?",
+      "prompt": "The team wants to reproduce INC-0412 by sending the same customer report to the ticket agent today. Why will that probably not show the failure?",
       "options": [
         "The replica has caught up and the model may answer differently: only the recording holds what happened",
         "The customer's account has been deleted",
@@ -550,10 +550,10 @@
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "Every session of Mubadir's new version loops on the same pending status. Each stops at the step limit. What does the duty engineer do?",
+      "prompt": "Every session of the ticket agent's new version loops on the same pending status. Each stops at the step limit. What does the duty engineer do?",
       "options": [
         "Nothing: the step limit already stops each session",
-        "Stop all of Mubadir, every version",
+        "Stop the whole ticket agent, every version",
         "Raise the step limit so sessions can finish",
         "Turn on the kill switch for that version and hand its sessions to people"
       ],
@@ -580,7 +580,7 @@
     {
       "id": "q-d1-manifest-hash",
       "type": "single",
-      "prompt": "Wahaj keeps a release number that people increase by hand. A teammate edits Nabd's tool schema and forgets to increase it. Which practice would have shown the change?",
+      "prompt": "The distributor keeps a release number that people increase by hand. A teammate edits the crew assistant's tool schema and forgets to increase it. Which practice would have shown the change?",
       "options": [
         "A manifest whose release id is a hash of every part",
         "A stricter reminder in the team's release checklist",
@@ -610,12 +610,12 @@
     {
       "id": "q-d1-served-model",
       "type": "single",
-      "prompt": "Nabd's release names a provider alias that ends in \"latest\". What should each call's log record so that a silent model change shows up in a diff?",
+      "prompt": "The crew assistant's release names a provider alias that ends in \"latest\". What should each call's log record so that a silent model change shows up in a diff?",
       "options": [
-        "The prompt text only",
+        "The prompt text and its hash, as the release sent them on each call",
         "The model identifier returned in the response",
-        "The alias the release asked for",
-        "The number of tokens of the answer"
+        "The alias that the release configuration asked the provider for",
+        "The number of input and output tokens the provider counted for the call"
       ],
       "correct": [
         1
@@ -640,12 +640,12 @@
     {
       "id": "q-d1-index-part",
       "type": "single",
-      "prompt": "Nabd's prompt, model and tools are unchanged, but the manuals index was rebuilt with a revised manual. Is this a new release?",
+      "prompt": "The crew assistant's prompt, model and tools are unchanged, but the manuals index was rebuilt with a revised manual. Is this a new release?",
       "options": [
-        "No: only the data changed, not the system",
-        "No, unless the answers get worse",
+        "No: only the documents changed, while the code and the prompt stayed the same",
+        "No, unless the graded answers get worse once it is in production",
         "Yes: the index is part of what changes behaviour",
-        "Only if the index is larger than before"
+        "Only if the rebuilt index holds more chunks than the previous one"
       ],
       "correct": [
         2
@@ -668,14 +668,46 @@
       "timer": 30
     },
     {
+      "id": "q-d1-bundle-diff",
+      "type": "multi",
+      "prompt": "The release owner compares the ticket agent's manifests from two weeks. The change log for the period has one entry: a new parameter for the close_report tool.\nWeek 45: release id written by hand, ticket-agent-2026.11.1; prompt hash 41aa; tools hash 09bd; max steps 12; requested model swift-latest; response model swift-2026-09-30.\nWeek 46: release id written by hand, ticket-agent-2026.11.1; prompt hash 41aa; tools hash 5e2f; max steps 12; requested model swift-latest; response model swift-2026-11-02.\nWhich TWO conclusions do the manifests support? (Choose TWO.)",
+      "options": [
+        "The prompt was edited between the weeks, because the agent's behaviour changed after the release",
+        "The harness was changed to allow more steps, because the close_report tool now takes a parameter",
+        "The release id should have changed, because the tools hash changed with the new tool parameter",
+        "The provider moved the swift-latest alias to a new snapshot, and nobody recorded that change"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Two hashes moved: tools (09bd to 5e2f), which the change log explains but the hand-written id hides, and the response model (09-30 to 11-02) behind the same requested alias, which nothing recorded. The prompt hash (41aa) and max steps (12) did not change.",
+      "misconceptions": [
+        "Infers a prompt edit from behaviour while the prompt hash is unchanged",
+        "Links a tool change to a harness setting that the manifest shows unchanged",
+        "",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "diff-against-change-log",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-d1-reproduce-proof",
       "type": "single",
       "prompt": "You retrain the champion from its registry lineage. Which evidence proves you reproduced it?",
       "options": [
-        "The same AUC on the holdout to three decimals",
-        "The same number of trees in both models",
-        "The same file name for the training data",
-        "The same data hash, the same code hash and identical predictions row by row"
+        "The same AUC on the holdout month, matching to three decimal places",
+        "The same number of trees and the same depth in both models",
+        "The same file name and row count for the training data",
+        "The same data and code hashes, and identical predictions row by row"
       ],
       "correct": [
         3
@@ -728,19 +760,50 @@
       "timer": 30
     },
     {
-      "id": "q-d1-contract-before-train",
+      "id": "q-d1-rebuild-differs",
       "type": "single",
-      "prompt": "A monthly batch arrives with one region's load written as a fraction. Which design stops it doing harm?",
+      "prompt": "A colleague asks you to reproduce fault-risk version 7 from the registry. You rebuild the training frame from its data snapshot hash, check out the recorded commit and train with the logged parameters. The frame hash matches and every parameter matches. Yet 1.4% of the 4,800 rebuilt predictions differ from the registered model's, and the holdout AUC is 0.862 against 0.866. Which part of the lineage is most likely missing?",
       "options": [
-        "Train, then reject the model if its AUC falls",
-        "A contract step before training that stops the run and reports the column",
-        "A cleaning step that rescales small loads",
-        "Let the crews report odd inspection lists"
+        "The commit: the training code must have changed after the version was registered",
+        "The environment: library versions and the platform the model was trained on",
+        "The data snapshot: the rebuilt frame must hold different rows from the original",
+        "The parameters: values logged as strings were read back as the wrong numbers"
       ],
       "correct": [
         1
       ],
-      "explanation": "The contract names the broken column before any model learns from it and sends the report to the owner of the source.",
+      "explanation": "Data (same hash), code (same commit) and parameters (same values) all match, so the part left is the environment. A different library version can change the trees and so 1.4% of the predictions.",
+      "misconceptions": [
+        "Ignores that the recorded commit fixes the code",
+        "",
+        "Ignores that a matching content hash means the same rows",
+        "Blames the parameters after confirming they match"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "environment-is-part",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d1-contract-before-train",
+      "type": "single",
+      "prompt": "A monthly batch arrives with one region's load written as a fraction. Which design stops it doing harm?",
+      "options": [
+        "Train as usual, then reject the model if its AUC falls below the champion's",
+        "A validation step before training that stops the run and names the column",
+        "A cleaning step that multiplies small loads back to the expected scale",
+        "Let the field crews report odd inspection lists after the model ships"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The validation step runs the producer's contract before any model learns from the batch, names the broken column and sends the report to the team that owns the source.",
       "misconceptions": [
         "A model trained and scored on broken data can still score well",
         "",
@@ -762,10 +825,10 @@
       "type": "single",
       "prompt": "Why does Lab 1.3 validate the batch lazily, collecting every failure?",
       "options": [
-        "It is faster than stopping at the first failure",
-        "Because pandera cannot stop at the first failure",
+        "It runs faster than a validation that stops at the first failing check",
+        "Because pandera has no option to stop at the first failure it finds",
         "So the data owner can fix every problem in one delivery",
-        "So the pipeline can repair the failing rows"
+        "So the pipeline can repair the failing rows before training starts"
       ],
       "correct": [
         2
@@ -788,13 +851,44 @@
       "timer": 30
     },
     {
+      "id": "q-d1-contract-three",
+      "type": "single",
+      "prompt": "The November batch for the fault-risk classifier arrives with 4,812 rows. The validation step finds 12 duplicate feeder ids, a dust index missing on 3% of Region R6's rows, and 14 rows with the region code \"R2 \" with a trailing space. The producer's contract allows no duplicate key, only the six region codes, and at most 1% missing values per column in each region. What should the pipeline do?",
+      "options": [
+        "Drop the 12 duplicates, trim the region codes and train on the rows that remain",
+        "Train on the batch and attach the three problems to the model version as warnings",
+        "Fill the missing dust values with each region's median, then train and compare as usual",
+        "Stop before training and report all three problems with their counts to the data owner"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Three checks fail: 12 duplicate keys where none are allowed, 3% missing dust in one region against a limit of 1%, and 14 region codes outside the allowed set. The validation step stops before training and reports every problem with its count, so the producer fixes the export instead of the pipeline guessing.",
+      "misconceptions": [
+        "Repairs the data silently, so the source keeps sending bad batches",
+        "Lets a model train on data the contract rejects",
+        "Invents values for a region where the data is missing",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "report-dont-repair",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-d1-region-gate",
       "type": "single",
       "prompt": "A challenger beats the champion overall and is 0.07 AUC worse in one region; the gate's tolerance is 0.03. What should the gate do?",
       "options": [
-        "Promote: the overall gain outweighs one region",
-        "Raise the tolerance for this release",
-        "Promote and watch that region closely",
+        "Promote it: the overall gain outweighs a loss in one region",
+        "Raise the tolerance to 0.08 for this release only, then promote",
+        "Promote it and watch that region closely for a month",
         "Reject it, and record the region and the reason"
       ],
       "correct": [
@@ -852,15 +946,15 @@
       "type": "single",
       "prompt": "Serving loads models:/fault-risk@champion. What is the release when challenger B passes the gate?",
       "options": [
-        "Copy B's model file into the service image",
-        "Move the champion alias to B, keep previous-champion on the old version, tag the reason",
-        "Delete the old champion version",
-        "Retrain B on all data and register it"
+        "Copy B's model file into the service image and build a new digest",
+        "Move champion to B, keep previous-champion on the old one, tag the reason",
+        "Delete the old champion version so that only B can be loaded",
+        "Retrain B on all the data, including the holdout, and register it"
       ],
       "correct": [
         1
       ],
-      "explanation": "Moving an alias is one recorded, reversible change; the previous version stays one move away.",
+      "explanation": "Moving an alias is one recorded, reversible change; the previous version stays one move away. It takes effect when the service loads the model again.",
       "misconceptions": [
         "Bypasses the registry and loses the audit record",
         "",
@@ -878,14 +972,46 @@
       "timer": 30
     },
     {
+      "id": "q-d1-lineage-gate",
+      "type": "single",
+      "prompt": "The fault-risk model owner must decide on two challengers before the monthly review. The gate reads lineage first: a data snapshot hash, a recorded commit, complete labels for every training month, and the champion's evaluation set (holdout month 2026-05, kept out of every training run, sample seed 305). Then it compares AUC overall and by region, with a tolerance of 0.03.\nChallenger C: snapshot and commit recorded; trained on March to September without May, September as a first cut of labels; evaluated on 2026-05, seed 305; AUC 0.871 against the champion's 0.846; worst region 0.012 lower.\nChallenger D: snapshot and commit recorded; trained on February to August without May, labels complete; evaluated on 2026-05, seed 17; AUC 0.880; worst region 0.009 lower.\nThe field operations supervisor wants the higher AUC in production this week. What should the gate decide?",
+      "options": [
+        "Neither yet: C's labels are incomplete, and D must first be scored on the champion's holdout",
+        "Promote D: it has the highest AUC, and its worst region is well inside the 0.03 tolerance",
+        "Promote C: it is the only challenger scored on the champion's evaluation set, and it wins overall",
+        "Promote D this week and score it on the champion's holdout afterwards, before the next review"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "C fails the lineage rule on labels (a first cut of September). D's 0.880 comes from another seed, so it cannot be compared with the champion's 0.846 until it is scored on seed 305. The metrics are read only after the lineage passes.",
+      "misconceptions": [
+        "",
+        "Compares numbers from two different evaluation sets",
+        "Reads the metrics before checking that the labels were complete",
+        "Lets a deadline reorder the gate: evidence after the release"
+      ],
+      "lo": [
+        "LO1",
+        "LO2"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "lineage-before-metrics",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-d2-promote-digest",
       "type": "single",
-      "prompt": "Staging tested Nabd's image yesterday. Today the production job builds the image again from the same commit and deploys it. Why is this a problem?",
+      "prompt": "Staging tested the crew assistant's image yesterday. Today the production job builds the image again from the same commit and deploys it. Why is this a problem?",
       "options": [
-        "The commit may have been changed since yesterday",
-        "A second build takes longer than a deploy",
+        "The commit may have been amended or force-pushed since yesterday's test",
+        "A second build takes longer than deploying the image staging already has",
         "The production build may differ from what staging tested",
-        "Production needs a different tag than staging"
+        "Production needs a different image tag from the one staging used"
       ],
       "correct": [
         2
@@ -910,7 +1036,7 @@
     {
       "id": "q-d2-approval-location",
       "type": "single",
-      "prompt": "The MLOps platform lead wants production deploys of Nabd to need an approval that a pull request cannot remove. Where does he put the rule on GitHub?",
+      "prompt": "The MLOps platform lead wants production deploys of the crew assistant to need an approval that a pull request cannot remove. Where should the rule live on GitHub?",
       "options": [
         "In a step of the workflow file that waits for a comment",
         "In a branch name convention",
@@ -940,12 +1066,12 @@
     {
       "id": "q-d2-self-review",
       "type": "single",
-      "prompt": "The MLOps platform lead merged a change to Nabd and is also on the production reviewer list. Self-review is blocked. Who can approve the release?",
+      "prompt": "The MLOps platform lead merged a change to the crew assistant and is also on the production reviewer list. Self-review is blocked. Who can approve the release?",
       "options": [
-        "Another listed reviewer, such as the control-room duty engineer",
-        "Anyone in the team with write access",
-        "The MLOps platform lead, because he is a reviewer",
-        "Nobody: the release must be merged again by someone else"
+        "Another listed reviewer, such as the duty engineer",
+        "Anyone in the team who has write access to the repository",
+        "The MLOps platform lead, because they are on the reviewer list",
+        "Nobody: someone else must merge the same change again first"
       ],
       "correct": [
         0
@@ -968,14 +1094,78 @@
       "timer": 30
     },
     {
+      "id": "q-d2-alias-half-done",
+      "type": "single",
+      "prompt": "On Monday the model owner moved the registry alias champion from version 5 to version 6. The classifier service loads models:/fault-risk@champion when a replica starts, and its image digest did not change. On Tuesday the version endpoint shows replica 1 serving version 6, because it restarted overnight after a node failure. Replicas 2 and 3 serve version 5. What is the state of the release, and what should the team do?",
+      "options": [
+        "Blocked: rebuild the image with version 6 inside it, then promote the new digest through staging and production",
+        "Half done: restart replicas 2 and 3 in a recorded rollout, then confirm all three report version 6",
+        "Done: the registry shows version 6 as champion, so production follows it within a day or two",
+        "Broken: move the alias back to version 5, because the replicas disagree with each other"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "An alias move is metadata until each replica loads the model again. One of three replicas reloaded by accident, so the fleet is mixed. The release finishes with a recorded restart and a check that every replica reports version 6.",
+      "misconceptions": [
+        "Changes the delivery design to fix a missed restart",
+        "",
+        "Reads the registry as what is running",
+        "Rolls back a release that has no problem, only an unfinished step"
+      ],
+      "lo": [
+        "LO1",
+        "LO3"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "ask-the-service",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d2-baked-rollback",
+      "type": "single",
+      "prompt": "The fault-risk model is copied into the classifier's service image at build time. After a regression, the model owner moves the champion alias back from version 6 to version 5 and restarts all replicas. Production still serves version 6. Why, and what is the rollback?",
+      "options": [
+        "The alias move failed in the registry: move it again and tag the reason on the version",
+        "The restart was too early: restart one replica at a time so each loads version 5",
+        "The model is part of the image digest: redeploy the recorded digest that held version 5",
+        "The replicas cache the alias for a day: wait, then restart them again to load version 5"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "With the model copied in at build, the alias was read once when the image was built. Restarting loads the same image, so the rollback is a redeploy of the previous recorded digest.",
+      "misconceptions": [
+        "Blames the registry for a deployment property",
+        "Treats the restart order as the cause",
+        "",
+        "Invents a cache to explain a design difference"
+      ],
+      "lo": [
+        "LO1",
+        "LO3"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "alias-is-metadata",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-d2-one-part",
       "type": "single",
-      "prompt": "A candidate release of Nabd changes the prompt and the model at once, and the gate blocks it. What is the main drawback of this release?",
+      "prompt": "A candidate release of the crew assistant changes the prompt and the model at once, and the gate blocks it. What is the main drawback of this release?",
       "options": [
-        "It costs more to evaluate",
+        "Evaluating two changes at once costs more model calls than one",
         "The result does not say which change caused the block",
-        "It must be rolled back twice",
-        "The gate cannot run on two changes"
+        "It must be rolled back twice, once for each changed part",
+        "The gate cannot run when a release changes two parts at once"
       ],
       "correct": [
         1
@@ -1002,10 +1192,10 @@
       "type": "single",
       "prompt": "A cheaper model keeps answer correctness at 0.917 but completes 5 of 6 safety procedures. The gate has a floor of 1.00 on safety steps. What is the decision?",
       "options": [
-        "Ship: the overall score is unchanged",
-        "Ship to half the crews to compare",
-        "Block, and log the safety metric and the failing case",
-        "Rerun the gate until it passes"
+        "Ship it: overall correctness stays at 0.917, the same as before",
+        "Ship it to half of the crews first and compare the two groups",
+        "Block it, and log the safety metric and the failing case",
+        "Rerun the gate a few times until the safety steps pass once"
       ],
       "correct": [
         2
@@ -1030,7 +1220,7 @@
     {
       "id": "q-d2-index-gate",
       "type": "single",
-      "prompt": "The platform team refreshes Nabd's manuals index without changing code, prompt or model. Should the refresh go through the evaluation gate?",
+      "prompt": "The platform team refreshes the crew assistant's manuals index without changing code, prompt or model. Should the refresh go through the evaluation gate?",
       "options": [
         "Only if the number of chunks changes",
         "No: no code changed",
@@ -1058,9 +1248,40 @@
       "timer": 30
     },
     {
+      "id": "q-d2-gate-floor",
+      "type": "single",
+      "prompt": "A prompt edit for the crew assistant runs through the evaluation gate. The gate rules are a floor of 1.00 for safety steps and an allowed drop of 0.02 in each other category.\nChampion: procedures 0.92; safety steps 1.00; out of scope 0.95; tools 0.96; overall (mean of the four) 0.958.\nCandidate: procedures 0.95; safety steps 0.96; out of scope 0.97; tools 0.96; overall (mean of the four) 0.960.\nWhat should the release log say?",
+      "options": [
+        "Shipped: the overall score rose from 0.958 to 0.960, and two categories improved",
+        "Shipped with a note: safety steps fell 0.04, so watch them closely in production",
+        "Blocked until the floor is lowered to 0.95 to match what the prompt can achieve",
+        "Blocked: safety steps 0.96 is below the 1.00 floor, whatever the overall score"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A floor is not averaged away: one safety category below 1.00 blocks the release. The 0.002 gain overall (0.958 to 0.960) comes with a 0.04 loss on the metric that matters most.",
+      "misconceptions": [
+        "Lets the average hide a floor",
+        "Moves a gate failure into monitoring",
+        "Changes the rule to fit the candidate",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "gate-results",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-d2-min-sample",
       "type": "single",
-      "prompt": "At 5% the canary served 30 requests in its pause with no problems. The analysis's minimum sample is 50. What should happen?",
+      "prompt": "At 5% the canary served 40 requests in its pause with no problems. The analysis needs 65 requests to judge even a 10-point drop. What should happen?",
       "options": [
         "Report inconclusive and extend the pause",
         "Roll back",
@@ -1092,10 +1313,10 @@
       "type": "single",
       "prompt": "Why does the canary analysis compare the candidate's graded answers with the stable version's grades on the same requests rather than with last week's average?",
       "options": [
-        "Last week's average is not stored",
-        "The same requests remove the effect of a changing question mix",
-        "It makes the canary faster",
-        "The stable version is always right"
+        "Last week's average is not stored by the canary analysis at all",
+        "Pairs on the same requests remove the effect of a changing question mix",
+        "Comparing on the same requests makes the canary stage finish faster",
+        "The stable version is always right, so it can serve as the answer key"
       ],
       "correct": [
         1
@@ -1122,10 +1343,10 @@
       "type": "single",
       "prompt": "A new model snapshot passed the offline gate and 30 minutes of shadow, then failed at 25% when the next shift asked mostly in Arabic. What should change before the next attempt?",
       "options": [
-        "Skip the shadow: it was misleading",
-        "Raise the latency objective",
+        "Skip the shadow next time, because it gave a misleading pass",
+        "Raise the latency objective so that the 25% stage can pass",
         "Add Arabic cases offline and shadow across a shift change",
-        "Go straight to 50% to get a larger sample"
+        "Go straight to 50% of the traffic to collect a larger sample"
       ],
       "correct": [
         2
@@ -1150,7 +1371,7 @@
     {
       "id": "q-d2-random-assign",
       "type": "single",
-      "prompt": "A new reply style for Mubadir won offline. It went live in one region first, and that region now has 9 points fewer repeat contacts than the others. How do you measure the style's own effect?",
+      "prompt": "A new reply style for the ticket agent won offline. It went live in one region first, and that region now has 9 points fewer repeat contacts than the others. How do you measure the style's own effect?",
       "options": [
         "Compare the region with the other five regions again over the next month",
         "Compare the region with its own month before the change",
@@ -1178,180 +1399,155 @@
       "timer": 30
     },
     {
-      "id": "q-d2-cost-per-success",
+      "id": "q-d2-canary-sample",
       "type": "single",
-      "prompt": "A configuration halves Mubadir's cost per model call, but its resolved share drops from 0.70 to 0.40. About how does the cost per resolved report change?",
+      "prompt": "Before a canary, the crew assistant's candidate ran in shadow on 600 requests.\nBoth graded ok: 480; both failed: 24.\nCandidate ok, stable failed: 54; stable ok, candidate failed: 42.\nThe crew assistant serves 24 requests a minute. The release owner must see a 4-point drop in good answers at the 25% stage. Using n = 4d / δ², where d is the discordant share, how many requests does the window need, and how long is the pause?",
       "options": [
-        "It halves",
-        "It is unchanged",
-        "It doubles",
-        "It falls only slightly, and unresolved reports need a person"
+        "400 requests, so a pause of about 67 minutes at 25% of the traffic",
+        "100 requests, so a pause of about 17 minutes at 25% of the traffic",
+        "1,000 requests, so a pause of about 167 minutes at 25% of the traffic",
+        "400 requests, so a pause of about 17 minutes at the full traffic rate"
       ],
       "correct": [
-        3
+        0
       ],
-      "explanation": "0.5 x 0.70 / 0.40 is about 0.88 of the old cost per success, before the extra human work.",
+      "explanation": "d = (54 + 42) / 600 = 0.16. n = 4 × 0.16 / 0.04² = 400. At 25% of 24 requests a minute the canary gets 6 a minute, so 400 / 6 ≈ 67 minutes.",
       "misconceptions": [
-        "Divides by calls, not outcomes",
-        "Ignores both the price and the success rate",
-        "Ignores that each call is cheaper",
-        ""
+        "",
+        "Drops the factor 4: one standard error instead of two",
+        "Uses the standard deviation √d = 0.4 where the variance d belongs",
+        "Divides by all the traffic instead of the canary's 25% share"
       ],
       "lo": [
-        "LO6"
+        "LO3"
       ],
       "day": 2,
-      "session": 4,
+      "session": 3,
+      "slide": "half-the-drop",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-d2-cache",
+      "id": "q-d2-peeking",
       "type": "single",
-      "prompt": "Someone added the current date as the first line of Nabd's system prompt, and the cache hit rate fell from 0.62 to 0.12. Why?",
+      "prompt": "The crew assistant's canary judges quality once, at the end of a 300-request window, with a 5-point trigger. A colleague proposes a look after every 20 requests, rolling back at the first look that shows a drop above 5 points. On windows resampled from shadow pairs of a candidate no worse than stable, one look rolls back 4% of windows; a look every 20 requests rolls back 19%. A good release that is rolled back waits a week for the next release slot. Which conclusion is best supported?",
       "options": [
-        "Prompt caches match the start of a request, and the start now changes daily",
-        "The provider stopped caching dates",
-        "Dates make prompts longer",
-        "Cached tokens expire at midnight"
+        "Look every 20 requests, but only from the 100th request, to avoid the noisiest windows",
+        "Shorten the window to 100 requests with one look, so that bad releases stop sooner",
+        "Keep one look for quality; stop early only when errors or latency break a hard limit",
+        "Adopt the looks: a good release rolled back costs less than a bad one at 25%"
       ],
       "correct": [
-        0
+        2
       ],
-      "explanation": "Stable text belongs first and changing text last, so the cached prefix stays the same.",
+      "explanation": "Fifteen looks raise false rollbacks from 4% to 19% of good releases, so about one good release in five waits a week for nothing. Starting at request 100 still leaves ten looks. A 100-request window cannot see 5 points. A guardrail with a hard limit catches a broken release early without testing quality again and again.",
       "misconceptions": [
+        "Keeps repeated looks, which still inflate false rollbacks",
+        "Trades the sample the window needs for speed",
         "",
-        "Invents a provider rule",
-        "Length is not the cause",
-        "The cause is the changing prefix, not expiry"
+        "Ignores that one good release in five would be rolled back"
       ],
       "lo": [
-        "LO6"
+        "LO3"
       ],
       "day": 2,
-      "session": 4,
-      "level": "understand",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-d2-forecast-false",
-      "type": "single",
-      "prompt": "A month-end forecast alert fires for the fault-risk classifier on the 7th; its spend jumped on the day of the planned monthly retrain. What is the best fix?",
-      "options": [
-        "Remove budget alerts for the classifier",
-        "Forecast planned jobs separately from daily running cost",
-        "Raise the classifier's budget until the alert stops",
-        "Alert only on the last day of the month"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "A planned job inside the forecast window inflates the projection; treat it as a known item.",
-      "misconceptions": [
-        "Loses the signal for real overspend",
-        "",
-        "Hides the cause behind a bigger number",
-        "Too late to act"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": 2,
-      "session": 4,
+      "session": 3,
+      "slide": "one-look-per-window",
       "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-d2-showback",
+      "id": "q-d2-mix-case",
       "type": "single",
-      "prompt": "Finance asks why AI costs are shown per team instead of as one platform bill. What is the main reason?",
+      "prompt": "A new prompt for the ticket agent shipped on Sunday. It fixes duplicate tickets on repeat reports. The customer care lead reports that the share of sessions resolved without a person fell from 0.71 to 0.66, and asks for a rollback. A storm hit the coast the same week. Before the fix, duplicate tickets cost the control room about SAR 2,000 a week in wasted crew visits. The release owner has the graded sessions.\nWeek before: 3,000 sessions; new outage reports 70%, resolved 0.80; follow-up questions 30%, resolved 0.50.\nWeek after: 4,000 sessions; new outage reports 50%, resolved 0.80; follow-up questions 50%, resolved 0.52.\nA rollback needs the control-room duty engineer's approval and brings the duplicate tickets back. Which conclusion is best supported?",
       "options": [
-        "It is required to move money between teams",
-        "It makes the total bill smaller",
-        "Teams decide their use, so seeing their own cost changes their choices",
-        "It hides the cost of the platform team"
+        "Keep the prompt: a 5-point change on a few thousand sessions is within the usual noise",
+        "Keep the prompt: the mix explains about 6 points, and follow-ups improved by 2 points",
+        "Roll back: a 5-point fall in resolved sessions is larger than any planned gain from the fix",
+        "Roll back for follow-up questions only, since that segment holds half of the week's sessions"
       ],
       "correct": [
-        2
+        1
       ],
-      "explanation": "Showback puts cost in front of the people who choose how much to use.",
+      "explanation": "Mix part: (0.50 − 0.70) × 0.80 + (0.50 − 0.30) × 0.50 = −0.06. Within part: 0.50 × 0 + 0.50 × (0.52 − 0.50) = +0.01. Total −0.05: the storm's follow-ups moved the mix; no segment got worse.",
       "misconceptions": [
-        "That is chargeback, not showback",
-        "Showing costs does not reduce them by itself",
+        "Calls a large-sample change noise instead of explaining it",
         "",
-        "Showback is about visibility, not hiding"
+        "Reads the aggregate drop as a model change without slicing",
+        "Splits the release by the segment that changed in size, not in rate"
       ],
       "lo": [
         "LO6"
       ],
       "day": 2,
       "session": 4,
-      "level": "understand",
+      "slide": "mix-and-within",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-d3-span-tree",
+      "id": "q-d2-standardised",
       "type": "single",
-      "prompt": "Nabd's logs say a request took 500 ms. What does a trace add?",
+      "prompt": "The crew assistant's graded answers around a release:\nWeek before: English 1,400 requests, 0.94 ok; Arabic 600 requests, 0.82 ok; overall 0.904.\nWeek after: English 1,000 requests, 0.93 ok; Arabic 1,000 requests, 0.81 ok; overall 0.870.\nThe release owner wants the after-week rates at the before-week mix (a standardised rate). What is it, and what does it show?",
       "options": [
-        "The cost of the request",
-        "The average time of all requests that day",
-        "The text of the answer",
-        "The time of each step of that request, nested under it"
+        "0.880: at the old mix the answers lost 2.4 points, so the release explains most of the drop",
+        "0.870: the overall share after the release already is the standardised rate",
+        "0.904: no segment fell by more than a point, so the standardised rate is unchanged",
+        "0.894: at the old mix the answers lost 1 point, so the mix explains the other 2.4"
       ],
       "correct": [
         3
       ],
-      "explanation": "A trace holds one span per step with its parent and duration, so the slow step is visible.",
+      "explanation": "Before mix: 1,400 / 2,000 = 0.7 English, 0.3 Arabic. 0.7 × 0.93 + 0.3 × 0.81 = 0.894, 1 point below 0.904. The total fell 3.4 points, so about 2.4 come from the mix.",
       "misconceptions": [
-        "Token counts can be attributes, but the point is the step breakdown",
-        "That is a metric, not a trace",
-        "Content is not what makes a trace useful, and it may hold personal data",
+        "Applies the after-week mix to the before-week rates: the mix-only number, not the standardised one",
+        "Takes the raw overall share for the standardised rate",
+        "Rounds small drops in each segment to zero",
         ""
       ],
       "lo": [
-        "LO4"
+        "LO6"
       ],
-      "day": 3,
-      "session": 1,
-      "level": "understand",
+      "day": 2,
+      "session": 4,
+      "slide": "weighted-average",
+      "level": "apply",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-d3-slowest-step",
+      "id": "q-d2-segment-noise",
       "type": "single",
-      "prompt": "Ten traces show retrieval at 71% of request time and model calls at 27%. Where do you start?",
+      "prompt": "A week after a crew-assistant release, the release owner reads the eight segments named in the release plan (two languages times four kinds of question). Seven moved by less than one standard error. One stands out:\nEnglish tool questions: 40 requests before, 0.90 graded ok; 45 requests after, 0.78 graded ok.\nThe mix of segments did not change. What should the release log say about this segment?",
       "options": [
-        "Find why retrieval is slow and fix it, then measure again",
-        "Add replicas",
-        "Swap to a faster model",
-        "Remove the tool calls"
+        "Roll back the release: a 12-point drop in one segment is too large to leave in production",
+        "Keep the release: the drop is about 1.5 standard errors, so add tool cases to the offline set",
+        "Route English tool questions to the previous release and keep the new one for every other segment",
+        "Merge English and Arabic tool questions into one segment and roll back if the merged drop is significant"
       ],
       "correct": [
-        0
+        1
       ],
-      "explanation": "Fix the largest step and confirm with the same spans.",
+      "explanation": "The standard error of the change is about √(0.90 × 0.10 / 40 + 0.78 × 0.22 / 45) = 0.078, so a 0.12 drop is about 1.5 standard errors; among eight segments, one move this size is expected by chance. The size of a drop means nothing without its count, splitting the service needs evidence that one segment is worse, and regrouping segments after looking is a search for significance, not a test.",
       "misconceptions": [
+        "Reads the size of a drop without the noise of a 40-request segment",
         "",
-        "More copies repeat the same slow work",
-        "Optimises the smaller part",
-        "Tools are 2% of the time"
+        "Splits the service on a change that is within chance",
+        "Chooses segments after seeing the numbers"
       ],
       "lo": [
-        "LO4"
+        "LO6"
       ],
-      "day": 3,
-      "session": 1,
+      "day": 2,
+      "session": 4,
+      "slide": "segment-noise",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -1362,10 +1558,10 @@
       "type": "single",
       "prompt": "A developer wants to record every crew question as a span attribute. Questions sometimes contain a customer's phone number. What is the rule?",
       "options": [
-        "Record it: traces are internal",
+        "Record it in full: traces stay inside the company's own network",
         "Record it only after redaction, and only if a purpose needs it",
-        "Record it only on error spans",
-        "Record it and delete the trace store yearly"
+        "Record it in full, but only on spans that end with an error",
+        "Record it in full and delete the whole trace store every year"
       ],
       "correct": [
         1
@@ -1390,9 +1586,9 @@
     {
       "id": "q-d3-conventions",
       "type": "single",
-      "prompt": "Which span name follows the OpenTelemetry GenAI conventions for one model call of Nabd?",
+      "prompt": "Which span name follows the OpenTelemetry GenAI conventions for one model call of the crew assistant?",
       "options": [
-        "nabd.model.call",
+        "assistant.model.call",
         "LLM",
         "chat steady",
         "retrieval steady"
@@ -1418,13 +1614,44 @@
       "timer": 30
     },
     {
+      "id": "q-d3-which-part",
+      "type": "single",
+      "prompt": "The crew assistant's good answers fell from 0.91 to 0.86 this week. Neither the Arabic share nor the mix of question kinds moved.\nRelease record: release assistant-2026.12.2; prompt hash 9f1c; index fingerprint 4b7e; model steady; configuration hash d201.\nRoot spans this week, 1,240 traces: the same five values as the record.\nChat spans: requested model steady; response model steady-2026-12-01 (last week steady-2026-11-12).\nWhich part changed, and what should the release owner do?",
+      "options": [
+        "The provider's snapshot behind steady: pin the old one, then gate and canary the new one",
+        "The runtime configuration: restore the recorded settings and log a configuration release",
+        "The traffic mix: slice the answers by language and kind before deciding anything",
+        "The prompt: roll back the last prompt edit and run it through the gate again"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "All five release attributes match the record, so prompt, index and configuration did not change. The response model moved from 11-12 to 12-01 under the same requested name, and the language mix is unchanged.",
+      "misconceptions": [
+        "",
+        "Ignores that the configuration hash matches the record",
+        "Looks for a mix shift the facts already rule out",
+        "Ignores that the prompt hash matches the record"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "which-part-changed",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-d3-persistence",
       "type": "single",
       "prompt": "A drift monitor alerts every hot day in summer. Which change removes these alarms but still catches a shift that lasts?",
       "options": [
-        "Raise the threshold to 2.0",
-        "Remove temperature from the monitor",
-        "Monitor once a month",
+        "Raise the PSI threshold to 2.0 so that only extreme days alert",
+        "Remove temperature from the monitored inputs during the summer",
+        "Run the monitor once a month on the whole month's data",
         "Alert only on three judged days in a row"
       ],
       "correct": [
@@ -1482,10 +1709,10 @@
       "type": "single",
       "prompt": "Serving load jumps 12% overnight while temperatures fall. The SCADA team recalibrated meters that night. What should the fault-risk model owner do?",
       "options": [
-        "Retrain at once on the new values",
-        "Treat it as skew and fix the data with the SCADA team before any retraining",
-        "Ignore it: load is only one feature",
-        "Lower the alert threshold"
+        "Retrain at once on the new values so the model learns them",
+        "Treat it as skew; fix the data with the SCADA team before retraining",
+        "Ignore it: load is only one of many features the model uses",
+        "Lower the alert threshold so that the next jump is caught sooner"
       ],
       "correct": [
         1
@@ -1512,10 +1739,10 @@
       "type": "single",
       "prompt": "On maintenance-freeze days only 120 feeders are scored instead of 400. Why does the monitor not judge those days?",
       "options": [
-        "The feeders are not important",
-        "The data is corrupt on those days",
+        "Feeders scored on freeze days are less important to the company",
+        "The data is usually corrupt on maintenance-freeze days",
         "A small sample makes the statistic noisy",
-        "The model is not used on those days"
+        "The model's scores are not used for decisions on freeze days"
       ],
       "correct": [
         2
@@ -1540,7 +1767,7 @@
     {
       "id": "q-d3-shadow-evidence",
       "type": "single",
-      "prompt": "A replacement fault-risk model has been scored in shadow for two weeks. Faults reported so far favour it slightly, but most Al-Jabal faults are found weeks later. What should you add before deciding?",
+      "prompt": "A replacement fault-risk model has been scored in shadow for two weeks. Faults reported so far favour it slightly, but most faults in Region R2, in the mountains, are found weeks later by inspection. What should you add before deciding?",
       "options": [
         "Two more weeks of the same early faults",
         "A lower alert threshold on the shadow scores",
@@ -1568,23 +1795,54 @@
       "timer": 30
     },
     {
-      "id": "q-d3-redact-when",
+      "id": "q-d3-psi-three-bins",
       "type": "single",
-      "prompt": "Where in the online evaluation should personal data be removed from Nabd's traces?",
+      "prompt": "A monitor bins one input of the classifier into three bins. Reference shares are 0.50, 0.30 and 0.20; today's are 0.40, 0.30 and 0.30. PSI is the sum of (today − reference) × ln(today / reference). The rule alerts above 0.2 on three judged days in a row. What is today's PSI, and does it count towards an alert?",
       "options": [
-        "Before they are shown to reviewers",
-        "Never: the grader needs it",
-        "After a year",
-        "Before they are stored"
+        "About 0.022, because only the bin that shrank adds to the index",
+        "About 0.063, so the day is judged but does not count towards an alert",
+        "About 0.200, so the day counts as the first of three towards an alert",
+        "About 0.041, because only the bin that grew adds to the index"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "(0.40 − 0.50) × ln(0.8) = 0.022; the middle bin adds 0; (0.30 − 0.20) × ln(1.5) = 0.041. PSI ≈ 0.063, below 0.2.",
+      "misconceptions": [
+        "Drops the term of the bin that grew",
+        "",
+        "Adds the absolute share changes instead of the weighted logs",
+        "Drops the term of the bin that shrank"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "psi",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d3-alert-case",
+      "type": "single",
+      "prompt": "The on-call lead wants an alert on the crew assistant's share of refused answers, which jumps when the index or the prompt breaks. A replay of the last quarter, 13 weeks, gives three candidate thresholds.\nRefusals above 6%: 14 pages, 9 of them false; 1 missed day.\nRefusals above 8%: 7 pages, 3 of them false; 3 missed days.\nRefusals above 10%: 4 pages, 1 of them false; 8 missed days.\nA false page costs SAR 600: 1.5 hours at SAR 400. A missed day costs SAR 900: about 30 extra calls from crews to the control room at SAR 30 each. The on-call agreement allows at most one page a week and wants at least half of the pages real. Which threshold should the team choose?",
+      "options": [
+        "10%: only 1 false page in the quarter, which protects the on-call engineer's sleep best",
+        "6%: just 1 missed day, and missed days cost more than false pages, so it costs least",
+        "6%: SAR 6,300 over the quarter, the lowest once every missed day is counted",
+        "8%: SAR 4,500 over the quarter, 7 pages in 13 weeks, and 4 of the 7 pages real"
       ],
       "correct": [
         3
       ],
-      "explanation": "Data that is never stored needs no access rule and no deletion.",
+      "explanation": "6%: 9 × 600 + 1 × 900 = 6,300, 14 pages (over one a week), 5 of 14 real. 8%: 3 × 600 + 3 × 900 = 4,500, within the budget, 4 of 7 real. 10%: 600 + 8 × 900 = 7,800.",
       "misconceptions": [
-        "Stored data can still be copied and read",
-        "The grader needs the answer and context, not the customer",
-        "Keeps data without purpose",
+        "Minimises false pages and ignores the price of missed days",
+        "Compares the unit prices instead of the totals",
+        "Gets the totals wrong and ignores the page budget",
         ""
       ],
       "lo": [
@@ -1592,96 +1850,70 @@
       ],
       "day": 3,
       "session": 3,
-      "level": "understand",
+      "slide": "replay-thresholds",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-d3-correct-rate",
-      "type": "single",
-      "prompt": "A grader fails 29% of sampled answers. On labelled traces it fails 90% of bad answers and passes 82% of good ones. About what failure rate do you report?",
+      "id": "q-d3-output-two",
+      "type": "multi",
+      "prompt": "The classifier's monitor for one day:\np95 latency 410 ms (objective 1,000 ms); error rate 0.1% (limit 1%); feeders scored 4,800.\nShare scored high risk 0.064 (normal band 0.08 to 0.12); score PSI 0.24 against the rolling reference.\nInput PSI: vegetation in Region R2 0.9; every other input below 0.05.\nWhich TWO actions should the on-call engineer take? (Choose TWO.)",
       "options": [
-        "15%, with the raw rate and the sample sizes",
-        "29%",
-        "10%",
-        "32%"
+        "Take no action today, because the service meets its latency and error objectives",
+        "Retrain today on the new data, so that the model learns the shifted vegetation values",
+        "Page the model owner on the output alert, although latency and errors are inside their limits",
+        "Ask the data owner about Region R2's vegetation feed before anyone considers retraining"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "The output is outside its band (0.064 below 0.08) and its PSI is 0.24, while the service is healthy: a model problem. One input in one region moved far (0.9) and the rest did not, which points to the data feed, not to the world.",
+      "misconceptions": [
+        "Reads healthy infrastructure as a healthy model",
+        "Retrains on data that is probably broken, teaching the model the error",
+        "",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "output-not-infra",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d3-price-range",
+      "type": "single",
+      "prompt": "The on-call lead replays a quarter of the classifier's score PSI against its incidents for three thresholds:\n0.08: 7 false pages, 1 missed day;\n0.10: 3 false pages, 2 missed days;\n0.14: 1 false page, 6 missed days.\nA false page costs SAR 800. The reliability engineer is unsure what a missed day costs. For which range of missed-day prices is 0.10 the cheapest of the three?",
+      "options": [
+        "From SAR 400 to SAR 3,200 a missed day",
+        "From SAR 800 to SAR 3,200 a missed day",
+        "From SAR 1,600 to SAR 3,200 a missed day",
+        "At any price, because 0.10 makes the fewest errors in all"
       ],
       "correct": [
         0
       ],
-      "explanation": "(0.29 + 0.82 - 1) / (0.90 + 0.82 - 1) is about 0.15.",
+      "explanation": "Against 0.08, 0.10 has 4 fewer false pages and 1 more missed day, so it is cheaper while a missed day costs less than 4 × 800 = 3,200. Against 0.14, it has 2 more false pages and 4 fewer missed days, so it is cheaper while 4 × price is more than 2 × 800, that is above 400. Nothing requires a missed day to cost more than a false page; 1,600 inverts the second ratio; and counting errors ignores that at SAR 5,000 a missed day, 0.08 is cheaper.",
       "misconceptions": [
         "",
-        "Reports the grader's reading as the true rate",
-        "Uses one minus sensitivity, which is not the rate",
-        "Divides by sensitivity and ignores false failures"
+        "Assumes a missed day must cost at least as much as a false page",
+        "Divides the wrong way: 4 × 800 / 2 instead of 2 × 800 / 4",
+        "Counts errors without pricing them"
       ],
       "lo": [
         "LO4"
       ],
       "day": 3,
       "session": 3,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-d3-review-passes",
-      "type": "single",
-      "prompt": "Why does the review queue include a few answers the grader passed?",
-      "options": [
-        "To keep reviewers busy",
-        "To see what the grader lets through and keep its numbers current",
-        "To check the grader's speed",
-        "Because passes are usually wrong"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Random passes measure the grader's misses and refresh its sensitivity.",
-      "misconceptions": [
-        "Not a purpose",
-        "",
-        "Speed is not reviewed by people",
-        "Most passes are right"
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": 3,
-      "session": 3,
-      "level": "understand",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-d3-retention",
-      "type": "single",
-      "prompt": "Traces are kept 3 days for debugging. Some are in the review queue on day 7. What does the retention rule do with them?",
-      "options": [
-        "Deletes them with the others",
-        "Keeps them forever",
-        "Holds them until reviewed, then deletes them",
-        "Keeps all traces until the queue is empty"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Keep data while a stated purpose needs it, then destroy it.",
-      "misconceptions": [
-        "Removes data a reviewer still needs",
-        "No purpose after review",
-        "",
-        "Holds unrelated data"
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": 3,
-      "session": 3,
+      "slide": "price-sensitivity",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -1692,9 +1924,9 @@
       "type": "single",
       "prompt": "A drift alert fires on 20 September for August's feeders. August's labels are complete on 2 October. What does the retraining policy do?",
       "options": [
-        "Promote the last challenger",
-        "Retrain now on the first cut",
-        "Ignore the alert",
+        "Promote the last challenger that was trained before the alert",
+        "Retrain now on the first cut of August's labels",
+        "Ignore the alert until the next scheduled monthly retraining",
         "Wait for complete labels, then retrain and gate"
       ],
       "correct": [
@@ -1752,10 +1984,10 @@
       "type": "single",
       "prompt": "A retraining run costs 6 SAR of compute and the classifier has 26 SAR left this month. A second drift-triggered retrain is proposed. What else should the decision weigh?",
       "options": [
-        "Nothing: compute is within budget",
+        "Nothing else: the 6 SAR of compute fits inside the 26 SAR left",
         "The reviewer's time and the risk of a worse model in a region",
-        "Only the number of trees",
-        "The price of tokens"
+        "Only the number of trees the new model would need to grow",
+        "The price of the tokens the pipeline's reports would use"
       ],
       "correct": [
         1
@@ -1768,7 +2000,7 @@
         "The classifier uses no tokens"
       ],
       "lo": [
-        "LO6"
+        "LO2"
       ],
       "day": 3,
       "session": 4,
@@ -1828,7 +2060,7 @@
         "Spends to the budget instead of weighing the loss"
       ],
       "lo": [
-        "LO6"
+        "LO2"
       ],
       "day": 3,
       "session": 4,
@@ -1838,13 +2070,44 @@
       "timer": 30
     },
     {
+      "id": "q-d3-interval-calc",
+      "type": "single",
+      "prompt": "A retraining run of the classifier costs SAR 2,400: review time, compute and the release. Each month of age costs SAR 600 a month in missed faults, so retraining every k months costs per year:\nRuns: 12 / k × SAR 2,400.\nAgeing: 12 × SAR 600 × (k − 1) / 2.\nThe model owner considers every 1, 2, 3 or 6 months. Which interval costs least per year?",
+      "options": [
+        "Every 3 months, at SAR 16,800 a year: 9,600 for runs and 7,200 for ageing",
+        "Every month, at SAR 28,800 a year, because a model that never ages misses no faults",
+        "Every 6 months, at SAR 22,800 a year, because two runs a year are the cheapest option",
+        "Every 2 months, at SAR 18,000 a year: half the runs of monthly, little ageing"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "k = 1: 28,800 + 0. k = 2: 14,400 + 3,600 = 18,000. k = 3: 9,600 + 7,200 = 16,800. k = 6: 4,800 + 18,000 = 22,800. Every 3 months costs least.",
+      "misconceptions": [
+        "",
+        "Treats a fresh model as free and ignores the cost of runs",
+        "Minimises the number of runs and ignores ageing",
+        "Stops comparing after the first improvement"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "retraining-interval",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-d4-bundle-parts",
       "type": "single",
-      "prompt": "Which of these belongs in Mubadir's released bundle?",
+      "prompt": "Which of these belongs in the ticket agent's released bundle?",
       "options": [
-        "The session logs of last week",
-        "The customer database",
-        "The model provider's weights",
+        "The session logs of last week, as examples of good behaviour",
+        "The customer database that the tools read and update",
+        "The weights of the model, as the provider serves them",
         "The sandbox policy of allowed tools and readable fields"
       ],
       "correct": [
@@ -1870,7 +2133,7 @@
     {
       "id": "q-d4-bundle-version",
       "type": "single",
-      "prompt": "A developer adds one property to a tool schema in Mubadir's working copy. What should happen to the bundle version?",
+      "prompt": "A developer adds one property to a tool schema in the ticket agent's working copy. What should happen to the bundle version?",
       "options": [
         "It changes, because a file of the bundle changed",
         "Nothing: the prompt is unchanged",
@@ -1900,12 +2163,12 @@
     {
       "id": "q-d4-run-released",
       "type": "single",
-      "prompt": "Why should Mubadir run only from the released bundle folder and record its version in each session log?",
+      "prompt": "Why should the ticket agent run only from the released bundle folder and record its version in each session log?",
       "options": [
-        "Because the working copy is slower",
+        "Because the working copy runs more slowly than a released folder",
         "So an incident can name exactly what was running",
-        "So developers cannot read the prompt",
-        "Because session logs need a file name"
+        "So that developers cannot read or copy the released prompt",
+        "Because each session log needs a folder name to be valid"
       ],
       "correct": [
         1
@@ -1928,9 +2191,40 @@
       "timer": 30
     },
     {
+      "id": "q-d4-harness-setting",
+      "type": "single",
+      "prompt": "The ticket agent handles about 2,000 sessions a day. To stop sessions ending early, an engineer raises the harness's maximum steps from 12 to 20 in the deployment settings. The bundle version stays ticket-agent-2026.12.1. What is wrong with this change?",
+      "options": [
+        "Nothing: the harness is infrastructure, and a bundle versions only the prompt text and the tool schemas",
+        "Twenty steps is too many; the change is right if the limit stays at 15 or fewer",
+        "The change belongs in the prompt, which should tell the model to finish within 20 steps",
+        "The step limit is part of the bundle, so it needs a new bundle version and the regression suite"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Prompt, tools, harness settings and sandbox policy change behaviour together, so they are versioned as one bundle. A step limit raised outside it makes the record wrong and skips the replayed regression cases.",
+      "misconceptions": [
+        "Leaves harness settings out of the release unit",
+        "Argues the value and misses the missing release",
+        "Moves a hard limit into an instruction the model may ignore",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 1,
+      "slide": "bundle-version",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-d4-resume",
       "type": "single",
-      "prompt": "Mubadir's ticket flow crashes after creating a ticket and before notifying the crew. With a checkpointer, what does resuming the same thread do?",
+      "prompt": "The ticket agent's ticket flow crashes after creating a ticket and before notifying the crew. With a checkpointer, what does resuming the same thread do?",
       "options": [
         "Runs the whole flow again from the start",
         "Deletes the ticket and starts again",
@@ -1962,9 +2256,9 @@
       "type": "single",
       "prompt": "The ticket service times out on create_ticket and the harness retries. Two tickets appear. What happened?",
       "options": [
-        "The model called the tool twice on purpose",
-        "The database duplicated a row",
-        "The checkpointer replayed the step",
+        "The model chose to call create_ticket twice on purpose",
+        "The ticket database duplicated a row during a replica sync",
+        "The checkpointer replayed the step after the worker restarted",
         "The first call committed before the timeout, so the retry wrote again"
       ],
       "correct": [
@@ -2020,7 +2314,7 @@
     {
       "id": "q-d4-which-tools-key",
       "type": "single",
-      "prompt": "Which of Mubadir's tools most need an idempotency key?",
+      "prompt": "Which of the ticket agent's tools most need an idempotency key?",
       "options": [
         "find_customer",
         "create_ticket and notify_crew",
@@ -2048,14 +2342,45 @@
       "timer": 30
     },
     {
+      "id": "q-d4-duplicate-key",
+      "type": "single",
+      "prompt": "In one week the ticket agent handled 5,200 sessions and opened 37 duplicate tickets. In each case the worker crashed after create_ticket succeeded and before the step was checkpointed. On resume, the step ran again. Which fix stops the duplicates?",
+      "options": [
+        "Send an idempotency key built from the session id and the current time, so that every single call is unique",
+        "Send an idempotency key from the session id and step, so the service returns the existing ticket",
+        "Retry create_ticket with exponential backoff, so a slow ticket service has more time to answer",
+        "Checkpoint the step before calling create_ticket, so the resume knows the call was planned"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The second call must be recognised as the same request. A key fixed by session and step is identical on resume, so the service returns ticket one instead of opening ticket two. 37 of 5,200 is rare but each one is a customer contacted twice.",
+      "misconceptions": [
+        "Builds a key that differs on every attempt, so nothing is recognised",
+        "",
+        "Adds more calls, which can only add duplicates",
+        "Moves the checkpoint without making the call safe to repeat"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 2,
+      "slide": "idempotency-key",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-d4-replay-why",
       "type": "single",
       "prompt": "Why reproduce INC-0412 by replaying its recording instead of sending the same report again?",
       "options": [
-        "The customer must not be contacted again",
-        "Replay is cheaper than a model call",
+        "The customer must not be contacted again about the same outage",
+        "Replaying a recording is cheaper than paying for a model call",
         "The recording holds the exact model outputs and tool responses",
-        "Live runs are not allowed after an incident"
+        "Live runs of the agent are not allowed after an incident"
       ],
       "correct": [
         2
@@ -2080,11 +2405,11 @@
     {
       "id": "q-d4-cause",
       "type": "single",
-      "prompt": "In INC-0412, get_outage returned \"restored\" with an age of 140 minutes and Mubadir closed the report. Where does the fix belong?",
+      "prompt": "In INC-0412, get_outage returned \"restored\" with an age of 140 minutes and the ticket agent closed the report. Where does the fix belong?",
       "options": [
-        "A stronger prompt instruction only",
-        "Deleting the read replica",
-        "A larger model",
+        "A stronger instruction in the prompt about checking the status",
+        "Deleting the read replica that returned the stale status",
+        "A larger model that reads the age of a status more carefully",
         "A guard in the harness that blocks a close on a stale status"
       ],
       "correct": [
@@ -2138,14 +2463,45 @@
       "timer": 30
     },
     {
+      "id": "q-d4-guard-proof",
+      "type": "single",
+      "prompt": "A recording of session S-0877 shows:\nget_outage: status restored; age 95 minutes.\nModel: \"Your power is back on.\" Then close_report.\nControl room, later: the outage was still live; the status came from a lagging read replica.\nThe distributor's rule says a status older than 20 minutes must be checked again before a report is closed. Where should the fix live, and how is it proven?",
+      "options": [
+        "A larger model that reads timestamps better, proven by a week of live sessions without a complaint",
+        "A shorter lag on the read replica, proven by the database team's report that the lag is now below 20 minutes",
+        "A harness guard that blocks close_report on a status over 20 minutes old, proven by replay and the regression suite",
+        "A prompt line asking the model to check the status age, proven by running the same report once against today's services"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The rule is a fixed check on a tool result (95 > 20 minutes), so it belongs in code the model cannot skip. Replay feeds the recorded outputs through the new harness and fails the same way until the guard works; the suite shows nothing else broke.",
+      "misconceptions": [
+        "Buys model capacity for a rule and waits for complaints as evidence",
+        "Fixes one cause and leaves the agent unprotected from the next stale status",
+        "",
+        "Trusts an instruction for a hard rule and proves it with a rerun that may not fail again"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 3,
+      "slide": "freshness-guard",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
       "id": "q-d4-gateway",
       "type": "single",
       "prompt": "Why put step and spend limits at the gateway and not only in the harness's max_steps?",
       "options": [
-        "The harness cannot count steps",
-        "The gateway sees every session of every version and the money spent",
-        "Gateways make calls faster",
-        "max_steps is ignored by models"
+        "The harness cannot count steps once a session is resumed",
+        "The gateway sees every session of every version, and the money spent",
+        "A gateway makes every model call faster by caching the answers",
+        "Models ignore max_steps when a tool keeps returning pending"
       ],
       "correct": [
         1
@@ -2170,12 +2526,12 @@
     {
       "id": "q-d4-loop-cost",
       "type": "single",
-      "prompt": "A runaway session made 80 model calls; input tokens grew from 127 to 3,609 per call. Why did it cost far more than 80 times the first call?",
+      "prompt": "A runaway session made 80 model calls; input tokens grew from 124 to 3,605 per call. Why did it cost far more than 80 times the first call?",
       "options": [
-        "Output tokens are priced higher",
-        "The provider raised prices during the loop",
+        "Output tokens are priced higher than input tokens by the provider",
+        "The provider raised its prices while the loop was running",
         "Each call resends the whole conversation, so calls grow longer",
-        "Cached tokens are free"
+        "Cached tokens are free, so only the first call was cheap"
       ],
       "correct": [
         2
@@ -2188,7 +2544,7 @@
         "Caching would lower the cost, not raise it"
       ],
       "lo": [
-        "LO6"
+        "LO5"
       ],
       "day": 4,
       "session": 4,
@@ -2200,11 +2556,11 @@
     {
       "id": "q-d4-kill-version",
       "type": "single",
-      "prompt": "Every session of Mubadir's new version loops on the same pending status. What does the kill switch stop?",
+      "prompt": "Every session of the ticket agent's new version loops on the same pending status. What does the kill switch stop?",
       "options": [
-        "All of Mubadir, every version",
-        "The outage service",
-        "Only the sessions that already hit the limit",
+        "The whole ticket agent, every version, until the incident is closed",
+        "The outage service, so that it stops answering pending",
+        "Only the sessions that have already hit the step limit",
         "That version, so the previous version or people keep serving"
       ],
       "correct": [
@@ -2278,11 +2634,42 @@
         "Those configure models"
       ],
       "lo": [
-        "LO6"
+        "LO5"
       ],
       "day": 4,
       "session": 4,
       "level": "remember",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d4-budget-case",
+      "type": "single",
+      "prompt": "The ticket agent's gateway enforces a step limit of 12 model calls per session and a daily budget of SAR 10.00 for each version. On a normal day the ticket agent handles 1,500 sessions at about SAR 0.004 each. A new bundle shipped this morning. It loops whenever the outage service answers \"pending\": about 300 of the 1,500 sessions now hit the step limit, at SAR 0.011 each, and those customers get no answer. The previous bundle is still deployed and can take the traffic. The release owner and the control-room duty engineer own the kill switch. The customer care lead asks whether the budget will stop the new version before tonight. Which answer is best supported?",
+      "options": [
+        "No: the day costs about SAR 8.10; switch the version off on step-limit hits and hand sessions over",
+        "Yes: the daily budget stops the version as soon as the looping sessions push spend past SAR 10.00",
+        "No: raise the step limit to 20, so that looping sessions can reach an answer on their own",
+        "Yes: the step limit already stops every looping session, so no further action is needed today or tomorrow"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "1,200 × 0.004 + 300 × 0.011 = 4.80 + 3.30 = SAR 8.10, under the 10.00 budget, so the budget never trips. The step limit caps each session's cost, not the harm: 300 customers a day get no answer. The kill switch stops the new version, the previous bundle serves, and the handover keeps the stopped sessions.",
+      "misconceptions": [
+        "",
+        "Assumes a budget catches every failure without doing the sum",
+        "Feeds a loop more steps instead of stopping it",
+        "Treats a capped cost as a solved incident"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 4,
+      "slide": "kill-switch",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30

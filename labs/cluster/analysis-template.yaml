@@ -1,9 +1,9 @@
 # The latency trigger of Lab 2.3 as an Argo Rollouts AnalysisTemplate. A failed analysis aborts the rollout and
-# traffic returns to the stable version. The query assumes Nabd exports a latency histogram to Prometheus.
+# traffic returns to the stable version. The query assumes the crew assistant exports a latency histogram to Prometheus.
 apiVersion: argoproj.io/v1alpha1
 kind: AnalysisTemplate
 metadata:
-  name: nabd-latency
+  name: assistant-latency
 spec:
   metrics:
     - name: p95-latency
@@ -14,7 +14,7 @@ spec:
         prometheus:
           address: http://prometheus.monitoring:9090
           query: |
-            histogram_quantile(0.95, sum(rate(nabd_answer_seconds_bucket{track="canary"}[5m])) by (le))
+            histogram_quantile(0.95, sum(rate(assistant_answer_seconds_bucket{track="canary"}[5m])) by (le))
     - name: graded-ok
       interval: 5m
       failureLimit: 0
@@ -23,4 +23,4 @@ spec:
         prometheus:
           address: http://prometheus.monitoring:9090
           query: |
-            sum(rate(nabd_grade_ok_total{track="canary"}[15m])) / sum(rate(nabd_graded_total{track="canary"}[15m]))
+            sum(rate(assistant_grade_ok_total{track="canary"}[15m])) / sum(rate(assistant_graded_total{track="canary"}[15m]))

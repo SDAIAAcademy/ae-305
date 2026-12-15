@@ -1,8 +1,8 @@
 {
- "RIM": "Al-Rimal",
- "HAD": "Al-Hadba",
- "SAH": "Al-Sahil",
- "WAD": "Al-Wadi",
- "JAB": "Al-Jabal",
- "NAK": "Al-Nakheel"
+ "R4": "Region R4",
+ "R1": "Region R1",
+ "R5": "Region R5",
+ "R6": "Region R6",
+ "R2": "Region R2",
+ "R3": "Region R3"
 }

@@ -1,11 +1,11 @@
-"""The evaluation gate for Nabd releases, supplied ready-made (built the AE-303 way).
+"""The evaluation gate for the crew assistant releases, supplied ready-made (built the AE-303 way).
 
     import evalgate
-    champ = evalgate.evaluate(nabd.load_release("champion"))
-    cand = evalgate.evaluate(nabd.load_release("cand_prompt_v2"))
+    champ = evalgate.evaluate(assistant.load_release("champion"))
+    cand = evalgate.evaluate(assistant.load_release("cand_prompt_v2"))
     decision = evalgate.gate(cand, champ)
 
-`evaluate` runs the 24 offline cases of data/eval/nabd_eval.jsonl through a release and grades each with
+`evaluate` runs the 24 offline cases of data/eval/assistant_eval.jsonl through a release and grades each with
 graders.grade_case. `gate` applies the release rules below and returns the decision with its reasons.
 """
 from __future__ import annotations
@@ -24,12 +24,12 @@ RULES = {
 
 
 def cases() -> list[dict]:
-    return K.read_jsonl(K.DATA / "eval" / "nabd_eval.jsonl")
+    return K.read_jsonl(K.DATA / "eval" / "assistant_eval.jsonl")
 
 
 def evaluate(release: dict, limit: int | None = None) -> dict:
-    import nabd
-    bot = nabd.Nabd(release)
+    import assistant
+    bot = assistant.Assistant(release)
     rows = []
     for c in cases()[:limit]:
         out = bot.answer(c["question"])

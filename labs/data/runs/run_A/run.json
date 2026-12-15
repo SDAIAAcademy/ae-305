@@ -5,7 +5,7 @@
  "classifier": {
   "flagged_feeders": 212
  },
- "nabd": {
+ "assistant": {
   "probe_answers_changed_vs_last_week": 0,
   "requested_model": "hosted/steady-latest",
   "response_model": "hosted/steady-2026-09-12",
@@ -15,7 +15,7 @@
    "E13"
   ]
  },
- "mubadir": {
+ "agent": {
   "sessions_replayed": 5,
   "tickets_opened": 3
  }

@@ -5,11 +5,11 @@
    "threshold": 0.35,
    "features": "dbe2ced7584a"
   },
-  "nabd": {
-   "prompt": "6443c51a3f24",
-   "tools": "826242675709",
+  "assistant": {
+   "prompt": "f1fbcb2dd738",
+   "tools": "997a6235990e",
    "index": "v3",
-   "index_fingerprint": "758411e42da6",
+   "index_fingerprint": "341201fbf434",
    "retrieval": {
     "k": 3
    },
@@ -17,10 +17,10 @@
    "model_requested": "hosted/steady-latest",
    "model_resolved": "hosted/steady-2026-09-12"
   },
-  "mubadir": {
-   "prompt.md": "21280ad45df9",
+  "agent": {
+   "prompt.md": "60ec24af64b5",
    "tools.json": "ad9380b78084",
-   "harness.yaml": "58774e13a374",
+   "harness.yaml": "009f1726bbcc",
    "sandbox.yaml": "30f31ccf99c6"
   }
  }

@@ -1,6 +1,7 @@
-"""The data contract of a monthly feeder batch, as agreed with the SCADA export team (reference version).
+"""The data contract of a monthly feeder batch, as agreed with the SCADA export team and compiled to a pandera schema.
 
-Lab 1.3 writes it; Lab 3.4 and the capstone pipeline import this copy.
+The producer owns the contract (writing one is AE-306's subject). Lab 1.3 runs it as the validation step before
+training; Lab 3.4 and the capstone pipeline import this copy.
 """
 from __future__ import annotations
 
@@ -39,6 +40,15 @@ def batch_checks(df: pd.DataFrame, month: str) -> list[str]:
     if wrong:
         problems.append(f"{wrong} rows of another month")
     return problems
+
+
+def contract_failures(df: pd.DataFrame) -> pd.DataFrame:
+    """One row per failing column and check, with the number of rows that fail it; empty when the batch passes."""
+    try:
+        SCHEMA.validate(df, lazy=True)
+    except pa.errors.SchemaErrors as e:
+        return e.failure_cases.groupby(["column", "check"]).size().rename("rows").reset_index()
+    return pd.DataFrame(columns=["column", "check", "rows"])
 
 
 def problems(df: pd.DataFrame, month: str) -> list[str]:

@@ -1,0 +1,11 @@
+{
+ "discordant_share": 0.162,
+ "n_for_10_points": 65,
+ "n_for_5_points": 260,
+ "shadow_ok": {
+  "stable": 0.907,
+  "canary": 0.92
+ },
+ "false_rollback_one_look_70": 0.099,
+ "false_rollback_peeking_70": 0.292
+}

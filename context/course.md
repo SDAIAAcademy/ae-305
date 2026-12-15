@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,20 +12,20 @@ source: "https://sdaiaacademy.github.io/ae-305/"
 
 Run models, assistants and agents in production as versioned releases that are gated, observed and safe to roll back
 
-Participants run three systems of a fictional electricity distribution company in production: a fault-risk classifier retrained on monthly batches with planted drift, a field-crew assistant with retrieval and two tools, and an outage-ticket agent. They version everything that changes behaviour as one release unit, build pipelines with validation and promotion gates, release through canary stages with automatic rollback, trace requests, monitor drift and online quality, and keep the agent alive through crashes and runaway loops. Evaluators come ready-made from AE-303.
+Participants run three systems of a fictional electricity distribution company in production: a fault-risk classifier retrained on monthly batches with planted drift, a field-crew assistant with retrieval and two tools, and an outage-ticket agent. They version everything that changes behaviour as one release unit, build pipelines with validation and lineage-checked promotion gates, release through canary stages sized for the drop they must see, separate a shift in traffic mix from a change in the model before a rollback, trace each request to the release that served it, set alerts by the expected cost of their errors, and keep the agent alive through crashes and runaway loops. The graders and the evaluation gate are supplied ready-made.
 
 - **Audience:** Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.
-- **Prerequisites:** AE-205 Deploying AI Services: Containers, Serving and Monitoring; AE-203 Building Applications on Language Models; Builds a container image and a continuous-integration workflow; Reads an evaluation report with pass rates and intervals; Has built a tool-calling agent, as in AE-302 or equivalent; Setup: a laptop CPU with uv, or Google Colab; a free OpenRouter key is optional, since every lab also runs on a scripted stand-in model. Nothing downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
-- **Case study:** Wahaj Electricity Distribution Company: Wahaj is a fictional electricity distributor with six regions and 4,800 feeders that runs three systems: a feeder fault-risk classifier retrained on monthly batches, Nabd, a field-crew assistant over the maintenance manuals with two tools, and Mubadir, an outage-ticket agent. Participants version, gate, release, observe and repair all three on synthetic data generated with a fixed seed: twelve monthly batches with one corrupt and one drifted, two versions of the manuals, a replayed month of traffic with two planted shifts, recorded agent traces with one incident, and a month of cost logs.
+- **Prerequisites:** AE-205 Deploying AI Services: Containers, Serving and Monitoring; AE-203 Building Applications on Language Models; AE-302 Agentic Systems Engineering: Loops, Context and Harnesses; Builds a container image and a continuous-integration workflow; Reads an evaluation report with pass rates and intervals; Setup: a laptop CPU with uv, or Google Colab; a free OpenRouter key is optional, since every lab also runs on a scripted stand-in model. Nothing downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
+- **Case study:** An electricity distribution company: The case organisation is a fictional electricity distributor with six regions and 4,800 feeders that runs three systems: a feeder fault-risk classifier retrained on monthly batches, the crew assistant, a field-crew assistant over the maintenance manuals with two tools, and the ticket agent, an outage-ticket agent. Participants version, gate, release, observe and repair all three on synthetic data generated with a fixed seed: twelve monthly batches with one corrupt and one drifted, two versions of the manuals, a replayed month of traffic with two planted shifts, graded requests around two releases, a quarter of monitor values with its incidents, recorded agent traces with one incident, and a month of cost logs.
 
 ## Outcomes
 
 - LO1 (Applied): Prepare a release manifest that versions data, code, configuration, model, prompt, retrieval index and tool schemas as one unit, given two runs of the three systems that behave differently
 - LO2 (Performance): Build a retraining pipeline, started by a drift or schedule trigger, with data validation and a promotion gate that compares challenger and champion overall and by region, given monthly feeder batches, one of them corrupt and one drifted
-- LO3 (Performance): Deliver language model changes through an evaluation gate and a canary stage with an automatic rollback trigger, given a prompt edit, a model swap and an index refresh, one of which regresses
-- LO4 (Applied): Configure request tracing, drift monitors and online evaluation with a review queue, and tune alert thresholds, given a replayed month of traffic with two planted shifts
+- LO3 (Performance): Deliver language model changes through an evaluation gate and a canary whose stages are sized for the drop they must detect, with an automatic rollback trigger, given a prompt edit, a model swap and an index refresh, one of which regresses
+- LO4 (Applied): Instrument requests with spans that carry the release unit, configure drift and skew monitors, and set alert thresholds on output distributions by the expected cost of misses and false pages, given replayed traffic with planted shifts and a quarter of monitor values with its incidents
 - LO5 (Performance): Diagnose an agent incident by replaying recorded traces and fix it with idempotent tools, durable state or a budget, given a recorded failure of the ticket agent
-- LO6 (Applied): Measure cost per successful outcome and resource use for each system and set budget alerts, given a month of token, compute and outcome logs
+- LO6 (Applied): Explain a change in a quality metric after a release by separating the shift in traffic mix from the change within segments, and decide whether to keep or roll back the release, given graded requests from the weeks before and after two releases
 
 ## Day 1: Version and build
 
@@ -45,7 +45,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 - **Session 1 · What changes behaviour**: Data, code, configuration, model, prompt, index and tool schemas move together as one release unit
 - **Session 2 · Registries and lineage**: A registry entry is useful only if it leads back to the exact data, code and parameters
-- **Session 3 · Pipelines with validation**: A data contract checked before training stops the run instead of training on a broken batch
+- **Session 3 · Pipelines with validation**: The producer's data contract, run as the step before training, stops the run instead of training on a broken batch
 - **Session 4 · Promotion gates**: A challenger replaces the champion only when it is better overall and not worse in any region
 
 #### [day1#four-days-three-systems] Four days of operating three systems, then a release week as the capstone
@@ -53,21 +53,21 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *The course at a glance*
 
 - **Day 1 · Version and build.** The release unit, the registry, validation, promotion gates.
-- **Day 2 · Deliver.** Delivery with approval, language model releases, canary and rollback, cost.
-- **Day 3 · Observe.** Traces, drift monitors, online evaluation, retraining policies.
+- **Day 2 · Deliver.** Delivery with approval, language model releases, canary sizing and rollback, mix or model.
+- **Day 3 · Observe.** Traces that name the release, drift monitors, alerts by expected cost, retraining policies.
 - **Day 4 · Operate agents.** Bundles, durable execution, replay, budgets and kill switches.
 
 > **Day 5 · Capstone.** A simulated release week: a corrupt batch, a provider model update and an agent incident arrive. You gate, ship or roll back each, then defend it with one more fault injected live.
 
-#### [day1#wahaj-three-systems] Wahaj Electricity Distribution Company runs three systems in production
+#### [day1#three-systems] An electricity distribution company runs three systems in production
 
 *One case study all week*
 
-A fictional distributor: six regions, 4,800 feeders, crews in the field and a control room. You operate:
+A fictional distributor, the case organisation: six regions, 4,800 feeders, crews in the field and a control room. You operate:
 
 - **Fault-risk classifier.** Scores every feeder monthly; the top of the list is inspected first. Retrained on monthly batches.
-- **Nabd نبض.** The field-crew assistant: retrieval over the maintenance manuals and two tools.
-- **Mubadir مبادر.** The outage-ticket agent: finds the customer, checks the outage, opens or closes tickets.
+- **Crew assistant.** The field-crew assistant: retrieval over the maintenance manuals and two tools.
+- **Ticket agent.** The outage-ticket agent: finds the customer, checks the outage, opens or closes tickets.
 
 #### [day1#ai-policy-and-models] Operate with evidence, on free hosted models, with AI as a tutor
 
@@ -92,7 +92,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 ```
 
 - It lists the packages, finds the twelve monthly batches, the manuals and the recorded agent sessions.
-- It asks Nabd one question. "scripted stand-in" is a pass: every lab runs on it.
+- It asks the crew assistant one question. "scripted stand-in" is a pass: every lab runs on it.
 - In Colab, open the notebook from the course page; the first cell installs what Colab lacks.
 
 ### Session 1: What changes behaviour
@@ -110,7 +110,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 *Two runs, two weeks apart*
 
 - **212 → 268** feeders the classifier flagged for inspection
-- **3** of Nabd's weekly probe answers changed
+- **3** of the crew assistant's weekly probe answers changed
 
 - **The question of the day.** What exactly was running on each date? If you cannot answer from a file, you cannot explain, reproduce or roll back.
 
@@ -118,7 +118,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 
 *The release unit*
 
-| Part | Classifier | Nabd | Mubadir |
+| Part | Classifier | Crew assistant | Ticket agent |
 | --- | --- | --- | --- |
 | Data | training snapshot | the manuals | customer and outage services |
 | Code | trainer, features | retrieval, tool code | harness |
@@ -149,12 +149,12 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 # file: Lab 1.1
 parts = {
   "classifier": {"registry": "fault-risk@champion v3", "threshold": 0.35, ...},
-  "nabd": {"prompt": sha("prompt.txt"), "tools": sha("tools.json"),
+  "assistant": {"prompt": sha("prompt.txt"), "tools": sha("tools.json"),
            "index": "v3", "index_fingerprint": Index("v3").fingerprint(),
            "model_requested": rel["model"], "model_resolved": log["response_model"]},
-  "mubadir": {f: sha(f) for f in bundle_files},
+  "agent": {f: sha(f) for f in bundle_files},
 }
-release_id = "wahaj-" + sha_json(parts)[:12]
+release_id = "rel-" + sha_json(parts)[:12]
 ```
 
 #### [day1#diff-against-change-log] Diff the manifests, then ask the change log which changes were intended
@@ -164,9 +164,9 @@ release_id = "wahaj-" + sha_json(parts)[:12]
 | Difference | Run A | Run B | In the change log? |
 | --- | --- | --- | --- |
 | `classifier.threshold` | 0.35 | 0.30 | yes: approved by the model owner |
-| `nabd.model_resolved` | steady-2026-09-12 | steady-2026-10-14 | no |
+| `assistant.model_resolved` | steady-2026-09-12 | steady-2026-10-14 | no |
 
-> **The unrecorded change.** Nobody at Wahaj changed Nabd. The provider moved the alias between the runs.
+> **The unrecorded change.** Nobody at the distributor changed the crew assistant. The provider moved the alias between the runs.
 
 #### [day1#maturity-manual-to-automated] Each level automates one more step and keeps the evidence of it
 
@@ -181,7 +181,7 @@ release_id = "wahaj-" + sha_json(parts)[:12]
 
 *Checkpoint*
 
-**Question:** Nabd's release file names `hosted/steady-latest` on both dates, and its answers changed. What should the release record so this cannot hide again?
+**Question:** The crew assistant's release file names `hosted/steady-latest` on both dates, and its answers changed. What should the release record so this cannot hide again?
 
 - A. Nothing more: the model name is already in the release
 - B. The identifier the provider answered with, and a pinned dated identifier in the release
@@ -192,7 +192,7 @@ release_id = "wahaj-" + sha_json(parts)[:12]
 
 Lab 1.1 · 25 min
 
-Hash every part of two recorded runs of the three Wahaj systems into release manifests, diff them and find the change that no change log recorded.
+Hash every part of two recorded runs of the distributor's three systems into release manifests, diff them and find the change that no change log recorded.
 
 [D1_1_release_manifest.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_1_release_manifest.ipynb)
 
@@ -227,7 +227,7 @@ Hash every part of two recorded runs of the three Wahaj systems into release man
 1. **Alias** champion
 2. **Version 3** registered in August
 3. **Run** parameters and metrics
-4. **Snapshot** de8fd6c3… (32,400 rows)
+4. **Snapshot** aedaff45… (32,400 rows)
 5. **Code** trainer hash
 
 > **Reproduce before you trust.** A registry entry that cannot be rebuilt is a file with a name.
@@ -309,45 +309,55 @@ Find the champion fault-risk model in the registry, follow its tags to the data 
 
 *Session 3*
 
-- Write a data contract as a schema with types, ranges and allowed values
-- Add batch checks: row count and duplicate keys
-- Make validation a pipeline step that stops the run with a report
+- Run a supplied data contract on every batch and count every failure
+- Add the batch checks a row schema cannot express: row count, duplicate keys, month
+- Make validation a pipeline step that stops the run with a report for the data owner
 
 #### [day1#corrupt-batch-trains-fine] A broken batch trains without an error
 
 *The September batch*
 
-- Al-Hadba's load arrived as a fraction: feeder F-0801 reads `0.815`, not 81.5.
+- Region R1's load arrived as a fraction: feeder F-0801 reads `0.815`, not 81.5.
 - 36 rows arrived twice.
-- 14 Al-Sahil rows carry the code `"SAH "`, with a trailing space.
+- 14 Region R5 rows carry the code `"R5 "`, with a trailing space.
 
-- **Training does not complain.** Every value is a valid number or string. The model learns that Al-Hadba never has load, and its metric on the same broken data can look fine.
+- **Training does not complain.** Every value is a valid number or string. The model learns that Region R1 never has load, and its metric on the same broken data can look fine.
 
-#### [day1#data-contract] A contract says what every row and every batch must be
+#### [day1#contract-recall] The producer's contract is supplied; this pipeline runs it on every delivery
 
-*Data contracts*
+*Data contracts · recall from AE-306 (data quality tests and contracts)*
 
-- **Row rules.** Types, patterns (`^F-\d{4}$`), allowed values, physical ranges (load 20 to 150 percent of rating), no nulls.
-- **Batch rules.** One row per feeder, every feeder present (within 2%), the month the file claims.
+- **Agreed upstream.** The SCADA export team and the data platform wrote the feeder batch contract: types, allowed region codes, physical ranges (load 20 to 150 percent of rating), no nulls. It arrives here as a pandera schema in `contracts.py`.
+- **Run here.** The retraining pipeline is one consumer. Its job is to run the contract on each batch before training, add the batch rules a row schema cannot see, and stop with a report.
 
-> **Agree it with the data owner.** The SCADA export team signs the contract; your pipeline enforces it on every delivery.
+#### [day1#every-failure-counted] Run it lazily: every failure, counted by column and check
 
-#### [day1#contract-as-schema] The contract as a pandera schema
-
-*Lab 1.3 · step 1*
+*Lab 1.3 · step 1, from the course's run*
 
 ```python
 # file: Lab 1.3
-import pandera.pandas as pa
-SCHEMA = pa.DataFrameSchema({
-    "feeder_id": pa.Column(str, pa.Check.str_matches(r"^F-\d{4}$")),
-    "region": pa.Column(str, pa.Check.isin(["RIM", "HAD", "SAH", "WAD", "JAB", "NAK"])),
-    "load_peak_pct": pa.Column(float, pa.Check.in_range(20, 150)),
-    "fault_30d": pa.Column(int, pa.Check.isin([0, 1])),
-    ...
-}, strict=True)
-SCHEMA.validate(df, lazy=True)   # every failure, not the first
+try:
+    SCHEMA.validate(df, lazy=True)
+except pa.errors.SchemaErrors as e:
+    e.failure_cases.groupby(
+        ["column", "check"]).size()
 ```
+
+| September batch | rows |
+| --- | --- |
+| `load_peak_pct` in range 20 to 150 | 807 |
+| `region` one of R1 to R6 | 14 |
+| July, August | none |
+
+Without `lazy=True` the first failure raises and hides the rest: the owner fixes one column, re-delivers, and the next run stops on the second.
+
+#### [day1#batch-rules] Some rules are about the batch, not a row
+
+*Lab 1.3 · step 2*
+
+- **Row count.** Within 2% of the 4,800 feeders: a half-delivered file passes every row rule.
+- **Duplicate keys.** One row per feeder: September has 36 feeders twice, each row valid on its own.
+- **The month.** Every row carries the month the file claims: a re-sent July passes as September otherwise.
 
 #### [day1#validation-step-stops-run] Validation is a step that can stop the run
 
@@ -379,7 +389,7 @@ A failed validation raises a stop, writes a report, and leaves the champion unto
 
 **Question:** A batch delivers one region's load as a fraction instead of a percentage. Where should the pipeline catch it?
 
-- A. In a contract step before training, which stops the run and reports the column
+- A. In a validation step before training that stops the run and names the column
 - B. In the promotion gate, when the new model's AUC drops
 - C. When crews complain about the inspection list
 - D. In a cleaning step that multiplies values below 2 by 100
@@ -388,14 +398,14 @@ A failed validation raises a stop, writes a report, and leaves the champion unto
 
 Lab 1.3 · 25 min
 
-Write the feeder batch contract as a pandera schema, add batch checks and run the pipeline on three monthly batches: two train, the corrupt one stops with a report.
+Run the feeder batch's supplied contract (a pandera schema) lazily, add batch checks and make validation the step before training; on three monthly batches, two train and the corrupt one stops with a report.
 
 [D1_3_validation_step.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_3_validation_step.ipynb)
 
-- [ ] The contract as a schema (8 min)
-- [ ] Batch checks: row count and duplicates (5 min)
-- [ ] The step that stops the run (7 min)
-- [ ] Run the pipeline on three batches (5 min)
+- [ ] Run the supplied contract (5 min)
+- [ ] Batch checks: row count, duplicates and month (6 min)
+- [ ] The step that stops the run (8 min)
+- [ ] Run the pipeline on three batches (6 min)
 - [ ] ✱ Stretch: Quarantine the failing rows and write the report for the data owner
 
 ### Session 4: Promotion gates
@@ -404,19 +414,19 @@ Write the feeder batch contract as a pandera schema, add batch checks and run th
 
 *Session 4*
 
-- Score champion and challengers on the same holdout
-- Compare overall and by region with a stated tolerance
+- Check a challenger's lineage before comparing its metrics
+- Compare champion and challengers overall and by region on the same holdout, with a stated tolerance
 - Promote by moving the registry alias, with the reason logged
 
 #### [day1#salt-fog-drift] Salt fog started tripping coastal lines, and the champion had never seen it
 
-*August in Al-Sahil*
+*August in Region R5, on the coast*
 
 - From August, overhead feeders within 10 km of the coast fault far more often.
 - The champion was trained on November to July: distance to the coast never mattered.
 - Two challengers were trained in October on February to August.
 
-**0.742** champion's AUC in Al-Sahil on the August holdout (0.830 overall)
+**0.742** champion's AUC in Region R5 on the August holdout (0.830 overall)
 
 #### [day1#champion-challenger-gate] A challenger is promoted only when it beats the champion on the same holdout
 
@@ -428,25 +438,38 @@ Write the feeder batch contract as a pandera schema, add batch checks and run th
 
 > **Why regions.** Crews and customers live in regions. An average can hide a region that pays for everyone else's gain.
 
-#### [day1#auc-by-region-table] Both challengers win overall; one loses Al-Jabal
+#### [day1#auc-by-region-table] Both challengers win overall; one loses Region R2
 
 *Lab 1.4 · step 2, from the course's run*
 
-|  | all | RIM | HAD | SAH | WAD | JAB | NAK |
+|  | all | R1 | R2 | R3 | R4 | R5 | R6 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| champion | 0.830 | 0.889 | 0.814 | 0.742 | 0.774 | 0.879 | 0.748 |
-| challenger-a | 0.851 | 0.888 | 0.812 | 0.917 | 0.784 | 0.810 | 0.809 |
-| challenger-b | 0.872 | 0.890 | 0.815 | 0.919 | 0.779 | 0.873 | 0.811 |
+| champion | 0.830 | 0.814 | 0.879 | 0.748 | 0.889 | 0.742 | 0.774 |
+| challenger-a | 0.851 | 0.812 | 0.810 | 0.809 | 0.888 | 0.917 | 0.784 |
+| challenger-b | 0.872 | 0.815 | 0.873 | 0.811 | 0.890 | 0.919 | 0.779 |
 
 #### [day1#first-cut-delayed-labels] Challenger A learned from labels that had not arrived yet
 
 *The cause behind challenger A*
 
-- The first cut of the August batch came before the inspections of the most wooded Al-Jabal feeders were entered.
+- The first cut of the August batch came before the inspections of the most wooded Region R2 feeders, in the mountains, were entered.
 - Their faults read 0, so A learned that wooded mountain feeders are safe.
 - The complete batch came three weeks later; challenger B was trained on it.
 
-- **A data problem, caught by a model gate.** No contract rule fails: 0 is a valid label. Only the regional comparison shows it.
+- **A data problem no contract catches.** 0 is a valid label. The regional comparison shows it; the lineage rule stops it earlier.
+
+#### [day1#lineage-before-metrics] The gate reads the lineage before it reads a metric
+
+*Lineage as a promotion criterion*
+
+| Before any comparison, the challenger has | A | B |
+| --- | --- | --- |
+| a data snapshot hash that rebuilds its training frame | yes | yes |
+| a recorded commit | yes | yes |
+| complete labels for every training month | no: August first cut | yes |
+| the champion's evaluation set: same holdout month and seed | yes | yes |
+
+A missing or mismatched line stops the promotion before any AUC is read: a metric without its lineage cannot be compared or rebuilt.
 
 #### [day1#promote-by-alias] Promotion moves an alias, and the old champion stays one move away
 
@@ -468,26 +491,26 @@ client.set_model_version_tag("fault-risk", new, "promoted_reason",
 
 - 200 holdout feeders per region, 16 to 81 of them with a fault in August.
 - Resample them and a region's AUC moves by a few hundredths.
-- Challenger B is at most 0.006 worse in any region (Al-Jabal): noise. A is 0.069 worse there: not noise.
+- Challenger B is at most 0.006 worse in any region (Region R2): noise. A is 0.069 worse there: not noise.
 
-> **Stretch.** Bootstrap the Al-Wadi gap of challenger B and read whether its interval includes zero.
+> **Stretch.** Bootstrap the Region R6 gap of challenger B and read whether its interval includes zero.
 
 #### [day1#checkpoint-4] Better on average
 
 *Checkpoint*
 
-**Question:** Challenger A beats the champion overall (0.851 against 0.830) and is 0.069 worse in Al-Jabal. The tolerance is 0.03. What happens?
+**Question:** Challenger A beats the champion overall (0.851 against 0.830) and is 0.069 worse in Region R2. The tolerance is 0.03. What happens?
 
 - A. Promote it: the overall gain is larger than one region's loss
 - B. Raise the tolerance to 0.07 for this release
 - C. Reject it, record the region and the cause, and look at challenger B
-- D. Use A everywhere except Al-Jabal
+- D. Use A everywhere except Region R2
 
 #### [day1#lab-1-4] Champion, challenger and the regional gate
 
 Lab 1.4 · 25 min
 
-Compare the champion with two challengers overall and by region; one is better overall but worse in Al-Jabal, one passes both; promote only the one that passes.
+Compare the champion with two challengers overall and by region; one is better overall but worse in Region R2, one passes both; promote only the one that passes.
 
 [D1_4_promotion_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb)
 
@@ -503,23 +526,23 @@ Compare the champion with two challengers overall and by region; one is better o
 
 - **One release unit.** Seven parts, hashed together; the served model recorded.
 - **Lineage you can rebuild.** Alias, version, run, snapshot hash, code hash.
-- **Two gates.** A contract before training; a regional comparison before promotion.
+- **Two gates.** Validation before training; a regional comparison before promotion.
 
-#### [day1#tomorrow-deliver] Deliver: the same artefact to production, language model releases, a canary that rolls back, and cost
+#### [day1#tomorrow-deliver] Deliver: the same artefact to production, language model releases, a canary sized for its decision, and mix or model
 
 *Tomorrow · Day 2*
 
-The delivery workflow is written and simulated in a notebook, so nothing new is needed. Nabd's three candidate releases are waiting, and so is the model snapshot from today's unrecorded change.
+The delivery workflow is written and simulated in a notebook, so nothing new is needed. The crew assistant's three candidate releases are waiting, and so is the model snapshot from today's unrecorded change.
 
 ## Day 2: Deliver
 
-The same artefact from merge to production, language model changes through a gate, a canary that rolls back, and the cost of each outcome
+The same artefact from merge to production, language model changes through a gate, a canary sized for its decision, and a mix check before a rollback
 
 #### [day2#title] Deliver
 
 *SDAIA Academy · Operating Machine Learning and Language Model Systems*
 
-Day 2: The same artefact from merge to production, language model changes through a gate, a canary that rolls back, and the cost of each outcome
+Day 2: The same artefact from merge to production, language model changes through a gate, a canary sized for its decision, and a mix check before a rollback
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-305
 
@@ -529,8 +552,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 - **Session 1 · Continuous delivery for models**: Merge, staging and production promote one artefact by digest, with a person approving the last step
 - **Session 2 · Language model releases**: A prompt edit, a model swap and an index refresh are releases, each through the same evaluation gate
-- **Session 3 · Shadow and canary on evidence**: Shadow first, then canary stages that advance only on enough evidence and roll back on a stated trigger
-- **Session 4 · Cost and capacity signals**: Cost per successful outcome, cache hit rate and utilisation for each system, shown back by team
+- **Session 3 · The statistics of a canary decision**: How many requests a canary window needs, compared pair by pair and judged once, and what to do when the outcome arrives too late for a window
+- **Session 4 · Mix shift or model change**: After a release, separate a change in who asks from a change in the answers before deciding to roll back
 
 #### [day2#review-day-1] Which part of the release unit changed?
 
@@ -551,11 +574,11 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 - Promote one artefact by digest instead of rebuilding it
 - Add a staging check and an approval step before production
-- Keep a deployment log a reviewer can audit
+- Confirm which model version each replica serves after a registry alias moves
 
 #### [day2#push-to-production] Every push to main goes straight to production, rebuilt with the tag latest
 
-*Where Wahaj starts*
+*Where the distributor starts*
 
 ```yaml
 # file: data/delivery/release_start.yml
@@ -563,9 +586,9 @@ jobs:
   deploy:
     steps:
       - run: make test
-      - run: docker build -t registry.wahaj.example/nabd:latest .
-      - run: docker push registry.wahaj.example/nabd:latest
-      - run: ./deploy.sh production registry.wahaj.example/nabd:latest
+      - run: docker build -t registry.example/assistant:latest .
+      - run: docker push registry.example/assistant:latest
+      - run: ./deploy.sh production registry.example/assistant:latest
 ```
 
 Lab 2.1's checker fails it on six of seven rules: no digest published, no staging, no approval, a moving tag, nothing promoted, no smoke check.
@@ -616,10 +639,10 @@ deploy-production:
 
 *Lab 2.1 · step 4, from the course's run*
 
-- build: built sha256:ce56953fe2d35ec1
+- build: built sha256:098ad57388a43188
 - staging: deployed the digest · smoke check passed
 - production: waiting for approval
-- approval: MLOps platform lead: refused, he merged the change
+- approval: MLOps platform lead: refused, merged the change
 - production: approved by control-room duty engineer · deployed the same digest
 
 #### [day2#rollback-is-a-redeploy] A rollback redeploys a recorded digest through the same gate
@@ -642,6 +665,31 @@ jobs:
 - No build: the digest already passed once.
 - The same reviewers approve it, so a rollback is also recorded.
 - On a cluster, Argo CD or Argo Rollouts keep the previous revision for the same purpose.
+
+#### [day2#alias-is-metadata] Moving an alias changes a record; production changes when a service loads the model again
+
+*Registry alias and deployed image*
+
+- **Loaded by alias at start.** Same digest. Moving `@champion` to v4 takes effect as each replica restarts: the release is the move plus the restart.
+- **Copied into the image.** The version is part of the digest. Nothing changes until a new image passes staging and is promoted.
+
+> **Until then, registry and production disagree.** A replica restarted for another reason loads v4 without a release.
+
+#### [day2#ask-the-service] Ask each replica what it loaded, and compare with the registry
+
+*Which model is serving?*
+
+```json
+// file: GET /version
+{"image": "sha256:098ad57388a43188",
+ "model": "fault-risk",
+ "version": 3,
+ "resolved_from": "models:/fault-risk@champion"}
+```
+
+- The deploy log records the digest and the version each replica reports, not the alias.
+- An alias move is done when every replica reports the new version.
+- A rollback names a version or a digest, never only an alias.
 
 #### [day2#checkpoint-1] Approved, then rebuilt
 
@@ -678,15 +726,15 @@ Turn a single-job workflow into merge, staging and production jobs that promote 
 - Run a provided evaluation gate on a champion and three candidates
 - Block a release on the metric that matters, not on the average
 
-#### [day2#three-llm-changes] A prompt, a model and an index are each a release of Nabd
+#### [day2#three-llm-changes] A prompt, a model and an index are each a release of the crew assistant
 
 *Language model releases*
 
 | Candidate | Release | Part changed | Why someone wants it |
 | --- | --- | --- | --- |
-| Prompt edit | nabd-2026.11.1 | prompt v1 to v2 | always cite manual and section |
-| Model swap | nabd-2026.11.2 | steady to swift | cheaper and faster |
-| Index refresh | nabd-2026.11.3 | manuals v3 to v4 | MM-02 revised, MM-11 added |
+| Prompt edit | assistant-2026.11.1 | prompt v1 to v2 | always cite manual and section |
+| Model swap | assistant-2026.11.2 | steady to swift | cheaper and faster |
+| Index refresh | assistant-2026.11.3 | manuals v3 to v4 | MM-02 revised, MM-11 added |
 
 > **One part each.** When a release changes one part, the gate's result says which part caused it.
 
@@ -720,7 +768,7 @@ Turn a single-job workflow into merge, staging and production jobs that promote 
 
 **Crew:** Give me the isolation steps before I work on the feeder conductor.
 
-**Nabd, model swap (weak example):** 1. Obtain the switching programme. 2. Open the breaker and the load-break switch. 3. Lock and tag every isolation point. 4. Prove dead with an approved tester.
+**Crew assistant, model swap (weak example):** 1. Obtain the switching programme. 2. Open the breaker and the load-break switch. 3. Lock and tag every isolation point. 4. Prove dead with an approved tester.
 
 - **Missing.**
   5. Apply earths on both sides. 6. Record the permit number. An average score hides it; a floor on safety does not.
@@ -741,11 +789,11 @@ Turn a single-job workflow into merge, staging and production jobs that promote 
 
 ```json
 // file: release_log.jsonl
-{"release": "nabd-2026.11.1", "changed": ["prompt"], "decision": "ship", ...}
-{"release": "nabd-2026.11.2", "changed": ["model"], "decision": "block",
+{"release": "assistant-2026.11.1", "changed": ["prompt"], "decision": "ship", ...}
+{"release": "assistant-2026.11.2", "changed": ["model"], "decision": "block",
  "decided_on": "safety_steps_complete",
  "reasons": ["safety_steps_complete 0.83 is below the floor 1.00"]}
-{"release": "nabd-2026.11.3", "changed": ["index"], "decision": "ship", ...}
+{"release": "assistant-2026.11.3", "changed": ["index"], "decision": "ship", ...}
 ```
 
 #### [day2#checkpoint-2] Same score, blocked
@@ -763,7 +811,7 @@ Turn a single-job workflow into merge, staging and production jobs that promote 
 
 Lab 2.2 · 25 min
 
-Run Nabd's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked.
+Run the crew assistant's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked.
 
 [D2_2_llm_release_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb)
 
@@ -773,67 +821,109 @@ Run Nabd's prompt edit, model swap and index refresh through the provided evalua
 - [ ] Read by category and write the release log (7 min)
 - [ ] ✱ Stretch: Run one candidate on a live free model and compare
 
-### Session 3: Shadow and canary on evidence
+### Session 3: The statistics of a canary decision
 
-#### [day2#s3] Shadow and canary on evidence
+#### [day2#s3] The statistics of a canary decision
 
 *Session 3*
 
-- Compare a candidate in shadow without user impact
-- Analyse a canary window with a minimum sample
-- Roll back automatically on a quality or latency trigger
+- Size a canary window for the drop it must detect
+- Compare canary and stable on the same requests, judged once per window
+- Tell when an outcome arrives too late for a canary window and needs a randomised comparison over weeks
 
 #### [day2#offline-gate-not-enough] The offline set is fixed; real traffic changes through the day
 
 *Why a canary after a gate*
 
-- The provider's snapshot `steady-2026-10-14` passed Nabd's offline gate.
-- The offline cases are mostly in English. Crews ask in both languages, and the mix moves with the shift.
-- A canary lets real traffic decide, a slice at a time, with a trigger that undoes it.
+- The snapshot `steady-2026-10-14` passed the crew assistant's offline gate.
+- In 30 minutes of shadow: 0.920 ok against stable's 0.907, 9% of questions in Arabic.
 
-- **Recap from AE-205.** Canary and rollback for a web service. Today: for a language model change, with quality as a trigger, not only errors and latency.
+- **Recap from AE-205.** Shadow, canary stages and rollback. Here: how many requests a window needs, and when to stop.
 
-#### [day2#shadow-then-canary] Shadow risks nobody; a canary risks a few, on purpose
+#### [day2#noise-in-a-window] A window of 70 requests cannot see a 5-point drop
 
-*Two ways to expose a candidate*
+*The statistics of a canary decision*
 
-- **Shadow.** The candidate answers a copy of every request; users see only the stable answer. Double the tokens, no user impact.
-- **Canary.** A share of real users get the candidate: 5%, then 25%, then 50%. Each step waits for an analysis to pass.
+| Requests in the window | standard error of a 0.90 share | two standard errors |
+| --- | --- | --- |
+| 70 (5% for an hour) | 0.036 | 0.072 |
+| 290 (25% for an hour) | 0.018 | 0.035 |
+| 1,000 | 0.009 | 0.019 |
 
-**2,190 ms · 0.920** the candidate in 30 minutes of shadow: p95 latency and share graded ok (stable 2,170 ms, 0.907; Arabic 9% of requests)
+- Standard error of a share: √(p(1 − p) / n).
+- A trigger tighter than the noise fires on chance.
 
-#### [day2#canary-analysis] An analysis needs a minimum sample, a paired comparison and stated triggers
+#### [day2#pairs-that-disagree] Compare on the same requests; only the pairs that disagree carry evidence
+
+*Lab 2.3 · step 1, from the course's run*
+
+| 536 shadow pairs | pairs | share |
+| --- | --- | --- |
+| both ok, or both failed | 449 | 0.838 |
+| candidate ok, stable failed | 47 | 0.088 |
+| stable ok, candidate failed | 40 | 0.075 |
+| discordant share d | 87 | 0.162 |
+
+- Pairing removes the question mix.
+- One pair's difference has a standard deviation of about √d = 0.40, so a drop δ stands two standard errors out when n = 4d / δ².
+
+#### [day2#half-the-drop] Half the drop needs four times the requests
+
+*Minimum sample*
+
+| Drop to see | 4 × 0.162 / δ² | time at 5% | time at 25% |
+| --- | --- | --- | --- |
+| 10 points | 65 | about 70 min | about 14 min |
+| 5 points | 260 | about 4.5 h | about 55 min |
+| 2.5 points | 1,040 | about 18 h | about 3.6 h |
+
+The first stage catches only a large failure; the drop that matters is judged from 25% up.
+
+#### [day2#canary-analysis] The analysis judges quality at the drop its window can see
 
 *Lab 2.3 · step 2*
 
 ```python
 # file: Lab 2.3
-if n < MIN_SAMPLE:                       # 50
+if n < N_FOR_10:                           # 65
     return "inconclusive", f"{n} requests"
-if p95 > SLO_P95_MS:                      # 2,500 ms
+if p95 > SLO_P95_MS:                        # 2,500 ms
     return "fail", "latency trigger: ..."
-if ok < ok_stable_same_requests - 0.05:   # paired
+allowed = 0.05 if n >= N_FOR_5 else 0.10    # 260 requests for 5 points
+if ok < ok_stable_same_requests - allowed:  # paired
     return "fail", "quality trigger: ..."
-return "pass", why
+return "pass", why                          # the why names n and the drop
 ```
 
-#### [day2#argo-style-steps] Steps in the Argo Rollouts style: set a weight, pause, analyse
+#### [day2#argo-style-steps] Size each pause for the drop its stage must see
 
 *Lab 2.3 · step 3*
 
-**setWeight 5** pause 60 min → **setWeight 25** pause 30 min → **setWeight 50** pause 30 min → **100** promote
+1. **setWeight 5** pause 60 min · about 70 requests · 10 points
+2. **setWeight 25** pause 60 min · about 290 requests · 5 points
+3. **setWeight 50** pause 30 min
+4. **100** promote
 
-A failed `analysis` aborts the rollout; traffic returns to the stable version.
+The steps follow Argo Rollouts: set a weight, pause, analyse; a failed analysis aborts and traffic returns to stable.
 
-#### [day2#rolled-back-at-25] 5% passed; at 25% the latency trigger rolled the canary back
+#### [day2#one-look-per-window] Looking after every 10 requests rolls back three times as many good releases
+
+*Stopping rules*
+
+**0.10 → 0.29** good candidates rolled back by a 5-point trigger on 70 requests: one look, then a look every 10 requests
+
+- Judge quality once, at the end of a window sized in advance.
+- Stop early only on a guardrail set well beyond the noise, such as errors.
+
+#### [day2#rolled-back-at-25] 5% passed at the drop it could see; at 25% the latency trigger rolled the canary back
 
 *Lab 2.3 · step 4, from the course's run*
 
 - minute 0: setWeight 5
-- minute 60: pass: n=70, p95 2,123 ms, ok 0.900 against stable 0.914, Arabic 4%
+- minute 60: pass: n=70, p95 2,123 ms, ok 0.900 against stable 0.914, judged at 10 points, Arabic 4%
 - minute 60: setWeight 25
-- minute 90: fail, latency trigger: n=157, p95 3,115 ms, ok 0.803 against stable 0.873, Arabic 43%
-- minute 90: abort: rolled back to stable
+- minute 120: fail, latency trigger: n=292, p95 2,978 ms, ok 0.805 against stable 0.901, judged at 5 points, Arabic 51%
+- minute 120: abort: rolled back to stable
 
 #### [day2#traffic-decides] A candidate is only tested on the traffic it has seen
 
@@ -841,187 +931,235 @@ A failed `analysis` aborts the rollout; traffic returns to the stable version.
 
 - **Offline gate.** Fixed cases, mostly English: passed.
 - **Shadow, 30 minutes.** 9% Arabic: looked better than stable.
-- **Canary at 25%.** 43% Arabic: failed on latency and quality.
+- **Canary at 25%.** 51% Arabic: failed on latency and quality.
 
 > **Fix the instruments too.** Add Arabic cases to the offline set and run the shadow across a shift change before the next canary.
 
-#### [day2#pilot-region-not-evidence] Mubadir's pilot region repeats 12.8 points less, and it already did before the change
+#### [day2#pilot-or-randomised] A repeat contact comes a day later: no canary window sees it, and a pilot region misleads
 
-*When the outcome comes later than the answer*
+*When the outcome comes later than the answer · recall from AE-303 (A/B tests when offline gains do not transfer)*
 
-| Repeat contact within 24 h | Al-Sahil | other regions | gap |
-| --- | --- | --- | --- |
-| month before, old replies everywhere | 0.167 | 0.271 | -0.104 |
-| pilot month, new replies in Al-Sahil | 0.135 | 0.263 | -0.128 |
-
-- Graders preferred the new reply style offline. The outcome that matters, a customer calling again, cannot be graded on the same request.
-- Al-Sahil's customers differ: shorter outages, a different mix of calls. The gap is mostly the region, not the replies.
-
-#### [day2#randomise-assignment] Assign accounts at random, so the two groups differ only by the reply style
-
-*A randomised live comparison*
-
-```python
-# file: Assignment
-h = int(sha256(salt + account), 16)
-arm = "new" if h % 2 else "current"
-# every region and account, fixed in advance
-# outcome: repeat contact within 24 hours
-```
-
-| Next month, randomised | value |
+| Ticket agent: repeat contact within 24 h | value |
 | --- | --- |
-| new style, n 6,133 | 0.233 |
-| current style, n 6,267 | 0.243 |
-| difference, 95% interval | -0.010 (-0.025 to +0.004) |
-| Al-Sahil share of each arm | 0.18 and 0.19 |
+| Region R5 minus the rest, month before the change | −0.104 |
+| the same gap, pilot month (new replies in R5 only) | −0.128 |
+| next month, accounts at random: new minus current, 95% interval | −0.011 (−0.026 to +0.004) |
 
-The interval includes zero: no gain of the 2 points this month could detect. Keep the current style, or run longer if 1 point is worth it.
+- The pilot gap was there before the change: Region R5's customers differ, so most of it is the region.
+- The randomised month balances the groups; its interval includes zero, so keep the current style.
 
-#### [day2#checkpoint-3] A clean first window
+#### [day2#checkpoint-3] Half the drop
 
 *Checkpoint*
 
-**Question:** At 5% the canary served 40 requests in its first pause, with no latency or quality problem. The analysis's minimum sample is 50. What should the rollout do?
+**Question:** A canary window of 260 paired requests can see a 5-point drop in good answers. The release owner now wants to see a 2.5-point drop with the same discordant share. About how many requests does the window need?
 
-- A. Advance to 25%: nothing went wrong
-- B. Report inconclusive and extend the pause before deciding
-- C. Roll back: the sample is too small
-- D. Lower the minimum sample to 40 for this release
+- A. About 520 requests
+- B. About 1,040 requests
+- C. About 4,160 requests
+- D. 260 requests with a 2.5-point trigger
 
-#### [day2#lab-2-3] A canary that rolls itself back
+#### [day2#lab-2-3] A canary sized for the drop it must see
 
 Lab 2.3 · 25 min
 
-Replay a day of Nabd traffic through a canary of a new model snapshot, analyse each stage for quality and latency and let the trigger roll it back.
+Measure the noise of a canary window from shadow pairs, write an analysis that judges quality at the drop its window can see, size the stages to deliver that sample and read where and why the canary rolled back.
 
 [D2_3_canary_rollback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb)
 
-- [ ] Shadow first (5 min)
-- [ ] Analyse one canary window (8 min)
-- [ ] Stages and triggers (7 min)
-- [ ] Read where and why it rolled back (5 min)
+- [ ] The noise in one window (6 min)
+- [ ] Analyse a window at the drop it can see (7 min)
+- [ ] Stages that deliver the sample (6 min)
+- [ ] Read where and why it rolled back (6 min)
 - [ ] ✱ Stretch: Write the same analysis as an Argo Rollouts AnalysisTemplate
 
-### Session 4: Cost and capacity signals
+### Session 4: Mix shift or model change
 
-#### [day2#s4] Cost and capacity signals
+#### [day2#s4] Mix shift or model change
 
 *Session 4*
 
-- Price a month of token and compute usage
-- Compute cost per successful outcome and utilisation per system
-- Show cost back by team and set a budget alert
+- Slice a quality metric by segment, with counts
+- Split a change into a mix part and a within-segment part
+- Keep or roll back a release on that evidence
 
-#### [day2#cost-per-success] Divide what a system cost by the outcomes it delivered, not by its calls
+#### [day2#aggregate-drop] Good answers fell from 0.914 to 0.885 the week after prompt v2
 
-*Cost signals*
+*The week after release A*
 
-- Failed attempts are paid for too; the work still has to be done.
-- Each system needs an outcome someone agrees on: a confirmed fault, an accepted answer, a resolved report.
-- Prices in the lab are stated assumptions in riyals; replace them with your provider's list.
+**−2.9 points** share of the crew assistant's answers graded ok: 1,600 graded requests the week before, 1,750 the week after
 
-- **The trap.** A model with half the price per call and twice the retries costs more per success.
+- Release `assistant-2026.11.1` passed the gate and the canary.
+- Before rolling back: did the answers change, or the questions?
 
-#### [day2#october-cost-table] Per call, Mubadir looks cheap; per resolved report, it is the most expensive
+#### [day2#slice-with-counts] Every language held its rate; the Arabic share went from 0.20 to 0.48
 
 *Lab 2.4 · step 2, from the course's run*
 
-| System | Cost (SAR) | Per request | Success rate | Per success |
+| Segment | requests before | ok before | requests after | ok after |
 | --- | --- | --- | --- | --- |
-| classifier | 40.55 | 0.0005 | 0.34 | 0.0635 |
-| Nabd | 106.05 | 0.0034 | 0.85 | 0.0041 |
-| Mubadir | 112.92 | 0.0110 | 0.70 | 0.0156 |
+| English | 1,280 | 0.936 | 910 | 0.936 |
+| Arabic | 320 | 0.825 | 840 | 0.830 |
+| All | 1,600 | 0.914 | 1,750 | 0.885 |
 
-The classifier's outcome is a flagged feeder that inspection confirmed; its requests are feeder scores, so its cost per request is not comparable with the others.
+Region R2's night crews started using the crew assistant that week, in Arabic, which grades lower under both releases.
 
-#### [day2#cache-hit-rate] A date at the top of the prompt cut Nabd's cache hit rate from 0.62 to 0.12
+#### [day2#weighted-average] An average moves when its weights move, even if no rate changes
+
+*The arithmetic*
+
+```text
+# file: Release A
+before: 0.80 × 0.936 + 0.20 × 0.825 = 0.914
+after:  0.52 × 0.936 + 0.48 × 0.830 = 0.885
+after-week rates at the before-week mix:
+        0.80 × 0.936 + 0.20 × 0.830 = 0.915
+```
+
+The last line is a **standardised** rate, the new rates at the old mix: the answers did not get worse.
+
+#### [day2#mix-and-within] Split the change into a mix part and a within-segment part
 
 *Lab 2.4 · step 3*
 
-| Item | Value |
+```text
+# file: decompose
+mix    = Σ (w1 − w0) × r0
+within = Σ w1 × (r1 − r0)
+total  = mix + within
+```
+
+| Release A, by language and kind | points |
 | --- | --- |
-| before 18 Oct | 0.62 |
-| from 18 Oct | 0.12 |
+| total change | −2.86 |
+| mix part | −3.11 |
+| within part | +0.25 |
 
-- Provider prompt caches match the beginning of a request.
-- Stable text first (instructions, tools), changing text last (date, question).
-- Cached input tokens are priced at a tenth here: the change raised Nabd's daily cost.
+w: a segment's share of requests; r: its ok-share; 0 before, 1 after.
 
-#### [day2#utilisation] Utilisation shows what you pay for and do not use
+#### [day2#who-moved-the-mix] A mix shift clears the release only if the release did not cause it
 
-*Resource use*
+*Before the mix part clears a release*
 
-| Item | Value |
+- **Traffic moved it.** Release A: Region R2's night crews, in the mountains, started that week, on a date set by the field operations plan, not by the release. The Arabic share rose with them.
+- **The release moved it.** A release that answers worse makes people ask again; a client change invites a new kind of question. Then the shares move because of the release, and the mix part is its effect too.
+
+> **Check two things.** Did the shares move on the traffic's date or the release's? Did repeat questions per user rise after the release?
+
+#### [day2#segments-before-looking] Name the segments before you look, from what the release or the traffic could change
+
+*Choosing segments*
+
+- **Who asks.** Language, crews or office staff, region.
+- **What they ask.** Kind of question: procedure, safety, tool, out of scope.
+- **Through what.** Client version, channel, retrieval index.
+
+> **Chance finds a segment.** Read 8 segments at 2 standard errors and the chance that at least one moves that far with no real change is 1 − 0.95⁸ = 0.34. A segment found after looking is a question for the next release, not evidence for this one.
+
+#### [day2#release-b-within] Release B: the mix held, and Arabic procedures fell from 0.848 to 0.630
+
+*Lab 2.4 · step 4, from the course's run*
+
+| Release B (retrieval k 3 to 2) | points |
 | --- | --- |
-| classifier | 0.12 |
-| Mubadir | 0.22 |
-| Nabd | 0.28 |
+| total change | −5.42 |
+| mix part | +0.07 |
+| within part | −5.49 |
 
-The classifier keeps 24 node-hours a day provisioned for one daily batch and a monthly retrain. Scale it to zero between runs, or share the nodes.
+- 382 Arabic procedure questions before, 370 after: far beyond the noise.
+- English procedures moved 3 points, 1.7 standard errors: with eight segments, one such move is expected by chance.
 
-#### [day2#showback-and-alerts] Show each team its cost, and alert before the budget is gone
+#### [day2#segment-noise] Read each segment's change against its own standard error
 
-*Lab 2.4 · step 4*
+*Worked from Lab 2.4's data*
 
-| Team | SAR |
-| --- | --- |
-| customer-care (Mubadir) | 112.92 |
-| field-operations (Nabd) | 84.75 |
-| asset-management (classifier) | 40.55 |
-| control-room (Nabd) | 21.29 |
+```text
+# file: one segment
+se = √( r0(1 − r0)/n0 + r1(1 − r1)/n1 )
+```
 
-- **Burn rate, from day 7.** Month-to-date spend above the budget's share by 20%: Mubadir alerted on 15 October.
-- **Forecast.** Projected month-end above budget: Mubadir on the 14th, but also the classifier on the 7th, because of its planned retrain.
+| Segment | n before, after | change, points | se | ratio |
+| --- | --- | --- | --- | --- |
+| B, Arabic procedures | 382, 370 | −21.8 | 3.1 | −7.0 |
+| B, English procedures | 468, 470 | −3.0 | 1.8 | −1.7 |
+| A, Arabic out of scope | 32, 84 | +9.8 | 9.3 | +1.1 |
 
-#### [day2#checkpoint-4] Cheaper per call
+A 10-point move in a segment of 32 requests is about one standard error: noise, however large it looks.
+
+#### [day2#two-decisions] Keep release A and tell the people who own the traffic; roll back release B
+
+*Lab 2.4 · step 5*
+
+```json
+// file: artifacts/D2_4/release_log.jsonl
+{"release": "assistant-2026.11.1", "decision": "keep",
+ "evidence": {"total": -0.0286, "mix": -0.0311, "within": 0.0025}}
+{"release": "assistant-2026.11.7", "decision": "roll back",
+ "evidence": {"total": -0.0542, "mix": 0.0007, "within": -0.0549}}
+```
+
+#### [day2#standardised-dashboard] Show the standardised rate beside the raw one, at a reference mix fixed once
+
+*On the release dashboard*
+
+| Week | Arabic share | ok share, raw | ok share at the reference mix |
+| --- | --- | --- | --- |
+| before release A | 0.20 | 0.914 | 0.914 |
+| after release A | 0.48 | 0.885 | 0.915 |
+| before release B | 0.45 | 0.896 | 0.914 |
+| after release B | 0.44 | 0.842 | 0.885 |
+
+The raw line fell twice; the standardised line fell once, at release B. Watch the standardised line for releases and the raw one for workload.
+
+#### [day2#checkpoint-4] A drop with no segment change
 
 *Checkpoint*
 
-**Question:** A new configuration of Mubadir halves the cost per model call, but the share of reports resolved without a person drops from 0.70 to 0.40. What happens to the cost per resolved report?
+**Question:** English answers grade 0.93 ok and Arabic 0.80, before and after a release. The Arabic share rose from 25% to 55%. What is the overall share after, and what does it say?
 
-- A. It halves, like the cost per call
-- B. It stays the same: the work is the same
-- C. It falls only slightly, and every unresolved report adds a person's time on top
-- D. It cannot be known without the token counts
+- A. 0.859, down from 0.898: all mix, the release is not the cause
+- B. 0.865: the plain average, unchanged by the mix
+- C. 0.859, down from 0.898: the release made answers worse
+- D. 0.898: with no segment change, it cannot move
 
-#### [day2#lab-2-4] Cost per successful outcome
+#### [day2#lab-2-4] Two drops after two releases
 
 Lab 2.4 · 25 min
 
-Price a month of Wahaj's token, compute and outcome logs, compute cost per successful outcome, cache hit rate and utilisation per system, show it back by team and set budget alerts.
+Read a drop in good answers after each of two crew-assistant releases, slice by language and kind of question, split each change into a mix part and a within-segment part, and log one release kept and one rolled back.
 
-[D2_4_cost_signals.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_cost_signals.ipynb)
+[D2_4_mix_shift.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_mix_shift.ipynb)
 
-- [ ] Price the month (6 min)
-- [ ] Cost per successful outcome by system (6 min)
-- [ ] Utilisation and cache hit rate (5 min)
-- [ ] Showback by team and a budget alert (8 min)
-- [ ] ✱ Stretch: Alert on the month-end forecast, not on the spend so far
+- [ ] Read the aggregate before and after (4 min)
+- [ ] Slice by language and question kind, with counts (6 min)
+- [ ] Split the change into a mix part and a within-segment part (7 min)
+- [ ] The second release: which segment moved (5 min)
+- [ ] Write the two decisions in the release log (3 min)
+- [ ] ✱ Stretch: Is the change in one segment larger than its noise?
 
-#### [day2#day-2-recap] One artefact to production, a gate and a canary for model changes, and cost per outcome
+#### [day2#day-2-recap] One artefact to production, a gate and a sized canary for model changes, and the mix checked before a rollback
 
 *Day 2 recap*
 
-- **Delivery.** Build once, promote the digest, a reviewer who did not merge.
-- **Releases on evidence.** Offline gate with floors, then a canary with stated triggers.
-- **Cost signals.** Per successful outcome, cache hit rate, utilisation, alerts.
+- **Delivery.** Build once, promote the digest, a reviewer who did not merge; an alias move is done when replicas report it.
+- **Releases on evidence.** Offline gate with floors, then a canary whose windows can see the drop.
+- **Mix or model.** Segments with counts, the mix part and the within part, then the decision.
 
-#### [day2#tomorrow-observe] Observe: traces, drift monitors that do not cry wolf, online evaluation and a retraining policy
+#### [day2#tomorrow-observe] Observe: traces that name the release, drift monitors that do not cry wolf, alerts worth waking for, and a retraining policy
 
 *Tomorrow · Day 3*
 
-Tomorrow you find out why Nabd is slow, replay a month of inputs with two hidden shifts, and grade a week of live answers.
+Tomorrow you find out why the crew assistant is slow, replay a month of inputs with two hidden shifts, and price the errors of an alert.
 
 ## Day 3: Observe
 
-Spans for every step, drift monitors that do not cry wolf, online evaluation with a review queue, and a retraining policy
+Traces that name the release, drift monitors that do not cry wolf, alerts priced by their errors, and a retraining policy
 
 #### [day3#title] Observe
 
 *SDAIA Academy · Operating Machine Learning and Language Model Systems*
 
-Day 3: Spans for every step, drift monitors that do not cry wolf, online evaluation with a review queue, and a retraining policy
+Day 3: Traces that name the release, drift monitors that do not cry wolf, alerts priced by their errors, and a retraining policy
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-305
 
@@ -1029,9 +1167,9 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Tracing requests end to end**: One trace per request with spans for retrieval, the model and each tool
+- **Session 1 · Traces that name the release**: Spans for each step of a language model request that carry the release unit, so a change is traced to the part that changed
 - **Session 2 · Drift, skew and delayed labels**: Monitors on inputs while labels are late, tuned so that a real shift alerts and a noisy day does not
-- **Session 3 · Online evaluation and review queues**: Sample live traces, grade them with a calibrated grader, correct for its errors and send failures to people
+- **Session 3 · Alerts worth waking for**: Thresholds chosen by the expected cost of misses and false pages, a page budget, routing, and alerts on what the model outputs
 - **Session 4 · Retraining and refresh policies**: Retrain on a trigger only when labels are ready, the cost is known and a person approves
 
 #### [day3#review-day-2] Which evidence rolled the canary back?
@@ -1045,35 +1183,35 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - C. The shadow run had failed and was ignored
 - D. A reviewer refused the release at 25%
 
-### Session 1: Tracing requests end to end
+### Session 1: Traces that name the release
 
-#### [day3#s1] Tracing requests end to end
+#### [day3#s1] Traces that name the release
 
 *Session 1*
 
-- Add spans with attributes for retrieval, model and tool calls
-- Find the slowest step from the traces
-- Keep personal data out of span attributes
+- Add GenAI spans for retrieval, model and tool calls
+- Record every part of the release unit on the root span
+- Attribute a change in behaviour by comparing traces with the release record
 
-#### [day3#nabd-is-slow] Crews say Nabd is slow, and everyone blames the model
+#### [day3#assistant-is-slow] Crews say the crew assistant has been slow since September, and everyone blames the model
 
 *The complaint*
 
-- A request runs four kinds of step: retrieval, a model call, a tool call, a second model call.
-- Logs say the request took long. They do not say which step.
-- A trace records every step of one request as a span, with its parent, its duration and its attributes.
+- The crew assistant is a release unit: prompt, model, index, tools and runtime settings.
+- The release log shows no release since 1 October.
+- The question is not only which step is slow, but which part of the release changed.
 
-- **Guessing costs.** Swapping to a faster model would have cost a release, an evaluation and a gate, and fixed nothing.
+- **Guessing costs.** Swapping to a faster model would cost a release, an evaluation and a gate, and fix nothing.
 
 #### [day3#trace-and-spans] One trace per request; one span per step, nested under the request
 
-*Traces and spans*
+*Recap from AE-205*
 
-- invoke_agent Nabd: 497 ms · release nabd-2026.10.1
-- · retrieval manuals: 257 ms · index v3 · 3 hits
-- · chat steady: 81 ms · 329 tokens in, 16 out
-- · execute_tool get_feeder_status: 78 ms
-- · chat steady: 80 ms · 369 tokens in, 15 out
+- invoke_agent crew-assistant: 612 ms · release assistant-2026.10.1
+- · retrieval: 278 ms · index v3 · 3 hits
+- · chat steady: 91 ms · 327 tokens in, 16 out
+- · execute_tool get_feeder_status: 150 ms
+- · chat steady: 93 ms · 367 tokens in, 15 out
 
 "What is the status of feeder F-0213?", from the course's run with the production configuration and the scripted stand-in model.
 
@@ -1083,8 +1221,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 | Operation | Span name | Attributes |
 | --- | --- | --- |
-| invoke_agent | invoke_agent Nabd | gen_ai.agent.name |
-| retrieval | retrieval manuals | the index version, the hits |
+| invoke_agent | invoke_agent crew-assistant | gen_ai.agent.name |
+| retrieval | retrieval | gen_ai.retrieval.top_k; the index version and the hits as the distributor's own attributes |
 | chat | chat steady | gen_ai.request.model, gen_ai.response.model, gen_ai.usage.input_tokens and output_tokens |
 | execute_tool | execute_tool get_feeder_status | gen_ai.tool.name, an error status |
 
@@ -1099,35 +1237,69 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 exporter = InMemorySpanExporter()           # production: OTLP to a collector
 provider = TracerProvider()
 provider.add_span_processor(SimpleSpanProcessor(exporter))
-tracer = provider.get_tracer("wahaj.nabd")
+tracer = provider.get_tracer("ops.assistant")
 
-class TracedNabd(nabd.Nabd):
+class TracedAssistant(assistant.Assistant):
     def retrieve(self, question):
-        with tracer.start_as_current_span("retrieval manuals") as span:
+        with tracer.start_as_current_span("retrieval") as span:
             span.set_attribute("gen_ai.operation.name", "retrieval")
             return super().retrieve(question)
 ```
 
-#### [day3#time-breakdown] Retrieval took 71% of the request time, the model 27%
+#### [day3#release-on-root-span] The root span names every part of the release the process loaded
 
-*Lab 3.1 · step 3, from the course's run*
+*Lab 3.1 · step 3*
+
+| Attribute | Computed from |
+| --- | --- |
+| ops.release | the release id |
+| ops.prompt_sha256 | the prompt text in memory |
+| ops.index_fingerprint | the index sections loaded |
+| ops.model | the model the release asks for |
+| ops.config_sha256 | runtime settings: retrieval k, temperature, cache_index |
+
+A release id cannot show a setting changed under it; hashes of what was loaded can.
+
+#### [day3#trace-vs-record] Production's traces match the release record on four parts and differ on one
+
+*Lab 3.1 · step 4, from the course's run*
+
+| Part | Record | Traces |
+| --- | --- | --- |
+| release, prompt, index, model | as approved | same |
+| config_sha256 | 72bc3313c1e7 | b2398667352f |
 
 | Item | Value |
 | --- | --- |
-| retrieval | 0.71 |
+| retrieval | 0.68 |
 | chat | 0.27 |
-| execute_tool | 0.02 |
+| execute_tool | 0.05 |
 
-Ten crew questions; median request 338 ms. The production configuration has `cache_index=False`: the index is fetched from storage and rebuilt on every request.
+Production runs `cache_index=False`, set in a September incident: the index is rebuilt on every request.
 
-#### [day3#measure-again] Cache the index once per process, then measure again with the same spans
+#### [day3#measure-again] Restore the setting as a configuration release, then measure with the same spans
 
-*Lab 3.1 · step 4*
+*Lab 3.1 · step 5*
 
-- **338 → 82 ms** median request, ten questions
-- **0.71 → 0.005** retrieval's share of request time
+**about 400 → 100 ms** median request, ten questions; the traces now match the record
 
-> **Same instrument, before and after.** A fix is shown by the measurement that found the problem, not by a feeling that it is faster.
+```json
+// file: artifacts/D3_1/config_release.json
+{"kind": "configuration release",
+ "change": "cache_index False to True",
+ "approved_by": "the release owner"}
+```
+
+#### [day3#which-part-changed] The part that changed decides who acts
+
+*Attribution*
+
+| On the trace | Likely change | Next step |
+| --- | --- | --- |
+| response model ≠ request model | the provider moved an alias | pin the snapshot |
+| prompt or index hash differs | an edit outside a release | roll back to the record |
+| configuration hash differs | a setting changed in production | restore, log a release |
+| all match the record | the traffic changed | check the mix (Lab 2.4) |
 
 #### [day3#no-pii-in-spans] Spans travel far: keep questions and answers out, or redact them first
 
@@ -1143,29 +1315,30 @@ Outage on F-0213; customer called from [phone]
 about account [account], ID [national-id].
 ```
 
-#### [day3#checkpoint-1] Where the time goes
+#### [day3#checkpoint-1] Which part changed
 
 *Checkpoint*
 
-**Question:** A trace of a slow Nabd request shows the retrieval span at 260 ms and each model span at 80 ms. The team proposes a faster model. What do you say?
+**Question:** After a slowdown, the crew assistant's traces show the release id, prompt hash, index fingerprint and model of the release record, and a different configuration hash. Request and response models match. What do you do first?
 
-- A. Agree: model calls are usually the slow part
-- B. Collect a month of traces before deciding
-- C. Add more replicas of Nabd
-- D. Fix retrieval first, then measure again with the same spans
+- A. Compare the runtime settings with the record, restore them and log a configuration release
+- B. Pin the provider's model snapshot
+- C. Check whether the traffic mix changed
+- D. Roll back the last prompt edit
 
-#### [day3#lab-3-1] Spans for Nabd and the slowest step
+#### [day3#lab-3-1] Traces that name the release
 
 Lab 3.1 · 25 min
 
-Instrument Nabd with OpenTelemetry spans for retrieval, model and tool calls, run ten crew questions, find the slowest step, fix it and measure again.
+Instrument the crew assistant with GenAI spans, put the release unit on the root span, compare production's traces with the release record to find an unrecorded configuration change, and restore it as a configuration release.
 
 [D3_1_tracing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb)
 
-- [ ] A tracer with an in-memory exporter (4 min)
-- [ ] Spans for retrieval, model and tool (9 min)
-- [ ] Ten requests and the slowest step (7 min)
-- [ ] Fix it and measure again (5 min)
+- [ ] A tracer with an in-memory exporter (3 min)
+- [ ] GenAI spans for retrieval, model and tool (6 min)
+- [ ] The release unit on the root span (5 min)
+- [ ] Production's traces against the release record (7 min)
+- [ ] Restore the configuration and log it as a release (4 min)
 - [ ] ✱ Stretch: Redact phone numbers and account numbers in span attributes
 
 ### Session 2: Drift, skew and delayed labels
@@ -1182,7 +1355,9 @@ Instrument Nabd with OpenTelemetry spans for retrieval, model and tool calls, ru
 
 *Why watch inputs*
 
-**Day 0** the feeder is scored → **Day 30** most labels known → **About day 60** Al-Jabal inspections entered
+1. **Day 0** the feeder is scored
+2. **Day 30** most labels known
+3. **About day 60** Region R2 (mountains) inspections entered
 
 Until the labels arrive, the only signals are the inputs and the scores. A first cut of the labels is not the truth: Lab 1.4's challenger A learned from one.
 
@@ -1251,12 +1426,12 @@ Stretch: the median ratio of serving load to the same feeder's batch load steps 
 
 **338 of 499** faults of the month reported after 14 days, in a replayed month where both models score every feeder
 
-| Al-Jabal's share | value |
+| Region R2's share | value |
 | --- | --- |
 | of the faults reported so far | 0.10 |
 | of all the month's faults | 0.24 |
 
-Early AUC: champion 0.706, replacement 0.724. The missing outcomes sit in Al-Jabal, where the replacement differs most, so this gap says little.
+Early AUC: champion 0.706, replacement 0.724. The missing outcomes sit in Region R2, where the replacement differs most, so this gap says little.
 
 #### [day3#shadow-more-evidence] Add evidence that does not wait: a backtest, the disagreements and a sample inspected now
 
@@ -1264,8 +1439,8 @@ Early AUC: champion 0.706, replacement 0.724. The missing outcomes sit in Al-Jab
 
 | Evidence | Result | What it tells you |
 | --- | --- | --- |
-| Backtest on the last month with complete labels | AUC 0.731 → 0.742; Al-Jabal 0.740 → 0.827 | the gain, by region, on mature outcomes |
-| Shadow agreement on today's feeders | top-10% overlap 0.48; 38% of the replacement-only feeders in Al-Jabal | where the two lists differ |
+| Backtest on the last month with complete labels | AUC 0.731 → 0.742; Region R2 0.740 → 0.827 | the gain, by region, on mature outcomes |
+| Shadow agreement on today's feeders | top-10% overlap 0.48; 38% of the replacement-only feeders in Region R2 | where the two lists differ |
 | 40 random feeders from each disagreement list, inspected now | defects 13 (replacement only), 8 (champion only) | an early, unbiased check on the disagreement |
 
 Promote on the backtest and the inspected sample, and still score the shadow fortnight when its outcomes mature.
@@ -1295,109 +1470,152 @@ Replay a month of classifier inputs with two planted shifts, alert naively and c
 - [ ] The note: shifts found, alarms removed (5 min)
 - [ ] ✱ Stretch: Measure skew between the training snapshot and serving for one feature
 
-### Session 3: Online evaluation and review queues
+### Session 3: Alerts worth waking for
 
-#### [day3#s3] Online evaluation and review queues
+#### [day3#s3] Alerts worth waking for
 
 *Session 3*
 
-- Redact traces before storage and apply a retention rule
-- Grade a sample with a calibrated grader and correct the rate
-- Route failures and uncertain cases to a review queue
+- Price the two errors of an alert and choose its threshold by expected cost
+- Check a threshold against a page budget and route weak evidence to a ticket
+- Alert on the output distribution when infrastructure metrics are normal
 
-#### [day3#offline-and-online] The gate checks 24 cases once; Nabd answers hundreds of questions a day
+#### [day3#price-two-errors] An alert makes two kinds of error; put a price on each
 
-*Online evaluation*
+*Alerts by expected cost*
 
-1. **Record** traces, redacted
-2. **Sample** a fixed number, seeded
-3. **Grade** the calibrated grader
-4. **Correct** for the grader's errors
-5. **Review** failures and a few passes
+| Error | What it costs | SAR |
+| --- | --- | --- |
+| false page | 2 on-call hours at 400 | 800 |
+| missed day | 3 feeders not inspected, 500 each | 1,500 |
+| ticket | 15 minutes in working hours | 100 |
 
-#### [day3#redact-before-storage] Redact before the trace is stored, not before it is displayed
+Session 2 tuned input monitors by rules; here the page on the outputs is set by what its errors cost.
 
-*Lab 3.3 · step 1*
+#### [day3#output-not-infra] On 24 August the classifier was fast, returned no errors, and was wrong
 
-```python
-# file: Lab 3.3
-"The customer [name] called from [phone]."
-"Account [account], national ID [national-id]."
-```
+*What to alert on*
 
-- 87 of 400 questions held personal data.
-- Grading needs the answer and the context, not the customer.
-- Data never stored needs no access control and no deletion.
+| First day of | p95 ms | errors | score PSI | high-risk share |
+| --- | --- | --- | --- | --- |
+| INC-0381, schema change | 435 | 0.14% | 0.215 | 0.080 |
+| INC-0396, load skew | 397 | 0.20% | 0.111 | 0.115 |
+| INC-0402, node failure | 2,900 | 7.1% | 0.066 | 0.098 |
 
-#### [day3#raw-rate] The grader fails 29 of 100 sampled answers
+Infrastructure alerts watch the service; only an output alert sees a model that answers quickly and wrongly.
+
+#### [day3#replay-thresholds] Replay a quarter: the cheapest threshold is neither the quietest nor the most sensitive
 
 *Lab 3.3 · steps 2 and 3, from the course's run*
 
-**0.29** raw failure rate, 95% interval 0.21 to 0.39
+| Score PSI above | pages | false pages | missed days | cost, SAR |
+| --- | --- | --- | --- | --- |
+| 0.06 | 13 | 10 | 1 | 9,500 |
+| 0.08 | 9 | 6 | 2 | 7,800 |
+| 0.10 | 5 | 2 | 2 | 4,600 |
+| 0.12 | 7 | 1 | 5 | 8,300 |
+| 0.15 | 3 | 1 | 21 | 32,300 |
+| 0.20 | 4 | 0 | 24 | 36,000 |
 
-- Some failures are good answers with a polite closing sentence the grader cannot find in the manual.
-- Some passes are bad: the right words with a wrong number.
+#### [day3#price-sensitivity] The choice holds while a missed day costs between a third of a false page and eight
 
-#### [day3#rogan-gladen] Correct the raw rate with the grader's sensitivity and specificity
+*Lab 3.3 · stretch, worked to the exact limits*
+
+```text
+# file: f = 800 for a false page, m for a missed day
+0.10 against 0.12:  2f + 2m  <  1f + 5m   when  m > f / 3 = 267
+0.10 against 0.06:  2f + 2m  <  10f + 1m  when  m < 8f    = 6,400
+0.08 never wins: more false pages than 0.10 and the same missed days
+```
+
+Agree the ratio of the two prices, not the exact figures: for a missed day anywhere from SAR 267 to 6,400, 0.10 stays the cheapest. Rerun the replay when a price leaves that range.
+
+#### [day3#ramp-seen-late] A step is seen on its first day; a ramp only when it crosses the line
+
+*Lab 3.3 · step 2, the delays*
+
+| Output incident | Shape | score PSI, day 1 | first day above 0.10 |
+| --- | --- | --- | --- |
+| INC-0381, schema change | a step | 0.215 | 1 |
+| INC-0396, meters reading high | small and steady | 0.111 | 1 |
+| INC-0408, dust across the south | a ramp | 0.058 | 3 |
+
+Both missed days at 0.10 are the ramp's first two. Lowering the daily line would page on Fridays; the fixed weekly comparison of Session 2 is the check for ramps, routed to a ticket.
+
+#### [day3#page-budget] A pager that is mostly wrong gets ignored: set a page budget and a precision floor
+
+*Alert fatigue*
+
+| Threshold | pages a week | share real |
+| --- | --- | --- |
+| 0.06 | 0.99 | 0.23 |
+| 0.10 | 0.38 | 0.60 |
+
+- The on-call agreement of the electricity distributor (the case organisation): at most one page a week from this monitor, at least half of them real.
+- The expected cost ignores what fatigue does next: real pages answered late.
+- Count pages per person per week across all monitors, not per monitor.
+
+#### [day3#quiet-days-baseline] A Friday has its own normal: score PSI on 1,200 feeders runs about twice as high
+
+*Lab 3.3 · step 4, the evidence for routing*
+
+| Days outside every incident | days | mean score PSI | highest | above 0.10 |
+| --- | --- | --- | --- | --- |
+| full days, 4,800 feeders scored | 43 | 0.043 | 0.080 | 0 |
+| Fridays, 1,200 feeders scored | 7 | 0.098 | 0.160 | 2 |
+
+Fewer feeders, and not a random quarter of them: the same distance means less on a Friday. A line set for full days crosses on quiet ones with nothing wrong.
+
+#### [day3#page-or-ticket] Route by evidence: on a low-volume day, the same alert opens a ticket
 
 *Lab 3.3 · step 4*
 
-```text
-# file: Rogan-Gladen
-true = (raw + sp - 1) / (se + sp - 1)
-     = (0.29 + 0.817 - 1) / (0.90 + 0.817 - 1)
-     = 0.15
+- Both false pages at 0.10 fell on Fridays, when a maintenance freeze leaves 1,200 feeders to score instead of 4,800.
+- No incident started on a Friday, so routing those days to a ticket delays nothing.
+
+**4,600 → 3,200 SAR** the quarter's cost at threshold 0.10, with Friday alerts as tickets at 100 SAR each
+
+#### [day3#alert-rules-with-prices] The alert rules carry the prices that chose them
+
+*Lab 3.3 · step 5*
+
+```json
+// file: artifacts/D3_3/alerts.json
+{"rules": [
+  {"name": "infrastructure", "when": "p95_ms > 1000 or error_rate > 0.01",
+   "route": "page"},
+  {"name": "output distribution",
+   "when": "score_psi > 0.1 or high_risk_share outside 0.08 to 0.12",
+   "route": "page; ticket on days with fewer than 2,000 feeders scored"}],
+ "chosen_by": {"cost_false_page_sar": 800, "cost_missed_day_sar": 1500,
+               "quarter_cost_sar": 3200, "pages_per_week": 0.38}}
 ```
 
-| On 150 labelled traces | value |
-| --- | --- |
-| sensitivity: bad answers failed | 0.90 |
-| specificity: good answers passed | 0.82 |
-| corrected failure rate | 0.15 |
-| true rate in the sample | 0.17 |
-
-#### [day3#review-queue] Every failure and one pass in ten go to the reviewers' queue
-
-*Routing*
-
-**32** traces for review from a sample of 100
-
-- Failures: confirm or overturn; each overturn is a calibration label.
-- Random passes: what the grader lets through.
-- Each review returns to the calibration set, so the grader's numbers stay current.
-
-#### [day3#retention] Keep traces for a stated time, longer only while a reviewer needs them
-
-*Stretch · retention*
-
-- Wahaj's rule in the lab: redacted traces kept 3 days for debugging; those in the review queue held until reviewed.
-- On day 7: 221 traces deleted, 179 kept, 32 of them held for review.
-- PDPL Article 18: personal data is destroyed once it is no longer needed for its purpose.
-
-#### [day3#checkpoint-3] A grader's rate
+#### [day3#checkpoint-3] Two thresholds, one price list
 
 *Checkpoint*
 
-**Question:** The grader fails 29% of a sample. On labelled traces it fails 90% of bad answers and passes 82% of good ones. What do you report?
+**Question:** Over a quarter, threshold X gives 6 false pages and 2 missed days; threshold Y gives 1 false page and 5 missed days. A false page costs SAR 800 and a missed day SAR 1,500. Which do you choose?
 
-- A. 29% of Nabd's answers are wrong
-- B. About 32%: the grader misses a tenth of the bad answers
-- C. About 15% after correction, with the raw rate and the sample sizes
-- D. Nothing until every trace is reviewed by hand
+- A. Y: five fewer false pages
+- B. Y: 6 errors in all against 8
+- C. X: SAR 7,800 against SAR 8,300
+- D. Y: X's false pages break a budget of one page a week
 
-#### [day3#lab-3-3] Online evaluation and a review queue
+#### [day3#lab-3-3] Alerts worth waking for
 
 Lab 3.3 · 25 min
 
-Redact a week of Nabd traces, sample them, score them with the provided calibrated grader, correct the failure rate for the grader's error and route failures to review.
+Replay a quarter of the classifier's monitor values against its incidents, price misses and false pages, choose the threshold with the lowest expected cost, check the page budget, route low-volume days to a ticket and show the output alert firing while infrastructure is normal.
 
-[D3_3_online_eval.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_online_eval.ipynb)
+[D3_3_alert_costs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_alert_costs.ipynb)
 
-- [ ] Redact before storage (6 min)
-- [ ] Sample the week (4 min)
-- [ ] Grade with the calibrated grader (6 min)
-- [ ] Route to review and correct the rate (9 min)
-- [ ] ✱ Stretch: A retention rule that deletes traces past their limit
+- [ ] Price the two errors (4 min)
+- [ ] Misses and false pages for each threshold (7 min)
+- [ ] Choose the threshold by expected cost (5 min)
+- [ ] Page budget and routing (4 min)
+- [ ] An output alert on days the infrastructure is normal (5 min)
+- [ ] ✱ Stretch: How wrong can the prices be before the choice changes?
 
 ### Session 4: Retraining and refresh policies
 
@@ -1411,9 +1629,9 @@ Redact a week of Nabd traces, sample them, score them with the provided calibrat
 
 #### [day3#retrain-script] A script retrains on a fixed day each month, whatever the data says
 
-*What Wahaj does today*
+*What the distributor does today*
 
-- It trained challenger A on August's first cut of labels, before the Al-Jabal inspections.
+- It trained challenger A on August's first cut of labels, before the Region R2 inspections.
 - It would retrain on the load skew of day 12 if it ran then.
 - It promotes without anyone reading the evidence.
 
@@ -1482,14 +1700,14 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 - 2026-08: load · validate · train · gate · approve · promote: v3 → v4
 - 2026-09: load · validate: 36 duplicates, 807 loads out of range, 14 bad region codes
 
-| AUC | all | Al-Sahil | Al-Jabal |
+| AUC | all | Region R5 | Region R2 |
 | --- | --- | --- | --- |
 | champion v3 | 0.837 | 0.738 | 0.877 |
 | challenger v4 | 0.866 | 0.902 | 0.863 |
 
 #### [day3#index-refresh-policy] An index refresh needs a trigger, a ready evaluation, a cost and an approver too
 
-*Stretch · the same policy for Nabd's index*
+*Stretch · the same policy for the crew assistant's index*
 
 - Trigger: the manuals' fingerprint changed (v3 to v4).
 - Ready: every changed manual (MM-02, MM-11) has a case in the evaluation set.
@@ -1520,20 +1738,20 @@ Write the retraining trigger with a cost estimate and a human approval, and test
 - [ ] Test on the drifted and the corrupt batch (9 min)
 - [ ] ✱ Stretch: Treat the manuals index refresh as a release under the same policy
 
-#### [day3#day-3-recap] Traces find the slow step, tuned monitors find real shifts, a calibrated sample measures quality, a policy decides retraining
+#### [day3#day-3-recap] Traces name the part that changed, tuned monitors find real shifts, alerts are priced, a policy decides retraining
 
 *Day 3 recap*
 
-- **Traces.** 338 → 82 ms
+- **Traces.** configuration hash, about 400 → 100 ms
 - **Monitors.** 51 → 2 alerts
-- **Online evaluation.** 0.29 raw, 0.15 corrected
+- **Alerts.** threshold 0.10, 3,200 SAR a quarter
 - **Retraining.** labels, cost, approval
 
 #### [day3#tomorrow-agents] Operate agents: one versioned bundle, durable state, a replayed incident and a kill switch
 
 *Tomorrow · Day 4*
 
-Tomorrow Mubadir closes a ticket on stale data, creates duplicates after a crash and loops on a pending outage. You replay, fix and stop it.
+Tomorrow the ticket agent closes a ticket on stale data, creates duplicates after a crash and loops on a pending outage. You replay, fix and stop it.
 
 ## Day 4: Operate agents
 
@@ -1552,7 +1770,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *Today*
 
 - **Session 1 · An agent is a bundle**: Prompt, tools, harness settings and sandbox policy are versioned together, apart from the session log
-- **Session 2 · Durable execution and safe retries**: Checkpoints let a crashed run resume; idempotency keys make a retry safe
+- **Session 2 · Durable execution and safe retries**: Keep an agent's runs whole through crashes, deployments and retries: resume from checkpoints, key every write
 - **Session 3 · Replay to reproduce incidents**: Recorded model and tool responses make an incident reproducible and turn it into a regression case
 - **Session 4 · Budgets, gateways and kill switches**: Step and spend limits at the gateway, a kill switch per agent version, and sessions that survive the stop
 
@@ -1577,7 +1795,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Version an agent as one bundle with a content hash
 - Run the agent only from a released bundle
 
-#### [day4#meet-mubadir] Mubadir is a model in a loop that reads a report, calls tools and writes tickets
+#### [day4#meet-agent] The ticket agent is a model in a loop that reads a report, calls tools and writes tickets
 
 *The agent*
 
@@ -1601,9 +1819,9 @@ Each turn the model returns one JSON action; the harness runs it through the ser
 *Lab 4.1 · step 2*
 
 ```json
-// file: releases/mubadir-13ba248db039/manifest.json
-{"version": "mubadir-13ba248db039",
- "files": {"harness.yaml": "58774e13…", "prompt.md": "21280ad4…",
+// file: releases/ticket-agent-9533c63d06ce/manifest.json
+{"version": "ticket-agent-9533c63d06ce",
+ "files": {"harness.yaml": "009f1726…", "prompt.md": "60ec24af…",
            "sandbox.yaml": "30f31ccf…", "tools.json": "ad9380b7…"},
  "released_by": "MLOps platform lead"}
 ```
@@ -1614,7 +1832,7 @@ The version is a hash of the four file hashes, the same idea as Day 1's release 
 
 *Lab 4.1 · step 3*
 
-**13ba248 → fe28888** after adding `customer_words` to create_ticket
+**9533c63 → f4f5399** after adding `customer_words` to create_ticket
 
 - Only `tools.json` differs between the manifests.
 - The model now sees a different tool list: a behaviour change with no prompt edit.
@@ -1624,42 +1842,42 @@ The version is a hash of the four file hashes, the same idea as Day 1's release 
 
 *Lab 4.1 · step 4, from the course's run*
 
-- find_customer: ACC-40000137 → feeder F-2414, Al-Wadi
+- find_customer: ACC-40000137 → feeder F-2414, Region R6
 - get_outage: F-2414 → none
 - create_ticket: → OT-31001
 - notify_crew: OT-31001 → notified
-- final: I opened ticket OT-31001 for your feeder F-2414 and sent it to the duty crew. · bundle mubadir-13ba248db039
+- final: I opened ticket OT-31001 for your feeder F-2414 and sent it to the duty crew. · bundle ticket-agent-9533c63d06ce
 
-#### [day4#bundle-in-manifest] The bundle version is Mubadir's line in the release manifest
+#### [day4#bundle-in-manifest] The bundle version is the ticket agent's line in the release manifest
 
 *Closing the loop with Day 1*
 
 | System | What names its release |
 | --- | --- |
 | Fault-risk classifier | registry version behind the champion alias, data snapshot, code hash |
-| Nabd | release file: prompt, model, index fingerprint, tool schemas |
-| Mubadir | bundle version: prompt, tools, harness, sandbox |
+| Crew assistant | release file: prompt, model, index fingerprint, tool schemas |
+| Ticket agent | bundle version: prompt, tools, harness, sandbox |
 
 #### [day4#checkpoint-1] A setting, not a prompt
 
 *Checkpoint*
 
-**Question:** A developer raises Mubadir's `max_steps` from 10 to 30 in `harness.yaml` and says no release is needed because the prompt did not change. What do you answer?
+**Question:** A developer raises the ticket agent's `max_steps` from 10 to 30 in `harness.yaml` and says no release is needed because the prompt did not change. What do you answer?
 
 - A. Agree: only the prompt changes what the agent does
 - B. It is a new bundle version: harness settings change behaviour and cost
 - C. It is enough to note it in the session log
 - D. Only a sandbox change needs a release
 
-#### [day4#lab-4-1] Mubadir as one versioned bundle
+#### [day4#lab-4-1] The ticket agent as one versioned bundle
 
 Lab 4.1 · 25 min
 
-Package Mubadir's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle.
+Package the ticket agent's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle.
 
 [D4_1_agent_bundle.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb)
 
-- [ ] What changes Mubadir's behaviour (5 min)
+- [ ] What changes the ticket agent's behaviour (5 min)
 - [ ] Build the bundle and its version (8 min)
 - [ ] Change one tool schema (6 min)
 - [ ] Run the agent from the bundle (6 min)
@@ -1671,7 +1889,7 @@ Package Mubadir's prompt, tool schemas, harness settings and sandbox policy as o
 
 *Session 2*
 
-- Resume a crashed agent run from its last checkpoint
+- Resume an agent's open runs from their checkpoints after a crash or a deployment
 - Explain why a retry after a timeout can repeat a write
 - Make a write tool idempotent with a key
 
@@ -1682,9 +1900,9 @@ Package Mubadir's prompt, tool schemas, harness settings and sandbox policy as o
 - **Restart.** A deployment restarted the pod between creating the ticket and notifying the crew. The session started over and opened a second ticket.
 - **Retry.** The ticket service committed, then timed out. The harness retried and wrote again.
 
-#### [day4#checkpointed-graph] A checkpointer saves the state after every step, under a thread id
+#### [day4#checkpointed-graph] The checkpointer saves the state after every step, under a thread id
 
-*Durable execution*
+*Durable execution · recall from AE-302 (state graphs with checkpoints)*
 
 ```python
 # file: Lab 4.2
@@ -1719,7 +1937,7 @@ On resume, the saved state's next step was `notify_crew`.
 
 #### [day4#idempotency-key] An idempotency key names one intended write; a repeat returns the first result
 
-*Lab 4.2 · step 4*
+*Lab 4.2 · step 4 · request keys, recall from AE-302 (tool errors, retries and request keys)*
 
 ```python
 # file: Lab 4.2
@@ -1741,11 +1959,36 @@ key = hash(session_id, "create_ticket", args)
 
 > **Both, for every agent that writes.** The capstone's agent incident is a duplicate write.
 
+#### [day4#deploy-and-open-runs] Every deployment restarts the agent: drain the short runs, resume the waiting ones
+
+*Operating the agent*
+
+- **Drain.** Stop taking new sessions on the old pod and let a run that is mid-step finish within the grace period before the pod stops (30 seconds by default on Kubernetes).
+- **Resume.** A run waiting for a person or a slow service cannot drain. When the new pod starts, resume every open thread whose saved state still has a next step.
+
+```python
+# file: on start
+for thread_id in open_sessions():                 # the agent's own session table
+    cfg = {"configurable": {"thread_id": thread_id}}
+    if graph.get_state(cfg).next:                  # a step is still to run
+        graph.invoke(None, cfg)
+```
+
+#### [day4#thread-across-releases] A run saved under one bundle may be resumed by the next
+
+*A thread outlives the release that started it*
+
+- The checkpoint holds the state's fields and the name of the next node.
+- A release that renames a node or a state field may not resume an old thread correctly.
+- Record the bundle version on each thread when it starts.
+
+> **The rule.** Resume a thread with the bundle that started it, or migrate it on purpose; retire the old bundle only when no open thread names it.
+
 #### [day4#checkpoint-2] Checkpointed, still duplicated
 
 *Checkpoint*
 
-**Question:** Mubadir's flow now has a checkpointer. A ticket service timeout still produced two tickets for one report. Why?
+**Question:** The ticket agent's flow now has a checkpointer. A ticket service timeout still produced two tickets for one report. Why?
 
 - A. The checkpointer was not saving
 - B. The ticket database lost the first ticket
@@ -1756,7 +1999,7 @@ key = hash(session_id, "create_ticket", args)
 
 Lab 4.2 · 25 min
 
-Run Mubadir's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key.
+Run the ticket agent's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key.
 
 [D4_2_durable_retries.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb)
 
@@ -1776,13 +2019,13 @@ Run Mubadir's ticket flow as a checkpointed graph, crash it mid-task and resume,
 - Find the cause of an incident in the replayed trace
 - Add the incident to the regression suite
 
-#### [day4#inc-0412] Mubadir told a customer in Al-Jabal that power was back; it never was
+#### [day4#inc-0412] The ticket agent told a customer in Region R2 that power was back; it never was
 
 *INC-0412 · invented for the course*
 
 **Customer:** Salam, my house has had no power for two hours. Account ACC-40005754.
 
-**Mubadir (weak example):** Power is restored on your feeder F-3350. If you are still without power, reply to this message.
+**Ticket agent (weak example):** Power is restored on your feeder F-3350. If you are still without power, reply to this message.
 
 - **40 minutes later.** The customer calls again. The control room confirms the outage never ended. The report had been closed.
 
@@ -1790,7 +2033,7 @@ Run Mubadir's ticket flow as a checkpointed graph, crash it mid-task and resume,
 
 *Lab 4.3 · step 1*
 
-- 1 find_customer: → F-3350, Al-Jabal
+- 1 find_customer: → F-3350, Region R2
 - 2 get_outage: → restored, ticket OT-30412, age 140 minutes
 - 3 close_report: → closed
 - 4 final: Power is restored on your feeder F-3350.
@@ -1845,7 +2088,7 @@ Replayed with the guard: blocked at step 3, "status is 140 minutes old (limit 15
 
 *Checkpoint*
 
-**Question:** The team wants to reproduce INC-0412 by sending the same customer report to Mubadir today. Why will that probably not show the failure?
+**Question:** The team wants to reproduce INC-0412 by sending the same customer report to the ticket agent today. Why will that probably not show the failure?
 
 - A. The replica has caught up and the model may answer differently: only the recording holds what happened
 - B. The customer's account has been deleted
@@ -1856,7 +2099,7 @@ Replayed with the guard: blocked at step 3, "status is 140 minutes old (limit 15
 
 Lab 4.3 · 25 min
 
-Replay the recorded session in which Mubadir told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite.
+Replay the recorded session in which the ticket agent told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite.
 
 [D4_3_replay_incident.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_3_replay_incident.ipynb)
 
@@ -1876,15 +2119,15 @@ Replay the recorded session in which Mubadir told a customer that power was back
 - Stop a runaway agent with a kill switch
 - Keep the stopped sessions and hand them to a person
 
-#### [day4#runaway-session] The outage service answered "pending" and Mubadir asked again 79 times
+#### [day4#runaway-session] The outage service answered "pending" and the ticket agent asked again 79 times
 
 *14 October*
 
 **80 calls · 0.169 SAR** one session with no limits, from the course's run
 
-- Input tokens per call grew from 127 to 3,609: each call resends the conversation.
+- Input tokens per call grew from 124 to 3,605: each call resends the conversation.
 - The cost of a loop grows with the square of its length.
-- This is Day 2's expensive days for Mubadir.
+- For three days, the ticket agent's cost per resolved report rose about eightfold.
 
 #### [day4#gateway-policy] Every model call passes the gateway, which checks steps, session spend and the day's budget
 
@@ -1898,7 +2141,7 @@ def policy(state):
     if state["day_spend"] >= 2.90:        return "daily budget"   # 90 SAR / 31 days
 ```
 
-The same runaway session: stopped by the gateway after 12 calls, 0.0057 SAR.
+The same runaway session: stopped by the gateway after 12 calls, 0.0056 SAR.
 
 #### [day4#kill-switch] After two sessions hit the step limit, one switch stopped the version
 
@@ -1906,7 +2149,7 @@ The same runaway session: stopped by the gateway after 12 calls, 0.0057 SAR.
 
 - S-4411: stopped: step limit, 12 calls
 - S-4412: stopped: step limit, 12 calls
-- kill switch: mubadir-2026.10.2, by MLOps platform lead
+- kill switch: ticket-agent-2026.10.2, by MLOps platform lead
 - S-4413 to S-4416: refused before the first call
 
 24 model calls instead of 72: the switch saved 48.
@@ -1928,7 +2171,7 @@ The same runaway session: stopped by the gateway after 12 calls, 0.0057 SAR.
 ```json
 // file: POST /key/generate
 {"models": ["steady"], "max_budget": 2.9, "budget_duration": "1d",
- "metadata": {"agent": "mubadir", "version": "mubadir-2026.10.2"}}
+ "metadata": {"agent": "ticket-agent", "version": "ticket-agent-2026.10.2"}}
 ```
 
 Budgets need the proxy's database (PostgreSQL); rate limits answer HTTP 429. Per-session step limits stay in the harness and the gateway policy.
@@ -1939,9 +2182,9 @@ Budgets need the proxy's database (PostgreSQL); rate limits answer HTTP 429. Per
 
 | System | Detect | Decide | Roll back | Stop |
 | --- | --- | --- | --- | --- |
-| Classifier | contract report, drift alert, AUC by region | Model owner | move the champion alias back | pause the retraining trigger |
-| Nabd | canary analysis, online evaluation, spans | MLOps lead, with field operations | abort the rollout, redeploy the last digest | pin the previous release |
-| Mubadir | gateway stops, spend per resolved report | MLOps lead or duty engineer | release the previous bundle | kill switch for the version, then the handover |
+| Classifier | contract, drift and output alerts, regional AUC | Model owner | move the champion alias back | pause the retraining trigger |
+| Crew assistant | canary, mix check, release spans | MLOps lead, with field operations | abort the rollout, redeploy the last digest | pin the previous release |
+| Ticket agent | gateway stops, spend per resolved report | MLOps lead or duty engineer | release the previous bundle | kill switch for the version, then the handover |
 
 > **Written before the incident.** Each cell names a signal or a command from this week's labs. The capstone's runbook has this shape.
 
@@ -1949,10 +2192,10 @@ Budgets need the proxy's database (PostgreSQL); rate limits answer HTTP 429. Per
 
 *Checkpoint*
 
-**Question:** Every session of Mubadir's new version loops on the same pending status. Each stops at the step limit. What does the duty engineer do?
+**Question:** Every session of the ticket agent's new version loops on the same pending status. Each stops at the step limit. What does the duty engineer do?
 
 - A. Nothing: the step limit already stops each session
-- B. Stop all of Mubadir, every version
+- B. Stop the whole ticket agent, every version
 - C. Raise the step limit so sessions can finish
 - D. Turn on the kill switch for that version and hand its sessions to people
 
@@ -1960,7 +2203,7 @@ Budgets need the proxy's database (PostgreSQL); rate limits answer HTTP 429. Per
 
 Lab 4.4 · 25 min
 
-Let a runaway Mubadir session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them.
+Let a runaway ticket-agent session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them.
 
 [D4_4_budgets_killswitch.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_4_budgets_killswitch.ipynb)
 
@@ -1979,13 +2222,13 @@ Let a runaway Mubadir session loop without limits, then set step and spend limit
 - **Replay.** guard and case
 - **Stop.** limits, switch, handover
 
-#### [day4#capstone-kickoff] A release week at Wahaj: each event stopped, shipped or rolled back on evidence
+#### [day4#capstone-kickoff] A release week at the distributor: each event stopped, shipped or rolled back on evidence
 
 *Capstone kickoff*
 
 - **Monday and Tuesday.** The scheduled retrain meets the corrupt September batch, then the corrected re-delivery: valid, and does it pass the gate?
-- **Wednesday.** The provider updates Nabd's model: gate, canary, ship or roll back.
-- **Thursday.** A Mubadir incident: replay, fix, add the case, keep the sessions.
+- **Wednesday.** The provider updates the crew assistant's model: gate, canary, ship or roll back.
+- **Thursday.** A ticket-agent incident: replay, fix, add the case, keep the sessions.
 
 The events, their data and a starter are in `labs/capstone/`. Submit a public repository with the pipeline logs, the release log, the runbook and timestamped traces.
 
@@ -2045,9 +2288,9 @@ AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo ·
 
 | Day | Event | The reference run decided |
 | --- | --- | --- |
-| Monday | scheduled retrain on the corrupt September batch | stopped at validation: duplicates, Al-Hadba load as fractions, bad region codes |
-| Tuesday | the corrected re-delivery | gate rejects: Al-Hadba 0.037 below the champion, tolerance 0.03 |
-| Wednesday | the provider's new snapshot for Nabd | shipped: offline gate, then 5%, 25% and 50% passed |
+| Monday | scheduled retrain on the corrupt September batch | stopped at validation: duplicates, Region R1 load as fractions, bad region codes |
+| Tuesday | the corrected re-delivery | gate rejects: Region R1 0.037 below the champion, tolerance 0.03 |
+| Wednesday | the provider's new snapshot for the crew assistant | shipped: offline gate, then 5%, 25% and 50% passed |
 | Thursday | INC-0419, two tickets for one report | open until the participant's fix gives one ticket |
 
 #### [capstone#running-order] Who presents when

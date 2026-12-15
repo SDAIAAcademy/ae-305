@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ae-305/slides/day3.html"
 
 ## Day 3: Observe
 
-Spans for every step, drift monitors that do not cry wolf, online evaluation with a review queue, and a retraining policy
+Traces that name the release, drift monitors that do not cry wolf, alerts priced by their errors, and a retraining policy
 
 #### [day3#title] Observe
 
 *SDAIA Academy · Operating Machine Learning and Language Model Systems*
 
-Day 3: Spans for every step, drift monitors that do not cry wolf, online evaluation with a review queue, and a retraining policy
+Day 3: Traces that name the release, drift monitors that do not cry wolf, alerts priced by their errors, and a retraining policy
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-305
 
@@ -27,9 +27,9 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Tracing requests end to end**: One trace per request with spans for retrieval, the model and each tool
+- **Session 1 · Traces that name the release**: Spans for each step of a language model request that carry the release unit, so a change is traced to the part that changed
 - **Session 2 · Drift, skew and delayed labels**: Monitors on inputs while labels are late, tuned so that a real shift alerts and a noisy day does not
-- **Session 3 · Online evaluation and review queues**: Sample live traces, grade them with a calibrated grader, correct for its errors and send failures to people
+- **Session 3 · Alerts worth waking for**: Thresholds chosen by the expected cost of misses and false pages, a page budget, routing, and alerts on what the model outputs
 - **Session 4 · Retraining and refresh policies**: Retrain on a trigger only when labels are ready, the cost is known and a person approves
 
 #### [day3#review-day-2] Which evidence rolled the canary back?
@@ -43,35 +43,35 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - C. The shadow run had failed and was ignored
 - D. A reviewer refused the release at 25%
 
-### Session 1: Tracing requests end to end
+### Session 1: Traces that name the release
 
-#### [day3#s1] Tracing requests end to end
+#### [day3#s1] Traces that name the release
 
 *Session 1*
 
-- Add spans with attributes for retrieval, model and tool calls
-- Find the slowest step from the traces
-- Keep personal data out of span attributes
+- Add GenAI spans for retrieval, model and tool calls
+- Record every part of the release unit on the root span
+- Attribute a change in behaviour by comparing traces with the release record
 
-#### [day3#nabd-is-slow] Crews say Nabd is slow, and everyone blames the model
+#### [day3#assistant-is-slow] Crews say the crew assistant has been slow since September, and everyone blames the model
 
 *The complaint*
 
-- A request runs four kinds of step: retrieval, a model call, a tool call, a second model call.
-- Logs say the request took long. They do not say which step.
-- A trace records every step of one request as a span, with its parent, its duration and its attributes.
+- The crew assistant is a release unit: prompt, model, index, tools and runtime settings.
+- The release log shows no release since 1 October.
+- The question is not only which step is slow, but which part of the release changed.
 
-- **Guessing costs.** Swapping to a faster model would have cost a release, an evaluation and a gate, and fixed nothing.
+- **Guessing costs.** Swapping to a faster model would cost a release, an evaluation and a gate, and fix nothing.
 
 #### [day3#trace-and-spans] One trace per request; one span per step, nested under the request
 
-*Traces and spans*
+*Recap from AE-205*
 
-- invoke_agent Nabd: 497 ms · release nabd-2026.10.1
-- · retrieval manuals: 257 ms · index v3 · 3 hits
-- · chat steady: 81 ms · 329 tokens in, 16 out
-- · execute_tool get_feeder_status: 78 ms
-- · chat steady: 80 ms · 369 tokens in, 15 out
+- invoke_agent crew-assistant: 612 ms · release assistant-2026.10.1
+- · retrieval: 278 ms · index v3 · 3 hits
+- · chat steady: 91 ms · 327 tokens in, 16 out
+- · execute_tool get_feeder_status: 150 ms
+- · chat steady: 93 ms · 367 tokens in, 15 out
 
 "What is the status of feeder F-0213?", from the course's run with the production configuration and the scripted stand-in model.
 
@@ -81,8 +81,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 | Operation | Span name | Attributes |
 | --- | --- | --- |
-| invoke_agent | invoke_agent Nabd | gen_ai.agent.name |
-| retrieval | retrieval manuals | the index version, the hits |
+| invoke_agent | invoke_agent crew-assistant | gen_ai.agent.name |
+| retrieval | retrieval | gen_ai.retrieval.top_k; the index version and the hits as the distributor's own attributes |
 | chat | chat steady | gen_ai.request.model, gen_ai.response.model, gen_ai.usage.input_tokens and output_tokens |
 | execute_tool | execute_tool get_feeder_status | gen_ai.tool.name, an error status |
 
@@ -97,35 +97,69 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 exporter = InMemorySpanExporter()           # production: OTLP to a collector
 provider = TracerProvider()
 provider.add_span_processor(SimpleSpanProcessor(exporter))
-tracer = provider.get_tracer("wahaj.nabd")
+tracer = provider.get_tracer("ops.assistant")
 
-class TracedNabd(nabd.Nabd):
+class TracedAssistant(assistant.Assistant):
     def retrieve(self, question):
-        with tracer.start_as_current_span("retrieval manuals") as span:
+        with tracer.start_as_current_span("retrieval") as span:
             span.set_attribute("gen_ai.operation.name", "retrieval")
             return super().retrieve(question)
 ```
 
-#### [day3#time-breakdown] Retrieval took 71% of the request time, the model 27%
+#### [day3#release-on-root-span] The root span names every part of the release the process loaded
 
-*Lab 3.1 · step 3, from the course's run*
+*Lab 3.1 · step 3*
+
+| Attribute | Computed from |
+| --- | --- |
+| ops.release | the release id |
+| ops.prompt_sha256 | the prompt text in memory |
+| ops.index_fingerprint | the index sections loaded |
+| ops.model | the model the release asks for |
+| ops.config_sha256 | runtime settings: retrieval k, temperature, cache_index |
+
+A release id cannot show a setting changed under it; hashes of what was loaded can.
+
+#### [day3#trace-vs-record] Production's traces match the release record on four parts and differ on one
+
+*Lab 3.1 · step 4, from the course's run*
+
+| Part | Record | Traces |
+| --- | --- | --- |
+| release, prompt, index, model | as approved | same |
+| config_sha256 | 72bc3313c1e7 | b2398667352f |
 
 | Item | Value |
 | --- | --- |
-| retrieval | 0.71 |
+| retrieval | 0.68 |
 | chat | 0.27 |
-| execute_tool | 0.02 |
+| execute_tool | 0.05 |
 
-Ten crew questions; median request 338 ms. The production configuration has `cache_index=False`: the index is fetched from storage and rebuilt on every request.
+Production runs `cache_index=False`, set in a September incident: the index is rebuilt on every request.
 
-#### [day3#measure-again] Cache the index once per process, then measure again with the same spans
+#### [day3#measure-again] Restore the setting as a configuration release, then measure with the same spans
 
-*Lab 3.1 · step 4*
+*Lab 3.1 · step 5*
 
-- **338 → 82 ms** median request, ten questions
-- **0.71 → 0.005** retrieval's share of request time
+**about 400 → 100 ms** median request, ten questions; the traces now match the record
 
-> **Same instrument, before and after.** A fix is shown by the measurement that found the problem, not by a feeling that it is faster.
+```json
+// file: artifacts/D3_1/config_release.json
+{"kind": "configuration release",
+ "change": "cache_index False to True",
+ "approved_by": "the release owner"}
+```
+
+#### [day3#which-part-changed] The part that changed decides who acts
+
+*Attribution*
+
+| On the trace | Likely change | Next step |
+| --- | --- | --- |
+| response model ≠ request model | the provider moved an alias | pin the snapshot |
+| prompt or index hash differs | an edit outside a release | roll back to the record |
+| configuration hash differs | a setting changed in production | restore, log a release |
+| all match the record | the traffic changed | check the mix (Lab 2.4) |
 
 #### [day3#no-pii-in-spans] Spans travel far: keep questions and answers out, or redact them first
 
@@ -141,29 +175,30 @@ Outage on F-0213; customer called from [phone]
 about account [account], ID [national-id].
 ```
 
-#### [day3#checkpoint-1] Where the time goes
+#### [day3#checkpoint-1] Which part changed
 
 *Checkpoint*
 
-**Question:** A trace of a slow Nabd request shows the retrieval span at 260 ms and each model span at 80 ms. The team proposes a faster model. What do you say?
+**Question:** After a slowdown, the crew assistant's traces show the release id, prompt hash, index fingerprint and model of the release record, and a different configuration hash. Request and response models match. What do you do first?
 
-- A. Agree: model calls are usually the slow part
-- B. Collect a month of traces before deciding
-- C. Add more replicas of Nabd
-- D. Fix retrieval first, then measure again with the same spans
+- A. Compare the runtime settings with the record, restore them and log a configuration release
+- B. Pin the provider's model snapshot
+- C. Check whether the traffic mix changed
+- D. Roll back the last prompt edit
 
-#### [day3#lab-3-1] Spans for Nabd and the slowest step
+#### [day3#lab-3-1] Traces that name the release
 
 Lab 3.1 · 25 min
 
-Instrument Nabd with OpenTelemetry spans for retrieval, model and tool calls, run ten crew questions, find the slowest step, fix it and measure again.
+Instrument the crew assistant with GenAI spans, put the release unit on the root span, compare production's traces with the release record to find an unrecorded configuration change, and restore it as a configuration release.
 
 [D3_1_tracing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb)
 
-- [ ] A tracer with an in-memory exporter (4 min)
-- [ ] Spans for retrieval, model and tool (9 min)
-- [ ] Ten requests and the slowest step (7 min)
-- [ ] Fix it and measure again (5 min)
+- [ ] A tracer with an in-memory exporter (3 min)
+- [ ] GenAI spans for retrieval, model and tool (6 min)
+- [ ] The release unit on the root span (5 min)
+- [ ] Production's traces against the release record (7 min)
+- [ ] Restore the configuration and log it as a release (4 min)
 - [ ] ✱ Stretch: Redact phone numbers and account numbers in span attributes
 
 ### Session 2: Drift, skew and delayed labels
@@ -180,7 +215,9 @@ Instrument Nabd with OpenTelemetry spans for retrieval, model and tool calls, ru
 
 *Why watch inputs*
 
-**Day 0** the feeder is scored → **Day 30** most labels known → **About day 60** Al-Jabal inspections entered
+1. **Day 0** the feeder is scored
+2. **Day 30** most labels known
+3. **About day 60** Region R2 (mountains) inspections entered
 
 Until the labels arrive, the only signals are the inputs and the scores. A first cut of the labels is not the truth: Lab 1.4's challenger A learned from one.
 
@@ -249,12 +286,12 @@ Stretch: the median ratio of serving load to the same feeder's batch load steps 
 
 **338 of 499** faults of the month reported after 14 days, in a replayed month where both models score every feeder
 
-| Al-Jabal's share | value |
+| Region R2's share | value |
 | --- | --- |
 | of the faults reported so far | 0.10 |
 | of all the month's faults | 0.24 |
 
-Early AUC: champion 0.706, replacement 0.724. The missing outcomes sit in Al-Jabal, where the replacement differs most, so this gap says little.
+Early AUC: champion 0.706, replacement 0.724. The missing outcomes sit in Region R2, where the replacement differs most, so this gap says little.
 
 #### [day3#shadow-more-evidence] Add evidence that does not wait: a backtest, the disagreements and a sample inspected now
 
@@ -262,8 +299,8 @@ Early AUC: champion 0.706, replacement 0.724. The missing outcomes sit in Al-Jab
 
 | Evidence | Result | What it tells you |
 | --- | --- | --- |
-| Backtest on the last month with complete labels | AUC 0.731 → 0.742; Al-Jabal 0.740 → 0.827 | the gain, by region, on mature outcomes |
-| Shadow agreement on today's feeders | top-10% overlap 0.48; 38% of the replacement-only feeders in Al-Jabal | where the two lists differ |
+| Backtest on the last month with complete labels | AUC 0.731 → 0.742; Region R2 0.740 → 0.827 | the gain, by region, on mature outcomes |
+| Shadow agreement on today's feeders | top-10% overlap 0.48; 38% of the replacement-only feeders in Region R2 | where the two lists differ |
 | 40 random feeders from each disagreement list, inspected now | defects 13 (replacement only), 8 (champion only) | an early, unbiased check on the disagreement |
 
 Promote on the backtest and the inspected sample, and still score the shadow fortnight when its outcomes mature.
@@ -293,109 +330,152 @@ Replay a month of classifier inputs with two planted shifts, alert naively and c
 - [ ] The note: shifts found, alarms removed (5 min)
 - [ ] ✱ Stretch: Measure skew between the training snapshot and serving for one feature
 
-### Session 3: Online evaluation and review queues
+### Session 3: Alerts worth waking for
 
-#### [day3#s3] Online evaluation and review queues
+#### [day3#s3] Alerts worth waking for
 
 *Session 3*
 
-- Redact traces before storage and apply a retention rule
-- Grade a sample with a calibrated grader and correct the rate
-- Route failures and uncertain cases to a review queue
+- Price the two errors of an alert and choose its threshold by expected cost
+- Check a threshold against a page budget and route weak evidence to a ticket
+- Alert on the output distribution when infrastructure metrics are normal
 
-#### [day3#offline-and-online] The gate checks 24 cases once; Nabd answers hundreds of questions a day
+#### [day3#price-two-errors] An alert makes two kinds of error; put a price on each
 
-*Online evaluation*
+*Alerts by expected cost*
 
-1. **Record** traces, redacted
-2. **Sample** a fixed number, seeded
-3. **Grade** the calibrated grader
-4. **Correct** for the grader's errors
-5. **Review** failures and a few passes
+| Error | What it costs | SAR |
+| --- | --- | --- |
+| false page | 2 on-call hours at 400 | 800 |
+| missed day | 3 feeders not inspected, 500 each | 1,500 |
+| ticket | 15 minutes in working hours | 100 |
 
-#### [day3#redact-before-storage] Redact before the trace is stored, not before it is displayed
+Session 2 tuned input monitors by rules; here the page on the outputs is set by what its errors cost.
 
-*Lab 3.3 · step 1*
+#### [day3#output-not-infra] On 24 August the classifier was fast, returned no errors, and was wrong
 
-```python
-# file: Lab 3.3
-"The customer [name] called from [phone]."
-"Account [account], national ID [national-id]."
-```
+*What to alert on*
 
-- 87 of 400 questions held personal data.
-- Grading needs the answer and the context, not the customer.
-- Data never stored needs no access control and no deletion.
+| First day of | p95 ms | errors | score PSI | high-risk share |
+| --- | --- | --- | --- | --- |
+| INC-0381, schema change | 435 | 0.14% | 0.215 | 0.080 |
+| INC-0396, load skew | 397 | 0.20% | 0.111 | 0.115 |
+| INC-0402, node failure | 2,900 | 7.1% | 0.066 | 0.098 |
 
-#### [day3#raw-rate] The grader fails 29 of 100 sampled answers
+Infrastructure alerts watch the service; only an output alert sees a model that answers quickly and wrongly.
+
+#### [day3#replay-thresholds] Replay a quarter: the cheapest threshold is neither the quietest nor the most sensitive
 
 *Lab 3.3 · steps 2 and 3, from the course's run*
 
-**0.29** raw failure rate, 95% interval 0.21 to 0.39
+| Score PSI above | pages | false pages | missed days | cost, SAR |
+| --- | --- | --- | --- | --- |
+| 0.06 | 13 | 10 | 1 | 9,500 |
+| 0.08 | 9 | 6 | 2 | 7,800 |
+| 0.10 | 5 | 2 | 2 | 4,600 |
+| 0.12 | 7 | 1 | 5 | 8,300 |
+| 0.15 | 3 | 1 | 21 | 32,300 |
+| 0.20 | 4 | 0 | 24 | 36,000 |
 
-- Some failures are good answers with a polite closing sentence the grader cannot find in the manual.
-- Some passes are bad: the right words with a wrong number.
+#### [day3#price-sensitivity] The choice holds while a missed day costs between a third of a false page and eight
 
-#### [day3#rogan-gladen] Correct the raw rate with the grader's sensitivity and specificity
+*Lab 3.3 · stretch, worked to the exact limits*
+
+```text
+# file: f = 800 for a false page, m for a missed day
+0.10 against 0.12:  2f + 2m  <  1f + 5m   when  m > f / 3 = 267
+0.10 against 0.06:  2f + 2m  <  10f + 1m  when  m < 8f    = 6,400
+0.08 never wins: more false pages than 0.10 and the same missed days
+```
+
+Agree the ratio of the two prices, not the exact figures: for a missed day anywhere from SAR 267 to 6,400, 0.10 stays the cheapest. Rerun the replay when a price leaves that range.
+
+#### [day3#ramp-seen-late] A step is seen on its first day; a ramp only when it crosses the line
+
+*Lab 3.3 · step 2, the delays*
+
+| Output incident | Shape | score PSI, day 1 | first day above 0.10 |
+| --- | --- | --- | --- |
+| INC-0381, schema change | a step | 0.215 | 1 |
+| INC-0396, meters reading high | small and steady | 0.111 | 1 |
+| INC-0408, dust across the south | a ramp | 0.058 | 3 |
+
+Both missed days at 0.10 are the ramp's first two. Lowering the daily line would page on Fridays; the fixed weekly comparison of Session 2 is the check for ramps, routed to a ticket.
+
+#### [day3#page-budget] A pager that is mostly wrong gets ignored: set a page budget and a precision floor
+
+*Alert fatigue*
+
+| Threshold | pages a week | share real |
+| --- | --- | --- |
+| 0.06 | 0.99 | 0.23 |
+| 0.10 | 0.38 | 0.60 |
+
+- The on-call agreement of the electricity distributor (the case organisation): at most one page a week from this monitor, at least half of them real.
+- The expected cost ignores what fatigue does next: real pages answered late.
+- Count pages per person per week across all monitors, not per monitor.
+
+#### [day3#quiet-days-baseline] A Friday has its own normal: score PSI on 1,200 feeders runs about twice as high
+
+*Lab 3.3 · step 4, the evidence for routing*
+
+| Days outside every incident | days | mean score PSI | highest | above 0.10 |
+| --- | --- | --- | --- | --- |
+| full days, 4,800 feeders scored | 43 | 0.043 | 0.080 | 0 |
+| Fridays, 1,200 feeders scored | 7 | 0.098 | 0.160 | 2 |
+
+Fewer feeders, and not a random quarter of them: the same distance means less on a Friday. A line set for full days crosses on quiet ones with nothing wrong.
+
+#### [day3#page-or-ticket] Route by evidence: on a low-volume day, the same alert opens a ticket
 
 *Lab 3.3 · step 4*
 
-```text
-# file: Rogan-Gladen
-true = (raw + sp - 1) / (se + sp - 1)
-     = (0.29 + 0.817 - 1) / (0.90 + 0.817 - 1)
-     = 0.15
+- Both false pages at 0.10 fell on Fridays, when a maintenance freeze leaves 1,200 feeders to score instead of 4,800.
+- No incident started on a Friday, so routing those days to a ticket delays nothing.
+
+**4,600 → 3,200 SAR** the quarter's cost at threshold 0.10, with Friday alerts as tickets at 100 SAR each
+
+#### [day3#alert-rules-with-prices] The alert rules carry the prices that chose them
+
+*Lab 3.3 · step 5*
+
+```json
+// file: artifacts/D3_3/alerts.json
+{"rules": [
+  {"name": "infrastructure", "when": "p95_ms > 1000 or error_rate > 0.01",
+   "route": "page"},
+  {"name": "output distribution",
+   "when": "score_psi > 0.1 or high_risk_share outside 0.08 to 0.12",
+   "route": "page; ticket on days with fewer than 2,000 feeders scored"}],
+ "chosen_by": {"cost_false_page_sar": 800, "cost_missed_day_sar": 1500,
+               "quarter_cost_sar": 3200, "pages_per_week": 0.38}}
 ```
 
-| On 150 labelled traces | value |
-| --- | --- |
-| sensitivity: bad answers failed | 0.90 |
-| specificity: good answers passed | 0.82 |
-| corrected failure rate | 0.15 |
-| true rate in the sample | 0.17 |
-
-#### [day3#review-queue] Every failure and one pass in ten go to the reviewers' queue
-
-*Routing*
-
-**32** traces for review from a sample of 100
-
-- Failures: confirm or overturn; each overturn is a calibration label.
-- Random passes: what the grader lets through.
-- Each review returns to the calibration set, so the grader's numbers stay current.
-
-#### [day3#retention] Keep traces for a stated time, longer only while a reviewer needs them
-
-*Stretch · retention*
-
-- Wahaj's rule in the lab: redacted traces kept 3 days for debugging; those in the review queue held until reviewed.
-- On day 7: 221 traces deleted, 179 kept, 32 of them held for review.
-- PDPL Article 18: personal data is destroyed once it is no longer needed for its purpose.
-
-#### [day3#checkpoint-3] A grader's rate
+#### [day3#checkpoint-3] Two thresholds, one price list
 
 *Checkpoint*
 
-**Question:** The grader fails 29% of a sample. On labelled traces it fails 90% of bad answers and passes 82% of good ones. What do you report?
+**Question:** Over a quarter, threshold X gives 6 false pages and 2 missed days; threshold Y gives 1 false page and 5 missed days. A false page costs SAR 800 and a missed day SAR 1,500. Which do you choose?
 
-- A. 29% of Nabd's answers are wrong
-- B. About 32%: the grader misses a tenth of the bad answers
-- C. About 15% after correction, with the raw rate and the sample sizes
-- D. Nothing until every trace is reviewed by hand
+- A. Y: five fewer false pages
+- B. Y: 6 errors in all against 8
+- C. X: SAR 7,800 against SAR 8,300
+- D. Y: X's false pages break a budget of one page a week
 
-#### [day3#lab-3-3] Online evaluation and a review queue
+#### [day3#lab-3-3] Alerts worth waking for
 
 Lab 3.3 · 25 min
 
-Redact a week of Nabd traces, sample them, score them with the provided calibrated grader, correct the failure rate for the grader's error and route failures to review.
+Replay a quarter of the classifier's monitor values against its incidents, price misses and false pages, choose the threshold with the lowest expected cost, check the page budget, route low-volume days to a ticket and show the output alert firing while infrastructure is normal.
 
-[D3_3_online_eval.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_online_eval.ipynb)
+[D3_3_alert_costs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_alert_costs.ipynb)
 
-- [ ] Redact before storage (6 min)
-- [ ] Sample the week (4 min)
-- [ ] Grade with the calibrated grader (6 min)
-- [ ] Route to review and correct the rate (9 min)
-- [ ] ✱ Stretch: A retention rule that deletes traces past their limit
+- [ ] Price the two errors (4 min)
+- [ ] Misses and false pages for each threshold (7 min)
+- [ ] Choose the threshold by expected cost (5 min)
+- [ ] Page budget and routing (4 min)
+- [ ] An output alert on days the infrastructure is normal (5 min)
+- [ ] ✱ Stretch: How wrong can the prices be before the choice changes?
 
 ### Session 4: Retraining and refresh policies
 
@@ -409,9 +489,9 @@ Redact a week of Nabd traces, sample them, score them with the provided calibrat
 
 #### [day3#retrain-script] A script retrains on a fixed day each month, whatever the data says
 
-*What Wahaj does today*
+*What the distributor does today*
 
-- It trained challenger A on August's first cut of labels, before the Al-Jabal inspections.
+- It trained challenger A on August's first cut of labels, before the Region R2 inspections.
 - It would retrain on the load skew of day 12 if it ran then.
 - It promotes without anyone reading the evidence.
 
@@ -480,14 +560,14 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 - 2026-08: load · validate · train · gate · approve · promote: v3 → v4
 - 2026-09: load · validate: 36 duplicates, 807 loads out of range, 14 bad region codes
 
-| AUC | all | Al-Sahil | Al-Jabal |
+| AUC | all | Region R5 | Region R2 |
 | --- | --- | --- | --- |
 | champion v3 | 0.837 | 0.738 | 0.877 |
 | challenger v4 | 0.866 | 0.902 | 0.863 |
 
 #### [day3#index-refresh-policy] An index refresh needs a trigger, a ready evaluation, a cost and an approver too
 
-*Stretch · the same policy for Nabd's index*
+*Stretch · the same policy for the crew assistant's index*
 
 - Trigger: the manuals' fingerprint changed (v3 to v4).
 - Ready: every changed manual (MM-02, MM-11) has a case in the evaluation set.
@@ -518,17 +598,17 @@ Write the retraining trigger with a cost estimate and a human approval, and test
 - [ ] Test on the drifted and the corrupt batch (9 min)
 - [ ] ✱ Stretch: Treat the manuals index refresh as a release under the same policy
 
-#### [day3#day-3-recap] Traces find the slow step, tuned monitors find real shifts, a calibrated sample measures quality, a policy decides retraining
+#### [day3#day-3-recap] Traces name the part that changed, tuned monitors find real shifts, alerts are priced, a policy decides retraining
 
 *Day 3 recap*
 
-- **Traces.** 338 → 82 ms
+- **Traces.** configuration hash, about 400 → 100 ms
 - **Monitors.** 51 → 2 alerts
-- **Online evaluation.** 0.29 raw, 0.15 corrected
+- **Alerts.** threshold 0.10, 3,200 SAR a quarter
 - **Retraining.** labels, cost, approval
 
 #### [day3#tomorrow-agents] Operate agents: one versioned bundle, durable state, a replayed incident and a kill switch
 
 *Tomorrow · Day 4*
 
-Tomorrow Mubadir closes a ticket on stale data, creates duplicates after a crash and loops on a pending outage. You replay, fix and stop it.
+Tomorrow the ticket agent closes a ticket on stale data, creates duplicates after a crash and loops on a pending outage. You replay, fix and stop it.

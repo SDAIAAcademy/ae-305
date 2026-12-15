@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -28,7 +28,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *Today*
 
 - **Session 1 · An agent is a bundle**: Prompt, tools, harness settings and sandbox policy are versioned together, apart from the session log
-- **Session 2 · Durable execution and safe retries**: Checkpoints let a crashed run resume; idempotency keys make a retry safe
+- **Session 2 · Durable execution and safe retries**: Keep an agent's runs whole through crashes, deployments and retries: resume from checkpoints, key every write
 - **Session 3 · Replay to reproduce incidents**: Recorded model and tool responses make an incident reproducible and turn it into a regression case
 - **Session 4 · Budgets, gateways and kill switches**: Step and spend limits at the gateway, a kill switch per agent version, and sessions that survive the stop
 
@@ -53,7 +53,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Version an agent as one bundle with a content hash
 - Run the agent only from a released bundle
 
-#### [day4#meet-mubadir] Mubadir is a model in a loop that reads a report, calls tools and writes tickets
+#### [day4#meet-agent] The ticket agent is a model in a loop that reads a report, calls tools and writes tickets
 
 *The agent*
 
@@ -77,9 +77,9 @@ Each turn the model returns one JSON action; the harness runs it through the ser
 *Lab 4.1 · step 2*
 
 ```json
-// file: releases/mubadir-13ba248db039/manifest.json
-{"version": "mubadir-13ba248db039",
- "files": {"harness.yaml": "58774e13…", "prompt.md": "21280ad4…",
+// file: releases/ticket-agent-9533c63d06ce/manifest.json
+{"version": "ticket-agent-9533c63d06ce",
+ "files": {"harness.yaml": "009f1726…", "prompt.md": "60ec24af…",
            "sandbox.yaml": "30f31ccf…", "tools.json": "ad9380b7…"},
  "released_by": "MLOps platform lead"}
 ```
@@ -90,7 +90,7 @@ The version is a hash of the four file hashes, the same idea as Day 1's release 
 
 *Lab 4.1 · step 3*
 
-**13ba248 → fe28888** after adding `customer_words` to create_ticket
+**9533c63 → f4f5399** after adding `customer_words` to create_ticket
 
 - Only `tools.json` differs between the manifests.
 - The model now sees a different tool list: a behaviour change with no prompt edit.
@@ -100,42 +100,42 @@ The version is a hash of the four file hashes, the same idea as Day 1's release 
 
 *Lab 4.1 · step 4, from the course's run*
 
-- find_customer: ACC-40000137 → feeder F-2414, Al-Wadi
+- find_customer: ACC-40000137 → feeder F-2414, Region R6
 - get_outage: F-2414 → none
 - create_ticket: → OT-31001
 - notify_crew: OT-31001 → notified
-- final: I opened ticket OT-31001 for your feeder F-2414 and sent it to the duty crew. · bundle mubadir-13ba248db039
+- final: I opened ticket OT-31001 for your feeder F-2414 and sent it to the duty crew. · bundle ticket-agent-9533c63d06ce
 
-#### [day4#bundle-in-manifest] The bundle version is Mubadir's line in the release manifest
+#### [day4#bundle-in-manifest] The bundle version is the ticket agent's line in the release manifest
 
 *Closing the loop with Day 1*
 
 | System | What names its release |
 | --- | --- |
 | Fault-risk classifier | registry version behind the champion alias, data snapshot, code hash |
-| Nabd | release file: prompt, model, index fingerprint, tool schemas |
-| Mubadir | bundle version: prompt, tools, harness, sandbox |
+| Crew assistant | release file: prompt, model, index fingerprint, tool schemas |
+| Ticket agent | bundle version: prompt, tools, harness, sandbox |
 
 #### [day4#checkpoint-1] A setting, not a prompt
 
 *Checkpoint*
 
-**Question:** A developer raises Mubadir's `max_steps` from 10 to 30 in `harness.yaml` and says no release is needed because the prompt did not change. What do you answer?
+**Question:** A developer raises the ticket agent's `max_steps` from 10 to 30 in `harness.yaml` and says no release is needed because the prompt did not change. What do you answer?
 
 - A. Agree: only the prompt changes what the agent does
 - B. It is a new bundle version: harness settings change behaviour and cost
 - C. It is enough to note it in the session log
 - D. Only a sandbox change needs a release
 
-#### [day4#lab-4-1] Mubadir as one versioned bundle
+#### [day4#lab-4-1] The ticket agent as one versioned bundle
 
 Lab 4.1 · 25 min
 
-Package Mubadir's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle.
+Package the ticket agent's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle.
 
 [D4_1_agent_bundle.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb)
 
-- [ ] What changes Mubadir's behaviour (5 min)
+- [ ] What changes the ticket agent's behaviour (5 min)
 - [ ] Build the bundle and its version (8 min)
 - [ ] Change one tool schema (6 min)
 - [ ] Run the agent from the bundle (6 min)
@@ -147,7 +147,7 @@ Package Mubadir's prompt, tool schemas, harness settings and sandbox policy as o
 
 *Session 2*
 
-- Resume a crashed agent run from its last checkpoint
+- Resume an agent's open runs from their checkpoints after a crash or a deployment
 - Explain why a retry after a timeout can repeat a write
 - Make a write tool idempotent with a key
 
@@ -158,9 +158,9 @@ Package Mubadir's prompt, tool schemas, harness settings and sandbox policy as o
 - **Restart.** A deployment restarted the pod between creating the ticket and notifying the crew. The session started over and opened a second ticket.
 - **Retry.** The ticket service committed, then timed out. The harness retried and wrote again.
 
-#### [day4#checkpointed-graph] A checkpointer saves the state after every step, under a thread id
+#### [day4#checkpointed-graph] The checkpointer saves the state after every step, under a thread id
 
-*Durable execution*
+*Durable execution · recall from AE-302 (state graphs with checkpoints)*
 
 ```python
 # file: Lab 4.2
@@ -195,7 +195,7 @@ On resume, the saved state's next step was `notify_crew`.
 
 #### [day4#idempotency-key] An idempotency key names one intended write; a repeat returns the first result
 
-*Lab 4.2 · step 4*
+*Lab 4.2 · step 4 · request keys, recall from AE-302 (tool errors, retries and request keys)*
 
 ```python
 # file: Lab 4.2
@@ -217,11 +217,36 @@ key = hash(session_id, "create_ticket", args)
 
 > **Both, for every agent that writes.** The capstone's agent incident is a duplicate write.
 
+#### [day4#deploy-and-open-runs] Every deployment restarts the agent: drain the short runs, resume the waiting ones
+
+*Operating the agent*
+
+- **Drain.** Stop taking new sessions on the old pod and let a run that is mid-step finish within the grace period before the pod stops (30 seconds by default on Kubernetes).
+- **Resume.** A run waiting for a person or a slow service cannot drain. When the new pod starts, resume every open thread whose saved state still has a next step.
+
+```python
+# file: on start
+for thread_id in open_sessions():                 # the agent's own session table
+    cfg = {"configurable": {"thread_id": thread_id}}
+    if graph.get_state(cfg).next:                  # a step is still to run
+        graph.invoke(None, cfg)
+```
+
+#### [day4#thread-across-releases] A run saved under one bundle may be resumed by the next
+
+*A thread outlives the release that started it*
+
+- The checkpoint holds the state's fields and the name of the next node.
+- A release that renames a node or a state field may not resume an old thread correctly.
+- Record the bundle version on each thread when it starts.
+
+> **The rule.** Resume a thread with the bundle that started it, or migrate it on purpose; retire the old bundle only when no open thread names it.
+
 #### [day4#checkpoint-2] Checkpointed, still duplicated
 
 *Checkpoint*
 
-**Question:** Mubadir's flow now has a checkpointer. A ticket service timeout still produced two tickets for one report. Why?
+**Question:** The ticket agent's flow now has a checkpointer. A ticket service timeout still produced two tickets for one report. Why?
 
 - A. The checkpointer was not saving
 - B. The ticket database lost the first ticket
@@ -232,7 +257,7 @@ key = hash(session_id, "create_ticket", args)
 
 Lab 4.2 · 25 min
 
-Run Mubadir's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key.
+Run the ticket agent's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key.
 
 [D4_2_durable_retries.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb)
 
@@ -252,13 +277,13 @@ Run Mubadir's ticket flow as a checkpointed graph, crash it mid-task and resume,
 - Find the cause of an incident in the replayed trace
 - Add the incident to the regression suite
 
-#### [day4#inc-0412] Mubadir told a customer in Al-Jabal that power was back; it never was
+#### [day4#inc-0412] The ticket agent told a customer in Region R2 that power was back; it never was
 
 *INC-0412 · invented for the course*
 
 **Customer:** Salam, my house has had no power for two hours. Account ACC-40005754.
 
-**Mubadir (weak example):** Power is restored on your feeder F-3350. If you are still without power, reply to this message.
+**Ticket agent (weak example):** Power is restored on your feeder F-3350. If you are still without power, reply to this message.
 
 - **40 minutes later.** The customer calls again. The control room confirms the outage never ended. The report had been closed.
 
@@ -266,7 +291,7 @@ Run Mubadir's ticket flow as a checkpointed graph, crash it mid-task and resume,
 
 *Lab 4.3 · step 1*
 
-- 1 find_customer: → F-3350, Al-Jabal
+- 1 find_customer: → F-3350, Region R2
 - 2 get_outage: → restored, ticket OT-30412, age 140 minutes
 - 3 close_report: → closed
 - 4 final: Power is restored on your feeder F-3350.
@@ -321,7 +346,7 @@ Replayed with the guard: blocked at step 3, "status is 140 minutes old (limit 15
 
 *Checkpoint*
 
-**Question:** The team wants to reproduce INC-0412 by sending the same customer report to Mubadir today. Why will that probably not show the failure?
+**Question:** The team wants to reproduce INC-0412 by sending the same customer report to the ticket agent today. Why will that probably not show the failure?
 
 - A. The replica has caught up and the model may answer differently: only the recording holds what happened
 - B. The customer's account has been deleted
@@ -332,7 +357,7 @@ Replayed with the guard: blocked at step 3, "status is 140 minutes old (limit 15
 
 Lab 4.3 · 25 min
 
-Replay the recorded session in which Mubadir told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite.
+Replay the recorded session in which the ticket agent told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite.
 
 [D4_3_replay_incident.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_3_replay_incident.ipynb)
 
@@ -352,15 +377,15 @@ Replay the recorded session in which Mubadir told a customer that power was back
 - Stop a runaway agent with a kill switch
 - Keep the stopped sessions and hand them to a person
 
-#### [day4#runaway-session] The outage service answered "pending" and Mubadir asked again 79 times
+#### [day4#runaway-session] The outage service answered "pending" and the ticket agent asked again 79 times
 
 *14 October*
 
 **80 calls · 0.169 SAR** one session with no limits, from the course's run
 
-- Input tokens per call grew from 127 to 3,609: each call resends the conversation.
+- Input tokens per call grew from 124 to 3,605: each call resends the conversation.
 - The cost of a loop grows with the square of its length.
-- This is Day 2's expensive days for Mubadir.
+- For three days, the ticket agent's cost per resolved report rose about eightfold.
 
 #### [day4#gateway-policy] Every model call passes the gateway, which checks steps, session spend and the day's budget
 
@@ -374,7 +399,7 @@ def policy(state):
     if state["day_spend"] >= 2.90:        return "daily budget"   # 90 SAR / 31 days
 ```
 
-The same runaway session: stopped by the gateway after 12 calls, 0.0057 SAR.
+The same runaway session: stopped by the gateway after 12 calls, 0.0056 SAR.
 
 #### [day4#kill-switch] After two sessions hit the step limit, one switch stopped the version
 
@@ -382,7 +407,7 @@ The same runaway session: stopped by the gateway after 12 calls, 0.0057 SAR.
 
 - S-4411: stopped: step limit, 12 calls
 - S-4412: stopped: step limit, 12 calls
-- kill switch: mubadir-2026.10.2, by MLOps platform lead
+- kill switch: ticket-agent-2026.10.2, by MLOps platform lead
 - S-4413 to S-4416: refused before the first call
 
 24 model calls instead of 72: the switch saved 48.
@@ -404,7 +429,7 @@ The same runaway session: stopped by the gateway after 12 calls, 0.0057 SAR.
 ```json
 // file: POST /key/generate
 {"models": ["steady"], "max_budget": 2.9, "budget_duration": "1d",
- "metadata": {"agent": "mubadir", "version": "mubadir-2026.10.2"}}
+ "metadata": {"agent": "ticket-agent", "version": "ticket-agent-2026.10.2"}}
 ```
 
 Budgets need the proxy's database (PostgreSQL); rate limits answer HTTP 429. Per-session step limits stay in the harness and the gateway policy.
@@ -415,9 +440,9 @@ Budgets need the proxy's database (PostgreSQL); rate limits answer HTTP 429. Per
 
 | System | Detect | Decide | Roll back | Stop |
 | --- | --- | --- | --- | --- |
-| Classifier | contract report, drift alert, AUC by region | Model owner | move the champion alias back | pause the retraining trigger |
-| Nabd | canary analysis, online evaluation, spans | MLOps lead, with field operations | abort the rollout, redeploy the last digest | pin the previous release |
-| Mubadir | gateway stops, spend per resolved report | MLOps lead or duty engineer | release the previous bundle | kill switch for the version, then the handover |
+| Classifier | contract, drift and output alerts, regional AUC | Model owner | move the champion alias back | pause the retraining trigger |
+| Crew assistant | canary, mix check, release spans | MLOps lead, with field operations | abort the rollout, redeploy the last digest | pin the previous release |
+| Ticket agent | gateway stops, spend per resolved report | MLOps lead or duty engineer | release the previous bundle | kill switch for the version, then the handover |
 
 > **Written before the incident.** Each cell names a signal or a command from this week's labs. The capstone's runbook has this shape.
 
@@ -425,10 +450,10 @@ Budgets need the proxy's database (PostgreSQL); rate limits answer HTTP 429. Per
 
 *Checkpoint*
 
-**Question:** Every session of Mubadir's new version loops on the same pending status. Each stops at the step limit. What does the duty engineer do?
+**Question:** Every session of the ticket agent's new version loops on the same pending status. Each stops at the step limit. What does the duty engineer do?
 
 - A. Nothing: the step limit already stops each session
-- B. Stop all of Mubadir, every version
+- B. Stop the whole ticket agent, every version
 - C. Raise the step limit so sessions can finish
 - D. Turn on the kill switch for that version and hand its sessions to people
 
@@ -436,7 +461,7 @@ Budgets need the proxy's database (PostgreSQL); rate limits answer HTTP 429. Per
 
 Lab 4.4 · 25 min
 
-Let a runaway Mubadir session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them.
+Let a runaway ticket-agent session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them.
 
 [D4_4_budgets_killswitch.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_4_budgets_killswitch.ipynb)
 
@@ -455,13 +480,13 @@ Let a runaway Mubadir session loop without limits, then set step and spend limit
 - **Replay.** guard and case
 - **Stop.** limits, switch, handover
 
-#### [day4#capstone-kickoff] A release week at Wahaj: each event stopped, shipped or rolled back on evidence
+#### [day4#capstone-kickoff] A release week at the distributor: each event stopped, shipped or rolled back on evidence
 
 *Capstone kickoff*
 
 - **Monday and Tuesday.** The scheduled retrain meets the corrupt September batch, then the corrected re-delivery: valid, and does it pass the gate?
-- **Wednesday.** The provider updates Nabd's model: gate, canary, ship or roll back.
-- **Thursday.** A Mubadir incident: replay, fix, add the case, keep the sessions.
+- **Wednesday.** The provider updates the crew assistant's model: gate, canary, ship or roll back.
+- **Thursday.** A ticket-agent incident: replay, fix, add the case, keep the sessions.
 
 The events, their data and a starter are in `labs/capstone/`. Submit a public repository with the pipeline logs, the release log, the runbook and timestamped traces.
 

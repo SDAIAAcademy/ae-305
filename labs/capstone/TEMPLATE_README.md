@@ -1,4 +1,4 @@
-# <Your project name>: a release week at Wahaj
+# <Your project name>: a release week at the distributor
 
 > One sentence: what this repository shows about operating three AI systems through one week.
 
@@ -25,8 +25,8 @@ No keys are committed. Put a model key in `.env` as `OPENROUTER_API_KEY` if you 
 |---|---|---|---|---|---|
 | Monday | classifier | | | | `out/runs/...` |
 | Tuesday | classifier | | | | |
-| Wednesday | Nabd | | | | |
-| Thursday | Mubadir | | | | |
+| Wednesday | The crew assistant | | | | |
+| Thursday | The ticket agent | | | | |
 
 ## Pipelines and gates
 
@@ -46,7 +46,7 @@ No keys are committed. Put a model key in `.env` as `OPENROUTER_API_KEY` if you 
 
 ## Observability
 
-The trace files, and the monitor or online check you added: what it measured, the numbers, and the threshold you
+The trace files, and the monitor or alert you added: what it measured, the numbers, and the threshold you
 would alert on.
 
 ## Agent operations
@@ -54,7 +54,7 @@ would alert on.
 **INC-0419 post-incident note.** What happened (from the recording), the cause, the fix, the regression evidence
 (the rerun and the suite), and the owner.
 
-**Limits for Mubadir.** Step limit, session spend limit, daily budget, and who may turn the kill switch on for a
+**Limits for the ticket agent.** Step limit, session spend limit, daily budget, and who may turn the kill switch on for a
 version.
 
 ## Runbook
@@ -62,8 +62,8 @@ version.
 | System | Detect | Decide (who) | Roll back | Stop |
 |---|---|---|---|---|
 | Fault-risk classifier | | | | |
-| Nabd | | | | |
-| Mubadir | | | | |
+| The crew assistant | | | | |
+| The ticket agent | | | | |
 
 ## What I would change next
 

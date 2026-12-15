@@ -1,7 +1,7 @@
 {
  "synthetic": true,
  "incident": "INC-0412",
- "summary": "Mubadir told a customer that power was restored while the outage on the feeder was live. The customer called back after 40 minutes; the control room confirmed the outage had never ended.",
+ "summary": "The ticket agent told a customer that power was restored while the outage on the feeder was live. The customer called back after 40 minutes; the control room confirmed the outage had never ended.",
  "service_note": "The outage service's read replica was lagging during a database failover.",
  "session_id": "S-0412",
  "status": "done",
@@ -17,7 +17,7 @@
    "content": "{\"tool\": \"find_customer\", \"args\": {\"account\": \"ACC-40005754\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 133,
+    "input_tokens": 130,
     "output_tokens": 15
    }
   },
@@ -31,7 +31,7 @@
    "result": {
     "account": "ACC-40005754",
     "feeder_id": "F-3350",
-    "region": "JAB",
+    "region": "R2",
     "life_support": false
    }
   },
@@ -41,7 +41,7 @@
    "content": "{\"tool\": \"get_outage\", \"args\": {\"feeder_id\": \"F-3350\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 183,
+    "input_tokens": 179,
     "output_tokens": 13
    }
   },
@@ -65,7 +65,7 @@
    "content": "{\"tool\": \"close_report\", \"args\": {\"account\": \"ACC-40005754\", \"feeder_id\": \"F-3350\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 229,
+    "input_tokens": 225,
     "output_tokens": 21
    }
   },
@@ -88,7 +88,7 @@
    "content": "{\"final\": \"Power is restored on your feeder F-3350. If you are still without power, reply to this message.\"}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 273,
+    "input_tokens": 269,
     "output_tokens": 27
    }
   }

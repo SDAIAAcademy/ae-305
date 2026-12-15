@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -61,9 +61,9 @@ AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo ·
 
 | Day | Event | The reference run decided |
 | --- | --- | --- |
-| Monday | scheduled retrain on the corrupt September batch | stopped at validation: duplicates, Al-Hadba load as fractions, bad region codes |
-| Tuesday | the corrected re-delivery | gate rejects: Al-Hadba 0.037 below the champion, tolerance 0.03 |
-| Wednesday | the provider's new snapshot for Nabd | shipped: offline gate, then 5%, 25% and 50% passed |
+| Monday | scheduled retrain on the corrupt September batch | stopped at validation: duplicates, Region R1 load as fractions, bad region codes |
+| Tuesday | the corrected re-delivery | gate rejects: Region R1 0.037 below the champion, tolerance 0.03 |
+| Wednesday | the provider's new snapshot for the crew assistant | shipped: offline gate, then 5%, 25% and 50% passed |
 | Thursday | INC-0419, two tickets for one report | open until the participant's fix gives one ticket |
 
 #### [capstone#running-order] Who presents when

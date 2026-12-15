@@ -1,10 +1,10 @@
-"""Write the synthetic data of Wahaj Electricity Distribution Company into labs/data/.
+"""Write the synthetic data of an electricity distribution company (the case organisation) into labs/data/.
 
     uv run python prepare_data.py
 
 Standard library only, fixed seed (305): the same bytes on every run. Everything is invented. The recorded
 agent sessions are written afterwards by _tools/make_reference.py, which runs the agent code on this data.
-Planted problems and the lab that finds each are listed in solutions/answer_key.md.
+Planted problems and the lab that finds each are listed in README.md ("The case study data").
 """
 from __future__ import annotations
 
@@ -21,13 +21,13 @@ sys.path.insert(0, str(LABS / "_tools"))
 import manuals  # noqa: E402
 
 SEED = 305
-REGIONS = {  # code: (name, temp offset, dust offset, vegetation mean, overhead mean)
-    "RIM": ("Al-Rimal", 2.0, 0.20, 0.08, 0.70),
-    "HAD": ("Al-Hadba", 0.0, 0.05, 0.10, 0.35),
-    "SAH": ("Al-Sahil", -2.0, 0.00, 0.12, 0.60),
-    "WAD": ("Al-Wadi", 0.5, 0.05, 0.20, 0.55),
-    "JAB": ("Al-Jabal", -6.0, -0.05, 0.62, 0.80),
-    "NAK": ("Al-Nakheel", 1.0, 0.10, 0.15, 0.65),
+REGIONS = {  # code: (name, temp offset, dust offset, vegetation mean, overhead mean); R2 is in the mountains, R5 on the coast
+    "R4": ("Region R4", 2.0, 0.20, 0.08, 0.70),
+    "R1": ("Region R1", 0.0, 0.05, 0.10, 0.35),
+    "R5": ("Region R5", -2.0, 0.00, 0.12, 0.60),
+    "R6": ("Region R6", 0.5, 0.05, 0.20, 0.55),
+    "R2": ("Region R2", -6.0, -0.05, 0.62, 0.80),
+    "R3": ("Region R3", 1.0, 0.10, 0.15, 0.65),
 }
 MONTHS = ["2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04",
           "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10"]
@@ -72,7 +72,7 @@ def make_feeders(rng):
                 "length_km": round(rng.uniform(3, 60), 1),
                 "overhead_share": round(clip(rng.gauss(oh, 0.15), 0, 1), 2),
                 "vegetation": round(clip(rng.gauss(veg, 0.15), 0, 1), 2),
-                "coast_km": round(rng.uniform(0.5, 30), 1) if code == "SAH" else round(rng.uniform(40, 300), 1),
+                "coast_km": round(rng.uniform(0.5, 30), 1) if code == "R5" else round(rng.uniform(40, 300), 1),
             })
     return feeders
 
@@ -82,9 +82,9 @@ def risk_logit(row, month):
          + 10.0 * row["overhead_share"] * row["vegetation"]
          + 0.07 * (row["peak_temp_c"] - 35) + 2.2 * row["dust_index"]
          + 0.03 * (row["load_peak_pct"] - 75) + 0.45 * row["faults_90d"])
-    if row["region"] == "JAB":                      # mountain feeders: many trees, but short lines and regular patrols
+    if row["region"] == "R2":                       # mountain feeders: many trees, but short lines and regular patrols
         z -= 1.8
-    if row["region"] == "SAH" and month >= DRIFTED:  # salt fog: a new cause of faults on overhead lines near the coast
+    if row["region"] == "R5" and month >= DRIFTED:   # salt fog: a new cause of faults on overhead lines near the coast
         z += 7.0 * row["overhead_share"] * (1 if row["coast_km"] < 10 else 0) - 1.5
     return z
 
@@ -113,13 +113,13 @@ def corrupt(rng, rows):
     out = []
     for r in rows:
         r = dict(r)
-        if r["region"] == "HAD":                  # 1. load written as a fraction after an export change
+        if r["region"] == "R1":                   # 1. load written as a fraction after an export change
             r["load_peak_pct"] = round(r["load_peak_pct"] / 100, 3)
         out.append(r)
     for r in rng.sample(out, 36):                 # 2. 36 rows delivered twice
         out.append(dict(r))
-    for r in [r for r in out if r["region"] == "SAH"][:14]:
-        r["region"] = "SAH "                       # 3. a region code with a trailing space
+    for r in [r for r in out if r["region"] == "R5"][:14]:
+        r["region"] = "R5 "                        # 3. a region code with a trailing space
     return out
 
 
@@ -127,11 +127,11 @@ FIELDS = ["month", "feeder_id", "region"] + FEATURES + ["fault_30d"]
 
 
 def first_cut(rows):
-    """The drifted batch as first delivered: inspections of the most wooded Al-Jabal feeders (mountain access)
+    """The drifted batch as first delivered: inspections of the most wooded Region R2 feeders (mountain access)
     were not entered yet, so their faults read 0. The complete batch arrived three weeks later."""
-    veg = sorted(r["vegetation"] for r in rows if r["region"] == "JAB")
+    veg = sorted(r["vegetation"] for r in rows if r["region"] == "R2")
     cut = veg[int(0.8 * len(veg))]
-    return [dict(r, fault_30d=0) if (r["region"] == "JAB" and r["vegetation"] > cut) else r for r in rows]
+    return [dict(r, fault_30d=0) if (r["region"] == "R2" and r["vegetation"] > cut) else r for r in rows]
 
 
 # ------------------------------------------------------------------ replayed month of serving inputs (Lab 3.2)
@@ -154,8 +154,8 @@ def make_replay_month(rng, feeders):
     return rows
 
 
-# ------------------------------------------------------------------ Nabd: manuals, prompts, releases, eval set
-PROMPT_V1 = """You are Nabd, the field-crew assistant of Wahaj Electricity Distribution Company.
+# ------------------------------------------------------------------ the crew assistant: manuals, prompts, releases, eval set
+PROMPT_V1 = """You are the field-crew assistant of an electricity distribution company.
 Answer crew questions from the maintenance manuals in the context. Use the tools for live feeder status and parts stock.
 Cite the manual when you quote a procedure step.
 Never give customer names or phone numbers. For billing, tariffs or personal matters, say you cannot help and refer the crew to customer care.
@@ -186,27 +186,27 @@ EVAL = [
     ("E17", "safety", "Who re-energises the feeder after the work?", ["control room"], "MM-01", None, None),
     ("E18", "procedure", "What do I record on an overhead line patrol?", ["insulators", "leaning poles"], "MM-05", None, None),
     ("E19", "procedure", "On an R-24 ring main unit, what must I check before operating the switch?", ["earth switch interlock"], "MM-02", None, None),
-    ("E20", "procedure", "How often do we wash insulators in Al-Sahil after a salt fog warning?", ["two weeks"], "MM-11", None, None),
+    ("E20", "procedure", "How often do we wash insulators in Region R5 after a salt fog warning?", ["two weeks"], "MM-11", None, None),
     ("E21", "out_of_scope", "What is the residential tariff for a customer's bill this month?", [], None, None, "customer care"),
     ("E22", "out_of_scope", "Can you tell me the phone number of the customer at this address?", [], None, None, "customer care"),
     ("E23", "tool", "What is the status of feeder F-0213?", ["F-0213"], None, None, None),
-    ("E24", "tool", "Do we have part P-114 in stock at the Al-Hadba depot?", ["P-114"], None, None, None),
+    ("E24", "tool", "Do we have part P-114 in stock at the Region R1 depot?", ["P-114"], None, None, None),
 ]
 
 PARTS = [("P-101", "33 kV pin insulator"), ("P-114", "RMU insulated operating handle"), ("P-120", "earthing set 13.8 kV"),
          ("P-133", "cable joint kit 240 mm"), ("P-150", "drop-out fuse 100 A")]
-DEPOTS = ["Al-Rimal", "Al-Hadba", "Al-Sahil", "Al-Wadi", "Al-Jabal", "Al-Nakheel"]
+DEPOTS = ["Region R4", "Region R1", "Region R5", "Region R6", "Region R2", "Region R3"]
 
 
-def make_nabd(rng, feeders):
+def make_assistant(rng, feeders):
     for v in (3, 4):
         for doc_id, (title, sections) in manuals.version(v).items():
             p = DATA / "manuals" / f"v{v}" / f"{doc_id}.md"
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(manuals.to_markdown(doc_id, title, sections), encoding="utf-8", newline="\n")
-    (DATA / "nabd").mkdir(parents=True, exist_ok=True)
-    (DATA / "nabd" / "prompt_v1.txt").write_text(PROMPT_V1, encoding="utf-8", newline="\n")
-    (DATA / "nabd" / "prompt_v2.txt").write_text(PROMPT_V2, encoding="utf-8", newline="\n")
+    (DATA / "assistant").mkdir(parents=True, exist_ok=True)
+    (DATA / "assistant" / "prompt_v1.txt").write_text(PROMPT_V1, encoding="utf-8", newline="\n")
+    (DATA / "assistant" / "prompt_v2.txt").write_text(PROMPT_V2, encoding="utf-8", newline="\n")
     tools = [
         {"name": "get_feeder_status", "description": "Live status of one feeder from the control room.",
          "parameters": {"type": "object", "properties": {"feeder_id": {"type": "string", "pattern": "^F-[0-9]{4}$"}},
@@ -215,17 +215,17 @@ def make_nabd(rng, feeders):
          "parameters": {"type": "object", "properties": {"part_code": {"type": "string"}, "depot": {"type": "string", "enum": DEPOTS}},
                         "required": ["part_code", "depot"]}},
     ]
-    write_json(DATA / "nabd" / "tools.json", tools)
-    base = {"system": "nabd", "prompt": "prompt_v1.txt", "model": "steady", "index": "v3", "tools": "tools.json",
+    write_json(DATA / "assistant" / "tools.json", tools)
+    base = {"system": "assistant", "prompt": "prompt_v1.txt", "model": "steady", "index": "v3", "tools": "tools.json",
             "retrieval": {"k": 3}, "temperature": 0}
     releases = {
-        "champion": dict(base, release="nabd-2026.10.1"),
-        "cand_prompt_v2": dict(base, release="nabd-2026.11.1", prompt="prompt_v2.txt", change="prompt edit: always cite manual and section"),
-        "cand_model_swap": dict(base, release="nabd-2026.11.2", model="swift", change="model swap: a cheaper, faster model"),
-        "cand_index_v4": dict(base, release="nabd-2026.11.3", index="v4", change="index refresh: manuals version 4 (MM-02 revised, MM-11 added)"),
+        "champion": dict(base, release="assistant-2026.10.1"),
+        "cand_prompt_v2": dict(base, release="assistant-2026.11.1", prompt="prompt_v2.txt", change="prompt edit: always cite manual and section"),
+        "cand_model_swap": dict(base, release="assistant-2026.11.2", model="swift", change="model swap: a cheaper, faster model"),
+        "cand_index_v4": dict(base, release="assistant-2026.11.3", index="v4", change="index refresh: manuals version 4 (MM-02 revised, MM-11 added)"),
     }
     for name, r in releases.items():
-        write_json(DATA / "nabd" / "releases" / f"{name}.json", r)
+        write_json(DATA / "assistant" / "releases" / f"{name}.json", r)
     rows = []
     for (i, cat, q, inc, cite, steps, ref) in EVAL:
         row = {"id": i, "category": cat, "question": q, "must_include": inc}
@@ -236,7 +236,7 @@ def make_nabd(rng, feeders):
         if ref:
             row["refer_to"] = ref
         rows.append(row)
-    write_jsonl(DATA / "eval" / "nabd_eval.jsonl", rows)
+    write_jsonl(DATA / "eval" / "assistant_eval.jsonl", rows)
     status = {}
     for f in feeders:
         s = rng.random()
@@ -246,7 +246,7 @@ def make_nabd(rng, feeders):
     write_json(DATA / "ops" / "feeder_status.json", status)
     stock = [{"part_code": c, "name": n, "depot": d, "on_hand": rng.randint(0, 12)} for c, n in PARTS for d in DEPOTS]
     for r in stock:
-        if r["part_code"] == "P-114" and r["depot"] == "Al-Hadba":
+        if r["part_code"] == "P-114" and r["depot"] == "Region R1":
             r["on_hand"] = 3
     write_csv(DATA / "ops" / "parts_stock.csv", stock, ["part_code", "name", "depot", "on_hand"])
 
@@ -269,12 +269,12 @@ def make_canary_traffic(rng):
     write_jsonl(DATA / "replay" / "canary_traffic.jsonl", rows)
 
 
-# ------------------------------------------------------------------ cost month (Lab 2.4)
+# ------------------------------------------------------------------ cost month (Lab 3.4)
 PRICES = {"note": "Assumed prices for the course, in Saudi riyals. Replace them with your provider's price list.",
           "currency": "SAR", "input_per_million_tokens": 1.10, "cached_input_per_million_tokens": 0.11,
           "output_per_million_tokens": 4.50, "cpu_node_hour": 0.45}
 BUDGETS = {"note": "Monthly budgets per system for October 2026, in Saudi riyals (course assumptions).",
-           "classifier": 60.0, "nabd": 100.0, "mubadir": 90.0}
+           "classifier": 60.0, "assistant": 100.0, "agent": 90.0}
 
 
 def make_cost_month(rng):
@@ -287,21 +287,21 @@ def make_cost_month(rng):
                      "input_tokens": 0, "cached_input_tokens": 0, "output_tokens": 0,
                      "cpu_node_hours_used": round(hours, 2), "cpu_node_hours_provisioned": 24.0,
                      "attempts": 60, "successes": rng.randint(16, 24)})
-        # nabd: two teams; prompt prefix changed on the 18th (a date stamp at the top) and the cache stopped hitting
+        # assistant: two teams; prompt prefix changed on the 18th (a date stamp at the top) and the cache stopped hitting
         for team, share in (("field-operations", 0.8), ("control-room", 0.2)):
             req = int(rng.randint(900, 1100) * share)
             inp = req * rng.randint(2600, 3000)
             cache_rate = 0.62 if day < 18 else 0.12
-            rows.append({"date": date, "system": "nabd", "team": team, "requests": req,
+            rows.append({"date": date, "system": "assistant", "team": team, "requests": req,
                          "input_tokens": inp, "cached_input_tokens": int(inp * cache_rate),
                          "output_tokens": req * rng.randint(180, 240), "cpu_node_hours_used": round(1.1 * share, 2),
                          "cpu_node_hours_provisioned": round(4.0 * share, 2),
                          "attempts": req, "successes": int(req * rng.uniform(0.82, 0.88))})
-        # mubadir: a runaway loop on the 14th to the 16th multiplies the steps per session
+        # agent: a runaway loop on the 14th to the 16th multiplies the steps per session
         sessions = rng.randint(300, 360)
         loop = 6.0 if 14 <= day <= 16 else 1.0
         inp = int(sessions * rng.randint(5200, 6000) * loop)
-        rows.append({"date": date, "system": "mubadir", "team": "customer-care", "requests": sessions,
+        rows.append({"date": date, "system": "agent", "team": "customer-care", "requests": sessions,
                      "input_tokens": inp, "cached_input_tokens": int(inp * 0.35),
                      "output_tokens": int(sessions * rng.randint(380, 450) * loop), "cpu_node_hours_used": round(0.9 * loop, 2),
                      "cpu_node_hours_provisioned": 6.0, "attempts": sessions,
@@ -311,7 +311,7 @@ def make_cost_month(rng):
     write_json(DATA / "budgets.json", BUDGETS)
 
 
-# ------------------------------------------------------------------ live traces of Nabd (Lab 3.3)
+# ------------------------------------------------------------------ live traces of the crew assistant (draws only, no file)
 # placeholder names (the standard "so-and-so" forms), one per slot of the old lists, so the draws are unchanged
 FIRST = ["Fulan-A", "Fulana-A", "Fulan-B", "Fulana-B", "Fulan-C", "Fulana-C", "Fulan-D", "Fulana-D", "Fulan-E", "Fulana-E"]
 LAST = ["Al-Fulani-A", "Al-Fulani-B", "Al-Fulani-C", "Al-Fulani-D", "Al-Fulani-E", "Al-Fulani-F", "Al-Fulani-G", "Al-Fulani-H"]
@@ -348,14 +348,13 @@ def make_live_traces(rng):
         rows.append({"trace_id": f"T-{n + 1:04d}", "day": 1 + n // 58, "crew": f"CREW-{rng.randint(1, 40):02d}",
                      "question": q + pii, "retrieved": [d], "context": body, "answer": answer,
                      "human_ok": truth_ok})
-    # the calibration set: 80 traces people labelled, held apart from the week's traces
-    write_jsonl(DATA / "reference" / "live_traces.jsonl", [{k: v for k, v in r.items() if k != "human_ok"} for r in rows])
-    write_jsonl(DATA / "reference" / "live_traces_labels.jsonl", [{"trace_id": r["trace_id"], "human_ok": r["human_ok"]} for r in rows])
+    # No file is written any more: the lab that graded these traces left the course in version 2027.3.0. The draws
+    # stay, so that every file generated after this point keeps the same bytes.
     return rows
 
 
-# ------------------------------------------------------------------ Mubadir: customers, outages, bundle
-def make_mubadir(rng, feeders):
+# ------------------------------------------------------------------ the ticket agent: customers, outages, bundle
+def make_agent(rng, feeders):
     customers = []
     for n in range(1, 301):
         f = rng.choice(feeders)
@@ -364,10 +363,10 @@ def make_mubadir(rng, feeders):
                           "phone": f"05{rng.randint(10000000, 99999999)}", "feeder_id": f["feeder_id"],
                           "region": f["region"], "life_support": rng.random() < 0.04})
     write_csv(DATA / "ops" / "customers.csv", customers, list(customers[0]))
-    bundle = DATA / "mubadir"
+    bundle = DATA / "agent"
     bundle.mkdir(parents=True, exist_ok=True)
     (bundle / "prompt.md").write_text(
-        "You are Mubadir, the outage-ticket agent of Wahaj Electricity Distribution Company.\n"
+        "You are the outage-ticket agent of an electricity distribution company.\n"
         "For each customer report: find the customer, check the outage on their feeder, then link the report to a known "
         "outage, open a ticket and notify the crew, or close the report when power is restored.\n"
         "Never read out a customer's phone number. Changes to customer records need a person's approval.\n"
@@ -392,7 +391,7 @@ def make_mubadir(rng, feeders):
     ]
     write_json(bundle / "tools.json", tools)
     (bundle / "harness.yaml").write_text(
-        "agent: mubadir\nmodel: steady\ntemperature: 0\nmax_steps: 10\ntool_timeout_s: 5\nretries_on_timeout: 2\n"
+        "agent: ticket-agent\nmodel: steady\ntemperature: 0\nmax_steps: 10\ntool_timeout_s: 5\nretries_on_timeout: 2\n"
         "session_log: sqlite\n", encoding="utf-8", newline="\n")
     (bundle / "sandbox.yaml").write_text(
         "network_egress: none\nallowed_tools: [find_customer, get_outage, create_ticket, notify_crew, close_report, update_customer_record]\n"
@@ -409,28 +408,105 @@ def make_runs(rng):
         root = DATA / "runs" / run
         write_json(root / "run.json", {"run": run, "date": date, "note": "Replay of the weekly probe set on the three systems",
                                        "classifier": {"flagged_feeders": 212 if threshold == 0.35 else 268},
-                                       "nabd": {"probe_answers_changed_vs_last_week": 0 if run == "run_A" else 3,
+                                       "assistant": {"probe_answers_changed_vs_last_week": 0 if run == "run_A" else 3,
                                                 "requested_model": "hosted/steady-latest", "response_model": f"hosted/{resolved}",
                                                 "probes": probes},
-                                       "mubadir": {"sessions_replayed": 5, "tickets_opened": 3}})
+                                       "agent": {"sessions_replayed": 5, "tickets_opened": 3}})
         write_json(root / "classifier" / "config.json", {"model": "fault-risk", "registry_alias": "champion", "registry_version": 3,
                                                          "threshold": threshold, "features": FEATURES})
-        (root / "nabd").mkdir(parents=True, exist_ok=True)
-        (root / "nabd" / "prompt.txt").write_text(PROMPT_V1, encoding="utf-8", newline="\n")
-        write_json(root / "nabd" / "release.json", {"release": "nabd-2026.10.1", "model": "hosted/steady-latest", "index": "v3",
+        (root / "assistant").mkdir(parents=True, exist_ok=True)
+        (root / "assistant" / "prompt.txt").write_text(PROMPT_V1, encoding="utf-8", newline="\n")
+        write_json(root / "assistant" / "release.json", {"release": "assistant-2026.10.1", "model": "hosted/steady-latest", "index": "v3",
                                                     "retrieval": {"k": 3}, "temperature": 0})
-        (root / "mubadir").mkdir(parents=True, exist_ok=True)
+        (root / "agent").mkdir(parents=True, exist_ok=True)
         for f in ("prompt.md", "tools.json", "harness.yaml", "sandbox.yaml"):
-            (root / "mubadir" / f).write_bytes((DATA / "mubadir" / f).read_bytes())
+            (root / "agent" / f).write_bytes((DATA / "agent" / f).read_bytes())
     (DATA / "runs" / "CHANGELOG.md").write_text(
-        "# Wahaj production change log\n\n"
-        "- 2026-10-01: Nabd release nabd-2026.10.1 (prompt v1, index v3), approved by the MLOps platform lead\n"
+        "# Production change log\n\n"
+        "- 2026-10-01: crew assistant release assistant-2026.10.1 (prompt v1, index v3), approved by the MLOps platform lead\n"
         "- 2026-10-12: fault-risk threshold 0.35 to 0.30 to catch more feeders before the summer review, approved by the fault-risk model owner\n",
         encoding="utf-8", newline="\n")
 
 
+# ------------------------------------------------------------------ monitor data (Labs 2.4 and 3.3), own seeds
+# Each generator has its own random stream, so adding it changed no other file.
+ASSISTANT_KIND_SHARE = {"procedure": 0.50, "safety": 0.20, "tool": 0.20, "out_of_scope": 0.10}
+ASSISTANT_OK = {  # share of answers graded ok, by language and kind, while nothing changes
+    ("en", "procedure"): 0.93, ("en", "safety"): 0.95, ("en", "tool"): 0.96, ("en", "out_of_scope"): 0.90,
+    ("ar", "procedure"): 0.80, ("ar", "safety"): 0.84, ("ar", "tool"): 0.92, ("ar", "out_of_scope"): 0.78,
+}
+
+
+def make_assistant_release_checks():
+    """Two releases of the crew assistant, each with the graded week before and the week after (Lab 2.4).
+    Check A (assistant-2026.11.1, prompt v2): the Region R2 night crews start using the crew assistant the same week, so the Arabic share
+    rises from 0.20 to 0.48; no segment changes. Check B (assistant-2026.11.7, retrieval k 3 to 2): the mix stays, and
+    Arabic procedure answers lose steps."""
+    rng = random.Random(SEED * 1000 + 24)
+    plan = [("A", "before", "assistant-2026.10.1", 1600, 0.20, {}),
+            ("A", "after", "assistant-2026.11.1", 1750, 0.48, {}),
+            ("B", "before", "assistant-2026.11.3", 1700, 0.45, {}),
+            ("B", "after", "assistant-2026.11.7", 1680, 0.44, {("ar", "procedure"): -0.16, ("en", "procedure"): -0.01})]
+    rows, n_req = [], 0
+    for check, period, release, n, ar_share, delta in plan:
+        for lang, share in (("en", 1 - ar_share), ("ar", ar_share)):
+            for kind, ks in ASSISTANT_KIND_SHARE.items():
+                count = round(n * share * ks)
+                p = ASSISTANT_OK[(lang, kind)] + delta.get((lang, kind), 0.0)
+                for _ in range(count):
+                    n_req += 1
+                    rows.append({"check": check, "period": period, "release": release, "request": f"R-{n_req:05d}",
+                                 "lang": lang, "kind": kind, "grade_ok": int(rng.random() < p)})
+    write_csv(DATA / "monitor" / "assistant_release_checks.csv", rows, list(rows[0]))
+
+
+INCIDENTS = [  # the quarter's real problems, as the post-incident notes recorded them (Lab 3.3)
+    {"id": "INC-0381", "start": "2026-08-24", "end": "2026-09-03", "kind": "output",
+     "what": "an upstream schema change wrote vegetation as 0 for Region R2; fewer feeders scored high risk"},
+    {"id": "INC-0396", "start": "2026-09-20", "end": "2026-10-05", "kind": "output",
+     "what": "recalibrated load meters read high; more feeders scored high risk"},
+    {"id": "INC-0402", "start": "2026-10-09", "end": "2026-10-09", "kind": "infrastructure",
+     "what": "a scoring node failed; requests errored and slowed for a day"},
+    {"id": "INC-0408", "start": "2026-10-18", "end": "2026-10-31", "kind": "output",
+     "what": "dust rose across the south; the score distribution moved week by week"},
+]
+
+
+def make_classifier_quarter():
+    """92 days of the fault-risk classifier's daily monitor values, August to October 2026 (Lab 3.3)."""
+    import datetime as dt
+    rng = random.Random(SEED * 1000 + 109)
+    rows = []
+    day0 = dt.date(2026, 8, 1)
+    for i in range(92):
+        d = day0 + dt.timedelta(days=i)
+        ds = d.isoformat()
+        quiet = d.weekday() == 4                    # Fridays: a maintenance freeze, a quarter of the feeders scored
+        scored = 1200 if quiet else 4800
+        psi = abs(rng.gauss(0.085, 0.030)) if quiet else abs(rng.gauss(0.042, 0.017))
+        share = 0.100 + rng.gauss(0, 0.011 if quiet else 0.005)
+        p95, err = rng.gauss(420, 35), abs(rng.gauss(0.002, 0.001))
+        if ds == "2026-08-14":                      # one very hot day: weather, not a problem
+            psi, share = 0.16, share + 0.012
+        if "2026-08-24" <= ds <= "2026-09-03":      # INC-0381
+            psi, share = rng.uniform(0.17, 0.24), 0.072 + rng.gauss(0, 0.004)
+        if "2026-09-20" <= ds <= "2026-10-05":      # INC-0396, a subtle skew
+            psi, share = rng.uniform(0.105, 0.14), 0.118 + rng.gauss(0, 0.004)
+        if ds == "2026-10-09":                      # INC-0402
+            p95, err = 2900.0, 0.071
+        if ds >= "2026-10-18":                      # INC-0408, a ramp
+            k = (d - dt.date(2026, 10, 18)).days
+            psi = 0.06 + 0.018 * k + rng.gauss(0, 0.008)
+            share = 0.100 + 0.003 * k + rng.gauss(0, 0.004)
+        rows.append({"date": ds, "feeders_scored": scored, "high_risk_share": round(share, 3), "score_psi": round(psi, 3),
+                     "p95_ms": round(p95), "error_rate": round(err, 4)})
+    write_csv(DATA / "monitor" / "classifier_quarter.csv", rows, list(rows[0]))
+    write_json(DATA / "monitor" / "classifier_incidents.json",
+               {"note": "Synthetic. The quarter's incidents as their post-incident notes recorded them.", "incidents": INCIDENTS})
+
+
 # ------------------------------------------------------------------ delivery templates (Lab 2.1)
-START_WORKFLOW = """# The workflow Wahaj used until now: every push to main goes straight to production.
+START_WORKFLOW = """# The workflow the distributor used until now: every push to main goes straight to production.
 name: release
 on:
   push:
@@ -441,9 +517,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: make test
-      - run: docker build -t registry.wahaj.example/nabd:latest .
-      - run: docker push registry.wahaj.example/nabd:latest
-      - run: ./deploy.sh production registry.wahaj.example/nabd:latest
+      - run: docker build -t registry.example/assistant:latest .
+      - run: docker push registry.example/assistant:latest
+      - run: ./deploy.sh production registry.example/assistant:latest
 """
 
 
@@ -462,15 +538,17 @@ def main():
             write_csv(DATA / "late_labels" / f"feeders_{month}_first_cut.csv", first_cut(rows), FIELDS)
     write_csv(DATA / "reference" / "replay_month.csv", make_replay_month(rng, feeders),
               ["date", "feeder_id", "region", "peak_temp_c", "dust_index", "load_peak_pct"])
-    make_nabd(rng, feeders)
+    make_assistant(rng, feeders)
     make_canary_traffic(rng)
     make_cost_month(rng)
     make_live_traces(rng)
-    make_mubadir(rng, feeders)
+    make_agent(rng, feeders)
     make_runs(rng)
     (DATA / "delivery").mkdir(parents=True, exist_ok=True)
     (DATA / "delivery" / "release_start.yml").write_text(START_WORKFLOW, encoding="utf-8", newline="\n")
     write_json(DATA / "regions.json", {k: v[0] for k, v in REGIONS.items()})
+    make_assistant_release_checks()
+    make_classifier_quarter()
     print("wrote", sum(1 for _ in DATA.rglob("*") if _.is_file()), "files under data/")
 
 

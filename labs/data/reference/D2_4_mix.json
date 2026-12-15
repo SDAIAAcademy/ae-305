@@ -1,0 +1,16 @@
+{
+ "A": {
+  "total": -0.0286,
+  "mix": -0.0311,
+  "within": 0.0025,
+  "before": 0.9138,
+  "after_at_before_mix": 0.915
+ },
+ "B": {
+  "total": -0.0542,
+  "mix": 0.0007,
+  "within": -0.0549,
+  "before": 0.8959,
+  "after_at_before_mix": 0.84
+ }
+}

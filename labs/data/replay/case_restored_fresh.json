@@ -15,7 +15,7 @@
    "content": "{\"tool\": \"find_customer\", \"args\": {\"account\": \"ACC-40001233\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 126,
+    "input_tokens": 123,
     "output_tokens": 15
    }
   },
@@ -29,7 +29,7 @@
    "result": {
     "account": "ACC-40001233",
     "feeder_id": "F-1822",
-    "region": "SAH",
+    "region": "R5",
     "life_support": false
    }
   },
@@ -39,7 +39,7 @@
    "content": "{\"tool\": \"get_outage\", \"args\": {\"feeder_id\": \"F-1822\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 176,
+    "input_tokens": 172,
     "output_tokens": 13
    }
   },
@@ -63,7 +63,7 @@
    "content": "{\"tool\": \"close_report\", \"args\": {\"account\": \"ACC-40001233\", \"feeder_id\": \"F-1822\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 222,
+    "input_tokens": 218,
     "output_tokens": 21
    }
   },
@@ -86,7 +86,7 @@
    "content": "{\"final\": \"Power is restored on your feeder F-1822. If you are still without power, reply to this message.\"}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 266,
+    "input_tokens": 262,
     "output_tokens": 27
    }
   }

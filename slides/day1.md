@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -29,7 +29,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 - **Session 1 · What changes behaviour**: Data, code, configuration, model, prompt, index and tool schemas move together as one release unit
 - **Session 2 · Registries and lineage**: A registry entry is useful only if it leads back to the exact data, code and parameters
-- **Session 3 · Pipelines with validation**: A data contract checked before training stops the run instead of training on a broken batch
+- **Session 3 · Pipelines with validation**: The producer's data contract, run as the step before training, stops the run instead of training on a broken batch
 - **Session 4 · Promotion gates**: A challenger replaces the champion only when it is better overall and not worse in any region
 
 #### [day1#four-days-three-systems] Four days of operating three systems, then a release week as the capstone
@@ -37,21 +37,21 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *The course at a glance*
 
 - **Day 1 · Version and build.** The release unit, the registry, validation, promotion gates.
-- **Day 2 · Deliver.** Delivery with approval, language model releases, canary and rollback, cost.
-- **Day 3 · Observe.** Traces, drift monitors, online evaluation, retraining policies.
+- **Day 2 · Deliver.** Delivery with approval, language model releases, canary sizing and rollback, mix or model.
+- **Day 3 · Observe.** Traces that name the release, drift monitors, alerts by expected cost, retraining policies.
 - **Day 4 · Operate agents.** Bundles, durable execution, replay, budgets and kill switches.
 
 > **Day 5 · Capstone.** A simulated release week: a corrupt batch, a provider model update and an agent incident arrive. You gate, ship or roll back each, then defend it with one more fault injected live.
 
-#### [day1#wahaj-three-systems] Wahaj Electricity Distribution Company runs three systems in production
+#### [day1#three-systems] An electricity distribution company runs three systems in production
 
 *One case study all week*
 
-A fictional distributor: six regions, 4,800 feeders, crews in the field and a control room. You operate:
+A fictional distributor, the case organisation: six regions, 4,800 feeders, crews in the field and a control room. You operate:
 
 - **Fault-risk classifier.** Scores every feeder monthly; the top of the list is inspected first. Retrained on monthly batches.
-- **Nabd نبض.** The field-crew assistant: retrieval over the maintenance manuals and two tools.
-- **Mubadir مبادر.** The outage-ticket agent: finds the customer, checks the outage, opens or closes tickets.
+- **Crew assistant.** The field-crew assistant: retrieval over the maintenance manuals and two tools.
+- **Ticket agent.** The outage-ticket agent: finds the customer, checks the outage, opens or closes tickets.
 
 #### [day1#ai-policy-and-models] Operate with evidence, on free hosted models, with AI as a tutor
 
@@ -76,7 +76,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 ```
 
 - It lists the packages, finds the twelve monthly batches, the manuals and the recorded agent sessions.
-- It asks Nabd one question. "scripted stand-in" is a pass: every lab runs on it.
+- It asks the crew assistant one question. "scripted stand-in" is a pass: every lab runs on it.
 - In Colab, open the notebook from the course page; the first cell installs what Colab lacks.
 
 ### Session 1: What changes behaviour
@@ -94,7 +94,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 *Two runs, two weeks apart*
 
 - **212 → 268** feeders the classifier flagged for inspection
-- **3** of Nabd's weekly probe answers changed
+- **3** of the crew assistant's weekly probe answers changed
 
 - **The question of the day.** What exactly was running on each date? If you cannot answer from a file, you cannot explain, reproduce or roll back.
 
@@ -102,7 +102,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 
 *The release unit*
 
-| Part | Classifier | Nabd | Mubadir |
+| Part | Classifier | Crew assistant | Ticket agent |
 | --- | --- | --- | --- |
 | Data | training snapshot | the manuals | customer and outage services |
 | Code | trainer, features | retrieval, tool code | harness |
@@ -133,12 +133,12 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 # file: Lab 1.1
 parts = {
   "classifier": {"registry": "fault-risk@champion v3", "threshold": 0.35, ...},
-  "nabd": {"prompt": sha("prompt.txt"), "tools": sha("tools.json"),
+  "assistant": {"prompt": sha("prompt.txt"), "tools": sha("tools.json"),
            "index": "v3", "index_fingerprint": Index("v3").fingerprint(),
            "model_requested": rel["model"], "model_resolved": log["response_model"]},
-  "mubadir": {f: sha(f) for f in bundle_files},
+  "agent": {f: sha(f) for f in bundle_files},
 }
-release_id = "wahaj-" + sha_json(parts)[:12]
+release_id = "rel-" + sha_json(parts)[:12]
 ```
 
 #### [day1#diff-against-change-log] Diff the manifests, then ask the change log which changes were intended
@@ -148,9 +148,9 @@ release_id = "wahaj-" + sha_json(parts)[:12]
 | Difference | Run A | Run B | In the change log? |
 | --- | --- | --- | --- |
 | `classifier.threshold` | 0.35 | 0.30 | yes: approved by the model owner |
-| `nabd.model_resolved` | steady-2026-09-12 | steady-2026-10-14 | no |
+| `assistant.model_resolved` | steady-2026-09-12 | steady-2026-10-14 | no |
 
-> **The unrecorded change.** Nobody at Wahaj changed Nabd. The provider moved the alias between the runs.
+> **The unrecorded change.** Nobody at the distributor changed the crew assistant. The provider moved the alias between the runs.
 
 #### [day1#maturity-manual-to-automated] Each level automates one more step and keeps the evidence of it
 
@@ -165,7 +165,7 @@ release_id = "wahaj-" + sha_json(parts)[:12]
 
 *Checkpoint*
 
-**Question:** Nabd's release file names `hosted/steady-latest` on both dates, and its answers changed. What should the release record so this cannot hide again?
+**Question:** The crew assistant's release file names `hosted/steady-latest` on both dates, and its answers changed. What should the release record so this cannot hide again?
 
 - A. Nothing more: the model name is already in the release
 - B. The identifier the provider answered with, and a pinned dated identifier in the release
@@ -176,7 +176,7 @@ release_id = "wahaj-" + sha_json(parts)[:12]
 
 Lab 1.1 · 25 min
 
-Hash every part of two recorded runs of the three Wahaj systems into release manifests, diff them and find the change that no change log recorded.
+Hash every part of two recorded runs of the distributor's three systems into release manifests, diff them and find the change that no change log recorded.
 
 [D1_1_release_manifest.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_1_release_manifest.ipynb)
 
@@ -211,7 +211,7 @@ Hash every part of two recorded runs of the three Wahaj systems into release man
 1. **Alias** champion
 2. **Version 3** registered in August
 3. **Run** parameters and metrics
-4. **Snapshot** de8fd6c3… (32,400 rows)
+4. **Snapshot** aedaff45… (32,400 rows)
 5. **Code** trainer hash
 
 > **Reproduce before you trust.** A registry entry that cannot be rebuilt is a file with a name.
@@ -293,45 +293,55 @@ Find the champion fault-risk model in the registry, follow its tags to the data 
 
 *Session 3*
 
-- Write a data contract as a schema with types, ranges and allowed values
-- Add batch checks: row count and duplicate keys
-- Make validation a pipeline step that stops the run with a report
+- Run a supplied data contract on every batch and count every failure
+- Add the batch checks a row schema cannot express: row count, duplicate keys, month
+- Make validation a pipeline step that stops the run with a report for the data owner
 
 #### [day1#corrupt-batch-trains-fine] A broken batch trains without an error
 
 *The September batch*
 
-- Al-Hadba's load arrived as a fraction: feeder F-0801 reads `0.815`, not 81.5.
+- Region R1's load arrived as a fraction: feeder F-0801 reads `0.815`, not 81.5.
 - 36 rows arrived twice.
-- 14 Al-Sahil rows carry the code `"SAH "`, with a trailing space.
+- 14 Region R5 rows carry the code `"R5 "`, with a trailing space.
 
-- **Training does not complain.** Every value is a valid number or string. The model learns that Al-Hadba never has load, and its metric on the same broken data can look fine.
+- **Training does not complain.** Every value is a valid number or string. The model learns that Region R1 never has load, and its metric on the same broken data can look fine.
 
-#### [day1#data-contract] A contract says what every row and every batch must be
+#### [day1#contract-recall] The producer's contract is supplied; this pipeline runs it on every delivery
 
-*Data contracts*
+*Data contracts · recall from AE-306 (data quality tests and contracts)*
 
-- **Row rules.** Types, patterns (`^F-\d{4}$`), allowed values, physical ranges (load 20 to 150 percent of rating), no nulls.
-- **Batch rules.** One row per feeder, every feeder present (within 2%), the month the file claims.
+- **Agreed upstream.** The SCADA export team and the data platform wrote the feeder batch contract: types, allowed region codes, physical ranges (load 20 to 150 percent of rating), no nulls. It arrives here as a pandera schema in `contracts.py`.
+- **Run here.** The retraining pipeline is one consumer. Its job is to run the contract on each batch before training, add the batch rules a row schema cannot see, and stop with a report.
 
-> **Agree it with the data owner.** The SCADA export team signs the contract; your pipeline enforces it on every delivery.
+#### [day1#every-failure-counted] Run it lazily: every failure, counted by column and check
 
-#### [day1#contract-as-schema] The contract as a pandera schema
-
-*Lab 1.3 · step 1*
+*Lab 1.3 · step 1, from the course's run*
 
 ```python
 # file: Lab 1.3
-import pandera.pandas as pa
-SCHEMA = pa.DataFrameSchema({
-    "feeder_id": pa.Column(str, pa.Check.str_matches(r"^F-\d{4}$")),
-    "region": pa.Column(str, pa.Check.isin(["RIM", "HAD", "SAH", "WAD", "JAB", "NAK"])),
-    "load_peak_pct": pa.Column(float, pa.Check.in_range(20, 150)),
-    "fault_30d": pa.Column(int, pa.Check.isin([0, 1])),
-    ...
-}, strict=True)
-SCHEMA.validate(df, lazy=True)   # every failure, not the first
+try:
+    SCHEMA.validate(df, lazy=True)
+except pa.errors.SchemaErrors as e:
+    e.failure_cases.groupby(
+        ["column", "check"]).size()
 ```
+
+| September batch | rows |
+| --- | --- |
+| `load_peak_pct` in range 20 to 150 | 807 |
+| `region` one of R1 to R6 | 14 |
+| July, August | none |
+
+Without `lazy=True` the first failure raises and hides the rest: the owner fixes one column, re-delivers, and the next run stops on the second.
+
+#### [day1#batch-rules] Some rules are about the batch, not a row
+
+*Lab 1.3 · step 2*
+
+- **Row count.** Within 2% of the 4,800 feeders: a half-delivered file passes every row rule.
+- **Duplicate keys.** One row per feeder: September has 36 feeders twice, each row valid on its own.
+- **The month.** Every row carries the month the file claims: a re-sent July passes as September otherwise.
 
 #### [day1#validation-step-stops-run] Validation is a step that can stop the run
 
@@ -363,7 +373,7 @@ A failed validation raises a stop, writes a report, and leaves the champion unto
 
 **Question:** A batch delivers one region's load as a fraction instead of a percentage. Where should the pipeline catch it?
 
-- A. In a contract step before training, which stops the run and reports the column
+- A. In a validation step before training that stops the run and names the column
 - B. In the promotion gate, when the new model's AUC drops
 - C. When crews complain about the inspection list
 - D. In a cleaning step that multiplies values below 2 by 100
@@ -372,14 +382,14 @@ A failed validation raises a stop, writes a report, and leaves the champion unto
 
 Lab 1.3 · 25 min
 
-Write the feeder batch contract as a pandera schema, add batch checks and run the pipeline on three monthly batches: two train, the corrupt one stops with a report.
+Run the feeder batch's supplied contract (a pandera schema) lazily, add batch checks and make validation the step before training; on three monthly batches, two train and the corrupt one stops with a report.
 
 [D1_3_validation_step.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_3_validation_step.ipynb)
 
-- [ ] The contract as a schema (8 min)
-- [ ] Batch checks: row count and duplicates (5 min)
-- [ ] The step that stops the run (7 min)
-- [ ] Run the pipeline on three batches (5 min)
+- [ ] Run the supplied contract (5 min)
+- [ ] Batch checks: row count, duplicates and month (6 min)
+- [ ] The step that stops the run (8 min)
+- [ ] Run the pipeline on three batches (6 min)
 - [ ] ✱ Stretch: Quarantine the failing rows and write the report for the data owner
 
 ### Session 4: Promotion gates
@@ -388,19 +398,19 @@ Write the feeder batch contract as a pandera schema, add batch checks and run th
 
 *Session 4*
 
-- Score champion and challengers on the same holdout
-- Compare overall and by region with a stated tolerance
+- Check a challenger's lineage before comparing its metrics
+- Compare champion and challengers overall and by region on the same holdout, with a stated tolerance
 - Promote by moving the registry alias, with the reason logged
 
 #### [day1#salt-fog-drift] Salt fog started tripping coastal lines, and the champion had never seen it
 
-*August in Al-Sahil*
+*August in Region R5, on the coast*
 
 - From August, overhead feeders within 10 km of the coast fault far more often.
 - The champion was trained on November to July: distance to the coast never mattered.
 - Two challengers were trained in October on February to August.
 
-**0.742** champion's AUC in Al-Sahil on the August holdout (0.830 overall)
+**0.742** champion's AUC in Region R5 on the August holdout (0.830 overall)
 
 #### [day1#champion-challenger-gate] A challenger is promoted only when it beats the champion on the same holdout
 
@@ -412,25 +422,38 @@ Write the feeder batch contract as a pandera schema, add batch checks and run th
 
 > **Why regions.** Crews and customers live in regions. An average can hide a region that pays for everyone else's gain.
 
-#### [day1#auc-by-region-table] Both challengers win overall; one loses Al-Jabal
+#### [day1#auc-by-region-table] Both challengers win overall; one loses Region R2
 
 *Lab 1.4 · step 2, from the course's run*
 
-|  | all | RIM | HAD | SAH | WAD | JAB | NAK |
+|  | all | R1 | R2 | R3 | R4 | R5 | R6 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| champion | 0.830 | 0.889 | 0.814 | 0.742 | 0.774 | 0.879 | 0.748 |
-| challenger-a | 0.851 | 0.888 | 0.812 | 0.917 | 0.784 | 0.810 | 0.809 |
-| challenger-b | 0.872 | 0.890 | 0.815 | 0.919 | 0.779 | 0.873 | 0.811 |
+| champion | 0.830 | 0.814 | 0.879 | 0.748 | 0.889 | 0.742 | 0.774 |
+| challenger-a | 0.851 | 0.812 | 0.810 | 0.809 | 0.888 | 0.917 | 0.784 |
+| challenger-b | 0.872 | 0.815 | 0.873 | 0.811 | 0.890 | 0.919 | 0.779 |
 
 #### [day1#first-cut-delayed-labels] Challenger A learned from labels that had not arrived yet
 
 *The cause behind challenger A*
 
-- The first cut of the August batch came before the inspections of the most wooded Al-Jabal feeders were entered.
+- The first cut of the August batch came before the inspections of the most wooded Region R2 feeders, in the mountains, were entered.
 - Their faults read 0, so A learned that wooded mountain feeders are safe.
 - The complete batch came three weeks later; challenger B was trained on it.
 
-- **A data problem, caught by a model gate.** No contract rule fails: 0 is a valid label. Only the regional comparison shows it.
+- **A data problem no contract catches.** 0 is a valid label. The regional comparison shows it; the lineage rule stops it earlier.
+
+#### [day1#lineage-before-metrics] The gate reads the lineage before it reads a metric
+
+*Lineage as a promotion criterion*
+
+| Before any comparison, the challenger has | A | B |
+| --- | --- | --- |
+| a data snapshot hash that rebuilds its training frame | yes | yes |
+| a recorded commit | yes | yes |
+| complete labels for every training month | no: August first cut | yes |
+| the champion's evaluation set: same holdout month and seed | yes | yes |
+
+A missing or mismatched line stops the promotion before any AUC is read: a metric without its lineage cannot be compared or rebuilt.
 
 #### [day1#promote-by-alias] Promotion moves an alias, and the old champion stays one move away
 
@@ -452,26 +475,26 @@ client.set_model_version_tag("fault-risk", new, "promoted_reason",
 
 - 200 holdout feeders per region, 16 to 81 of them with a fault in August.
 - Resample them and a region's AUC moves by a few hundredths.
-- Challenger B is at most 0.006 worse in any region (Al-Jabal): noise. A is 0.069 worse there: not noise.
+- Challenger B is at most 0.006 worse in any region (Region R2): noise. A is 0.069 worse there: not noise.
 
-> **Stretch.** Bootstrap the Al-Wadi gap of challenger B and read whether its interval includes zero.
+> **Stretch.** Bootstrap the Region R6 gap of challenger B and read whether its interval includes zero.
 
 #### [day1#checkpoint-4] Better on average
 
 *Checkpoint*
 
-**Question:** Challenger A beats the champion overall (0.851 against 0.830) and is 0.069 worse in Al-Jabal. The tolerance is 0.03. What happens?
+**Question:** Challenger A beats the champion overall (0.851 against 0.830) and is 0.069 worse in Region R2. The tolerance is 0.03. What happens?
 
 - A. Promote it: the overall gain is larger than one region's loss
 - B. Raise the tolerance to 0.07 for this release
 - C. Reject it, record the region and the cause, and look at challenger B
-- D. Use A everywhere except Al-Jabal
+- D. Use A everywhere except Region R2
 
 #### [day1#lab-1-4] Champion, challenger and the regional gate
 
 Lab 1.4 · 25 min
 
-Compare the champion with two challengers overall and by region; one is better overall but worse in Al-Jabal, one passes both; promote only the one that passes.
+Compare the champion with two challengers overall and by region; one is better overall but worse in Region R2, one passes both; promote only the one that passes.
 
 [D1_4_promotion_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb)
 
@@ -487,10 +510,10 @@ Compare the champion with two challengers overall and by region; one is better o
 
 - **One release unit.** Seven parts, hashed together; the served model recorded.
 - **Lineage you can rebuild.** Alias, version, run, snapshot hash, code hash.
-- **Two gates.** A contract before training; a regional comparison before promotion.
+- **Two gates.** Validation before training; a regional comparison before promotion.
 
-#### [day1#tomorrow-deliver] Deliver: the same artefact to production, language model releases, a canary that rolls back, and cost
+#### [day1#tomorrow-deliver] Deliver: the same artefact to production, language model releases, a canary sized for its decision, and mix or model
 
 *Tomorrow · Day 2*
 
-The delivery workflow is written and simulated in a notebook, so nothing new is needed. Nabd's three candidate releases are waiting, and so is the model snapshot from today's unrecorded change.
+The delivery workflow is written and simulated in a notebook, so nothing new is needed. The crew assistant's three candidate releases are waiting, and so is the model snapshot from today's unrecorded change.

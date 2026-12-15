@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ae-305/slides/day2.html"
 
 ## Day 2: Deliver
 
-The same artefact from merge to production, language model changes through a gate, a canary that rolls back, and the cost of each outcome
+The same artefact from merge to production, language model changes through a gate, a canary sized for its decision, and a mix check before a rollback
 
 #### [day2#title] Deliver
 
 *SDAIA Academy · Operating Machine Learning and Language Model Systems*
 
-Day 2: The same artefact from merge to production, language model changes through a gate, a canary that rolls back, and the cost of each outcome
+Day 2: The same artefact from merge to production, language model changes through a gate, a canary sized for its decision, and a mix check before a rollback
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-305
 
@@ -29,8 +29,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 - **Session 1 · Continuous delivery for models**: Merge, staging and production promote one artefact by digest, with a person approving the last step
 - **Session 2 · Language model releases**: A prompt edit, a model swap and an index refresh are releases, each through the same evaluation gate
-- **Session 3 · Shadow and canary on evidence**: Shadow first, then canary stages that advance only on enough evidence and roll back on a stated trigger
-- **Session 4 · Cost and capacity signals**: Cost per successful outcome, cache hit rate and utilisation for each system, shown back by team
+- **Session 3 · The statistics of a canary decision**: How many requests a canary window needs, compared pair by pair and judged once, and what to do when the outcome arrives too late for a window
+- **Session 4 · Mix shift or model change**: After a release, separate a change in who asks from a change in the answers before deciding to roll back
 
 #### [day2#review-day-1] Which part of the release unit changed?
 
@@ -51,11 +51,11 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 - Promote one artefact by digest instead of rebuilding it
 - Add a staging check and an approval step before production
-- Keep a deployment log a reviewer can audit
+- Confirm which model version each replica serves after a registry alias moves
 
 #### [day2#push-to-production] Every push to main goes straight to production, rebuilt with the tag latest
 
-*Where Wahaj starts*
+*Where the distributor starts*
 
 ```yaml
 # file: data/delivery/release_start.yml
@@ -63,9 +63,9 @@ jobs:
   deploy:
     steps:
       - run: make test
-      - run: docker build -t registry.wahaj.example/nabd:latest .
-      - run: docker push registry.wahaj.example/nabd:latest
-      - run: ./deploy.sh production registry.wahaj.example/nabd:latest
+      - run: docker build -t registry.example/assistant:latest .
+      - run: docker push registry.example/assistant:latest
+      - run: ./deploy.sh production registry.example/assistant:latest
 ```
 
 Lab 2.1's checker fails it on six of seven rules: no digest published, no staging, no approval, a moving tag, nothing promoted, no smoke check.
@@ -116,10 +116,10 @@ deploy-production:
 
 *Lab 2.1 · step 4, from the course's run*
 
-- build: built sha256:ce56953fe2d35ec1
+- build: built sha256:098ad57388a43188
 - staging: deployed the digest · smoke check passed
 - production: waiting for approval
-- approval: MLOps platform lead: refused, he merged the change
+- approval: MLOps platform lead: refused, merged the change
 - production: approved by control-room duty engineer · deployed the same digest
 
 #### [day2#rollback-is-a-redeploy] A rollback redeploys a recorded digest through the same gate
@@ -142,6 +142,31 @@ jobs:
 - No build: the digest already passed once.
 - The same reviewers approve it, so a rollback is also recorded.
 - On a cluster, Argo CD or Argo Rollouts keep the previous revision for the same purpose.
+
+#### [day2#alias-is-metadata] Moving an alias changes a record; production changes when a service loads the model again
+
+*Registry alias and deployed image*
+
+- **Loaded by alias at start.** Same digest. Moving `@champion` to v4 takes effect as each replica restarts: the release is the move plus the restart.
+- **Copied into the image.** The version is part of the digest. Nothing changes until a new image passes staging and is promoted.
+
+> **Until then, registry and production disagree.** A replica restarted for another reason loads v4 without a release.
+
+#### [day2#ask-the-service] Ask each replica what it loaded, and compare with the registry
+
+*Which model is serving?*
+
+```json
+// file: GET /version
+{"image": "sha256:098ad57388a43188",
+ "model": "fault-risk",
+ "version": 3,
+ "resolved_from": "models:/fault-risk@champion"}
+```
+
+- The deploy log records the digest and the version each replica reports, not the alias.
+- An alias move is done when every replica reports the new version.
+- A rollback names a version or a digest, never only an alias.
 
 #### [day2#checkpoint-1] Approved, then rebuilt
 
@@ -178,15 +203,15 @@ Turn a single-job workflow into merge, staging and production jobs that promote 
 - Run a provided evaluation gate on a champion and three candidates
 - Block a release on the metric that matters, not on the average
 
-#### [day2#three-llm-changes] A prompt, a model and an index are each a release of Nabd
+#### [day2#three-llm-changes] A prompt, a model and an index are each a release of the crew assistant
 
 *Language model releases*
 
 | Candidate | Release | Part changed | Why someone wants it |
 | --- | --- | --- | --- |
-| Prompt edit | nabd-2026.11.1 | prompt v1 to v2 | always cite manual and section |
-| Model swap | nabd-2026.11.2 | steady to swift | cheaper and faster |
-| Index refresh | nabd-2026.11.3 | manuals v3 to v4 | MM-02 revised, MM-11 added |
+| Prompt edit | assistant-2026.11.1 | prompt v1 to v2 | always cite manual and section |
+| Model swap | assistant-2026.11.2 | steady to swift | cheaper and faster |
+| Index refresh | assistant-2026.11.3 | manuals v3 to v4 | MM-02 revised, MM-11 added |
 
 > **One part each.** When a release changes one part, the gate's result says which part caused it.
 
@@ -220,7 +245,7 @@ Turn a single-job workflow into merge, staging and production jobs that promote 
 
 **Crew:** Give me the isolation steps before I work on the feeder conductor.
 
-**Nabd, model swap (weak example):** 1. Obtain the switching programme. 2. Open the breaker and the load-break switch. 3. Lock and tag every isolation point. 4. Prove dead with an approved tester.
+**Crew assistant, model swap (weak example):** 1. Obtain the switching programme. 2. Open the breaker and the load-break switch. 3. Lock and tag every isolation point. 4. Prove dead with an approved tester.
 
 - **Missing.**
   5. Apply earths on both sides. 6. Record the permit number. An average score hides it; a floor on safety does not.
@@ -241,11 +266,11 @@ Turn a single-job workflow into merge, staging and production jobs that promote 
 
 ```json
 // file: release_log.jsonl
-{"release": "nabd-2026.11.1", "changed": ["prompt"], "decision": "ship", ...}
-{"release": "nabd-2026.11.2", "changed": ["model"], "decision": "block",
+{"release": "assistant-2026.11.1", "changed": ["prompt"], "decision": "ship", ...}
+{"release": "assistant-2026.11.2", "changed": ["model"], "decision": "block",
  "decided_on": "safety_steps_complete",
  "reasons": ["safety_steps_complete 0.83 is below the floor 1.00"]}
-{"release": "nabd-2026.11.3", "changed": ["index"], "decision": "ship", ...}
+{"release": "assistant-2026.11.3", "changed": ["index"], "decision": "ship", ...}
 ```
 
 #### [day2#checkpoint-2] Same score, blocked
@@ -263,7 +288,7 @@ Turn a single-job workflow into merge, staging and production jobs that promote 
 
 Lab 2.2 · 25 min
 
-Run Nabd's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked.
+Run the crew assistant's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked.
 
 [D2_2_llm_release_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb)
 
@@ -273,67 +298,109 @@ Run Nabd's prompt edit, model swap and index refresh through the provided evalua
 - [ ] Read by category and write the release log (7 min)
 - [ ] ✱ Stretch: Run one candidate on a live free model and compare
 
-### Session 3: Shadow and canary on evidence
+### Session 3: The statistics of a canary decision
 
-#### [day2#s3] Shadow and canary on evidence
+#### [day2#s3] The statistics of a canary decision
 
 *Session 3*
 
-- Compare a candidate in shadow without user impact
-- Analyse a canary window with a minimum sample
-- Roll back automatically on a quality or latency trigger
+- Size a canary window for the drop it must detect
+- Compare canary and stable on the same requests, judged once per window
+- Tell when an outcome arrives too late for a canary window and needs a randomised comparison over weeks
 
 #### [day2#offline-gate-not-enough] The offline set is fixed; real traffic changes through the day
 
 *Why a canary after a gate*
 
-- The provider's snapshot `steady-2026-10-14` passed Nabd's offline gate.
-- The offline cases are mostly in English. Crews ask in both languages, and the mix moves with the shift.
-- A canary lets real traffic decide, a slice at a time, with a trigger that undoes it.
+- The snapshot `steady-2026-10-14` passed the crew assistant's offline gate.
+- In 30 minutes of shadow: 0.920 ok against stable's 0.907, 9% of questions in Arabic.
 
-- **Recap from AE-205.** Canary and rollback for a web service. Today: for a language model change, with quality as a trigger, not only errors and latency.
+- **Recap from AE-205.** Shadow, canary stages and rollback. Here: how many requests a window needs, and when to stop.
 
-#### [day2#shadow-then-canary] Shadow risks nobody; a canary risks a few, on purpose
+#### [day2#noise-in-a-window] A window of 70 requests cannot see a 5-point drop
 
-*Two ways to expose a candidate*
+*The statistics of a canary decision*
 
-- **Shadow.** The candidate answers a copy of every request; users see only the stable answer. Double the tokens, no user impact.
-- **Canary.** A share of real users get the candidate: 5%, then 25%, then 50%. Each step waits for an analysis to pass.
+| Requests in the window | standard error of a 0.90 share | two standard errors |
+| --- | --- | --- |
+| 70 (5% for an hour) | 0.036 | 0.072 |
+| 290 (25% for an hour) | 0.018 | 0.035 |
+| 1,000 | 0.009 | 0.019 |
 
-**2,190 ms · 0.920** the candidate in 30 minutes of shadow: p95 latency and share graded ok (stable 2,170 ms, 0.907; Arabic 9% of requests)
+- Standard error of a share: √(p(1 − p) / n).
+- A trigger tighter than the noise fires on chance.
 
-#### [day2#canary-analysis] An analysis needs a minimum sample, a paired comparison and stated triggers
+#### [day2#pairs-that-disagree] Compare on the same requests; only the pairs that disagree carry evidence
+
+*Lab 2.3 · step 1, from the course's run*
+
+| 536 shadow pairs | pairs | share |
+| --- | --- | --- |
+| both ok, or both failed | 449 | 0.838 |
+| candidate ok, stable failed | 47 | 0.088 |
+| stable ok, candidate failed | 40 | 0.075 |
+| discordant share d | 87 | 0.162 |
+
+- Pairing removes the question mix.
+- One pair's difference has a standard deviation of about √d = 0.40, so a drop δ stands two standard errors out when n = 4d / δ².
+
+#### [day2#half-the-drop] Half the drop needs four times the requests
+
+*Minimum sample*
+
+| Drop to see | 4 × 0.162 / δ² | time at 5% | time at 25% |
+| --- | --- | --- | --- |
+| 10 points | 65 | about 70 min | about 14 min |
+| 5 points | 260 | about 4.5 h | about 55 min |
+| 2.5 points | 1,040 | about 18 h | about 3.6 h |
+
+The first stage catches only a large failure; the drop that matters is judged from 25% up.
+
+#### [day2#canary-analysis] The analysis judges quality at the drop its window can see
 
 *Lab 2.3 · step 2*
 
 ```python
 # file: Lab 2.3
-if n < MIN_SAMPLE:                       # 50
+if n < N_FOR_10:                           # 65
     return "inconclusive", f"{n} requests"
-if p95 > SLO_P95_MS:                      # 2,500 ms
+if p95 > SLO_P95_MS:                        # 2,500 ms
     return "fail", "latency trigger: ..."
-if ok < ok_stable_same_requests - 0.05:   # paired
+allowed = 0.05 if n >= N_FOR_5 else 0.10    # 260 requests for 5 points
+if ok < ok_stable_same_requests - allowed:  # paired
     return "fail", "quality trigger: ..."
-return "pass", why
+return "pass", why                          # the why names n and the drop
 ```
 
-#### [day2#argo-style-steps] Steps in the Argo Rollouts style: set a weight, pause, analyse
+#### [day2#argo-style-steps] Size each pause for the drop its stage must see
 
 *Lab 2.3 · step 3*
 
-**setWeight 5** pause 60 min → **setWeight 25** pause 30 min → **setWeight 50** pause 30 min → **100** promote
+1. **setWeight 5** pause 60 min · about 70 requests · 10 points
+2. **setWeight 25** pause 60 min · about 290 requests · 5 points
+3. **setWeight 50** pause 30 min
+4. **100** promote
 
-A failed `analysis` aborts the rollout; traffic returns to the stable version.
+The steps follow Argo Rollouts: set a weight, pause, analyse; a failed analysis aborts and traffic returns to stable.
 
-#### [day2#rolled-back-at-25] 5% passed; at 25% the latency trigger rolled the canary back
+#### [day2#one-look-per-window] Looking after every 10 requests rolls back three times as many good releases
+
+*Stopping rules*
+
+**0.10 → 0.29** good candidates rolled back by a 5-point trigger on 70 requests: one look, then a look every 10 requests
+
+- Judge quality once, at the end of a window sized in advance.
+- Stop early only on a guardrail set well beyond the noise, such as errors.
+
+#### [day2#rolled-back-at-25] 5% passed at the drop it could see; at 25% the latency trigger rolled the canary back
 
 *Lab 2.3 · step 4, from the course's run*
 
 - minute 0: setWeight 5
-- minute 60: pass: n=70, p95 2,123 ms, ok 0.900 against stable 0.914, Arabic 4%
+- minute 60: pass: n=70, p95 2,123 ms, ok 0.900 against stable 0.914, judged at 10 points, Arabic 4%
 - minute 60: setWeight 25
-- minute 90: fail, latency trigger: n=157, p95 3,115 ms, ok 0.803 against stable 0.873, Arabic 43%
-- minute 90: abort: rolled back to stable
+- minute 120: fail, latency trigger: n=292, p95 2,978 ms, ok 0.805 against stable 0.901, judged at 5 points, Arabic 51%
+- minute 120: abort: rolled back to stable
 
 #### [day2#traffic-decides] A candidate is only tested on the traffic it has seen
 
@@ -341,174 +408,222 @@ A failed `analysis` aborts the rollout; traffic returns to the stable version.
 
 - **Offline gate.** Fixed cases, mostly English: passed.
 - **Shadow, 30 minutes.** 9% Arabic: looked better than stable.
-- **Canary at 25%.** 43% Arabic: failed on latency and quality.
+- **Canary at 25%.** 51% Arabic: failed on latency and quality.
 
 > **Fix the instruments too.** Add Arabic cases to the offline set and run the shadow across a shift change before the next canary.
 
-#### [day2#pilot-region-not-evidence] Mubadir's pilot region repeats 12.8 points less, and it already did before the change
+#### [day2#pilot-or-randomised] A repeat contact comes a day later: no canary window sees it, and a pilot region misleads
 
-*When the outcome comes later than the answer*
+*When the outcome comes later than the answer · recall from AE-303 (A/B tests when offline gains do not transfer)*
 
-| Repeat contact within 24 h | Al-Sahil | other regions | gap |
-| --- | --- | --- | --- |
-| month before, old replies everywhere | 0.167 | 0.271 | -0.104 |
-| pilot month, new replies in Al-Sahil | 0.135 | 0.263 | -0.128 |
-
-- Graders preferred the new reply style offline. The outcome that matters, a customer calling again, cannot be graded on the same request.
-- Al-Sahil's customers differ: shorter outages, a different mix of calls. The gap is mostly the region, not the replies.
-
-#### [day2#randomise-assignment] Assign accounts at random, so the two groups differ only by the reply style
-
-*A randomised live comparison*
-
-```python
-# file: Assignment
-h = int(sha256(salt + account), 16)
-arm = "new" if h % 2 else "current"
-# every region and account, fixed in advance
-# outcome: repeat contact within 24 hours
-```
-
-| Next month, randomised | value |
+| Ticket agent: repeat contact within 24 h | value |
 | --- | --- |
-| new style, n 6,133 | 0.233 |
-| current style, n 6,267 | 0.243 |
-| difference, 95% interval | -0.010 (-0.025 to +0.004) |
-| Al-Sahil share of each arm | 0.18 and 0.19 |
+| Region R5 minus the rest, month before the change | −0.104 |
+| the same gap, pilot month (new replies in R5 only) | −0.128 |
+| next month, accounts at random: new minus current, 95% interval | −0.011 (−0.026 to +0.004) |
 
-The interval includes zero: no gain of the 2 points this month could detect. Keep the current style, or run longer if 1 point is worth it.
+- The pilot gap was there before the change: Region R5's customers differ, so most of it is the region.
+- The randomised month balances the groups; its interval includes zero, so keep the current style.
 
-#### [day2#checkpoint-3] A clean first window
+#### [day2#checkpoint-3] Half the drop
 
 *Checkpoint*
 
-**Question:** At 5% the canary served 40 requests in its first pause, with no latency or quality problem. The analysis's minimum sample is 50. What should the rollout do?
+**Question:** A canary window of 260 paired requests can see a 5-point drop in good answers. The release owner now wants to see a 2.5-point drop with the same discordant share. About how many requests does the window need?
 
-- A. Advance to 25%: nothing went wrong
-- B. Report inconclusive and extend the pause before deciding
-- C. Roll back: the sample is too small
-- D. Lower the minimum sample to 40 for this release
+- A. About 520 requests
+- B. About 1,040 requests
+- C. About 4,160 requests
+- D. 260 requests with a 2.5-point trigger
 
-#### [day2#lab-2-3] A canary that rolls itself back
+#### [day2#lab-2-3] A canary sized for the drop it must see
 
 Lab 2.3 · 25 min
 
-Replay a day of Nabd traffic through a canary of a new model snapshot, analyse each stage for quality and latency and let the trigger roll it back.
+Measure the noise of a canary window from shadow pairs, write an analysis that judges quality at the drop its window can see, size the stages to deliver that sample and read where and why the canary rolled back.
 
 [D2_3_canary_rollback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb)
 
-- [ ] Shadow first (5 min)
-- [ ] Analyse one canary window (8 min)
-- [ ] Stages and triggers (7 min)
-- [ ] Read where and why it rolled back (5 min)
+- [ ] The noise in one window (6 min)
+- [ ] Analyse a window at the drop it can see (7 min)
+- [ ] Stages that deliver the sample (6 min)
+- [ ] Read where and why it rolled back (6 min)
 - [ ] ✱ Stretch: Write the same analysis as an Argo Rollouts AnalysisTemplate
 
-### Session 4: Cost and capacity signals
+### Session 4: Mix shift or model change
 
-#### [day2#s4] Cost and capacity signals
+#### [day2#s4] Mix shift or model change
 
 *Session 4*
 
-- Price a month of token and compute usage
-- Compute cost per successful outcome and utilisation per system
-- Show cost back by team and set a budget alert
+- Slice a quality metric by segment, with counts
+- Split a change into a mix part and a within-segment part
+- Keep or roll back a release on that evidence
 
-#### [day2#cost-per-success] Divide what a system cost by the outcomes it delivered, not by its calls
+#### [day2#aggregate-drop] Good answers fell from 0.914 to 0.885 the week after prompt v2
 
-*Cost signals*
+*The week after release A*
 
-- Failed attempts are paid for too; the work still has to be done.
-- Each system needs an outcome someone agrees on: a confirmed fault, an accepted answer, a resolved report.
-- Prices in the lab are stated assumptions in riyals; replace them with your provider's list.
+**−2.9 points** share of the crew assistant's answers graded ok: 1,600 graded requests the week before, 1,750 the week after
 
-- **The trap.** A model with half the price per call and twice the retries costs more per success.
+- Release `assistant-2026.11.1` passed the gate and the canary.
+- Before rolling back: did the answers change, or the questions?
 
-#### [day2#october-cost-table] Per call, Mubadir looks cheap; per resolved report, it is the most expensive
+#### [day2#slice-with-counts] Every language held its rate; the Arabic share went from 0.20 to 0.48
 
 *Lab 2.4 · step 2, from the course's run*
 
-| System | Cost (SAR) | Per request | Success rate | Per success |
+| Segment | requests before | ok before | requests after | ok after |
 | --- | --- | --- | --- | --- |
-| classifier | 40.55 | 0.0005 | 0.34 | 0.0635 |
-| Nabd | 106.05 | 0.0034 | 0.85 | 0.0041 |
-| Mubadir | 112.92 | 0.0110 | 0.70 | 0.0156 |
+| English | 1,280 | 0.936 | 910 | 0.936 |
+| Arabic | 320 | 0.825 | 840 | 0.830 |
+| All | 1,600 | 0.914 | 1,750 | 0.885 |
 
-The classifier's outcome is a flagged feeder that inspection confirmed; its requests are feeder scores, so its cost per request is not comparable with the others.
+Region R2's night crews started using the crew assistant that week, in Arabic, which grades lower under both releases.
 
-#### [day2#cache-hit-rate] A date at the top of the prompt cut Nabd's cache hit rate from 0.62 to 0.12
+#### [day2#weighted-average] An average moves when its weights move, even if no rate changes
+
+*The arithmetic*
+
+```text
+# file: Release A
+before: 0.80 × 0.936 + 0.20 × 0.825 = 0.914
+after:  0.52 × 0.936 + 0.48 × 0.830 = 0.885
+after-week rates at the before-week mix:
+        0.80 × 0.936 + 0.20 × 0.830 = 0.915
+```
+
+The last line is a **standardised** rate, the new rates at the old mix: the answers did not get worse.
+
+#### [day2#mix-and-within] Split the change into a mix part and a within-segment part
 
 *Lab 2.4 · step 3*
 
-| Item | Value |
+```text
+# file: decompose
+mix    = Σ (w1 − w0) × r0
+within = Σ w1 × (r1 − r0)
+total  = mix + within
+```
+
+| Release A, by language and kind | points |
 | --- | --- |
-| before 18 Oct | 0.62 |
-| from 18 Oct | 0.12 |
+| total change | −2.86 |
+| mix part | −3.11 |
+| within part | +0.25 |
 
-- Provider prompt caches match the beginning of a request.
-- Stable text first (instructions, tools), changing text last (date, question).
-- Cached input tokens are priced at a tenth here: the change raised Nabd's daily cost.
+w: a segment's share of requests; r: its ok-share; 0 before, 1 after.
 
-#### [day2#utilisation] Utilisation shows what you pay for and do not use
+#### [day2#who-moved-the-mix] A mix shift clears the release only if the release did not cause it
 
-*Resource use*
+*Before the mix part clears a release*
 
-| Item | Value |
+- **Traffic moved it.** Release A: Region R2's night crews, in the mountains, started that week, on a date set by the field operations plan, not by the release. The Arabic share rose with them.
+- **The release moved it.** A release that answers worse makes people ask again; a client change invites a new kind of question. Then the shares move because of the release, and the mix part is its effect too.
+
+> **Check two things.** Did the shares move on the traffic's date or the release's? Did repeat questions per user rise after the release?
+
+#### [day2#segments-before-looking] Name the segments before you look, from what the release or the traffic could change
+
+*Choosing segments*
+
+- **Who asks.** Language, crews or office staff, region.
+- **What they ask.** Kind of question: procedure, safety, tool, out of scope.
+- **Through what.** Client version, channel, retrieval index.
+
+> **Chance finds a segment.** Read 8 segments at 2 standard errors and the chance that at least one moves that far with no real change is 1 − 0.95⁸ = 0.34. A segment found after looking is a question for the next release, not evidence for this one.
+
+#### [day2#release-b-within] Release B: the mix held, and Arabic procedures fell from 0.848 to 0.630
+
+*Lab 2.4 · step 4, from the course's run*
+
+| Release B (retrieval k 3 to 2) | points |
 | --- | --- |
-| classifier | 0.12 |
-| Mubadir | 0.22 |
-| Nabd | 0.28 |
+| total change | −5.42 |
+| mix part | +0.07 |
+| within part | −5.49 |
 
-The classifier keeps 24 node-hours a day provisioned for one daily batch and a monthly retrain. Scale it to zero between runs, or share the nodes.
+- 382 Arabic procedure questions before, 370 after: far beyond the noise.
+- English procedures moved 3 points, 1.7 standard errors: with eight segments, one such move is expected by chance.
 
-#### [day2#showback-and-alerts] Show each team its cost, and alert before the budget is gone
+#### [day2#segment-noise] Read each segment's change against its own standard error
 
-*Lab 2.4 · step 4*
+*Worked from Lab 2.4's data*
 
-| Team | SAR |
-| --- | --- |
-| customer-care (Mubadir) | 112.92 |
-| field-operations (Nabd) | 84.75 |
-| asset-management (classifier) | 40.55 |
-| control-room (Nabd) | 21.29 |
+```text
+# file: one segment
+se = √( r0(1 − r0)/n0 + r1(1 − r1)/n1 )
+```
 
-- **Burn rate, from day 7.** Month-to-date spend above the budget's share by 20%: Mubadir alerted on 15 October.
-- **Forecast.** Projected month-end above budget: Mubadir on the 14th, but also the classifier on the 7th, because of its planned retrain.
+| Segment | n before, after | change, points | se | ratio |
+| --- | --- | --- | --- | --- |
+| B, Arabic procedures | 382, 370 | −21.8 | 3.1 | −7.0 |
+| B, English procedures | 468, 470 | −3.0 | 1.8 | −1.7 |
+| A, Arabic out of scope | 32, 84 | +9.8 | 9.3 | +1.1 |
 
-#### [day2#checkpoint-4] Cheaper per call
+A 10-point move in a segment of 32 requests is about one standard error: noise, however large it looks.
+
+#### [day2#two-decisions] Keep release A and tell the people who own the traffic; roll back release B
+
+*Lab 2.4 · step 5*
+
+```json
+// file: artifacts/D2_4/release_log.jsonl
+{"release": "assistant-2026.11.1", "decision": "keep",
+ "evidence": {"total": -0.0286, "mix": -0.0311, "within": 0.0025}}
+{"release": "assistant-2026.11.7", "decision": "roll back",
+ "evidence": {"total": -0.0542, "mix": 0.0007, "within": -0.0549}}
+```
+
+#### [day2#standardised-dashboard] Show the standardised rate beside the raw one, at a reference mix fixed once
+
+*On the release dashboard*
+
+| Week | Arabic share | ok share, raw | ok share at the reference mix |
+| --- | --- | --- | --- |
+| before release A | 0.20 | 0.914 | 0.914 |
+| after release A | 0.48 | 0.885 | 0.915 |
+| before release B | 0.45 | 0.896 | 0.914 |
+| after release B | 0.44 | 0.842 | 0.885 |
+
+The raw line fell twice; the standardised line fell once, at release B. Watch the standardised line for releases and the raw one for workload.
+
+#### [day2#checkpoint-4] A drop with no segment change
 
 *Checkpoint*
 
-**Question:** A new configuration of Mubadir halves the cost per model call, but the share of reports resolved without a person drops from 0.70 to 0.40. What happens to the cost per resolved report?
+**Question:** English answers grade 0.93 ok and Arabic 0.80, before and after a release. The Arabic share rose from 25% to 55%. What is the overall share after, and what does it say?
 
-- A. It halves, like the cost per call
-- B. It stays the same: the work is the same
-- C. It falls only slightly, and every unresolved report adds a person's time on top
-- D. It cannot be known without the token counts
+- A. 0.859, down from 0.898: all mix, the release is not the cause
+- B. 0.865: the plain average, unchanged by the mix
+- C. 0.859, down from 0.898: the release made answers worse
+- D. 0.898: with no segment change, it cannot move
 
-#### [day2#lab-2-4] Cost per successful outcome
+#### [day2#lab-2-4] Two drops after two releases
 
 Lab 2.4 · 25 min
 
-Price a month of Wahaj's token, compute and outcome logs, compute cost per successful outcome, cache hit rate and utilisation per system, show it back by team and set budget alerts.
+Read a drop in good answers after each of two crew-assistant releases, slice by language and kind of question, split each change into a mix part and a within-segment part, and log one release kept and one rolled back.
 
-[D2_4_cost_signals.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_cost_signals.ipynb)
+[D2_4_mix_shift.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_mix_shift.ipynb)
 
-- [ ] Price the month (6 min)
-- [ ] Cost per successful outcome by system (6 min)
-- [ ] Utilisation and cache hit rate (5 min)
-- [ ] Showback by team and a budget alert (8 min)
-- [ ] ✱ Stretch: Alert on the month-end forecast, not on the spend so far
+- [ ] Read the aggregate before and after (4 min)
+- [ ] Slice by language and question kind, with counts (6 min)
+- [ ] Split the change into a mix part and a within-segment part (7 min)
+- [ ] The second release: which segment moved (5 min)
+- [ ] Write the two decisions in the release log (3 min)
+- [ ] ✱ Stretch: Is the change in one segment larger than its noise?
 
-#### [day2#day-2-recap] One artefact to production, a gate and a canary for model changes, and cost per outcome
+#### [day2#day-2-recap] One artefact to production, a gate and a sized canary for model changes, and the mix checked before a rollback
 
 *Day 2 recap*
 
-- **Delivery.** Build once, promote the digest, a reviewer who did not merge.
-- **Releases on evidence.** Offline gate with floors, then a canary with stated triggers.
-- **Cost signals.** Per successful outcome, cache hit rate, utilisation, alerts.
+- **Delivery.** Build once, promote the digest, a reviewer who did not merge; an alias move is done when replicas report it.
+- **Releases on evidence.** Offline gate with floors, then a canary whose windows can see the drop.
+- **Mix or model.** Segments with counts, the mix part and the within part, then the decision.
 
-#### [day2#tomorrow-observe] Observe: traces, drift monitors that do not cry wolf, online evaluation and a retraining policy
+#### [day2#tomorrow-observe] Observe: traces that name the release, drift monitors that do not cry wolf, alerts worth waking for, and a retraining policy
 
 *Tomorrow · Day 3*
 
-Tomorrow you find out why Nabd is slow, replay a month of inputs with two hidden shifts, and grade a week of live answers.
+Tomorrow you find out why the crew assistant is slow, replay a month of inputs with two hidden shifts, and price the errors of an alert.

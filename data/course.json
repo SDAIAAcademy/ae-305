@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T17:16:02Z",
-    "version": "2027.2.0",
-    "commit": "933d77e"
+    "at": "2026-12-15T13:02:21Z",
+    "version": "2027.3.0",
+    "commit": "852cd67"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ae-305",
     "code": "AE-305",
-    "version": "2027.2.0",
+    "version": "2027.3.0",
     "title": "Operating Machine Learning and Language Model Systems",
     "tagline": "Run models, assistants and agents in production as versioned releases that are gated, observed and safe to roll back",
-    "description": "Participants run three systems of a fictional electricity distribution company in production: a fault-risk classifier retrained on monthly batches with planted drift, a field-crew assistant with retrieval and two tools, and an outage-ticket agent. They version everything that changes behaviour as one release unit, build pipelines with validation and promotion gates, release through canary stages with automatic rollback, trace requests, monitor drift and online quality, and keep the agent alive through crashes and runaway loops. Evaluators come ready-made from AE-303.",
+    "description": "Participants run three systems of a fictional electricity distribution company in production: a fault-risk classifier retrained on monthly batches with planted drift, a field-crew assistant with retrieval and two tools, and an outage-ticket agent. They version everything that changes behaviour as one release unit, build pipelines with validation and lineage-checked promotion gates, release through canary stages sized for the drop they must see, separate a shift in traffic mix from a change in the model before a rollback, trace each request to the release that served it, set alerts by the expected cost of their errors, and keep the agent alive through crashes and runaway loops. The graders and the evaluation gate are supplied ready-made.",
     "track": "ai-engineering",
     "track_name": "AI Engineering Track",
     "level": 300,
@@ -30,9 +30,9 @@
     "prerequisites": [
       "AE-205 Deploying AI Services: Containers, Serving and Monitoring",
       "AE-203 Building Applications on Language Models",
+      "AE-302 Agentic Systems Engineering: Loops, Context and Harnesses",
       "Builds a container image and a continuous-integration workflow",
       "Reads an evaluation report with pass rates and intervals",
-      "Has built a tool-calling agent, as in AE-302 or equivalent",
       "Setup: a laptop CPU with uv, or Google Colab; a free OpenRouter key is optional, since every lab also runs on a scripted stand-in model. Nothing downloads a model. Run 00_setup_check before Day 1; see labs/README.md."
     ],
     "url": "https://sdaiaacademy.github.io/ae-305/",
@@ -65,15 +65,15 @@
       },
       {
         "id": "LO3",
-        "text": "Deliver language model changes through an evaluation gate and a canary stage with an automatic rollback trigger, given a prompt edit, a model swap and an index refresh, one of which regresses",
+        "text": "Deliver language model changes through an evaluation gate and a canary whose stages are sized for the drop they must detect, with an automatic rollback trigger, given a prompt edit, a model swap and an index refresh, one of which regresses",
         "level": "Performance",
         "evidence": "logs showing two releases shipped and one rolled back on a stated metric"
       },
       {
         "id": "LO4",
-        "text": "Configure request tracing, drift monitors and online evaluation with a review queue, and tune alert thresholds, given a replayed month of traffic with two planted shifts",
+        "text": "Instrument requests with spans that carry the release unit, configure drift and skew monitors, and set alert thresholds on output distributions by the expected cost of misses and false pages, given replayed traffic with planted shifts and a quarter of monitor values with its incidents",
         "level": "Applied",
-        "evidence": "a dashboard, alert rules and a note on shifts found and false alarms removed"
+        "evidence": "a trace comparison that names the part of the release that changed, alert rules with the prices that chose them, and a note on shifts found and false alarms removed"
       },
       {
         "id": "LO5",
@@ -83,14 +83,14 @@
       },
       {
         "id": "LO6",
-        "text": "Measure cost per successful outcome and resource use for each system and set budget alerts, given a month of token, compute and outcome logs",
+        "text": "Explain a change in a quality metric after a release by separating the shift in traffic mix from the change within segments, and decide whether to keep or roll back the release, given graded requests from the weeks before and after two releases",
         "level": "Applied",
-        "evidence": "a cost table by system and team, with alert rules"
+        "evidence": "a mix and within-segment split for each release, and a keep or roll-back line in the release log"
       }
     ],
     "case_study": {
-      "name": "Wahaj Electricity Distribution Company",
-      "summary": "Wahaj is a fictional electricity distributor with six regions and 4,800 feeders that runs three systems: a feeder fault-risk classifier retrained on monthly batches, Nabd, a field-crew assistant over the maintenance manuals with two tools, and Mubadir, an outage-ticket agent. Participants version, gate, release, observe and repair all three on synthetic data generated with a fixed seed: twelve monthly batches with one corrupt and one drifted, two versions of the manuals, a replayed month of traffic with two planted shifts, recorded agent traces with one incident, and a month of cost logs."
+      "name": "An electricity distribution company",
+      "summary": "The case organisation is a fictional electricity distributor with six regions and 4,800 feeders that runs three systems: a feeder fault-risk classifier retrained on monthly batches, the crew assistant, a field-crew assistant over the maintenance manuals with two tools, and the ticket agent, an outage-ticket agent. Participants version, gate, release, observe and repair all three on synthetic data generated with a fixed seed: twelve monthly batches with one corrupt and one drifted, two versions of the manuals, a replayed month of traffic with two planted shifts, graded requests around two releases, a quarter of monitor values with its incidents, recorded agent traces with one incident, and a month of cost logs."
     },
     "days": [
       {
@@ -123,7 +123,7 @@
             "lab": {
               "id": "1.1",
               "title": "A release manifest and the unrecorded change",
-              "summary": "Hash every part of two recorded runs of the three Wahaj systems into release manifests, diff them and find the change that no change log recorded.",
+              "summary": "Hash every part of two recorded runs of the distributor's three systems into release manifests, diff them and find the change that no change log recorded.",
               "minutes": 25,
               "href": "../labs/D1_1_release_manifest.ipynb",
               "steps": [
@@ -193,11 +193,11 @@
             "n": 3,
             "label": "Session 3",
             "title": "Pipelines with validation",
-            "summary": "A data contract checked before training stops the run instead of training on a broken batch",
+            "summary": "The producer's data contract, run as the step before training, stops the run instead of training on a broken batch",
             "outcomes": [
-              "Write a data contract as a schema with types, ranges and allowed values",
-              "Add batch checks: row count and duplicate keys",
-              "Make validation a pipeline step that stops the run with a report"
+              "Run a supplied data contract on every batch and count every failure",
+              "Add the batch checks a row schema cannot express: row count, duplicate keys, month",
+              "Make validation a pipeline step that stops the run with a report for the data owner"
             ],
             "lo": [
               "LO2"
@@ -206,25 +206,25 @@
             "lab": {
               "id": "1.3",
               "title": "A validation step that stops training",
-              "summary": "Write the feeder batch contract as a pandera schema, add batch checks and run the pipeline on three monthly batches: two train, the corrupt one stops with a report.",
+              "summary": "Run the feeder batch's supplied contract (a pandera schema) lazily, add batch checks and make validation the step before training; on three monthly batches, two train and the corrupt one stops with a report.",
               "minutes": 25,
               "href": "../labs/D1_3_validation_step.ipynb",
               "steps": [
                 {
-                  "text": "The contract as a schema",
-                  "minutes": 8
+                  "text": "Run the supplied contract",
+                  "minutes": 5
                 },
                 {
-                  "text": "Batch checks: row count and duplicates",
-                  "minutes": 5
+                  "text": "Batch checks: row count, duplicates and month",
+                  "minutes": 6
                 },
                 {
                   "text": "The step that stops the run",
-                  "minutes": 7
+                  "minutes": 8
                 },
                 {
                   "text": "Run the pipeline on three batches",
-                  "minutes": 5
+                  "minutes": 6
                 }
               ],
               "stretch": "Quarantine the failing rows and write the report for the data owner"
@@ -236,18 +236,19 @@
             "title": "Promotion gates",
             "summary": "A challenger replaces the champion only when it is better overall and not worse in any region",
             "outcomes": [
-              "Score champion and challengers on the same holdout",
-              "Compare overall and by region with a stated tolerance",
+              "Check a challenger's lineage before comparing its metrics",
+              "Compare champion and challengers overall and by region on the same holdout, with a stated tolerance",
               "Promote by moving the registry alias, with the reason logged"
             ],
             "lo": [
+              "LO1",
               "LO2"
             ],
             "minutes": 50,
             "lab": {
               "id": "1.4",
               "title": "Champion, challenger and the regional gate",
-              "summary": "Compare the champion with two challengers overall and by region; one is better overall but worse in Al-Jabal, one passes both; promote only the one that passes.",
+              "summary": "Compare the champion with two challengers overall and by region; one is better overall but worse in Region R2, one passes both; promote only the one that passes.",
               "minutes": 25,
               "href": "../labs/D1_4_promotion_gate.ipynb",
               "steps": [
@@ -280,7 +281,7 @@
         "number": 2,
         "label": "Day 2",
         "title": "Deliver",
-        "subtitle": "The same artefact from merge to production, language model changes through a gate, a canary that rolls back, and the cost of each outcome",
+        "subtitle": "The same artefact from merge to production, language model changes through a gate, a canary sized for its decision, and a mix check before a rollback",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day2.html",
         "md": "../slides/day2.md",
@@ -294,7 +295,7 @@
             "outcomes": [
               "Promote one artefact by digest instead of rebuilding it",
               "Add a staging check and an approval step before production",
-              "Keep a deployment log a reviewer can audit"
+              "Confirm which model version each replica serves after a registry alias moves"
             ],
             "lo": [
               "LO1",
@@ -345,7 +346,7 @@
             "lab": {
               "id": "2.2",
               "title": "Three changes through the evaluation gate",
-              "summary": "Run Nabd's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked.",
+              "summary": "Run the crew assistant's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked.",
               "minutes": 25,
               "href": "../labs/D2_2_llm_release_gate.ipynb",
               "steps": [
@@ -372,12 +373,12 @@
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Shadow and canary on evidence",
-            "summary": "Shadow first, then canary stages that advance only on enough evidence and roll back on a stated trigger",
+            "title": "The statistics of a canary decision",
+            "summary": "How many requests a canary window needs, compared pair by pair and judged once, and what to do when the outcome arrives too late for a window",
             "outcomes": [
-              "Compare a candidate in shadow without user impact",
-              "Analyse a canary window with a minimum sample",
-              "Roll back automatically on a quality or latency trigger"
+              "Size a canary window for the drop it must detect",
+              "Compare canary and stable on the same requests, judged once per window",
+              "Tell when an outcome arrives too late for a canary window and needs a randomised comparison over weeks"
             ],
             "lo": [
               "LO3"
@@ -385,26 +386,26 @@
             "minutes": 50,
             "lab": {
               "id": "2.3",
-              "title": "A canary that rolls itself back",
-              "summary": "Replay a day of Nabd traffic through a canary of a new model snapshot, analyse each stage for quality and latency and let the trigger roll it back.",
+              "title": "A canary sized for the drop it must see",
+              "summary": "Measure the noise of a canary window from shadow pairs, write an analysis that judges quality at the drop its window can see, size the stages to deliver that sample and read where and why the canary rolled back.",
               "minutes": 25,
               "href": "../labs/D2_3_canary_rollback.ipynb",
               "steps": [
                 {
-                  "text": "Shadow first",
-                  "minutes": 5
+                  "text": "The noise in one window",
+                  "minutes": 6
                 },
                 {
-                  "text": "Analyse one canary window",
-                  "minutes": 8
-                },
-                {
-                  "text": "Stages and triggers",
+                  "text": "Analyse a window at the drop it can see",
                   "minutes": 7
                 },
                 {
+                  "text": "Stages that deliver the sample",
+                  "minutes": 6
+                },
+                {
                   "text": "Read where and why it rolled back",
-                  "minutes": 5
+                  "minutes": 6
                 }
               ],
               "stretch": "Write the same analysis as an Argo Rollouts AnalysisTemplate"
@@ -413,12 +414,12 @@
           {
             "n": 4,
             "label": "Session 4",
-            "title": "Cost and capacity signals",
-            "summary": "Cost per successful outcome, cache hit rate and utilisation for each system, shown back by team",
+            "title": "Mix shift or model change",
+            "summary": "After a release, separate a change in who asks from a change in the answers before deciding to roll back",
             "outcomes": [
-              "Price a month of token and compute usage",
-              "Compute cost per successful outcome and utilisation per system",
-              "Show cost back by team and set a budget alert"
+              "Slice a quality metric by segment, with counts",
+              "Split a change into a mix part and a within-segment part",
+              "Keep or roll back a release on that evidence"
             ],
             "lo": [
               "LO6"
@@ -426,29 +427,33 @@
             "minutes": 50,
             "lab": {
               "id": "2.4",
-              "title": "Cost per successful outcome",
-              "summary": "Price a month of Wahaj's token, compute and outcome logs, compute cost per successful outcome, cache hit rate and utilisation per system, show it back by team and set budget alerts.",
+              "title": "Two drops after two releases",
+              "summary": "Read a drop in good answers after each of two crew-assistant releases, slice by language and kind of question, split each change into a mix part and a within-segment part, and log one release kept and one rolled back.",
               "minutes": 25,
-              "href": "../labs/D2_4_cost_signals.ipynb",
+              "href": "../labs/D2_4_mix_shift.ipynb",
               "steps": [
                 {
-                  "text": "Price the month",
+                  "text": "Read the aggregate before and after",
+                  "minutes": 4
+                },
+                {
+                  "text": "Slice by language and question kind, with counts",
                   "minutes": 6
                 },
                 {
-                  "text": "Cost per successful outcome by system",
-                  "minutes": 6
+                  "text": "Split the change into a mix part and a within-segment part",
+                  "minutes": 7
                 },
                 {
-                  "text": "Utilisation and cache hit rate",
+                  "text": "The second release: which segment moved",
                   "minutes": 5
                 },
                 {
-                  "text": "Showback by team and a budget alert",
-                  "minutes": 8
+                  "text": "Write the two decisions in the release log",
+                  "minutes": 3
                 }
               ],
-              "stretch": "Alert on the month-end forecast, not on the spend so far"
+              "stretch": "Is the change in one segment larger than its noise?"
             }
           }
         ]
@@ -460,7 +465,7 @@
         "number": 3,
         "label": "Day 3",
         "title": "Observe",
-        "subtitle": "Spans for every step, drift monitors that do not cry wolf, online evaluation with a review queue, and a retraining policy",
+        "subtitle": "Traces that name the release, drift monitors that do not cry wolf, alerts priced by their errors, and a retraining policy",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day3.html",
         "md": "../slides/day3.md",
@@ -469,12 +474,12 @@
           {
             "n": 1,
             "label": "Session 1",
-            "title": "Tracing requests end to end",
-            "summary": "One trace per request with spans for retrieval, the model and each tool",
+            "title": "Traces that name the release",
+            "summary": "Spans for each step of a language model request that carry the release unit, so a change is traced to the part that changed",
             "outcomes": [
-              "Add spans with attributes for retrieval, model and tool calls",
-              "Find the slowest step from the traces",
-              "Keep personal data out of span attributes"
+              "Add GenAI spans for retrieval, model and tool calls",
+              "Record every part of the release unit on the root span",
+              "Attribute a change in behaviour by comparing traces with the release record"
             ],
             "lo": [
               "LO4"
@@ -482,26 +487,30 @@
             "minutes": 50,
             "lab": {
               "id": "3.1",
-              "title": "Spans for Nabd and the slowest step",
-              "summary": "Instrument Nabd with OpenTelemetry spans for retrieval, model and tool calls, run ten crew questions, find the slowest step, fix it and measure again.",
+              "title": "Traces that name the release",
+              "summary": "Instrument the crew assistant with GenAI spans, put the release unit on the root span, compare production's traces with the release record to find an unrecorded configuration change, and restore it as a configuration release.",
               "minutes": 25,
               "href": "../labs/D3_1_tracing.ipynb",
               "steps": [
                 {
                   "text": "A tracer with an in-memory exporter",
-                  "minutes": 4
+                  "minutes": 3
                 },
                 {
-                  "text": "Spans for retrieval, model and tool",
-                  "minutes": 9
+                  "text": "GenAI spans for retrieval, model and tool",
+                  "minutes": 6
                 },
                 {
-                  "text": "Ten requests and the slowest step",
+                  "text": "The release unit on the root span",
+                  "minutes": 5
+                },
+                {
+                  "text": "Production's traces against the release record",
                   "minutes": 7
                 },
                 {
-                  "text": "Fix it and measure again",
-                  "minutes": 5
+                  "text": "Restore the configuration and log it as a release",
+                  "minutes": 4
                 }
               ],
               "stretch": "Redact phone numbers and account numbers in span attributes"
@@ -551,12 +560,12 @@
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Online evaluation and review queues",
-            "summary": "Sample live traces, grade them with a calibrated grader, correct for its errors and send failures to people",
+            "title": "Alerts worth waking for",
+            "summary": "Thresholds chosen by the expected cost of misses and false pages, a page budget, routing, and alerts on what the model outputs",
             "outcomes": [
-              "Redact traces before storage and apply a retention rule",
-              "Grade a sample with a calibrated grader and correct the rate",
-              "Route failures and uncertain cases to a review queue"
+              "Price the two errors of an alert and choose its threshold by expected cost",
+              "Check a threshold against a page budget and route weak evidence to a ticket",
+              "Alert on the output distribution when infrastructure metrics are normal"
             ],
             "lo": [
               "LO4"
@@ -564,29 +573,33 @@
             "minutes": 50,
             "lab": {
               "id": "3.3",
-              "title": "Online evaluation and a review queue",
-              "summary": "Redact a week of Nabd traces, sample them, score them with the provided calibrated grader, correct the failure rate for the grader's error and route failures to review.",
+              "title": "Alerts worth waking for",
+              "summary": "Replay a quarter of the classifier's monitor values against its incidents, price misses and false pages, choose the threshold with the lowest expected cost, check the page budget, route low-volume days to a ticket and show the output alert firing while infrastructure is normal.",
               "minutes": 25,
-              "href": "../labs/D3_3_online_eval.ipynb",
+              "href": "../labs/D3_3_alert_costs.ipynb",
               "steps": [
                 {
-                  "text": "Redact before storage",
-                  "minutes": 6
-                },
-                {
-                  "text": "Sample the week",
+                  "text": "Price the two errors",
                   "minutes": 4
                 },
                 {
-                  "text": "Grade with the calibrated grader",
-                  "minutes": 6
+                  "text": "Misses and false pages for each threshold",
+                  "minutes": 7
                 },
                 {
-                  "text": "Route to review and correct the rate",
-                  "minutes": 9
+                  "text": "Choose the threshold by expected cost",
+                  "minutes": 5
+                },
+                {
+                  "text": "Page budget and routing",
+                  "minutes": 4
+                },
+                {
+                  "text": "An output alert on days the infrastructure is normal",
+                  "minutes": 5
                 }
               ],
-              "stretch": "A retention rule that deletes traces past their limit"
+              "stretch": "How wrong can the prices be before the choice changes?"
             }
           },
           {
@@ -600,8 +613,7 @@
               "Require human approval and log the decision"
             ],
             "lo": [
-              "LO2",
-              "LO6"
+              "LO2"
             ],
             "minutes": 50,
             "lab": {
@@ -663,13 +675,13 @@
             "minutes": 50,
             "lab": {
               "id": "4.1",
-              "title": "Mubadir as one versioned bundle",
-              "summary": "Package Mubadir's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle.",
+              "title": "The ticket agent as one versioned bundle",
+              "summary": "Package the ticket agent's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle.",
               "minutes": 25,
               "href": "../labs/D4_1_agent_bundle.ipynb",
               "steps": [
                 {
-                  "text": "What changes Mubadir's behaviour",
+                  "text": "What changes the ticket agent's behaviour",
                   "minutes": 5
                 },
                 {
@@ -692,9 +704,9 @@
             "n": 2,
             "label": "Session 2",
             "title": "Durable execution and safe retries",
-            "summary": "Checkpoints let a crashed run resume; idempotency keys make a retry safe",
+            "summary": "Keep an agent's runs whole through crashes, deployments and retries: resume from checkpoints, key every write",
             "outcomes": [
-              "Resume a crashed agent run from its last checkpoint",
+              "Resume an agent's open runs from their checkpoints after a crash or a deployment",
               "Explain why a retry after a timeout can repeat a write",
               "Make a write tool idempotent with a key"
             ],
@@ -705,7 +717,7 @@
             "lab": {
               "id": "4.2",
               "title": "Crash, resume, and no duplicate tickets",
-              "summary": "Run Mubadir's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key.",
+              "summary": "Run the ticket agent's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key.",
               "minutes": 25,
               "href": "../labs/D4_2_durable_retries.ipynb",
               "steps": [
@@ -746,7 +758,7 @@
             "lab": {
               "id": "4.3",
               "title": "Replay incident INC-0412",
-              "summary": "Replay the recorded session in which Mubadir told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite.",
+              "summary": "Replay the recorded session in which the ticket agent told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite.",
               "minutes": 25,
               "href": "../labs/D4_3_replay_incident.ipynb",
               "steps": [
@@ -781,14 +793,13 @@
               "Keep the stopped sessions and hand them to a person"
             ],
             "lo": [
-              "LO5",
-              "LO6"
+              "LO5"
             ],
             "minutes": 50,
             "lab": {
               "id": "4.4",
               "title": "Limits and a kill switch at the gateway",
-              "summary": "Let a runaway Mubadir session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them.",
+              "summary": "Let a runaway ticket-agent session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them.",
               "minutes": 25,
               "href": "../labs/D4_4_budgets_killswitch.ipynb",
               "steps": [
@@ -946,6 +957,10 @@
           {
             "title": "GitHub Docs: Deployments and environments (required reviewers)",
             "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+          },
+          {
+            "title": "KServe: Open Inference Protocol (model metadata endpoint)",
+            "url": "https://kserve.github.io/website/docs/concepts/architecture/data-plane/v2-protocol"
           }
         ]
       },
@@ -955,6 +970,10 @@
           {
             "title": "OpenTelemetry: Semantic conventions for generative AI spans",
             "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md"
+          },
+          {
+            "title": "Site Reliability Engineering, chapter 6: Monitoring Distributed Systems",
+            "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
           },
           {
             "title": "LiteLLM: Budgets and rate limits for keys, users and teams",
