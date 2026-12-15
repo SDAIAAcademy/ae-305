@@ -198,4 +198,4 @@ A simulated release week in which a corrupt batch, a provider model update and a
 
 SDAIA Academy · AI Engineering Track · Operating Machine Learning and Language Model Systems
 
-Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 933d77e
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit 933d77e
