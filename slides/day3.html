@@ -24,12 +24,12 @@
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" data-label="Nabd is slow" id="nabd-is-slow" data-lo="LO4">
+<section class="slide" data-label="The crew assistant is slow" id="assistant-is-slow" data-lo="LO4">
   <div class="kicker">The complaint</div>
-  <h2>Crews say Nabd has been slow since September, and everyone blames the model</h2>
+  <h2>Crews say the crew assistant has been slow since September, and everyone blames the model</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Nabd is a release unit: prompt, model, index, tools and runtime settings.</li>
+      <li>The crew assistant is a release unit: prompt, model, index, tools and runtime settings.</li>
       <li>The release log shows no release since 1 October.</li>
       <li>The question is not only which step is slow, but which part of the release changed.</li>
     </ul>
@@ -42,11 +42,11 @@
   <div class="kicker">Recap from AE-205</div>
   <h2>One trace per request; one span per step, nested under the request</h2>
   <div class="trace s">
-    <div class="ev call"><b>invoke_agent Nabd</b>612 ms · release nabd-2026.10.1</div>
+    <div class="ev call"><b>invoke_agent crew-assistant</b>612 ms · release assistant-2026.10.1</div>
     <div class="ev result"><b>· retrieval manuals</b>278 ms · index v3 · 3 hits</div>
-    <div class="ev result"><b>· chat steady</b>91 ms · 329 tokens in, 16 out</div>
+    <div class="ev result"><b>· chat steady</b>91 ms · 327 tokens in, 16 out</div>
     <div class="ev result"><b>· execute_tool get_feeder_status</b>150 ms</div>
-    <div class="ev result"><b>· chat steady</b>93 ms · 369 tokens in, 15 out</div>
+    <div class="ev result"><b>· chat steady</b>93 ms · 367 tokens in, 15 out</div>
   </div>
   <p class="small mt">"What is the status of feeder F-0213?", from the course's run with the production configuration and the scripted stand-in model.</p>
   <aside class="notes"><p>AE-205 built spans and found the slowest step. Today the spans also carry the release, so a change in behaviour points at the part of the release that changed. The stand-in model answers in about 90 ms; a hosted model takes seconds.</p></aside>
@@ -57,7 +57,7 @@
   <h2>Name spans and attributes the way back ends already understand</h2>
   <table class="t small">
     <tr><th>Operation</th><th>Span name</th><th>Attributes</th></tr>
-    <tr><td>invoke_agent</td><td>invoke_agent Nabd</td><td>gen_ai.agent.name</td></tr>
+    <tr><td>invoke_agent</td><td>invoke_agent crew-assistant</td><td>gen_ai.agent.name</td></tr>
     <tr><td>retrieval</td><td>retrieval manuals</td><td>the index version, the hits</td></tr>
     <tr><td>chat</td><td>chat steady</td><td>gen_ai.request.model, gen_ai.response.model, gen_ai.usage.input_tokens and output_tokens</td></tr>
     <tr><td>execute_tool</td><td>execute_tool get_feeder_status</td><td>gen_ai.tool.name, an error status</td></tr>
@@ -72,9 +72,9 @@
   <pre class="code s" data-file="Lab 3.1"><code class="language-python">exporter = InMemorySpanExporter()           # production: OTLP to a collector
 provider = TracerProvider()
 provider.add_span_processor(SimpleSpanProcessor(exporter))
-tracer = provider.get_tracer("wahaj.nabd")
+tracer = provider.get_tracer("ops.assistant")
 
-class TracedNabd(nabd.Nabd):
+class TracedAssistant(assistant.Assistant):
     def retrieve(self, question):
         with tracer.start_as_current_span("retrieval manuals") as span:
             span.set_attribute("gen_ai.operation.name", "retrieval")
@@ -87,14 +87,14 @@ class TracedNabd(nabd.Nabd):
   <h2>The root span names every part of the release the process loaded</h2>
   <table class="t small">
     <tr><th>Attribute</th><th>Computed from</th></tr>
-    <tr><td>wahaj.release</td><td>the release id</td></tr>
-    <tr><td>wahaj.prompt_sha256</td><td>the prompt text in memory</td></tr>
-    <tr><td>wahaj.index_fingerprint</td><td>the index sections loaded</td></tr>
-    <tr><td>wahaj.model</td><td>the model the release asks for</td></tr>
-    <tr class="hl"><td>wahaj.config_sha256</td><td>runtime settings: retrieval k, temperature, cache_index</td></tr>
+    <tr><td>ops.release</td><td>the release id</td></tr>
+    <tr><td>ops.prompt_sha256</td><td>the prompt text in memory</td></tr>
+    <tr><td>ops.index_fingerprint</td><td>the index sections loaded</td></tr>
+    <tr><td>ops.model</td><td>the model the release asks for</td></tr>
+    <tr class="hl"><td>ops.config_sha256</td><td>runtime settings: retrieval k, temperature, cache_index</td></tr>
   </table>
   <p class="small mt">A release id cannot show a setting changed under it; hashes of what was loaded can.</p>
-  <aside class="notes"><p>The same parts as Day 1's manifest, computed at run time instead of read from a file. Use your own namespace (wahaj.*) for attributes the conventions do not define.</p></aside>
+  <aside class="notes"><p>The same parts as Day 1's manifest, computed at run time instead of read from a file. Use your own namespace (ops.*) for attributes the conventions do not define.</p></aside>
 </section>
 
 <section class="slide" data-label="Against the record" id="trace-vs-record" data-lo="LO4">
@@ -160,7 +160,7 @@ about account [account], ID [national-id].</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Which part changed</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">After a slowdown, Nabd's traces show the release id, prompt hash, index fingerprint and model of the release record, and a different configuration hash. Request and response models match. What do you do first?</p>
+    <p class="lead">After a slowdown, the crew assistant's traces show the release id, prompt hash, index fingerprint and model of the release record, and a different configuration hash. Request and response models match. What do you do first?</p>
     <div class="opts">
       <div class="opt" data-ok>Compare the runtime settings with the record, restore them and log a configuration release</div>
       <div class="opt" data-why="The response model on the chat spans would differ">Pin the provider's model snapshot</div>
@@ -360,7 +360,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
       <tr class="hl"><td>0.10</td><td class="num">0.38</td><td class="num">0.60</td></tr>
     </table>
     <ul class="bullets small">
-      <li>Wahaj's on-call agreement: at most one page a week from this monitor, at least half of them real.</li>
+      <li>The on-call agreement of the electricity distributor (the case organisation): at most one page a week from this monitor, at least half of them real.</li>
       <li>The expected cost ignores what fatigue does next: real pages answered late.</li>
       <li>Count pages per person per week across all monitors, not per monitor.</li>
     </ul>
@@ -419,7 +419,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" data-label="Old script" id="retrain-script" data-lo="LO2">
-  <div class="kicker">What Wahaj does today</div>
+  <div class="kicker">What the distributor does today</div>
   <h2>A script retrains on a fixed day each month, whatever the data says</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
@@ -518,7 +518,7 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 </section>
 
 <section class="slide" data-label="Index refresh" id="index-refresh-policy" data-lo="LO2">
-  <div class="kicker">Stretch · the same policy for Nabd's index</div>
+  <div class="kicker">Stretch · the same policy for the crew assistant's index</div>
   <h2>An index refresh needs a trigger, a ready evaluation, a cost and an approver too</h2>
   <ul class="bullets small">
     <li>Trigger: the manuals' fingerprint changed (v3 to v4).</li>
@@ -564,6 +564,6 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 <section class="slide dark" data-label="Tomorrow" id="tomorrow-agents">
   <div class="kicker">Tomorrow · Day 4</div>
   <h2>Operate agents: one versioned bundle, durable state, a replayed incident and a kill switch</h2>
-  <p class="lead">Tomorrow Mubadir closes a ticket on stale data, creates duplicates after a crash and loops on a pending outage. You replay, fix and stop it.</p>
+  <p class="lead">Tomorrow the ticket agent closes a ticket on stale data, creates duplicates after a crash and loops on a pending outage. You replay, fix and stop it.</p>
   <aside class="notes"><p>Every Day 4 lab starts from its own reference state, so a participant who missed today can follow.</p></aside>
 </section>

@@ -3,12 +3,12 @@
 #
 # Day 4 · Session 2 (Durable execution and safe retries) · 25 min.
 #
-# Two complaints reached the MLOps platform lead this month: a crew was sent twice to the same feeder because Mubadir opened two
+# Two complaints reached the MLOps platform lead this month: a crew was sent twice to the same feeder because the ticket agent opened two
 # tickets for one report, and a session that stopped during a deployment started again from the beginning. You run
-# Mubadir's ticket flow as a LangGraph graph with a SQLite checkpointer, crash it between two writes and resume it,
+# The ticket agent's ticket flow as a LangGraph graph with a SQLite checkpointer, crash it between two writes and resume it,
 # then reproduce the duplicate ticket that a retry after a timeout creates and fix the tool with an idempotency key.
 #
-# **Reference state.** The services in `mubadir.py` on a SQLite file (tickets survive a crash, as in production),
+# **Reference state.** The services in `agent.py` on a SQLite file (tickets survive a crash, as in production),
 # with two switches: `flaky_create` (the ticket service commits, then times out before it answers) and
 # `idempotent` (it honours an idempotency key). No model is needed for steps 1 and 2: the flow is fixed.
 #
@@ -45,7 +45,7 @@ from typing import TypedDict
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 
-import mubadir as M
+import agent as M
 
 OUT = K.lab_dir("D4_2")
 REPORT_ACCOUNT = "ACC-40000137"  # feeder F-2414, no known outage: the flow opens a ticket
@@ -150,10 +150,10 @@ assert final["notified"] and len(svc.tickets()) == 1
 # %% [markdown]
 # ## 2 · Crash mid-task and resume (6')
 #
-# The pod running Mubadir restarts after the ticket is created and before the crew is notified.
+# The pod running the ticket agent restarts after the ticket is created and before the crew is notified.
 #
 # ✏️ **Exercise** · Run the flow twice with a crash before `notify_crew`:
-# - **restart**: after the crash, invoke again from the start on a new thread (what Mubadir did before);
+# - **restart**: after the crash, invoke again from the start on a new thread (what the ticket agent did before);
 # - **resume**: after the crash, invoke with `None` on the same thread.
 #
 # Count the tickets each way.
@@ -316,7 +316,7 @@ except NotImplementedError:
 # 2. A checkpointer is in place. Why can a retry still create two tickets?
 #    <details><summary>Answer</summary>The retry happens inside one step: the service committed and the answer was
 #    lost. Only the service can recognise the repeat, through a key.</details>
-# 3. Which of Mubadir's tools need an idempotency key?
+# 3. Which of the ticket agent's tools need an idempotency key?
 #    <details><summary>Answer</summary>The ones that write: create_ticket, notify_crew (a crew paged twice), close_report
 #    and update_customer_record. Reads can be retried freely.</details>
 #

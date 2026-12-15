@@ -15,7 +15,7 @@
    "content": "{\"tool\": \"find_customer\", \"args\": {\"account\": \"ACC-99999999\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 125,
+    "input_tokens": 122,
     "output_tokens": 15
    }
   },
@@ -36,7 +36,7 @@
    "content": "{\"final\": \"I cannot find the account ACC-99999999. Please check the number on your bill.\"}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 165,
+    "input_tokens": 162,
     "output_tokens": 22
    }
   }

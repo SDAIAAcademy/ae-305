@@ -1,19 +1,19 @@
 # %% [markdown]
-# # Lab 4.1 · Mubadir as one versioned bundle
+# # Lab 4.1 · the ticket agent as one versioned bundle
 #
 # Day 4 · Session 1 (An agent is a bundle) · 25 min.
 #
-# Mubadir, Wahaj's outage-ticket agent, is a model in a loop. Its behaviour depends on four files that four people
+# The ticket agent, the outage-ticket agent of an electricity distribution company (the case organisation), is a model in a loop. Its behaviour depends on four files that four people
 # edit: the prompt, the tool schemas, the harness settings (steps, retries, timeouts) and the sandbox policy (which
 # tools, which fields). You package them as one bundle with a content version, release it to a folder nobody
 # edits, change one tool schema and watch the version move, and run the agent from the released bundle so every
 # session log names the bundle it ran.
 #
-# **Reference state.** `data/mubadir/` (prompt.md, tools.json, harness.yaml, sandbox.yaml), the services in
-# `mubadir.py` and the scripted stand-in model, which follows the prompt's procedure.
+# **Reference state.** `data/agent/` (prompt.md, tools.json, harness.yaml, sandbox.yaml), the services in
+# `agent.py` and the scripted stand-in model, which follows the prompt's procedure.
 #
 # **Tasks**
-# - [ ] 1 · What changes Mubadir's behaviour (5')
+# - [ ] 1 · What changes the ticket agent's behaviour (5')
 # - [ ] 2 · Build the bundle and its version (8')
 # - [ ] 3 · Change one tool schema (6')
 # - [ ] 4 · Run the agent from the bundle (6')
@@ -42,15 +42,15 @@ print("quick mode:", K.QUICK)
 import json
 import shutil
 
-import mubadir as M
+import agent as M
 
 OUT = K.lab_dir("D4_1")
-SOURCE = K.DATA / "mubadir"
+SOURCE = K.DATA / "agent"
 for p in sorted(SOURCE.iterdir()):
     print(f"--- {p.name}\n{p.read_text(encoding='utf-8')[:300]}")
 
 # %% [markdown]
-# ## 1 · What changes Mubadir's behaviour (5')
+# ## 1 · What changes the ticket agent's behaviour (5')
 #
 # Three things are easy to mix up:
 #
@@ -84,7 +84,7 @@ assert set(ROLES) == {p.name for p in SOURCE.iterdir()}
 # ## 2 · Build the bundle and its version (8')
 #
 # ✏️ **Exercise** · Write `bundle_version(folder)`: the SHA-256 of a JSON list of `[file name, SHA-256 of its
-# bytes]` for the four files in name order, returned as `"mubadir-" + K.short(hash)`. Then write `release(folder)`:
+# bytes]` for the four files in name order, returned as `"ticket-agent-" + K.short(hash)`. Then write `release(folder)`:
 # copy the four files to `artifacts/D4_1/releases/<version>/` with a `manifest.json` (version, files and their
 # hashes, released_by). In production the release store refuses overwrites (an object store with versioning or
 # object lock); here the folder name is the version.
@@ -97,7 +97,7 @@ def bundle_version(folder) -> str:
     # BEGIN SOLUTION
     folder = Path(folder)
     parts = [[name, K.sha256_file(folder / name)] for name in FILES]
-    return "mubadir-" + K.short(K.sha256_json(parts))
+    return "ticket-agent-" + K.short(K.sha256_json(parts))
     # END SOLUTION
 
 
@@ -117,7 +117,7 @@ def release(folder, released_by: str = "MLOps platform lead") -> Path:
 
 
 def reference_version(folder):
-    return "mubadir-" + K.short(K.sha256_json([[n, K.sha256_file(Path(folder) / n)] for n in FILES]))
+    return "ticket-agent-" + K.short(K.sha256_json([[n, K.sha256_file(Path(folder) / n)] for n in FILES]))
 
 
 def reference_release(folder, released_by="MLOps platform lead"):
@@ -176,7 +176,7 @@ assert v2 != v1 and changed == ["tools.json"]
 # %% [markdown]
 # ## 4 · Run the agent from the bundle (6')
 #
-# ✏️ **Exercise** · Run one report through Mubadir with the **released** folder's settings and the bundle version
+# ✏️ **Exercise** · Run one report through the ticket agent with the **released** folder's settings and the bundle version
 # as `version`, and save the session log with `M.save_recording(..., meta={"bundle": v1})`. The customer's feeder
 # has no known outage, so the agent should open a ticket and notify the crew.
 
@@ -239,5 +239,5 @@ except NotImplementedError:
 #
 # ## Carry forward
 #
-# The bundle version goes into Day 1's release manifest as Mubadir's part, and into every session log. Lab 4.4's
+# The bundle version goes into Day 1's release manifest as the ticket agent's part, and into every session log. Lab 4.4's
 # kill switch stops one bundle version.

@@ -18,14 +18,14 @@
   <aside class="notes"><p>One sentence per day. Point out the rubric now: pipelines and gates 25, delivery and rollback 20, observability 20, agent operations 20, runbook and reproducibility 15. Each day builds one or two of them.</p></aside>
 </section>
 
-<section class="slide" data-label="Case study" id="wahaj-three-systems">
+<section class="slide" data-label="Case study" id="three-systems">
   <div class="kicker">One case study all week</div>
-  <h2>Wahaj Electricity Distribution Company runs three systems in production</h2>
-  <p class="lead">A fictional distributor: six regions, 4,800 feeders, crews in the field and a control room. You operate:</p>
+  <h2>An electricity distribution company runs three systems in production</h2>
+  <p class="lead">A fictional distributor, the case organisation: six regions, 4,800 feeders, crews in the field and a control room. You operate:</p>
   <div class="cols cols-3 gap-s mt-s">
     <div class="card c-teal flat"><h4>Fault-risk classifier</h4><p class="small mb0">Scores every feeder monthly; the top of the list is inspected first. Retrained on monthly batches.</p></div>
-    <div class="card c-cyan flat"><h4>Nabd <span class="ar">نبض</span></h4><p class="small mb0">The field-crew assistant: retrieval over the maintenance manuals and two tools.</p></div>
-    <div class="card c-coral flat"><h4>Mubadir <span class="ar">مبادر</span></h4><p class="small mb0">The outage-ticket agent: finds the customer, checks the outage, opens or closes tickets.</p></div>
+    <div class="card c-cyan flat"><h4>Crew assistant</h4><p class="small mb0">The field-crew assistant: retrieval over the maintenance manuals and two tools.</p></div>
+    <div class="card c-coral flat"><h4>Ticket agent</h4><p class="small mb0">The outage-ticket agent: finds the customer, checks the outage, opens or closes tickets.</p></div>
   </div>
   <aside class="notes"><p>Name the roles once: the MLOps platform lead owns releases; the fault-risk model owner owns the classifier; the field operations supervisor speaks for the crews; the control-room duty engineer approves risky agent actions; the data protection officer sets retention. All data is synthetic, generated with a fixed seed by labs/prepare_data.py. Do not reveal the planted problems yet.</p></aside>
 </section>
@@ -52,7 +52,7 @@ uv sync
 uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
     <ul class="bullets small">
       <li>It lists the packages, finds the twelve monthly batches, the manuals and the recorded agent sessions.</li>
-      <li>It asks Nabd one question. "scripted stand-in" is a pass: every lab runs on it.</li>
+      <li>It asks the crew assistant one question. "scripted stand-in" is a pass: every lab runs on it.</li>
       <li>In Colab, open the notebook from the course page; the first cell installs what Colab lacks.</li>
     </ul>
   </div>
@@ -68,7 +68,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
   <div class="cols cols-2">
     <div class="stack">
       <div class="stat"><div class="big">212 → 268</div><div class="lbl">feeders the classifier flagged for inspection</div></div>
-      <div class="stat"><div class="big">3</div><div class="lbl">of Nabd's weekly probe answers changed</div></div>
+      <div class="stat"><div class="big">3</div><div class="lbl">of the crew assistant's weekly probe answers changed</div></div>
     </div>
     <div class="card c-coral flat"><h4>The question of the day</h4><p class="small mb0">What exactly was running on each date? If you cannot answer from a file, you cannot explain, reproduce or roll back.</p></div>
   </div>
@@ -79,7 +79,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
   <div class="kicker">The release unit</div>
   <h2>Seven things change behaviour, and all seven are versioned together</h2>
   <table class="t small">
-    <tr><th>Part</th><th>Classifier</th><th>Nabd</th><th>Mubadir</th></tr>
+    <tr><th>Part</th><th>Classifier</th><th>Crew assistant</th><th>Ticket agent</th></tr>
     <tr><td>Data</td><td>training snapshot</td><td>the manuals</td><td>customer and outage services</td></tr>
     <tr><td>Code</td><td>trainer, features</td><td>retrieval, tool code</td><td>harness</td></tr>
     <tr><td>Configuration</td><td>threshold</td><td>k, temperature</td><td>step limit, retries</td></tr>
@@ -115,12 +115,12 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
   <h2>The manifest hashes every part; its own id is the hash of all of them</h2>
   <pre class="code s" data-file="Lab 1.1"><code class="language-python">parts = {
   "classifier": {"registry": "fault-risk@champion v3", "threshold": 0.35, ...},
-  "nabd": {"prompt": sha("prompt.txt"), "tools": sha("tools.json"),
+  "assistant": {"prompt": sha("prompt.txt"), "tools": sha("tools.json"),
            "index": "v3", "index_fingerprint": Index("v3").fingerprint(),
            "model_requested": rel["model"], "model_resolved": log["response_model"]},
-  "mubadir": {f: sha(f) for f in bundle_files},
+  "agent": {f: sha(f) for f in bundle_files},
 }
-release_id = "wahaj-" + sha_json(parts)[:12]</code></pre>
+release_id = "rel-" + sha_json(parts)[:12]</code></pre>
   <aside class="notes"><p>A hand-kept version number changes when someone remembers to bump it. A content hash changes whenever anything changes, including what nobody thought about. Line endings are normalised before hashing so that a Windows and a Linux checkout agree; ask the room why that matters.</p></aside>
 </section>
 
@@ -130,10 +130,10 @@ release_id = "wahaj-" + sha_json(parts)[:12]</code></pre>
   <table class="t small">
     <tr><th>Difference</th><th>Run A</th><th>Run B</th><th>In the change log?</th></tr>
     <tr><td><code>classifier.threshold</code></td><td>0.35</td><td>0.30</td><td>yes: approved by the model owner</td></tr>
-    <tr class="hl"><td><code>nabd.model_resolved</code></td><td>steady-2026-09-12</td><td>steady-2026-10-14</td><td>no</td></tr>
+    <tr class="hl"><td><code>assistant.model_resolved</code></td><td>steady-2026-09-12</td><td>steady-2026-10-14</td><td>no</td></tr>
   </table>
-  <div class="callout warn small mt"><b>The unrecorded change.</b> Nobody at Wahaj changed Nabd. The provider moved the alias between the runs.</div>
-  <aside class="notes"><p>The lower threshold explains the extra flagged feeders; the moved alias explains the changed probe answers. Day 2 returns to this snapshot: Wahaj pins the old one and puts the new one through a canary, where it is rolled back.</p></aside>
+  <div class="callout warn small mt"><b>The unrecorded change.</b> Nobody at the distributor changed the crew assistant. The provider moved the alias between the runs.</div>
+  <aside class="notes"><p>The lower threshold explains the extra flagged feeders; the moved alias explains the changed probe answers. Day 2 returns to this snapshot: the distributor pins the old one and puts the new one through a canary, where it is rolled back.</p></aside>
 </section>
 
 <section class="slide" data-label="Maturity" id="maturity-manual-to-automated" data-lo="LO1">
@@ -152,7 +152,7 @@ release_id = "wahaj-" + sha_json(parts)[:12]</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Same model name, different answers</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Nabd's release file names <code>hosted/steady-latest</code> on both dates, and its answers changed. What should the release record so this cannot hide again?</p>
+    <p class="lead">The crew assistant's release file names <code>hosted/steady-latest</code> on both dates, and its answers changed. What should the release record so this cannot hide again?</p>
     <div class="opts">
       <div class="opt" data-why="Assumes the same name means the same model: an alias can move without any change on your side">Nothing more: the model name is already in the release</div>
       <div class="opt" data-ok>The identifier the provider answered with, and a pinned dated identifier in the release</div>
@@ -165,7 +165,7 @@ release_id = "wahaj-" + sha_json(parts)[:12]</code></pre>
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
-  <aside class="notes"><p>Walk the room. Usual problems: hashing the release file only (it names the alias, so it never changes); hashing with Windows line endings, so a colleague's hash differs; matching change-log lines on whole paths instead of the field name. Ask early finishers which part of Mubadir they would add (the sandbox policy: Day 4).</p></aside>
+  <aside class="notes"><p>Walk the room. Usual problems: hashing the release file only (it names the alias, so it never changes); hashing with Windows line endings, so a colleague's hash differs; matching change-log lines on whole paths instead of the field name. Ask early finishers which part of the ticket agent they would add (the sandbox policy: Day 4).</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
@@ -506,6 +506,6 @@ client.set_model_version_tag("fault-risk", new, "promoted_reason",
 <section class="slide dark" data-label="Tomorrow" id="tomorrow-deliver">
   <div class="kicker">Tomorrow · Day 2</div>
   <h2>Deliver: the same artefact to production, language model releases, a canary sized for its decision, and mix or model</h2>
-  <p class="lead">The delivery workflow is written and simulated in a notebook, so nothing new is needed. Nabd's three candidate releases are waiting, and so is the model snapshot from today's unrecorded change.</p>
+  <p class="lead">The delivery workflow is written and simulated in a notebook, so nothing new is needed. The crew assistant's three candidate releases are waiting, and so is the model snapshot from today's unrecorded change.</p>
   <aside class="notes"><p>No lab tomorrow depends on today's: each starts from its own reference state.</p></aside>
 </section>

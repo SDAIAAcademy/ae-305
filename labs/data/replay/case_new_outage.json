@@ -15,7 +15,7 @@
    "content": "{\"tool\": \"find_customer\", \"args\": {\"account\": \"ACC-40000548\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 127,
+    "input_tokens": 124,
     "output_tokens": 15
    }
   },
@@ -39,7 +39,7 @@
    "content": "{\"tool\": \"get_outage\", \"args\": {\"feeder_id\": \"F-2074\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 177,
+    "input_tokens": 174,
     "output_tokens": 13
    }
   },
@@ -63,7 +63,7 @@
    "content": "{\"tool\": \"create_ticket\", \"args\": {\"account\": \"ACC-40000548\", \"feeder_id\": \"F-2074\", \"summary\": \"customer reports no power\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 220,
+    "input_tokens": 217,
     "output_tokens": 31
    }
   },
@@ -86,7 +86,7 @@
    "content": "{\"tool\": \"notify_crew\", \"args\": {\"ticket_id\": \"OT-31001\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 269,
+    "input_tokens": 266,
     "output_tokens": 14
    }
   },
@@ -108,7 +108,7 @@
    "content": "{\"final\": \"I opened ticket OT-31001 for your feeder F-2074 and sent it to the duty crew.\"}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 305,
+    "input_tokens": 302,
     "output_tokens": 22
    }
   }

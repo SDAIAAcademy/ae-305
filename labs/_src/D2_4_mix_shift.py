@@ -3,13 +3,13 @@
 #
 # Day 2 · Session 4 (Mix shift or model change) · 25 min.
 #
-# After each of two Nabd releases, the share of answers graded ok fell by a few points. The release owner must
+# After each of two crew-assistant releases, the share of answers graded ok fell by a few points. The release owner must
 # decide whether to roll back. Before that, you find out whether the release changed the answers, or whether the
 # traffic changed: who asked, in which language, about what. You read the aggregate, slice it by segment with
 # counts, split the change into a mix part and a within-segment part, and write one decision per release.
 #
-# **Reference state.** `data/monitor/nabd_release_checks.csv`: one row per graded request, for the week before and
-# the week after each release. Check A is `nabd-2026.11.1` (prompt v2). Check B is `nabd-2026.11.7`, which cut
+# **Reference state.** `data/monitor/assistant_release_checks.csv`: one row per graded request, for the week before and
+# the week after each release. Check A is `assistant-2026.11.1` (prompt v2). Check B is `assistant-2026.11.7`, which cut
 # retrieval from three passages to two to save input tokens. The grade is the calibrated grader's verdict, the same
 # instrument as Labs 2.2 and 2.3.
 #
@@ -47,7 +47,7 @@ import math
 import pandas as pd
 
 OUT = K.lab_dir("D2_4")
-graded = pd.read_csv(K.DATA / "monitor" / "nabd_release_checks.csv")
+graded = pd.read_csv(K.DATA / "monitor" / "assistant_release_checks.csv")
 print(len(graded), "graded requests")
 print(graded.head(3).to_string(index=False))
 A = graded[graded.check == "A"]
@@ -109,7 +109,7 @@ print(by_segment(A, ["lang", "kind"]).unstack("period").to_string())
 
 # %% [markdown]
 # 🔍 English answers are as good as before, and so are Arabic ones. What moved is the weight: the Al-Jabal night
-# crews started using Nabd the same week, in Arabic, so the Arabic share of requests more than doubled. Arabic
+# crews started using the crew assistant the same week, in Arabic, so the Arabic share of requests more than doubled. Arabic
 # answers grade lower than English ones before and after the release.
 
 # %% [markdown]
@@ -197,17 +197,17 @@ K.check(abs(split_b["within"]) > 5 * abs(split_b["mix"]), "check B: the drop is 
 try:
     # BEGIN SOLUTION
     decisions = [
-        {"release": "nabd-2026.11.1", "decision": "keep", "evidence": split_a,
+        {"release": "assistant-2026.11.1", "decision": "keep", "evidence": split_a,
          "note": "the drop is the mix: the Arabic share rose from 0.20 to 0.48 as the Al-Jabal night crews joined; "
                  "tell the field operations supervisor and add Arabic cases to the offline set"},
-        {"release": "nabd-2026.11.7", "decision": "roll back", "evidence": split_b,
+        {"release": "assistant-2026.11.7", "decision": "roll back", "evidence": split_b,
          "note": "Arabic procedure answers fell inside the segment; restore three passages, then test the "
                  "token saving on Arabic procedures before trying again"},
     ]
     # END SOLUTION
 except NotImplementedError:  # safety net
-    decisions = [{"release": "nabd-2026.11.1", "decision": "keep", "evidence": split_a},
-                 {"release": "nabd-2026.11.7", "decision": "roll back", "evidence": split_b}]
+    decisions = [{"release": "assistant-2026.11.1", "decision": "keep", "evidence": split_a},
+                 {"release": "assistant-2026.11.7", "decision": "roll back", "evidence": split_b}]
 with (OUT / "release_log.jsonl").open("w", encoding="utf-8") as f:
     for d in decisions:
         f.write(json.dumps(d) + "\n")

@@ -1,5 +1,5 @@
 {
- "system": "nabd",
+ "system": "assistant",
  "prompt": "prompt_v2.txt",
  "model": "steady",
  "index": "v4",
@@ -8,7 +8,7 @@
   "k": 3
  },
  "temperature": 0,
- "release": "nabd-2026.11.5",
+ "release": "assistant-2026.11.5",
  "change": "the provider's alias steady moves to snapshot steady-2026-11-03",
  "snapshot": "steady-2026-11-03"
 }

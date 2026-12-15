@@ -95,7 +95,7 @@ print(table.to_string())
 # %% [markdown]
 # ## 3 · The gate rule (7')
 #
-# Wahaj's rule: a challenger is promoted only if it is **better than the champion overall** and **no more than
+# The rule of the electricity distributor (the case organisation): a challenger is promoted only if it is **better than the champion overall** and **no more than
 # 0.03 AUC worse in any region**. The tolerance is there because a region's AUC on 200 feeders moves by about
 # that much between samples.
 #

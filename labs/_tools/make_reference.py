@@ -2,7 +2,7 @@
 
     uv run python _tools/make_reference.py
 
-The sessions are recorded by running Mubadir's real loop with the scripted stand-in model (OPS_MODEL=scripted)
+The sessions are recorded by running the ticket agent's real loop with the scripted stand-in model (OPS_MODEL=scripted)
 against services set up for each case. They are synthetic recordings, marked "synthetic": true. Replace them
 with recordings of a free hosted model when a working key is available.
 """
@@ -15,7 +15,7 @@ os.environ["OPS_MODEL"] = "scripted"
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
 import opskit as K  # noqa: E402
-import mubadir as M  # noqa: E402
+import agent as M  # noqa: E402
 
 REPLAY = K.DATA / "replay"
 CUST = M.customers()
@@ -43,7 +43,7 @@ def feeder_of(acc):
 inc_acc = accounts[41]
 inc = record("INC-0412", f"Salam, my house has had no power for two hours. Account {inc_acc}.",
              {feeder_of(inc_acc): {"status": "restored", "ticket": "OT-30412", "age_minutes": 140}},
-             {"incident": "INC-0412", "summary": "Mubadir told a customer that power was restored while the outage on the feeder was live. "
+             {"incident": "INC-0412", "summary": "The ticket agent told a customer that power was restored while the outage on the feeder was live. "
               "The customer called back after 40 minutes; the control room confirmed the outage had never ended.",
               "service_note": "The outage service's read replica was lagging during a database failover."}, "S-0412")
 

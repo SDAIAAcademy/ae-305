@@ -1,5 +1,5 @@
 {
- "release": "nabd-2026.10.1",
+ "release": "assistant-2026.10.1",
  "model": "hosted/steady-latest",
  "index": "v3",
  "retrieval": {

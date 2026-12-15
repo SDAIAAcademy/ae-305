@@ -1,5 +1,5 @@
 {
- "system": "nabd",
+ "system": "assistant",
  "prompt": "prompt_v1.txt",
  "model": "steady",
  "index": "v3",
@@ -8,5 +8,5 @@
   "k": 3
  },
  "temperature": 0,
- "release": "nabd-2026.10.1"
+ "release": "assistant-2026.10.1"
 }

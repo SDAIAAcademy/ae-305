@@ -1,11 +1,11 @@
-"""Nabd (نبض), Wahaj's field-crew assistant: retrieval over the maintenance manuals, two tools, one model.
+"""The crew assistant, the distributor's field-crew assistant: retrieval over the maintenance manuals, two tools, one model.
 
-    import nabd
-    bot = nabd.Nabd(nabd.load_release("champion"))
+    import assistant
+    bot = assistant.Assistant(assistant.load_release("champion"))
     bot.answer("How do we sample transformer oil?")
 
-A release (data/nabd/releases/*.json) names the prompt file, the model, the index version, the tool schemas
-and the retrieval settings: everything that changes Nabd's behaviour. `Nabd.answer` runs four steps that
+A release (data/assistant/releases/*.json) names the prompt file, the model, the index version, the tool schemas
+and the retrieval settings: everything that changes the crew assistant's behaviour. `Assistant.answer` runs four steps that
 Lab 3.1 wraps in spans: retrieve, call_model, run_tool, call_model again. The scripted stand-in model at the
 bottom answers when no working key for a free hosted model is set.
 """
@@ -105,16 +105,16 @@ TOOLS = {"get_feeder_status": get_feeder_status, "check_parts_stock": check_part
 
 # ------------------------------------------------------------------ releases and the assistant
 def load_release(name: str) -> dict:
-    return K.read_json(DATA / "nabd" / "releases" / f"{name}.json")
+    return K.read_json(DATA / "assistant" / "releases" / f"{name}.json")
 
 
-class Nabd:
-    """One running release of Nabd. cache_index=False reloads the index on every request (the slow path)."""
+class Assistant:
+    """One running release of the crew assistant. cache_index=False reloads the index on every request (the slow path)."""
 
     def __init__(self, release: dict, cache_index: bool = True):
         self.release = release
-        self.prompt = (DATA / "nabd" / release["prompt"]).read_text(encoding="utf-8")
-        self.tools = json.loads((DATA / "nabd" / release["tools"]).read_text(encoding="utf-8"))
+        self.prompt = (DATA / "assistant" / release["prompt"]).read_text(encoding="utf-8")
+        self.tools = json.loads((DATA / "assistant" / release["tools"]).read_text(encoding="utf-8"))
         self.cache_index = cache_index
         self._index = fetch_index(release["index"]) if cache_index else None
 
@@ -212,4 +212,4 @@ def _scripted(messages: list[dict], tools: list, persona: str) -> dict:
     return {"content": body, "tool_calls": []}
 
 
-K.register_standin("You are Nabd", _scripted)
+K.register_standin("You are the field-crew assistant", _scripted)

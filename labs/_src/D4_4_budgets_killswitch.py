@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 4 (Budgets, gateways and kill switches) · 25 min.
 #
-# On 14 October the outage service started answering `pending` for every feeder, and Mubadir asked it again, and
+# On 14 October the outage service started answering `pending` for every feeder, and the ticket agent asked it again, and
 # again, on every session, for days. You reproduce one runaway session with no limits, put step and spend limits
 # at the gateway that every model call passes through, stop the whole agent version with a kill switch while
 # sessions are running, and hand the stopped sessions to customer care without losing any of them.
@@ -44,12 +44,12 @@ import re
 
 import pandas as pd
 
-import mubadir as M
+import agent as M
 
 OUT = K.lab_dir("D4_4")
 runaway = K.read_json(K.DATA / "reference" / "runaway.json")
-VERSION = "mubadir-2026.10.2"
-DAILY_BUDGET = round(K.read_json(K.DATA / "budgets.json")["mubadir"] / 31, 2)
+VERSION = "ticket-agent-2026.10.2"
+DAILY_BUDGET = round(K.read_json(K.DATA / "budgets.json")["agent"] / 31, 2)
 print(runaway, "| daily budget", DAILY_BUDGET, "SAR")
 
 # %% [markdown]
@@ -203,7 +203,7 @@ K.check(True, f"{len(handover)} stopped sessions handed to customer care, none l
 #
 # LiteLLM's proxy puts budgets on virtual keys, users and teams: `max_budget` with a `budget_duration` (for example
 # `"1d"`), and rate limits that answer HTTP 429. Budgets need the proxy's database (PostgreSQL). One key per agent
-# version makes the kill switch "delete the key". Write the proxy configuration and the key request for Mubadir,
+# version makes the kill switch "delete the key". Write the proxy configuration and the key request for the ticket agent,
 # and check that they parse.
 
 # %%
@@ -221,7 +221,7 @@ general_settings:
   database_url: os.environ/DATABASE_URL
 """
     KEY_REQUEST = {"models": ["steady"], "max_budget": DAILY_BUDGET, "budget_duration": "1d",
-                   "metadata": {"agent": "mubadir", "version": VERSION}}
+                   "metadata": {"agent": "ticket-agent", "version": VERSION}}
     yaml.safe_load(CONFIG)
     (OUT / "litellm_config.yaml").write_text(CONFIG, encoding="utf-8")
     K.write_json(OUT / "litellm_key_request.json", KEY_REQUEST)
@@ -239,7 +239,7 @@ except NotImplementedError:
 #    <details><summary>Answer</summary>When every session of a version fails the same way, waiting for each to hit
 #    its limit costs money and customers' time; one switch stops them all and the old version can take over.</details>
 # 2. Why does the kill switch work on the version and not on the whole agent?
-#    <details><summary>Answer</summary>So the previous version (or a person) keeps serving; stopping all of Mubadir
+#    <details><summary>Answer</summary>So the previous version (or a person) keeps serving; stopping the whole ticket agent
 #    would be an outage of its own.</details>
 # 3. What must survive a stop?
 #    <details><summary>Answer</summary>Every session with its messages and state, so a person can finish the work

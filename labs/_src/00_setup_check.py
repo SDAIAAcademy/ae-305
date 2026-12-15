@@ -46,9 +46,9 @@ K.check((K.DATA / "manuals" / "v4" / "MM-11.md").exists(), "the manuals, version
 K.check((K.DATA / "replay" / "INC-0412.json").exists(), "the recorded agent sessions")
 
 # %%
-import nabd
+import assistant
 
-bot = nabd.Nabd(nabd.load_release("champion"))
+bot = assistant.Assistant(assistant.load_release("champion"))
 out = bot.answer("How far must palm fronds be cut back?")
 print(out["model"], "|", out["answer"])
 print("live hosted model" if K.live() else "scripted stand-in model (no working key): every lab still runs")

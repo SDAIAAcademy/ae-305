@@ -1,29 +1,29 @@
-# Nabd as an Argo Rollouts canary: the steps of Lab 2.3, with the analysis of analysis-template.yaml
+# The crew assistant as an Argo Rollouts canary: the steps of Lab 2.3, with the analysis of analysis-template.yaml
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
 metadata:
-  name: nabd
+  name: assistant
 spec:
   replicas: 4
   revisionHistoryLimit: 3
   selector:
     matchLabels:
-      app: nabd
+      app: assistant
   template:
     metadata:
       labels:
-        app: nabd
+        app: assistant
     spec:
       containers:
-        - name: nabd
-          image: registry.wahaj.example/nabd:v2026.11.4   # the delivery job replaces this with the tested digest
+        - name: assistant
+          image: registry.example/assistant:v2026.11.4   # the delivery job replaces this with the tested digest
           ports:
             - containerPort: 8000
   strategy:
     canary:
       analysis:
         templates:
-          - templateName: nabd-latency
+          - templateName: assistant-latency
         startingStep: 1
       steps:
         - setWeight: 5

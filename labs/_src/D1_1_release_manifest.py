@@ -3,8 +3,8 @@
 #
 # Day 1 · Session 1 (What changes behaviour) · 25 min.
 #
-# Two recorded runs of Wahaj's three systems, two weeks apart, behave differently: the fault-risk classifier
-# flags more feeders and three of Nabd's weekly probe answers changed. You hash every part that changes
+# Two recorded runs of the three systems of an electricity distribution company (the case organisation), two weeks apart, behave differently: the fault-risk classifier
+# flags more feeders and three of the crew assistant's weekly probe answers changed. You hash every part that changes
 # behaviour into one release manifest per run, diff the two, and check each difference against the change log.
 #
 # **Reference state.** `data/runs/run_A/` and `data/runs/run_B/` (what was deployed and what each run logged),
@@ -49,8 +49,8 @@ for run in ("run_A", "run_B"):
     files = sorted(p.relative_to(RUNS / run).as_posix() for p in (RUNS / run).rglob("*") if p.is_file())
     log = K.read_json(RUNS / run / "run.json")
     print(run, log["date"], "| files:", files)
-    print("   classifier flagged", log["classifier"]["flagged_feeders"], "feeders | Nabd probe answers changed:",
-          log["nabd"]["probe_answers_changed_vs_last_week"])
+    print("   classifier flagged", log["classifier"]["flagged_feeders"], "feeders | The crew assistant probe answers changed:",
+          log["assistant"]["probe_answers_changed_vs_last_week"])
 print((RUNS / "CHANGELOG.md").read_text(encoding="utf-8"))
 
 # %% [markdown]
@@ -66,29 +66,29 @@ print((RUNS / "CHANGELOG.md").read_text(encoding="utf-8"))
 #
 # ✏️ **Exercise** · Write `system_parts(run_dir)` returning one dict per system:
 # - `classifier`: the registry alias and version, the threshold, and a hash of the feature list
-# - `nabd`: hashes of `nabd/prompt.txt` and `data/nabd/tools.json`, the index version and its fingerprint
-#   (`nabd.Index(version).fingerprint()`), `model_requested` from `release.json` and `model_resolved` from the
+# - `assistant`: hashes of `assistant/prompt.txt` and `data/assistant/tools.json`, the index version and its fingerprint
+#   (`assistant.Index(version).fingerprint()`), `model_requested` from `release.json` and `model_resolved` from the
 #   run log's `response_model`
-# - `mubadir`: the hash of each of its four files
+# - `agent`: the hash of each of its four files
 
 # %%
-import nabd
+import assistant
 
 
 def system_parts(run_dir: Path) -> dict:
     # BEGIN SOLUTION
     log = K.read_json(run_dir / "run.json")
     cfg = K.read_json(run_dir / "classifier" / "config.json")
-    rel = K.read_json(run_dir / "nabd" / "release.json")
+    rel = K.read_json(run_dir / "assistant" / "release.json")
     return {
         "classifier": {"registry": f"fault-risk@{cfg['registry_alias']} v{cfg['registry_version']}",
                        "threshold": cfg["threshold"], "features": K.short(K.sha256_json(cfg["features"]))},
-        "nabd": {"prompt": K.short(K.sha256_file(run_dir / "nabd" / "prompt.txt")),
-                 "tools": K.short(K.sha256_file(K.DATA / "nabd" / "tools.json")),
-                 "index": rel["index"], "index_fingerprint": nabd.Index(rel["index"]).fingerprint(),
+        "assistant": {"prompt": K.short(K.sha256_file(run_dir / "assistant" / "prompt.txt")),
+                 "tools": K.short(K.sha256_file(K.DATA / "assistant" / "tools.json")),
+                 "index": rel["index"], "index_fingerprint": assistant.Index(rel["index"]).fingerprint(),
                  "retrieval": rel["retrieval"], "temperature": rel["temperature"],
-                 "model_requested": rel["model"], "model_resolved": log["nabd"]["response_model"]},
-        "mubadir": {f: K.short(K.sha256_file(run_dir / "mubadir" / f)) for f in ("prompt.md", "tools.json", "harness.yaml", "sandbox.yaml")},
+                 "model_requested": rel["model"], "model_resolved": log["assistant"]["response_model"]},
+        "agent": {f: K.short(K.sha256_file(run_dir / "agent" / f)) for f in ("prompt.md", "tools.json", "harness.yaml", "sandbox.yaml")},
     }
     # END SOLUTION
 
@@ -101,7 +101,7 @@ except NotImplementedError:
     parts_A = K.reference("D1_1_parts")["run_A"]
 K.save_reference("D1_1_parts", {"run_A": parts_A})
 print(json.dumps(parts_A, indent=1))
-K.check(parts_A["nabd"]["model_resolved"] != parts_A["nabd"]["model_requested"], "the resolved model is recorded, not only the alias")
+K.check(parts_A["assistant"]["model_resolved"] != parts_A["assistant"]["model_requested"], "the resolved model is recorded, not only the alias")
 
 # %% [markdown]
 # ## 3 · Build the manifest for each run (6')
@@ -118,7 +118,7 @@ def build_manifest(run_dir: Path) -> dict:
     # BEGIN SOLUTION
     parts = system_parts(run_dir)
     return {"run": run_dir.name, "date": K.read_json(run_dir / "run.json")["date"],
-            "release": "wahaj-" + K.short(K.sha256_json(parts)), "systems": parts}
+            "release": "rel-" + K.short(K.sha256_json(parts)), "systems": parts}
     # END SOLUTION
 
 
@@ -168,12 +168,12 @@ for path, old, new in changes:
     print(f"{'recorded  ' if recorded else 'UNRECORDED'} {path}: {old} -> {new}")
     if not recorded:
         unrecorded.append(path)
-assert {c[0] for c in changes} == {"classifier.threshold", "nabd.model_resolved"}, changes
-assert unrecorded == ["nabd.model_resolved"], unrecorded
+assert {c[0] for c in changes} == {"classifier.threshold", "assistant.model_resolved"}, changes
+assert unrecorded == ["assistant.model_resolved"], unrecorded
 K.check(True, "found the unrecorded change: the alias hosted/steady-latest moved to a new snapshot")
 
 # %% [markdown]
-# 🔍 Nobody at Wahaj changed Nabd. The provider moved the alias `steady-latest` to a new snapshot between the two
+# 🔍 Nobody at the distributor changed the crew assistant. The provider moved the alias `steady-latest` to a new snapshot between the two
 # runs, and the release file could not show it because it only names the alias. Which of the two behaviour changes
 # of step 1 does each difference explain?
 
@@ -186,10 +186,10 @@ K.check(True, "found the unrecorded change: the alias hosted/steady-latest moved
 # %%
 def pinned(manifest: dict) -> list[str]:
     # BEGIN SOLUTION
-    n = manifest["systems"]["nabd"]
+    n = manifest["systems"]["assistant"]
     problems = []
     if n["model_requested"].endswith("latest"):
-        problems.append(f"nabd asks for the moving alias {n['model_requested']}; pin {n['model_resolved']}")
+        problems.append(f"assistant asks for the moving alias {n['model_requested']}; pin {n['model_resolved']}")
     return problems
     # END SOLUTION
 

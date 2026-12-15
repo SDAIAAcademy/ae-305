@@ -1,4 +1,4 @@
-"""Capstone starter: Wahaj's release week, one command per day. Make it yours.
+"""Capstone starter: the distributor's release week, one command per day. Make it yours.
 
     cd labs
     uv run python capstone/make_week.py                         # once: writes capstone/week/
@@ -19,7 +19,7 @@ What is wired in, from the labs (search for "CAPSTONE:" to find what to change):
   thursday         the incident's report rerun against a ticket service that times out (Lab 4.2), and the
                    regression suite replayed through the harness guards (Lab 4.3)
 
-Synthetic data only. Without a working model key, Nabd's gate runs on the scripted stand-in model; say so in your
+Synthetic data only. Without a working model key, the crew assistant's gate runs on the scripted stand-in model; say so in your
 README.
 """
 from __future__ import annotations
@@ -40,8 +40,8 @@ import pandas as pd  # noqa: E402
 
 import contracts  # noqa: E402
 import evalgate as G  # noqa: E402
-import mubadir as M  # noqa: E402
-import nabd  # noqa: E402
+import agent as M  # noqa: E402
+import assistant  # noqa: E402
 import opskit as K  # noqa: E402
 
 WEEK = LABS / "capstone" / "week"
@@ -149,7 +149,7 @@ def retrain(w: Week, batch_file: Path, month: str, approver: str | None):
              decision, log.steps[-1]["step"], log.reason or f"champion is now v{champ.version}")
 
 
-# ------------------------------------------------------------------ Wednesday: a provider model update for Nabd
+# ------------------------------------------------------------------ Wednesday: a provider model update for the crew assistant
 # CAPSTONE: the canary's objective, triggers and stages. State each in your runbook with the reason for its value.
 # A 0.05 quality trigger needs a window of about 4 x discordant share / 0.05^2 requests to be seen (Lab 2.3): size
 # MIN_SAMPLE and the pauses for the drop you must see, or judge the early stages at a larger drop.
@@ -174,14 +174,14 @@ def analyse(window: list[dict]) -> tuple[str, str]:
 
 
 def wednesday(w: Week):
-    candidate = K.read_json(WEEK / "nabd_release_2026.11.5.json")
-    champion = nabd.load_release("champion")
+    candidate = K.read_json(WEEK / "assistant_release_2026.11.5.json")
+    champion = assistant.load_release("champion")
     base, cand = G.evaluate(champion), G.evaluate(candidate)
     verdict = G.gate(cand, base)
     w.trace("offline gate", model=cand["model"], metrics={m: v["rate"] for m, v in cand["metrics"].items()},
             decision=verdict["decision"], reasons=verdict["reasons"])
     if verdict["decision"] != "ship":
-        w.decide("Nabd", candidate["release"], "blocked", "offline gate", verdict["reasons"])
+        w.decide("crew assistant", candidate["release"], "blocked", "offline gate", verdict["reasons"])
         return
     traffic = K.read_jsonl(WEEK / "canary_week.jsonl")
     log = K.run_rollout(traffic, STEPS, analyse)
@@ -190,15 +190,15 @@ def wednesday(w: Week):
     abort = next((e for e in log if e["event"].startswith("abort")), None)
     paused = next((e for e in log if e["event"].startswith("paused")), None)
     if abort:
-        w.decide("Nabd", candidate["release"], "rolled back", abort["why"].split(":")[0], abort["why"])
+        w.decide("crew assistant", candidate["release"], "rolled back", abort["why"].split(":")[0], abort["why"])
     elif paused:
-        w.decide("Nabd", candidate["release"], "paused for a person", "inconclusive analysis", paused["event"])
+        w.decide("crew assistant", candidate["release"], "paused for a person", "inconclusive analysis", paused["event"])
     else:
         last = [e for e in log if e["event"].startswith("analysis")][-1]
-        w.decide("Nabd", candidate["release"], "shipped", "every canary analysis passed", last["why"])
+        w.decide("crew assistant", candidate["release"], "shipped", "every canary analysis passed", last["why"])
 
 
-# ------------------------------------------------------------------ Thursday: a Mubadir incident
+# ------------------------------------------------------------------ Thursday: a ticket-agent incident
 MAX_AGE_MIN = 15
 
 
@@ -253,7 +253,7 @@ def thursday(w: Week):
     results["INC-0419: one ticket after a timeout"] = len(tickets) == 1
     passed = sum(results.values())
     decision = "fixed" if all(results.values()) else "open"
-    w.decide("Mubadir", "harness and ticket service", decision, "regression suite and the INC-0419 rerun",
+    w.decide("ticket agent", "harness and ticket service", decision, "regression suite and the INC-0419 rerun",
              f"{passed} of {len(results)} checks pass; {len(tickets)} ticket(s) after the timeout")
 
 

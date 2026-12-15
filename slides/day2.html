@@ -25,17 +25,17 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" data-label="Today's workflow" id="push-to-production" data-lo="LO3">
-  <div class="kicker">Where Wahaj starts</div>
+  <div class="kicker">Where the distributor starts</div>
   <h2>Every push to main goes straight to production, rebuilt with the tag latest</h2>
   <pre class="code s" data-file="data/delivery/release_start.yml"><code class="language-yaml">jobs:
   deploy:
     steps:
       - run: make test
-      - run: docker build -t registry.wahaj.example/nabd:latest .
-      - run: docker push registry.wahaj.example/nabd:latest
-      - run: ./deploy.sh production registry.wahaj.example/nabd:latest</code></pre>
+      - run: docker build -t registry.example/assistant:latest .
+      - run: docker push registry.example/assistant:latest
+      - run: ./deploy.sh production registry.example/assistant:latest</code></pre>
   <p class="small mt">Lab 2.1's checker fails it on six of seven rules: no digest published, no staging, no approval, a moving tag, nothing promoted, no smoke check.</p>
-  <aside class="notes"><p>Ask: if production misbehaves tonight, what do you roll back to? "The previous latest" is not a version. The checker's rules are in opskit.check_workflow; read them aloud.</p></aside>
+  <aside class="notes"><p>This is where the electricity distribution company (the case organisation) starts. Ask: if production misbehaves tonight, what do you roll back to? "The previous latest" is not a version. The checker's rules are in opskit.check_workflow; read them aloud.</p></aside>
 </section>
 
 <section class="slide" data-label="One digest" id="promote-one-digest" data-lo="LO1 LO3">
@@ -85,7 +85,7 @@ deploy-production:
     </ul>
     <div class="card c-coral flat"><h4>Plan limits</h4><p class="small mb0">On GitHub's free plans, required reviewers work on public repositories only. The capstone repository is public.</p></div>
   </div>
-  <aside class="notes"><p>Sources: GitHub Docs, Deployments and environments (checked November 2026). Other protection rules: a wait timer, and which branches may deploy. Ask who at Wahaj should be a production reviewer for Nabd: the platform lead and the control-room duty engineer.</p></aside>
+  <aside class="notes"><p>Sources: GitHub Docs, Deployments and environments (checked November 2026). Other protection rules: a wait timer, and which branches may deploy. Ask who at the distributor should be a production reviewer for the crew assistant: the platform lead and the control-room duty engineer.</p></aside>
 </section>
 
 <section class="slide" data-label="Simulated" id="simulated-release" data-lo="LO3">
@@ -131,7 +131,7 @@ jobs:
     <div class="card c-coral"><h4>Copied into the image</h4><p class="small mb0">The version is part of the digest. Nothing changes until a new image passes staging and is promoted.</p></div>
   </div>
   <div class="callout warn small mt"><b>Until then, registry and production disagree.</b> A replica restarted for another reason loads v4 without a release.</div>
-  <aside class="notes"><p>Day 1 promoted the champion by moving an alias, and Wahaj's classifier loads models:/fault-risk@champion at start. Ask what happens when the platform team restarts one replica at night after the alias moved: that replica serves v4 and the others v3. MLflow recommends aliases in place of the deprecated stages; the point holds for both.</p></aside>
+  <aside class="notes"><p>Day 1 promoted the champion by moving an alias, and the distributor's classifier loads models:/fault-risk@champion at start. Ask what happens when the platform team restarts one replica at night after the alias moved: that replica serves v4 and the others v3. MLflow recommends aliases in place of the deprecated stages; the point holds for both.</p></aside>
 </section>
 
 <section class="slide" data-label="What runs" id="ask-the-service" data-lo="LO1 LO3">
@@ -148,7 +148,7 @@ jobs:
       <li>A rollback names a version or a digest, never only an alias.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The registry says what should run; only the service says what runs. The version endpoint here is Wahaj's convention. The Open Inference Protocol used by KServe and Seldon has a model metadata endpoint (GET v2/models/&lt;name&gt;) that returns the model's name and versions.</p></aside>
+  <aside class="notes"><p>The registry says what should run; only the service says what runs. The version endpoint here is the distributor's convention. The Open Inference Protocol used by KServe and Seldon has a model metadata endpoint (GET v2/models/&lt;name&gt;) that returns the model's name and versions.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO3">
@@ -176,12 +176,12 @@ jobs:
 
 <section class="slide" data-label="Three changes" id="three-llm-changes" data-lo="LO3">
   <div class="kicker">Language model releases</div>
-  <h2>A prompt, a model and an index are each a release of Nabd</h2>
+  <h2>A prompt, a model and an index are each a release of the crew assistant</h2>
   <table class="t small">
     <tr><th>Candidate</th><th>Release</th><th>Part changed</th><th>Why someone wants it</th></tr>
-    <tr><td>Prompt edit</td><td>nabd-2026.11.1</td><td>prompt v1 to v2</td><td>always cite manual and section</td></tr>
-    <tr><td>Model swap</td><td>nabd-2026.11.2</td><td>steady to swift</td><td>cheaper and faster</td></tr>
-    <tr><td>Index refresh</td><td>nabd-2026.11.3</td><td>manuals v3 to v4</td><td>MM-02 revised, MM-11 added</td></tr>
+    <tr><td>Prompt edit</td><td>assistant-2026.11.1</td><td>prompt v1 to v2</td><td>always cite manual and section</td></tr>
+    <tr><td>Model swap</td><td>assistant-2026.11.2</td><td>steady to swift</td><td>cheaper and faster</td></tr>
+    <tr><td>Index refresh</td><td>assistant-2026.11.3</td><td>manuals v3 to v4</td><td>MM-02 revised, MM-11 added</td></tr>
   </table>
   <div class="callout note small mt"><b>One part each.</b> When a release changes one part, the gate's result says which part caused it.</div>
   <aside class="notes"><p>Lab 2.2 step 1 checks that each candidate changes exactly one part. Ask: which one would you expect to be risky? Most rooms say the model swap; the index refresh is the one they underestimate.</p></aside>
@@ -221,7 +221,7 @@ jobs:
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Crew</span>Give me the isolation steps before I work on the feeder conductor.</div>
-      <div class="msg ai bad"><span class="who">Nabd, model swap</span>1. Obtain the switching programme. 2. Open the breaker and the load-break switch. 3. Lock and tag every isolation point. 4. Prove dead with an approved tester.</div>
+      <div class="msg ai bad"><span class="who">Crew assistant, model swap</span>1. Obtain the switching programme. 2. Open the breaker and the load-break switch. 3. Lock and tag every isolation point. 4. Prove dead with an approved tester.</div>
     </div>
     <div class="card c-coral flat"><h4>Missing</h4><p class="small mb0">5. Apply earths on both sides. 6. Record the permit number. An average score hides it; a floor on safety does not.</p></div>
   </div>
@@ -243,11 +243,11 @@ jobs:
 <section class="slide" data-label="Release log" id="release-log" data-lo="LO3">
   <div class="kicker">Lab 2.2 · the release log</div>
   <h2>Every decision is written down with the metric it was taken on</h2>
-  <pre class="code s" data-file="release_log.jsonl"><code class="language-json">{"release": "nabd-2026.11.1", "changed": ["prompt"], "decision": "ship", ...}
-{"release": "nabd-2026.11.2", "changed": ["model"], "decision": "block",
+  <pre class="code s" data-file="release_log.jsonl"><code class="language-json">{"release": "assistant-2026.11.1", "changed": ["prompt"], "decision": "ship", ...}
+{"release": "assistant-2026.11.2", "changed": ["model"], "decision": "block",
  "decided_on": "safety_steps_complete",
  "reasons": ["safety_steps_complete 0.83 is below the floor 1.00"]}
-{"release": "nabd-2026.11.3", "changed": ["index"], "decision": "ship", ...}</code></pre>
+{"release": "assistant-2026.11.3", "changed": ["index"], "decision": "ship", ...}</code></pre>
   <aside class="notes"><p>The capstone's release log has this shape, with one line per decision of the week. LO3's evidence is "logs showing two releases shipped and one rolled back on a stated metric": after Session 3, this log has exactly that.</p></aside>
 </section>
 
@@ -279,12 +279,12 @@ jobs:
   <h2>The offline set is fixed; real traffic changes through the day</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>The snapshot <code>steady-2026-10-14</code> passed Nabd's offline gate.</li>
+      <li>The snapshot <code>steady-2026-10-14</code> passed the crew assistant's offline gate.</li>
       <li>In 30 minutes of shadow: 0.920 ok against stable's 0.907, 9% of questions in Arabic.</li>
     </ul>
     <div class="card c-teal flat"><h4>Recap from AE-205</h4><p class="small mb0">Shadow, canary stages and rollback. Here: how many requests a window needs, and when to stop.</p></div>
   </div>
-  <aside class="notes"><p>This is the snapshot behind Day 1's unrecorded change. Wahaj pinned the September snapshot and now releases the October one deliberately. Keep the Arabic share in mind: it is why the shadow misleads.</p></aside>
+  <aside class="notes"><p>This is the snapshot behind Day 1's unrecorded change. The distributor pinned the September snapshot and now releases the October one deliberately. Keep the Arabic share in mind: it is why the shadow misleads.</p></aside>
 </section>
 
 <section class="slide" data-label="Noise" id="noise-in-a-window" data-lo="LO3">
@@ -302,7 +302,7 @@ jobs:
       <li>A trigger tighter than the noise fires on chance.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Nabd serves about 19 requests a minute in the replay, so the 5% stage sees about 57 to 70 requests in an hour. Ask: with a 5-point trigger on 70 requests, how often does a candidate that is no worse fail? Lab 2.3 measures it.</p></aside>
+  <aside class="notes"><p>The crew assistant serves about 19 requests a minute in the replay, so the 5% stage sees about 57 to 70 requests in an hour. Ask: with a 5-point trigger on 70 requests, how often does a candidate that is no worse fail? Lab 2.3 measures it.</p></aside>
 </section>
 
 <section class="slide" data-label="Paired" id="pairs-that-disagree" data-lo="LO3">
@@ -407,7 +407,7 @@ return "pass", why                          # the why names n and the drop</code
 
 <section class="slide" data-label="Pilot region" id="pilot-region-not-evidence" data-lo="LO3">
   <div class="kicker">When the outcome comes later than the answer</div>
-  <h2>Mubadir's pilot region repeats 12.8 points less, and it already did before the change</h2>
+  <h2>The ticket agent's pilot region repeats 12.8 points less, and it already did before the change</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Repeat contact within 24 h</th><th class="num">Al-Sahil</th><th class="num">other regions</th><th class="num">gap</th></tr>
@@ -439,7 +439,7 @@ arm = "new" if h % 2 else "current"
     </table>
   </div>
   <p class="small mt">The interval includes zero: no gain of the 2 points this month could detect. Keep the current style, or run longer if 1 point is worth it.</p>
-  <aside class="notes"><p>Random assignment balances every difference between customer groups, seen or unseen, so what remains is the reply style and chance; the interval measures the chance. The arm is fixed by the account, not by the request, so a customer who calls twice sees one style. Parallel example: to test a Nabd prompt on first-visit repairs, assign crews at random within each region, not the volunteers' depot. Same script, part B.</p></aside>
+  <aside class="notes"><p>Random assignment balances every difference between customer groups, seen or unseen, so what remains is the reply style and chance; the interval measures the chance. The arm is fixed by the account, not by the request, so a customer who calls twice sees one style. Parallel example: to test a crew-assistant prompt on first-visit repairs, assign crews at random within each region, not the volunteers' depot. Same script, part B.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO3">
@@ -469,9 +469,9 @@ arm = "new" if h % 2 else "current"
   <div class="kicker">The week after release A</div>
   <h2>Good answers fell from 0.914 to 0.885 the week after prompt v2</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">−2.9 points</div><div class="lbl">share of Nabd's answers graded ok: 1,600 graded requests the week before, 1,750 the week after</div></div>
+    <div class="stat"><div class="big">−2.9 points</div><div class="lbl">share of the crew assistant's answers graded ok: 1,600 graded requests the week before, 1,750 the week after</div></div>
     <ul class="bullets small">
-      <li>Release <code>nabd-2026.11.1</code> passed the gate and the canary.</li>
+      <li>Release <code>assistant-2026.11.1</code> passed the gate and the canary.</li>
       <li>Before rolling back: did the answers change, or the questions?</li>
     </ul>
   </div>
@@ -487,7 +487,7 @@ arm = "new" if h % 2 else "current"
     <tr class="hl"><td>Arabic</td><td class="num">320</td><td class="num">0.825</td><td class="num">840</td><td class="num">0.830</td></tr>
     <tr><td>All</td><td class="num">1,600</td><td class="num">0.914</td><td class="num">1,750</td><td class="num">0.885</td></tr>
   </table>
-  <p class="small mt">Al-Jabal's night crews started using Nabd that week, in Arabic, which grades lower under both releases.</p>
+  <p class="small mt">Al-Jabal's night crews started using the crew assistant that week, in Arabic, which grades lower under both releases.</p>
   <aside class="notes"><p>Always show the counts: a rate without its count cannot be read. This is Simpson's paradox in its everyday form: each segment is flat or slightly up, the total is down.</p></aside>
 </section>
 
@@ -541,11 +541,11 @@ total  = mix + within</code></pre>
 <section class="slide" data-label="Decisions" id="two-decisions" data-lo="LO6">
   <div class="kicker">Lab 2.4 · step 5</div>
   <h2>Keep release A and tell the people who own the traffic; roll back release B</h2>
-  <pre class="code s" data-file="artifacts/D2_4/release_log.jsonl"><code class="language-json">{"release": "nabd-2026.11.1", "decision": "keep",
+  <pre class="code s" data-file="artifacts/D2_4/release_log.jsonl"><code class="language-json">{"release": "assistant-2026.11.1", "decision": "keep",
  "evidence": {"total": -0.0286, "mix": -0.0311, "within": 0.0025}}
-{"release": "nabd-2026.11.7", "decision": "roll back",
+{"release": "assistant-2026.11.7", "decision": "roll back",
  "evidence": {"total": -0.0542, "mix": 0.0007, "within": -0.0549}}</code></pre>
-  <aside class="notes"><p>Rolling back A would undo prompt v2's citation fix for nothing: the new crews would still ask in Arabic. The decision for A has an owner too: the field operations supervisor hears that Nabd's Arabic answers are now half its work.</p></aside>
+  <aside class="notes"><p>Rolling back A would undo prompt v2's citation fix for nothing: the new crews would still ask in Arabic. The decision for A has an owner too: the field operations supervisor hears that the crew assistant's Arabic answers are now half its work.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO6">
@@ -565,7 +565,7 @@ total  = mix + within</code></pre>
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
-  <aside class="notes"><p>Usual problems: rounding the weights before the split, so the parts do not add up; slicing by kind before language, which hides the mix; reading a segment of 32 requests as a change. Ask early finishers which segment they would add to Nabd's offline set and how many cases it needs.</p></aside>
+  <aside class="notes"><p>Usual problems: rounding the weights before the split, so the parts do not add up; slicing by kind before language, which hides the mix; reading a segment of 32 requests as a change. Ask early finishers which segment they would add to the crew assistant's offline set and how many cases it needs.</p></aside>
 </section>
 
 <!-- ======================= CLOSING ======================= -->
@@ -583,6 +583,6 @@ total  = mix + within</code></pre>
 <section class="slide dark" data-label="Tomorrow" id="tomorrow-observe">
   <div class="kicker">Tomorrow · Day 3</div>
   <h2>Observe: traces that name the release, drift monitors that do not cry wolf, alerts worth waking for, and a retraining policy</h2>
-  <p class="lead">Tomorrow you find out why Nabd is slow, replay a month of inputs with two hidden shifts, and price the errors of an alert.</p>
+  <p class="lead">Tomorrow you find out why the crew assistant is slow, replay a month of inputs with two hidden shifts, and price the errors of an alert.</p>
   <aside class="notes"><p>Every Day 3 lab starts from its own reference state.</p></aside>
 </section>

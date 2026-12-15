@@ -1,6 +1,6 @@
-# Capstone · A release week at Wahaj and its defence
+# Capstone · A release week at the distributor and its defence
 
-The capstone is individual. You operate Wahaj Electricity Distribution Company's three systems through one
+The capstone is individual. You operate the three systems of the electricity distribution company (the case organisation) through one
 **release week**, from Monday 2 November to Thursday 5 November 2026. Four events arrive. For each one you decide, on
 evidence, whether to stop, ship or roll back. You publish the result in a **public repository**: pipeline logs, a
 release log, a runbook and timestamped traces. Then you defend it in an **eight-minute live defence**. During the
@@ -15,8 +15,8 @@ internal document from your entity.
 |---|---|---|---|
 | Monday | fault-risk classifier | the scheduled retrain on September (`data/batches/feeders_2026-09.csv`) | Does the pipeline stop, and what goes to the data owner? |
 | Tuesday | fault-risk classifier | the SCADA team's corrected export (`capstone/week/feeders_2026-09_redelivered.csv`) | Does the challenger pass the gate overall and in every region? If not, what do you do? |
-| Wednesday | Nabd | the provider moves the alias `steady` to the snapshot `steady-2026-11-03` (`capstone/week/nabd_release_2026.11.5.json`, `canary_week.jsonl`) | Does it pass the offline gate and every canary stage? |
-| Thursday | Mubadir | incident INC-0419: two crews paged for one report (`capstone/week/INC-0419.json`) | What caused it, what fixes it, and how do you prove it is fixed? |
+| Wednesday | The crew assistant | the provider moves the alias `steady` to the snapshot `steady-2026-11-03` (`capstone/week/assistant_release_2026.11.5.json`, `canary_week.jsonl`) | Does it pass the offline gate and every canary stage? |
+| Thursday | The ticket agent | incident INC-0419: two crews paged for one report (`capstone/week/INC-0419.json`) | What caused it, what fixes it, and how do you prove it is fixed? |
 
 ## Minimum requirements
 
@@ -33,7 +33,7 @@ internal document from your entity.
    in the model before a rollback. Report its numbers.
 4. **Agent operations.** Diagnose INC-0419 from the recording. Fix it so that a retry cannot open a second ticket.
    Prove the fix with the rerun and with the regression suite. Write the post-incident note: cause, fix, regression
-   evidence, owner. Name the step and spend limits and the kill-switch rule you would set for Mubadir.
+   evidence, owner. Name the step and spend limits and the kill-switch rule you would set for the ticket agent.
 5. **Runbook and reproducibility.** The runbook says, for each system, how to detect, decide, roll back and stop it,
    and who decides. A clean clone with `uv run` reproduces every number in your README. Every number is backed by a
    committed file.
@@ -69,7 +69,7 @@ writes `runs/` (pipeline run logs and validation reports), `release_log.jsonl` (
 `traces/<day>.jsonl` (everything each command did, with UTC timestamps).
 
 The week always runs at full size, so everyone's numbers agree. Tuesday builds a model registry first, which takes
-a few minutes on a laptop. Without a working model key, Nabd's offline gate runs on the course's scripted stand-in
+a few minutes on a laptop. Without a working model key, the crew assistant's offline gate runs on the course's scripted stand-in
 model. Say so in your README. With a key in `.env` (`OPENROUTER_API_KEY`), the same code calls a free hosted model.
 Free models limit requests per day, so run the offline gate once.
 

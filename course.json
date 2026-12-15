@@ -69,8 +69,8 @@
     }
   ],
   "case_study": {
-    "name": "Wahaj Electricity Distribution Company",
-    "summary": "Wahaj is a fictional electricity distributor with six regions and 4,800 feeders that runs three systems: a feeder fault-risk classifier retrained on monthly batches, Nabd, a field-crew assistant over the maintenance manuals with two tools, and Mubadir, an outage-ticket agent. Participants version, gate, release, observe and repair all three on synthetic data generated with a fixed seed: twelve monthly batches with one corrupt and one drifted, two versions of the manuals, a replayed month of traffic with two planted shifts, graded requests around two releases, a quarter of monitor values with its incidents, recorded agent traces with one incident, and a month of cost logs."
+    "name": "An electricity distribution company",
+    "summary": "The case organisation is a fictional electricity distributor with six regions and 4,800 feeders that runs three systems: a feeder fault-risk classifier retrained on monthly batches, the crew assistant, a field-crew assistant over the maintenance manuals with two tools, and the ticket agent, an outage-ticket agent. Participants version, gate, release, observe and repair all three on synthetic data generated with a fixed seed: twelve monthly batches with one corrupt and one drifted, two versions of the manuals, a replayed month of traffic with two planted shifts, graded requests around two releases, a quarter of monitor values with its incidents, recorded agent traces with one incident, and a month of cost logs."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -104,7 +104,7 @@
             "id": "1.1",
             "title": "A release manifest and the unrecorded change",
             "minutes": 25,
-            "summary": "Hash every part of two recorded runs of the three Wahaj systems into release manifests, diff them and find the change that no change log recorded.",
+            "summary": "Hash every part of two recorded runs of the distributor's three systems into release manifests, diff them and find the change that no change log recorded.",
             "href": "D1_1_release_manifest.ipynb",
             "steps": [
               {
@@ -306,7 +306,7 @@
             "id": "2.2",
             "title": "Three changes through the evaluation gate",
             "minutes": 25,
-            "summary": "Run Nabd's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked.",
+            "summary": "Run the crew assistant's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked.",
             "href": "D2_2_llm_release_gate.ipynb",
             "steps": [
               {
@@ -382,7 +382,7 @@
             "id": "2.4",
             "title": "Two drops after two releases",
             "minutes": 25,
-            "summary": "Read a drop in good answers after each of two Nabd releases, slice by language and kind of question, split each change into a mix part and a within-segment part, and log one release kept and one rolled back.",
+            "summary": "Read a drop in good answers after each of two crew-assistant releases, slice by language and kind of question, split each change into a mix part and a within-segment part, and log one release kept and one rolled back.",
             "href": "D2_4_mix_shift.ipynb",
             "steps": [
               {
@@ -433,7 +433,7 @@
             "id": "3.1",
             "title": "Traces that name the release",
             "minutes": 25,
-            "summary": "Instrument Nabd with GenAI spans, put the release unit on the root span, compare production's traces with the release record to find an unrecorded configuration change, and restore it as a configuration release.",
+            "summary": "Instrument the crew assistant with GenAI spans, put the release unit on the root span, compare production's traces with the release record to find an unrecorded configuration change, and restore it as a configuration release.",
             "href": "D3_1_tracing.ipynb",
             "steps": [
               {
@@ -601,13 +601,13 @@
           ],
           "lab": {
             "id": "4.1",
-            "title": "Mubadir as one versioned bundle",
+            "title": "The ticket agent as one versioned bundle",
             "minutes": 25,
-            "summary": "Package Mubadir's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle.",
+            "summary": "Package the ticket agent's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle.",
             "href": "D4_1_agent_bundle.ipynb",
             "steps": [
               {
-                "text": "What changes Mubadir's behaviour",
+                "text": "What changes the ticket agent's behaviour",
                 "minutes": 5
               },
               {
@@ -641,7 +641,7 @@
             "id": "4.2",
             "title": "Crash, resume, and no duplicate tickets",
             "minutes": 25,
-            "summary": "Run Mubadir's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key.",
+            "summary": "Run the ticket agent's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key.",
             "href": "D4_2_durable_retries.ipynb",
             "steps": [
               {
@@ -679,7 +679,7 @@
             "id": "4.3",
             "title": "Replay incident INC-0412",
             "minutes": 25,
-            "summary": "Replay the recorded session in which Mubadir told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite.",
+            "summary": "Replay the recorded session in which the ticket agent told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite.",
             "href": "D4_3_replay_incident.ipynb",
             "steps": [
               {
@@ -718,7 +718,7 @@
             "id": "4.4",
             "title": "Limits and a kill switch at the gateway",
             "minutes": 25,
-            "summary": "Let a runaway Mubadir session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them.",
+            "summary": "Let a runaway ticket-agent session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them.",
             "href": "D4_4_budgets_killswitch.ipynb",
             "steps": [
               {

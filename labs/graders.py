@@ -1,4 +1,4 @@
-"""Graders for Nabd's answers, supplied ready-made (the instruments of AE-303).
+"""Graders for the crew assistant's answers, supplied ready-made (the instruments of AE-303).
 
     from graders import groundedness, GATE_METRICS
 
@@ -61,7 +61,7 @@ def citations(answer: str) -> list[str]:
 
 
 def grade_case(case: dict, answer: str) -> dict:
-    """Score one offline case of data/eval/nabd_eval.jsonl.
+    """Score one offline case of data/eval/assistant_eval.jsonl.
 
     - facts: every phrase in case["must_include"] appears in the answer (case-insensitive)
     - cites: the answer cites case["must_cite"] when the case names one

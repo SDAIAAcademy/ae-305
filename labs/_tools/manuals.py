@@ -1,11 +1,11 @@
-"""The text of Wahaj's synthetic maintenance manuals, versions 3 and 4 (used by prepare_data.py).
+"""The text of the distributor's synthetic maintenance manuals, versions 3 and 4 (used by prepare_data.py).
 
 Every procedure is invented for the course. It is not engineering guidance.
 """
 
 V3 = {
     "MM-01": ("Isolation and earthing before work", [
-        ("Scope", "This manual applies to every crew working on Wahaj medium-voltage feeders and ring main units. "
+        ("Scope", "This manual applies to every crew working on the medium-voltage feeders and ring main units. "
                   "No work starts on a conductor until the isolation is complete and recorded."),
         ("Isolation steps", "1. Obtain the switching programme from the control room. 2. Open the feeder breaker and the "
                             "load-break switch. 3. Lock and tag every isolation point with the crew lock. 4. Prove dead with an "

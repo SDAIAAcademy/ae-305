@@ -3,12 +3,12 @@
 #
 # Day 2 · Session 2 (Language model releases) · 25 min.
 #
-# Three changes to Nabd wait for release: a prompt edit, a model swap to a cheaper and faster model, and an index
+# Three changes to the crew assistant wait for release: a prompt edit, a model swap to a cheaper and faster model, and an index
 # refresh with version 4 of the manuals. Each is a new release of the same assistant. You run the champion and the
 # three candidates through the evaluation gate supplied by the platform team (built the AE-303 way), read the
 # results by category, and write the release log: what shipped, what was blocked, and on which metric.
 #
-# **Reference state.** `data/nabd/releases/*.json`, the 24 offline cases in `data/eval/nabd_eval.jsonl`, and the
+# **Reference state.** `data/assistant/releases/*.json`, the 24 offline cases in `data/eval/assistant_eval.jsonl`, and the
 # gate in `evalgate.py`. Without a working model key every release runs on the scripted stand-in model, which
 # answers from the retrieved manuals; with a key, the same code calls a free hosted model.
 #
@@ -44,11 +44,11 @@ import json
 import pandas as pd
 
 import evalgate as G
-import nabd
+import assistant
 
 OUT = K.lab_dir("D2_2")
 CANDIDATES = ["cand_prompt_v2", "cand_model_swap", "cand_index_v4"]
-champion = nabd.load_release("champion")
+champion = assistant.load_release("champion")
 print(json.dumps(champion, indent=1))
 print("rules:", G.RULES)
 
@@ -68,7 +68,7 @@ def changed_parts(candidate: dict, champion: dict) -> dict:
 
 
 # %%
-cands = {c: nabd.load_release(c) for c in CANDIDATES}
+cands = {c: assistant.load_release(c) for c in CANDIDATES}
 try:
     parts = {c: changed_parts(r, champion) for c, r in cands.items()}
 except NotImplementedError:  # safety net
@@ -165,7 +165,7 @@ K.check(True, "two releases ship, the model swap is blocked on safety_steps_comp
 try:
     # BEGIN SOLUTION
     if K.live():
-        live = {name: G.evaluate(nabd.load_release(name), limit=K.pick(24, 8)) for name in ("champion", "cand_prompt_v2")}
+        live = {name: G.evaluate(assistant.load_release(name), limit=K.pick(24, 8)) for name in ("champion", "cand_prompt_v2")}
         print(pd.DataFrame({n: {m: v["rate"] for m, v in e["metrics"].items()} for n, e in live.items()}).to_string())
     else:
         print("no working key: the stand-in results above are the course's reference run")

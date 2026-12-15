@@ -3,9 +3,9 @@
 #
 # Day 2 · Session 1 (Continuous delivery for models) · 25 min.
 #
-# Until now every push to Wahaj's main branch went straight to production, built again each time with the tag
+# Until now every push to the main branch of the electricity distributor (the case organisation) went straight to production, built again each time with the tag
 # `latest`. You turn that workflow into three jobs, build, staging and production, that promote **one** image
-# digest, add a smoke check in staging and an approval before production, check the workflow against Wahaj's
+# digest, add a smoke check in staging and an approval before production, check the workflow against the distributor's
 # delivery rules, and simulate a release.
 #
 # **Reference state.** `data/delivery/release_start.yml` (the current workflow), the checker `K.check_workflow`
@@ -83,11 +83,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: make test
-      - run: docker build -t registry.wahaj.example/nabd:${{ github.sha }} .
+      - run: docker build -t registry.example/assistant:${{ github.sha }} .
       - id: push
         run: |
-          docker push registry.wahaj.example/nabd:${{ github.sha }}
-          echo "digest=$(docker inspect --format='{{index .RepoDigests 0}}' registry.wahaj.example/nabd:${{ github.sha }})" >> "$GITHUB_OUTPUT"
+          docker push registry.example/assistant:${{ github.sha }}
+          echo "digest=$(docker inspect --format='{{index .RepoDigests 0}}' registry.example/assistant:${{ github.sha }})" >> "$GITHUB_OUTPUT"
   deploy-staging:
     needs: build
     runs-on: ubuntu-latest
@@ -118,7 +118,7 @@ K.save_reference("D2_1_workflow", {"yaml": WORKFLOW})
 # self-review can be blocked so that the person who merged cannot approve their own release. On the free plan
 # these rules work on public repositories, which is what the capstone uses.
 #
-# ✏️ **Exercise** · Write Wahaj's rules in `ENVIRONMENTS`, then `can_approve(env, merged_by, approver)` returning
+# ✏️ **Exercise** · Write the distributor's rules in `ENVIRONMENTS`, then `can_approve(env, merged_by, approver)` returning
 # `(ok, why)`: staging needs no approval; production needs an approver from its reviewer list who is not the
 # person who merged.
 

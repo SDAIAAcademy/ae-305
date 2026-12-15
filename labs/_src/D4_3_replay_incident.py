@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 3 (Replay to reproduce incidents) · 25 min.
 #
-# A customer in Al-Jabal was told by Mubadir that power was back on his feeder. He called again 40 minutes later:
+# A customer in Al-Jabal was told by the ticket agent that power was back on his feeder. He called again 40 minutes later:
 # the outage had never ended. You replay the recorded session from its stored model outputs and tool responses,
 # find the cause in the trace, fix the harness so the same session cannot close the report again, and add the
 # incident to the regression suite that runs on every harness change.
@@ -42,7 +42,7 @@ print("quick mode:", K.QUICK)
 import json
 import shutil
 
-import mubadir as M
+import agent as M
 
 OUT = K.lab_dir("D4_3")
 incident = K.read_json(K.DATA / "replay" / "INC-0412.json")
@@ -221,5 +221,5 @@ except NotImplementedError:
 #
 # ## Carry forward
 #
-# The suite with INC-0412 runs in the capstone on every change to Mubadir's bundle. Its post-incident note is part
+# The suite with INC-0412 runs in the capstone on every change to the ticket agent's bundle. Its post-incident note is part
 # of the capstone's runbook.

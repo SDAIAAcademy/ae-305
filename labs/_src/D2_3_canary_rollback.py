@@ -3,8 +3,8 @@
 #
 # Day 2 · Session 3 (The statistics of a canary decision) · 25 min.
 #
-# The provider's new snapshot `steady-2026-10-14` (the unrecorded change of Lab 1.1) passed Nabd's offline gate.
-# Wahaj releases it through a canary. Before you trust any canary verdict you measure how noisy one window is:
+# The provider's new snapshot `steady-2026-10-14` (the unrecorded change of Lab 1.1) passed the crew assistant's offline gate.
+# The electricity distributor (the case organisation) releases it through a canary. Before you trust any canary verdict you measure how noisy one window is:
 # how many requests it takes to see a 10-point or a 5-point drop in the share of good answers, and how often a
 # candidate that is no worse would be rolled back by chance. Then you write the analysis with those minimums, set
 # stages whose pauses deliver them, and read where and why the canary rolled back.
@@ -47,7 +47,7 @@ OUT = K.lab_dir("D2_3")
 traffic = K.read_jsonl(K.DATA / "replay" / "canary_traffic.jsonl")
 print(len(traffic), "requests over", round(traffic[-1]["t_min"]), "minutes")
 print(traffic[0])
-SLO_P95_MS = 2500        # Nabd's latency objective: 95% of answers within 2.5 seconds
+SLO_P95_MS = 2500        # The crew assistant's latency objective: 95% of answers within 2.5 seconds
 MIN_LATENCY_SAMPLE = 50  # fewer requests than this is not evidence about latency either way
 
 # %% [markdown]
@@ -206,12 +206,12 @@ abort = next((e for e in log if e["event"].startswith("abort")), None)
 try:
     # BEGIN SOLUTION
     stage = [e for e in log if e["event"].startswith("analysis")][-1]
-    entry = {"release": "nabd-2026.11.4", "change": "model snapshot steady-2026-09-12 to steady-2026-10-14",
+    entry = {"release": "assistant-2026.11.4", "change": "model snapshot steady-2026-09-12 to steady-2026-10-14",
              "decision": "rolled back", "stage": stage["event"], "metric": abort["why"].split(":")[0],
              "evidence": abort["why"], "at_minute": abort["t_min"]}
     # END SOLUTION
 except NotImplementedError:  # safety net
-    entry = {"release": "nabd-2026.11.4", "decision": "rolled back", "evidence": abort["why"] if abort else None}
+    entry = {"release": "assistant-2026.11.4", "decision": "rolled back", "evidence": abort["why"] if abort else None}
 with (OUT / "release_log.jsonl").open("w", encoding="utf-8") as f:
     f.write(json.dumps(entry) + "\n")
 print(json.dumps(entry, indent=1))
@@ -236,7 +236,7 @@ try:
     TEMPLATE = """apiVersion: argoproj.io/v1alpha1
 kind: AnalysisTemplate
 metadata:
-  name: nabd-latency
+  name: assistant-latency
 spec:
   metrics:
     - name: p95-latency
@@ -247,7 +247,7 @@ spec:
         prometheus:
           address: http://prometheus.monitoring:9090
           query: |
-            histogram_quantile(0.95, sum(rate(nabd_answer_seconds_bucket{track="canary"}[5m])) by (le))
+            histogram_quantile(0.95, sum(rate(assistant_answer_seconds_bucket{track="canary"}[5m])) by (le))
 """
     (OUT / "analysis.yaml").write_text(TEMPLATE, encoding="utf-8")
     print((K.LABS / "cluster" / "analysis-template.yaml").read_text(encoding="utf-8")[:400])

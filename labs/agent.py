@@ -1,6 +1,6 @@
-"""Mubadir (مبادر), Wahaj's outage-ticket agent: the services it calls, its loop, its session log and replay.
+"""The ticket agent, the distributor's outage-ticket agent: the services it calls, its loop, its session log and replay.
 
-    import mubadir as M
+    import agent as M
     svc = M.Services(K.lab_dir("D4_x/svc"))
     result = M.run_session("My power is off. Account ACC-40000137.", svc)
 
@@ -21,7 +21,7 @@ from pathlib import Path
 import opskit as K
 
 DATA = K.DATA
-BUNDLE = DATA / "mubadir"
+BUNDLE = DATA / "agent"
 
 
 def customers() -> dict:
@@ -35,7 +35,7 @@ DEFAULT_OUTAGES = {  # feeder -> outage record, as the outage service reports it
 
 
 class Services:
-    """The services behind Mubadir's tools, on a SQLite file in `folder`.
+    """The services behind the ticket agent's tools, on a SQLite file in `folder`.
 
     outages: feeder -> {"status", "ticket", "age_minutes"}; a feeder not listed has no outage ("none").
     flaky_create: the ticket service commits the ticket, then times out before it answers (once).
@@ -143,7 +143,7 @@ def sandbox_guard(sandbox: dict):
 
 
 def run_session(report: str, services: Services, *, settings: dict | None = None, guards: list | None = None,
-                session_id: str = "S-1", model: str | None = None, gateway=None, version: str = "mubadir-dev",
+                session_id: str = "S-1", model: str | None = None, gateway=None, version: str = "ticket-agent-dev",
                 store=None, max_steps: int | None = None) -> dict:
     """Run one customer report to the end. Returns {"status", "final", "events", "steps"}.
 
@@ -252,8 +252,8 @@ def _say(obj) -> dict:
     return {"content": json.dumps(obj, ensure_ascii=False), "tool_calls": []}
 
 
-def scripted_mubadir(messages: list[dict], tools: list) -> dict:
-    """A deterministic stand-in for the hosted model behind Mubadir. It follows the prompt's procedure, and it
+def scripted_agent(messages: list[dict], tools: list) -> dict:
+    """A deterministic stand-in for the hosted model behind the ticket agent. It follows the prompt's procedure, and it
     trusts whatever the outage service says (which is how INC-0412 happened)."""
     time.sleep(0.01)
     report = messages[1]["content"]
@@ -301,4 +301,4 @@ def scripted_mubadir(messages: list[dict], tools: list) -> dict:
     return _say({"final": f"I opened ticket {t['ticket_id']} for your feeder {feeder} and sent it to the duty crew."})
 
 
-K.register_standin("You are Mubadir", lambda m, t, persona: scripted_mubadir(m, t))
+K.register_standin("You are the outage-ticket agent", lambda m, t, persona: scripted_agent(m, t))

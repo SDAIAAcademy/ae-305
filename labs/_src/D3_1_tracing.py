@@ -3,14 +3,14 @@
 #
 # Day 3 · Session 1 (Traces that name the release) · 25 min.
 #
-# The field crews say Nabd has become slow since September, and everyone blames the model. Nabd is a release unit:
+# The field crews say the crew assistant has become slow since September, and everyone blames the model. The crew assistant is a release unit:
 # a prompt, a model, an index, tools and a runtime configuration. A trace that names each part of the release that
-# served it lets you attribute a change in behaviour to the part that changed. You instrument Nabd with the GenAI
+# served it lets you attribute a change in behaviour to the part that changed. You instrument the crew assistant with the GenAI
 # semantic conventions, put the release unit on the root span, compare production's traces with the release record,
 # and ship the fix as a configuration release.
 #
-# **Reference state.** `nabd.py` (the assistant, unchanged), the production release
-# `data/nabd/releases/champion.json`, and the configuration production actually runs with. Spans go to an in-memory
+# **Reference state.** `assistant.py` (the assistant, unchanged), the production release
+# `data/assistant/releases/champion.json`, and the configuration production actually runs with. Spans go to an in-memory
 # exporter, so nothing leaves the laptop.
 #
 # **Tasks**
@@ -50,12 +50,12 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.trace import Status, StatusCode
 
-import nabd
+import assistant
 
 OUT = K.lab_dir("D3_1")
-RELEASE = nabd.load_release("champion")
+RELEASE = assistant.load_release("champion")
 PRODUCTION_CACHE_INDEX = False  # what production runs with today (set during an incident in September)
-QUESTIONS = [json.loads(l)["question"] for l in (K.DATA / "eval" / "nabd_eval.jsonl").read_text(encoding="utf-8").splitlines()]
+QUESTIONS = [json.loads(l)["question"] for l in (K.DATA / "eval" / "assistant_eval.jsonl").read_text(encoding="utf-8").splitlines()]
 QUESTIONS = QUESTIONS[:8] + QUESTIONS[22:24]  # eight manual questions and the two tool questions
 print(len(QUESTIONS), "crew questions, release", RELEASE["release"])
 
@@ -67,7 +67,7 @@ print(len(QUESTIONS), "crew questions, release", RELEASE["release"])
 # and others accept it). Here an in-memory exporter keeps them in a list.
 #
 # ✏️ **Exercise** · Create `exporter` (an `InMemorySpanExporter`), a `TracerProvider` with a `SimpleSpanProcessor`
-# on that exporter, and `tracer = provider.get_tracer("wahaj.nabd")`.
+# on that exporter, and `tracer = provider.get_tracer("ops.assistant")`.
 
 # %%
 try:
@@ -75,13 +75,13 @@ try:
     exporter = InMemorySpanExporter()
     provider = TracerProvider()
     provider.add_span_processor(SimpleSpanProcessor(exporter))
-    tracer = provider.get_tracer("wahaj.nabd")
+    tracer = provider.get_tracer("ops.assistant")
     # END SOLUTION
 except NotImplementedError:  # safety net
     exporter = InMemorySpanExporter()
     provider = TracerProvider()
     provider.add_span_processor(SimpleSpanProcessor(exporter))
-    tracer = provider.get_tracer("wahaj.nabd")
+    tracer = provider.get_tracer("ops.assistant")
 with tracer.start_as_current_span("hello"):
     pass
 print([s.name for s in exporter.get_finished_spans()])
@@ -91,12 +91,12 @@ exporter.clear()
 # ## 2 · GenAI spans for retrieval, model and tool (6')
 #
 # The OpenTelemetry GenAI semantic conventions (status: Development, so names can still change) name a span
-# `"{operation} {target}"` and describe it with `gen_ai.*` attributes. The operations Nabd uses:
+# `"{operation} {target}"` and describe it with `gen_ai.*` attributes. The operations the crew assistant uses:
 #
 # | Step | Span name | Attributes |
 # |---|---|---|
-# | the whole request | `invoke_agent Nabd` | `gen_ai.operation.name`, `gen_ai.agent.name`, and the release unit (step 3) |
-# | retrieval | `retrieval manuals` | `gen_ai.operation.name`, `wahaj.index`, `wahaj.hits` |
+# | the whole request | `invoke_agent crew-assistant` | `gen_ai.operation.name`, `gen_ai.agent.name`, and the release unit (step 3) |
+# | retrieval | `retrieval manuals` | `gen_ai.operation.name`, `ops.index`, `ops.hits` |
 # | each model call | `chat {model}` | `gen_ai.operation.name`, `gen_ai.request.model`, `gen_ai.response.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens` |
 # | each tool call | `execute_tool {name}` | `gen_ai.operation.name`, `gen_ai.tool.name`, and an error status when the tool returns an error |
 #
@@ -106,21 +106,21 @@ exporter.clear()
 # The chat span records both the model the release asked for and the model that answered: a provider that moves an
 # alias to a new snapshot (Lab 1.1) shows up there first.
 #
-# ✏️ **Exercise** · Complete `TracedNabd`, a subclass of `nabd.Nabd` whose four methods open the spans above
+# ✏️ **Exercise** · Complete `TracedAssistant`, a subclass of `assistant.Assistant` whose four methods open the spans above
 # around the parent's method (`super().retrieve(...)` and so on). The root span calls `release_attributes(self)`,
 # which step 3 completes.
 
 # %%
 def release_attributes(bot) -> dict:  # step 3 replaces this
-    return {"wahaj.release": bot.release["release"]}
+    return {"ops.release": bot.release["release"]}
 
 
-class TracedNabd(nabd.Nabd):
+class TracedAssistant(assistant.Assistant):
     def answer(self, question: str) -> dict:
         # BEGIN SOLUTION
-        with tracer.start_as_current_span("invoke_agent Nabd") as span:
+        with tracer.start_as_current_span("invoke_agent crew-assistant") as span:
             span.set_attribute("gen_ai.operation.name", "invoke_agent")
-            span.set_attribute("gen_ai.agent.name", "Nabd")
+            span.set_attribute("gen_ai.agent.name", "crew-assistant")
             span.set_attributes(release_attributes(self))
             return super().answer(question)
         # END SOLUTION
@@ -129,9 +129,9 @@ class TracedNabd(nabd.Nabd):
         # BEGIN SOLUTION
         with tracer.start_as_current_span("retrieval manuals") as span:
             span.set_attribute("gen_ai.operation.name", "retrieval")
-            span.set_attribute("wahaj.index", self.release["index"])
+            span.set_attribute("ops.index", self.release["index"])
             hits = super().retrieve(question)
-            span.set_attribute("wahaj.hits", [h["ref"] for h in hits])
+            span.set_attribute("ops.hits", [h["ref"] for h in hits])
             return hits
         # END SOLUTION
 
@@ -159,17 +159,17 @@ class TracedNabd(nabd.Nabd):
         # END SOLUTION
 
 
-class ReferenceTracedNabd(nabd.Nabd):  # safety net: the reference spans
+class ReferenceTracedAssistant(assistant.Assistant):  # safety net: the reference spans
     def _span(self, name, op, **attrs):
         span = tracer.start_as_current_span(name, attributes={"gen_ai.operation.name": op, **attrs})
         return span
 
     def answer(self, question):
-        with self._span("invoke_agent Nabd", "invoke_agent", **{"gen_ai.agent.name": "Nabd", **release_attributes(self)}):
+        with self._span("invoke_agent crew-assistant", "invoke_agent", **{"gen_ai.agent.name": "crew-assistant", **release_attributes(self)}):
             return super().answer(question)
 
     def retrieve(self, question):
-        with self._span("retrieval manuals", "retrieval", **{"wahaj.index": self.release["index"]}):
+        with self._span("retrieval manuals", "retrieval", **{"ops.index": self.release["index"]}):
             return super().retrieve(question)
 
     def call_model(self, messages):
@@ -186,11 +186,11 @@ class ReferenceTracedNabd(nabd.Nabd):  # safety net: the reference spans
 
 
 def make_bot(cache_index: bool):
-    bot = TracedNabd(RELEASE, cache_index=cache_index)
+    bot = TracedAssistant(RELEASE, cache_index=cache_index)
     try:
         bot.answer("probe")
     except NotImplementedError:
-        bot = ReferenceTracedNabd(RELEASE, cache_index=cache_index)
+        bot = ReferenceTracedAssistant(RELEASE, cache_index=cache_index)
     exporter.clear()
     return bot
 
@@ -201,7 +201,7 @@ for s in exporter.get_finished_spans():
     print(f"{s.name:28} parent={s.parent.span_id % 10000 if s.parent else '-':>5}  {(s.end_time - s.start_time) / 1e6:7.1f} ms  "
           + ", ".join(f"{k}={v}" for k, v in s.attributes.items() if k != "gen_ai.operation.name"))
 names = {s.name for s in exporter.get_finished_spans()}
-assert {"invoke_agent Nabd", "retrieval manuals", "execute_tool get_feeder_status"} <= names, names
+assert {"invoke_agent crew-assistant", "retrieval manuals", "execute_tool get_feeder_status"} <= names, names
 exporter.clear()
 
 # %% [markdown]
@@ -212,18 +212,18 @@ exporter.clear()
 #
 # | Attribute | From |
 # |---|---|
-# | `wahaj.release` | the release id |
-# | `wahaj.prompt_sha256` | the prompt text the process loaded |
-# | `wahaj.index_fingerprint` | the index sections (`Index.fingerprint()`) |
-# | `wahaj.model` | the model the release asks for |
-# | `wahaj.config_sha256` | the runtime settings: retrieval `k`, `temperature`, `cache_index` |
+# | `ops.release` | the release id |
+# | `ops.prompt_sha256` | the prompt text the process loaded |
+# | `ops.index_fingerprint` | the index sections (`Index.fingerprint()`) |
+# | `ops.model` | the model the release asks for |
+# | `ops.config_sha256` | the runtime settings: retrieval `k`, `temperature`, `cache_index` |
 #
 # ✏️ **Exercise** · Write `runtime_config(bot)` (a dict of the three settings) and `release_attributes(bot)`
 # returning the five attributes. Use `K.short(K.sha256_bytes(...))` and `K.short(K.sha256_json(...))`;
 # `INDEX_FP[version]` holds the fingerprint of each index version.
 
 # %%
-INDEX_FP = {v: nabd.fetch_index(v).fingerprint() for v in ("v3",)}
+INDEX_FP = {v: assistant.fetch_index(v).fingerprint() for v in ("v3",)}
 
 try:
     # BEGIN SOLUTION
@@ -232,11 +232,11 @@ try:
                 "cache_index": bot.cache_index}
 
     def release_attributes(bot) -> dict:
-        return {"wahaj.release": bot.release["release"],
-                "wahaj.prompt_sha256": K.short(K.sha256_bytes(bot.prompt.encode("utf-8"))),
-                "wahaj.index_fingerprint": INDEX_FP[bot.release["index"]],
-                "wahaj.model": bot.release["model"],
-                "wahaj.config_sha256": K.short(K.sha256_json(runtime_config(bot)))}
+        return {"ops.release": bot.release["release"],
+                "ops.prompt_sha256": K.short(K.sha256_bytes(bot.prompt.encode("utf-8"))),
+                "ops.index_fingerprint": INDEX_FP[bot.release["index"]],
+                "ops.model": bot.release["model"],
+                "ops.config_sha256": K.short(K.sha256_json(runtime_config(bot)))}
     # END SOLUTION
 except NotImplementedError:  # safety net
     pass
@@ -244,18 +244,18 @@ except NotImplementedError:  # safety net
 
 def reference_release_attributes(bot):
     cfg = {"k": bot.release["retrieval"]["k"], "temperature": bot.release.get("temperature", 0), "cache_index": bot.cache_index}
-    return {"wahaj.release": bot.release["release"], "wahaj.prompt_sha256": K.short(K.sha256_bytes(bot.prompt.encode("utf-8"))),
-            "wahaj.index_fingerprint": INDEX_FP[bot.release["index"]], "wahaj.model": bot.release["model"],
-            "wahaj.config_sha256": K.short(K.sha256_json(cfg))}
+    return {"ops.release": bot.release["release"], "ops.prompt_sha256": K.short(K.sha256_bytes(bot.prompt.encode("utf-8"))),
+            "ops.index_fingerprint": INDEX_FP[bot.release["index"]], "ops.model": bot.release["model"],
+            "ops.config_sha256": K.short(K.sha256_json(cfg))}
 
 
-if "wahaj.config_sha256" not in release_attributes(bot):  # safety net
+if "ops.config_sha256" not in release_attributes(bot):  # safety net
     release_attributes = reference_release_attributes
 exporter.clear()
 bot.answer(QUESTIONS[0])
-root = next(s for s in exporter.get_finished_spans() if s.name == "invoke_agent Nabd")
-print({k: v for k, v in root.attributes.items() if k.startswith("wahaj.")})
-K.check(len([k for k in root.attributes if k.startswith("wahaj.")]) == 5, "the root span names every part of the release")
+root = next(s for s in exporter.get_finished_spans() if s.name == "invoke_agent crew-assistant")
+print({k: v for k, v in root.attributes.items() if k.startswith("ops.")})
+K.check(len([k for k in root.attributes if k.startswith("ops.")]) == 5, "the root span names every part of the release")
 
 # %% [markdown]
 # ## 4 · Production's traces against the release record (7')
@@ -264,12 +264,12 @@ K.check(len([k for k in root.attributes if k.startswith("wahaj.")]) == 5, "the r
 # record with the release's own settings, `cache_index=True` included. Production has served ten crew questions with
 # its current configuration.
 #
-# ✏️ **Exercise** · Write `compare(spans, record)` returning, for the root spans, each `wahaj.*` attribute whose
+# ✏️ **Exercise** · Write `compare(spans, record)` returning, for the root spans, each `ops.*` attribute whose
 # value differs from the record, with the values seen in the traces. Then read the time breakdown (the helper from
 # AE-205's tracing lab) to see which step the change slowed.
 
 # %%
-approved = nabd.Nabd(RELEASE, cache_index=True)
+approved = assistant.Assistant(RELEASE, cache_index=True)
 RECORD = reference_release_attributes(approved)
 print("release record:", RECORD)
 
@@ -292,10 +292,10 @@ def compare(spans, record: dict) -> dict:
     # BEGIN SOLUTION
     seen = {}
     for s in spans:
-        if s.name != "invoke_agent Nabd":
+        if s.name != "invoke_agent crew-assistant":
             continue
         for k, v in s.attributes.items():
-            if k.startswith("wahaj.") and record.get(k) != v:
+            if k.startswith("ops.") and record.get(k) != v:
                 seen.setdefault(k, set()).add(v)
     return {k: {"record": record[k], "traces": sorted(v)} for k, v in seen.items()}
     # END SOLUTION
@@ -304,9 +304,9 @@ def compare(spans, record: dict) -> dict:
 def reference_compare(spans, record):
     seen = {}
     for s in spans:
-        if s.name == "invoke_agent Nabd":
+        if s.name == "invoke_agent crew-assistant":
             for k, v in s.attributes.items():
-                if k.startswith("wahaj.") and record.get(k) != v:
+                if k.startswith("ops.") and record.get(k) != v:
                     seen.setdefault(k, set()).add(v)
     return {k: {"record": record[k], "traces": sorted(v)} for k, v in seen.items()}
 
@@ -321,7 +321,7 @@ print("differs from the record:", differs)
 before = breakdown(spans_before)
 print(before.to_string())
 print("production runtime settings:", runtime_config(bot) if "runtime_config" in dir() else {"cache_index": bot.cache_index})
-assert list(differs) == ["wahaj.config_sha256"]
+assert list(differs) == ["ops.config_sha256"]
 assert before.drop(index="invoke_agent").share_of_request.idxmax() == "retrieval"
 K.check(True, "same release id, prompt, index and model; the configuration differs, and retrieval is the slow step")
 
@@ -345,7 +345,7 @@ try:
     after = breakdown(spans_after)
     entry = {"release": RELEASE["release"], "kind": "configuration release",
              "change": "cache_index False to True (the setting the release was approved with)",
-             "config_sha256": {"before": differs["wahaj.config_sha256"]["traces"][0], "after": RECORD["wahaj.config_sha256"]},
+             "config_sha256": {"before": differs["ops.config_sha256"]["traces"][0], "after": RECORD["ops.config_sha256"]},
              "median_request_ms": {"before": float(before.loc["invoke_agent", "median_ms"]),
                                    "after": float(after.loc["invoke_agent", "median_ms"])},
              "approved_by": "the release owner"}
@@ -374,7 +374,7 @@ K.check(True, f"traces match the record; median request {entry['median_request_m
 # Reviewers want the crew's question on the root span. Questions sometimes hold a customer's phone number, account
 # number or national ID. Write `redact(text)` replacing Saudi mobile numbers (`05` and eight digits), account
 # numbers (`ACC-` and eight digits) and ten-digit national IDs (starting with 1 or 2) with `[phone]`, `[account]`
-# and `[national-id]`, and record `wahaj.question` redacted.
+# and `[national-id]`, and record `ops.question` redacted.
 
 # %%
 import re
@@ -391,9 +391,9 @@ try:
 
     q = "Outage on F-0213; customer called from 0551234567 about account ACC-40005754, ID 1098765432."
     exporter.clear()
-    with tracer.start_as_current_span("invoke_agent Nabd") as span:
-        span.set_attribute("wahaj.question", redact(q))
-    print(exporter.get_finished_spans()[0].attributes["wahaj.question"])
+    with tracer.start_as_current_span("invoke_agent crew-assistant") as span:
+        span.set_attribute("ops.question", redact(q))
+    print(exporter.get_finished_spans()[0].attributes["ops.question"])
     # END SOLUTION
 except NotImplementedError:
     print("stretch not done")
@@ -414,5 +414,5 @@ except NotImplementedError:
 #
 # ## Carry forward
 #
-# `TracedNabd` and `artifacts/D3_1/config_release.json` go into the capstone's runbook: the release unit on every
-# trace, and a configuration change logged as a release. Day 4 reads Mubadir's recorded trace in the same shape.
+# `TracedAssistant` and `artifacts/D3_1/config_release.json` go into the capstone's runbook: the release unit on every
+# trace, and a configuration change logged as a release. Day 4 reads the ticket agent's recorded trace in the same shape.

@@ -18,14 +18,14 @@
   },
   {
    "day": "Wednesday 2026-11-04",
-   "system": "Nabd",
+   "system": "crew assistant",
    "event": "provider model update",
-   "input": "capstone/week/nabd_release_2026.11.5.json and capstone/week/canary_week.jsonl",
+   "input": "capstone/week/assistant_release_2026.11.5.json and capstone/week/canary_week.jsonl",
    "note": "the alias steady now serves steady-2026-11-03"
   },
   {
    "day": "Thursday 2026-11-05",
-   "system": "Mubadir",
+   "system": "ticket agent",
    "event": "incident INC-0419",
    "input": "capstone/week/INC-0419.json",
    "note": "two tickets for one report"

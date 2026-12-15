@@ -1,4 +1,4 @@
-agent: mubadir
+agent: ticket-agent
 model: steady
 temperature: 0
 max_steps: 10

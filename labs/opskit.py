@@ -1,4 +1,4 @@
-"""Shared helpers for the AE-305 labs (Wahaj Electricity Distribution Company).
+"""Shared helpers for the AE-305 labs (an electricity distribution company, the case organisation).
 
     import opskit as K
 
@@ -405,7 +405,7 @@ def simulate_release(text: str, approvals: dict, commit: str = "a1b2c3d", log_di
         env = env if isinstance(env, str) else (env or {}).get("name")
         steps = json.dumps(v.get("steps", []))
         if "docker build" in steps:
-            digest = "sha256:" + sha256_bytes(f"nabd@{commit}".encode())[:16]
+            digest = "sha256:" + sha256_bytes(f"assistant@{commit}".encode())[:16]
             log.append({"job": j, "event": "built", "digest": digest})
         if env:
             if env in approvals and not approvals[env]:
@@ -484,7 +484,7 @@ LIVE_MODELS = {  # model names in a release -> a free hosted model; change them 
     "steady": os.environ.get("OPS_MODEL_STEADY", "google/gemma-4-31b-it:free"),
     "swift": os.environ.get("OPS_MODEL_SWIFT", "google/gemma-4-26b-a4b-it:free"),
 }
-STANDINS: dict = {}  # system-prompt prefix -> function(messages, tools, persona); nabd.py and mubadir.py register theirs
+STANDINS: dict = {}  # system-prompt prefix -> function(messages, tools, persona); assistant.py and agent.py register theirs
 
 
 def register_standin(prompt_prefix: str, fn):
@@ -529,7 +529,7 @@ def chat(messages: list[dict], model: str, tools: list | None = None, temperatur
         system = messages[0]["content"] if messages and messages[0]["role"] == "system" else ""
         fn = next((f for prefix, f in STANDINS.items() if system.startswith(prefix)), None)
         if fn is None:
-            raise RuntimeError("no scripted stand-in for this system prompt; import nabd or mubadir first")
+            raise RuntimeError("no scripted stand-in for this system prompt; import assistant or agent first")
         reply = fn(messages, tools or [], name.split("/", 1)[1])
     else:
         from openai import OpenAI

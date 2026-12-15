@@ -152,7 +152,7 @@ cost = {"node_hours": round(float(extra_hours), 2), "run_cost_sar": float(run_co
 print(cost)
 
 # %% [markdown]
-# 🔍 The compute is a few riyals. What does a retrain really cost Wahaj? (The reviewer's hour, the risk of a worse
+# 🔍 The compute is a few riyals. What does a retrain really cost the electricity distributor (the case organisation)? (The reviewer's hour, the risk of a worse
 # model in one region, and a release to roll back if it goes wrong.)
 
 # %% [markdown]
@@ -291,7 +291,7 @@ K.check(True, f"August promoted v{champ.version} with its lineage; September sto
 # %% [markdown]
 # ## ✱ Stretch · The index refresh under the same policy
 #
-# Nabd's index has the same questions: when to refresh, whether the evaluation is ready, what it costs, who
+# The crew assistant's index has the same questions: when to refresh, whether the evaluation is ready, what it costs, who
 # approves. Compare the fingerprints of manuals v3 and v4, list the manuals whose sections changed, and check that
 # the offline evaluation set has at least one case citing each changed manual before the refresh may go to the
 # gate (Lab 2.2).
@@ -299,13 +299,13 @@ K.check(True, f"August promoted v{champ.version} with its lineage; September sto
 # %%
 try:
     # BEGIN SOLUTION
-    import nabd
+    import assistant
 
-    old, new = nabd.Index("v3"), nabd.Index("v4")
+    old, new = assistant.Index("v3"), assistant.Index("v4")
     print("fingerprints:", old.fingerprint(), "->", new.fingerprint())
     before = {s["ref"]: s["text"] for s in old.sections}
     changed_docs = sorted({s["doc"] for s in new.sections if before.get(s["ref"]) != s["text"]})
-    cited = {json.loads(l).get("must_cite") for l in (K.DATA / "eval" / "nabd_eval.jsonl").read_text(encoding="utf-8").splitlines()}
+    cited = {json.loads(l).get("must_cite") for l in (K.DATA / "eval" / "assistant_eval.jsonl").read_text(encoding="utf-8").splitlines()}
     missing = [d for d in changed_docs if d not in cited]
     print("changed manuals:", changed_docs, "| without an eval case:", missing or "none")
     print("refresh decision:", "to the gate, approver field operations supervisor" if not missing else "write cases first")

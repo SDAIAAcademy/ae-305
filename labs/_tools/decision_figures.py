@@ -1,5 +1,5 @@
 """Figures for three decision slides: evidence for a shadow-scored replacement while outcomes are late (Day 3,
-session 2), a randomised live comparison of Mubadir's reply style (Day 2, session 3) and the retraining interval
+session 2), a randomised live comparison of the ticket agent's reply style (Day 2, session 3) and the retraining interval
 (Day 3, session 4).
 
     uv run python _tools/decision_figures.py
@@ -90,7 +90,7 @@ def shadow_evidence():
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# B. Mubadir's new reply style: a pilot region against a randomised comparison
+# B. The ticket agent's new reply style: a pilot region against a randomised comparison
 # ---------------------------------------------------------------------------------------------------------------
 def two_prop(a_hits, a_n, b_hits, b_n):
     pa, pb = a_hits / a_n, b_hits / b_n
@@ -101,7 +101,7 @@ def two_prop(a_hits, a_n, b_hits, b_n):
 
 def live_comparison():
     rng = np.random.default_rng(30522)
-    print("B. Mubadir reply style: outcome is a repeat contact within 24 hours")
+    print("B. The ticket agent reply style: outcome is a repeat contact within 24 hours")
     base = {"RIM": 0.27, "HAD": 0.25, "SAH": 0.16, "WAD": 0.29, "JAB": 0.31, "NAK": 0.26}
     contacts = {"RIM": 2600, "HAD": 2400, "SAH": 2300, "WAD": 1900, "JAB": 1500, "NAK": 1700}
     effect = -0.005        # the true effect of the new style on the repeat rate (planted)

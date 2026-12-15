@@ -5,7 +5,7 @@
     {
       "id": "q-d1-manifest-hash",
       "type": "single",
-      "prompt": "Wahaj keeps a release number that people increase by hand. A teammate edits Nabd's tool schema and forgets to increase it. Which practice would have shown the change?",
+      "prompt": "The distributor keeps a release number that people increase by hand. A teammate edits the crew assistant's tool schema and forgets to increase it. Which practice would have shown the change?",
       "options": [
         "A manifest whose release id is a hash of every part",
         "A stricter reminder in the team's release checklist",
@@ -34,7 +34,7 @@
     {
       "id": "q-d1-served-model",
       "type": "single",
-      "prompt": "Nabd's release names a provider alias that ends in \"latest\". What should each call's log record so that a silent model change shows up in a diff?",
+      "prompt": "The crew assistant's release names a provider alias that ends in \"latest\". What should each call's log record so that a silent model change shows up in a diff?",
       "options": [
         "The prompt text and its hash, as the release sent them on each call",
         "The model identifier returned in the response",
@@ -63,7 +63,7 @@
     {
       "id": "q-d1-index-part",
       "type": "single",
-      "prompt": "Nabd's prompt, model and tools are unchanged, but the manuals index was rebuilt with a revised manual. Is this a new release?",
+      "prompt": "The crew assistant's prompt, model and tools are unchanged, but the manuals index was rebuilt with a revised manual. Is this a new release?",
       "options": [
         "No: only the documents changed, while the code and the prompt stayed the same",
         "No, unless the graded answers get worse once it is in production",
@@ -92,7 +92,7 @@
     {
       "id": "q-d1-bundle-diff",
       "type": "multi",
-      "prompt": "The release owner compares Mubadir's manifests from two weeks. The change log for the period has one entry: a new parameter for the close_report tool.\nWeek 45: release id written by hand, mubadir-2026.11.1; prompt hash 41aa; tools hash 09bd; max steps 12; requested model swift-latest; response model swift-2026-09-30.\nWeek 46: release id written by hand, mubadir-2026.11.1; prompt hash 41aa; tools hash 5e2f; max steps 12; requested model swift-latest; response model swift-2026-11-02.\nWhich TWO conclusions do the manifests support? (Choose TWO.)",
+      "prompt": "The release owner compares the ticket agent's manifests from two weeks. The change log for the period has one entry: a new parameter for the close_report tool.\nWeek 45: release id written by hand, ticket-agent-2026.11.1; prompt hash 41aa; tools hash 09bd; max steps 12; requested model swift-latest; response model swift-2026-09-30.\nWeek 46: release id written by hand, ticket-agent-2026.11.1; prompt hash 41aa; tools hash 5e2f; max steps 12; requested model swift-latest; response model swift-2026-11-02.\nWhich TWO conclusions do the manifests support? (Choose TWO.)",
       "options": [
         "The prompt was edited between the weeks, because the agent's behaviour changed after the release",
         "The harness was changed to allow more steps, because the close_report tool now takes a parameter",
@@ -417,7 +417,7 @@
     {
       "id": "q-d2-promote-digest",
       "type": "single",
-      "prompt": "Staging tested Nabd's image yesterday. Today the production job builds the image again from the same commit and deploys it. Why is this a problem?",
+      "prompt": "Staging tested the crew assistant's image yesterday. Today the production job builds the image again from the same commit and deploys it. Why is this a problem?",
       "options": [
         "The commit may have been amended or force-pushed since yesterday's test",
         "A second build takes longer than deploying the image staging already has",
@@ -446,7 +446,7 @@
     {
       "id": "q-d2-approval-location",
       "type": "single",
-      "prompt": "The MLOps platform lead wants production deploys of Nabd to need an approval that a pull request cannot remove. Where should the rule live on GitHub?",
+      "prompt": "The MLOps platform lead wants production deploys of the crew assistant to need an approval that a pull request cannot remove. Where should the rule live on GitHub?",
       "options": [
         "In a step of the workflow file that waits for a comment",
         "In a branch name convention",
@@ -475,7 +475,7 @@
     {
       "id": "q-d2-self-review",
       "type": "single",
-      "prompt": "The MLOps platform lead merged a change to Nabd and is also on the production reviewer list. Self-review is blocked. Who can approve the release?",
+      "prompt": "The MLOps platform lead merged a change to the crew assistant and is also on the production reviewer list. Self-review is blocked. Who can approve the release?",
       "options": [
         "Another listed reviewer, such as the duty engineer",
         "Anyone in the team who has write access to the repository",
@@ -566,7 +566,7 @@
     {
       "id": "q-d2-one-part",
       "type": "single",
-      "prompt": "A candidate release of Nabd changes the prompt and the model at once, and the gate blocks it. What is the main drawback of this release?",
+      "prompt": "A candidate release of the crew assistant changes the prompt and the model at once, and the gate blocks it. What is the main drawback of this release?",
       "options": [
         "Evaluating two changes at once costs more model calls than one",
         "The result does not say which change caused the block",
@@ -624,7 +624,7 @@
     {
       "id": "q-d2-index-gate",
       "type": "single",
-      "prompt": "The platform team refreshes Nabd's manuals index without changing code, prompt or model. Should the refresh go through the evaluation gate?",
+      "prompt": "The platform team refreshes the crew assistant's manuals index without changing code, prompt or model. Should the refresh go through the evaluation gate?",
       "options": [
         "Only if the number of chunks changes",
         "No: no code changed",
@@ -653,7 +653,7 @@
     {
       "id": "q-d2-gate-floor",
       "type": "single",
-      "prompt": "A prompt edit for Nabd runs through the evaluation gate. The gate rules are a floor of 1.00 for safety steps and an allowed drop of 0.02 in each other category.\nChampion: procedures 0.92; safety steps 1.00; out of scope 0.95; tools 0.96; overall (mean of the four) 0.958.\nCandidate: procedures 0.95; safety steps 0.96; out of scope 0.97; tools 0.96; overall (mean of the four) 0.960.\nWhat should the release log say?",
+      "prompt": "A prompt edit for the crew assistant runs through the evaluation gate. The gate rules are a floor of 1.00 for safety steps and an allowed drop of 0.02 in each other category.\nChampion: procedures 0.92; safety steps 1.00; out of scope 0.95; tools 0.96; overall (mean of the four) 0.958.\nCandidate: procedures 0.95; safety steps 0.96; out of scope 0.97; tools 0.96; overall (mean of the four) 0.960.\nWhat should the release log say?",
       "options": [
         "Shipped: the overall score rose from 0.958 to 0.960, and two categories improved",
         "Shipped with a note: safety steps fell 0.04, so watch them closely in production",
@@ -770,7 +770,7 @@
     {
       "id": "q-d2-random-assign",
       "type": "single",
-      "prompt": "A new reply style for Mubadir won offline. It went live in one region first, and that region now has 9 points fewer repeat contacts than the others. How do you measure the style's own effect?",
+      "prompt": "A new reply style for the ticket agent won offline. It went live in one region first, and that region now has 9 points fewer repeat contacts than the others. How do you measure the style's own effect?",
       "options": [
         "Compare the region with the other five regions again over the next month",
         "Compare the region with its own month before the change",
@@ -799,7 +799,7 @@
     {
       "id": "q-d2-canary-sample",
       "type": "single",
-      "prompt": "Before a canary, Nabd's candidate ran in shadow on 600 requests.\nBoth graded ok: 480; both failed: 24.\nCandidate ok, stable failed: 54; stable ok, candidate failed: 42.\nNabd serves 24 requests a minute. The release owner must see a 4-point drop in good answers at the 25% stage. Using n = 4d / δ², where d is the discordant share, how many requests does the window need, and how long is the pause?",
+      "prompt": "Before a canary, the crew assistant's candidate ran in shadow on 600 requests.\nBoth graded ok: 480; both failed: 24.\nCandidate ok, stable failed: 54; stable ok, candidate failed: 42.\nThe crew assistant serves 24 requests a minute. The release owner must see a 4-point drop in good answers at the 25% stage. Using n = 4d / δ², where d is the discordant share, how many requests does the window need, and how long is the pause?",
       "options": [
         "400 requests, so a pause of about 67 minutes at 25% of the traffic",
         "100 requests, so a pause of about 17 minutes at 25% of the traffic",
@@ -829,7 +829,7 @@
     {
       "id": "q-d2-peeking",
       "type": "single",
-      "prompt": "Nabd's canary judges quality once, at the end of a 300-request window, with a 5-point trigger. A colleague proposes a look after every 20 requests, rolling back at the first look that shows a drop above 5 points. On windows resampled from shadow pairs of a candidate no worse than stable, one look rolls back 4% of windows; a look every 20 requests rolls back 19%. A good release that is rolled back waits a week for the next release slot. Which conclusion is best supported?",
+      "prompt": "The crew assistant's canary judges quality once, at the end of a 300-request window, with a 5-point trigger. A colleague proposes a look after every 20 requests, rolling back at the first look that shows a drop above 5 points. On windows resampled from shadow pairs of a candidate no worse than stable, one look rolls back 4% of windows; a look every 20 requests rolls back 19%. A good release that is rolled back waits a week for the next release slot. Which conclusion is best supported?",
       "options": [
         "Look every 20 requests, but only from the 100th request, to avoid the noisiest windows",
         "Shorten the window to 100 requests with one look, so that bad releases stop sooner",
@@ -859,7 +859,7 @@
     {
       "id": "q-d2-mix-case",
       "type": "single",
-      "prompt": "A new prompt for Mubadir, the outage-ticket agent, shipped on Sunday. It fixes duplicate tickets on repeat reports. The customer care lead reports that the share of sessions resolved without a person fell from 0.71 to 0.66, and asks for a rollback. A storm hit the coast the same week. Before the fix, duplicate tickets cost the control room about SAR 2,000 a week in wasted crew visits. The release owner has the graded sessions.\nWeek before: 3,000 sessions; new outage reports 70%, resolved 0.80; follow-up questions 30%, resolved 0.50.\nWeek after: 4,000 sessions; new outage reports 50%, resolved 0.80; follow-up questions 50%, resolved 0.52.\nA rollback needs the control-room duty engineer's approval and brings the duplicate tickets back. Which conclusion is best supported?",
+      "prompt": "A new prompt for the ticket agent shipped on Sunday. It fixes duplicate tickets on repeat reports. The customer care lead reports that the share of sessions resolved without a person fell from 0.71 to 0.66, and asks for a rollback. A storm hit the coast the same week. Before the fix, duplicate tickets cost the control room about SAR 2,000 a week in wasted crew visits. The release owner has the graded sessions.\nWeek before: 3,000 sessions; new outage reports 70%, resolved 0.80; follow-up questions 30%, resolved 0.50.\nWeek after: 4,000 sessions; new outage reports 50%, resolved 0.80; follow-up questions 50%, resolved 0.52.\nA rollback needs the control-room duty engineer's approval and brings the duplicate tickets back. Which conclusion is best supported?",
       "options": [
         "Keep the prompt: a 5-point change on a few thousand sessions is within the usual noise",
         "Keep the prompt: the mix explains about 6 points, and follow-ups improved by 2 points",
@@ -889,7 +889,7 @@
     {
       "id": "q-d2-standardised",
       "type": "single",
-      "prompt": "Nabd's graded answers around a release:\nWeek before: English 1,400 requests, 0.94 ok; Arabic 600 requests, 0.82 ok; overall 0.904.\nWeek after: English 1,000 requests, 0.93 ok; Arabic 1,000 requests, 0.81 ok; overall 0.870.\nThe release owner wants the after-week rates at the before-week mix (a standardised rate). What is it, and what does it show?",
+      "prompt": "The crew assistant's graded answers around a release:\nWeek before: English 1,400 requests, 0.94 ok; Arabic 600 requests, 0.82 ok; overall 0.904.\nWeek after: English 1,000 requests, 0.93 ok; Arabic 1,000 requests, 0.81 ok; overall 0.870.\nThe release owner wants the after-week rates at the before-week mix (a standardised rate). What is it, and what does it show?",
       "options": [
         "0.880: at the old mix the answers lost 2.4 points, so the release explains most of the drop",
         "0.870: the overall share after the release already is the standardised rate",
@@ -948,9 +948,9 @@
     {
       "id": "q-d3-conventions",
       "type": "single",
-      "prompt": "Which span name follows the OpenTelemetry GenAI conventions for one model call of Nabd?",
+      "prompt": "Which span name follows the OpenTelemetry GenAI conventions for one model call of the crew assistant?",
       "options": [
-        "nabd.model.call",
+        "assistant.model.call",
         "LLM",
         "chat steady",
         "retrieval steady"
@@ -977,7 +977,7 @@
     {
       "id": "q-d3-which-part",
       "type": "single",
-      "prompt": "Nabd's good answers fell from 0.91 to 0.86 this week. Neither the Arabic share nor the mix of question kinds moved.\nRelease record: release nabd-2026.12.2; prompt hash 9f1c; index fingerprint 4b7e; model steady; configuration hash d201.\nRoot spans this week, 1,240 traces: the same five values as the record.\nChat spans: requested model steady; response model steady-2026-12-01 (last week steady-2026-11-12).\nWhich part changed, and what should the release owner do?",
+      "prompt": "The crew assistant's good answers fell from 0.91 to 0.86 this week. Neither the Arabic share nor the mix of question kinds moved.\nRelease record: release assistant-2026.12.2; prompt hash 9f1c; index fingerprint 4b7e; model steady; configuration hash d201.\nRoot spans this week, 1,240 traces: the same five values as the record.\nChat spans: requested model steady; response model steady-2026-12-01 (last week steady-2026-11-12).\nWhich part changed, and what should the release owner do?",
       "options": [
         "The provider's snapshot behind steady: pin the old one, then gate and canary the new one",
         "The runtime configuration: restore the recorded settings and log a configuration release",
@@ -1182,7 +1182,7 @@
     {
       "id": "q-d3-alert-case",
       "type": "single",
-      "prompt": "The on-call lead wants an alert on Nabd's share of refused answers, which jumps when the index or the prompt breaks. A replay of the last quarter, 13 weeks, gives three candidate thresholds.\nRefusals above 6%: 14 pages, 9 of them false; 1 missed day.\nRefusals above 8%: 7 pages, 3 of them false; 3 missed days.\nRefusals above 10%: 4 pages, 1 of them false; 8 missed days.\nA false page costs SAR 600: 1.5 hours at SAR 400. A missed day costs SAR 900: about 30 extra calls from crews to the control room at SAR 30 each. The on-call agreement allows at most one page a week and wants at least half of the pages real. Which threshold should the team choose?",
+      "prompt": "The on-call lead wants an alert on the crew assistant's share of refused answers, which jumps when the index or the prompt breaks. A replay of the last quarter, 13 weeks, gives three candidate thresholds.\nRefusals above 6%: 14 pages, 9 of them false; 1 missed day.\nRefusals above 8%: 7 pages, 3 of them false; 3 missed days.\nRefusals above 10%: 4 pages, 1 of them false; 8 missed days.\nA false page costs SAR 600: 1.5 hours at SAR 400. A missed day costs SAR 900: about 30 extra calls from crews to the control room at SAR 30 each. The on-call agreement allows at most one page a week and wants at least half of the pages real. Which threshold should the team choose?",
       "options": [
         "10%: only 1 false page in the quarter, which protects the on-call engineer's sleep best",
         "6%: just 1 missed day, and missed days cost more than false pages, so it costs least",
@@ -1418,7 +1418,7 @@
     {
       "id": "q-d4-bundle-parts",
       "type": "single",
-      "prompt": "Which of these belongs in Mubadir's released bundle?",
+      "prompt": "Which of these belongs in the ticket agent's released bundle?",
       "options": [
         "The session logs of last week, as examples of good behaviour",
         "The customer database that the tools read and update",
@@ -1447,7 +1447,7 @@
     {
       "id": "q-d4-bundle-version",
       "type": "single",
-      "prompt": "A developer adds one property to a tool schema in Mubadir's working copy. What should happen to the bundle version?",
+      "prompt": "A developer adds one property to a tool schema in the ticket agent's working copy. What should happen to the bundle version?",
       "options": [
         "It changes, because a file of the bundle changed",
         "Nothing: the prompt is unchanged",
@@ -1476,7 +1476,7 @@
     {
       "id": "q-d4-run-released",
       "type": "single",
-      "prompt": "Why should Mubadir run only from the released bundle folder and record its version in each session log?",
+      "prompt": "Why should the ticket agent run only from the released bundle folder and record its version in each session log?",
       "options": [
         "Because the working copy runs more slowly than a released folder",
         "So an incident can name exactly what was running",
@@ -1505,7 +1505,7 @@
     {
       "id": "q-d4-harness-setting",
       "type": "single",
-      "prompt": "Mubadir handles about 2,000 sessions a day. To stop sessions ending early, an engineer raises the harness's maximum steps from 12 to 20 in the deployment settings. The bundle version stays mubadir-2026.12.1. What is wrong with this change?",
+      "prompt": "The ticket agent handles about 2,000 sessions a day. To stop sessions ending early, an engineer raises the harness's maximum steps from 12 to 20 in the deployment settings. The bundle version stays ticket-agent-2026.12.1. What is wrong with this change?",
       "options": [
         "Nothing: the harness is infrastructure, and a bundle versions only the prompt text and the tool schemas",
         "Twenty steps is too many; the change is right if the limit stays at 15 or fewer",
@@ -1535,7 +1535,7 @@
     {
       "id": "q-d4-resume",
       "type": "single",
-      "prompt": "Mubadir's ticket flow crashes after creating a ticket and before notifying the crew. With a checkpointer, what does resuming the same thread do?",
+      "prompt": "The ticket agent's ticket flow crashes after creating a ticket and before notifying the crew. With a checkpointer, what does resuming the same thread do?",
       "options": [
         "Runs the whole flow again from the start",
         "Deletes the ticket and starts again",
@@ -1622,7 +1622,7 @@
     {
       "id": "q-d4-which-tools-key",
       "type": "single",
-      "prompt": "Which of Mubadir's tools most need an idempotency key?",
+      "prompt": "Which of the ticket agent's tools most need an idempotency key?",
       "options": [
         "find_customer",
         "create_ticket and notify_crew",
@@ -1651,7 +1651,7 @@
     {
       "id": "q-d4-duplicate-key",
       "type": "single",
-      "prompt": "In one week Mubadir handled 5,200 sessions and opened 37 duplicate tickets. In each case the worker crashed after create_ticket succeeded and before the step was checkpointed. On resume, the step ran again. Which fix stops the duplicates?",
+      "prompt": "In one week the ticket agent handled 5,200 sessions and opened 37 duplicate tickets. In each case the worker crashed after create_ticket succeeded and before the step was checkpointed. On resume, the step ran again. Which fix stops the duplicates?",
       "options": [
         "Send an idempotency key built from the session id and the current time, so that every single call is unique",
         "Send an idempotency key from the session id and step, so the service returns the existing ticket",
@@ -1710,7 +1710,7 @@
     {
       "id": "q-d4-cause",
       "type": "single",
-      "prompt": "In INC-0412, get_outage returned \"restored\" with an age of 140 minutes and Mubadir closed the report. Where does the fix belong?",
+      "prompt": "In INC-0412, get_outage returned \"restored\" with an age of 140 minutes and the ticket agent closed the report. Where does the fix belong?",
       "options": [
         "A stronger instruction in the prompt about checking the status",
         "Deleting the read replica that returned the stale status",
@@ -1768,7 +1768,7 @@
     {
       "id": "q-d4-guard-proof",
       "type": "single",
-      "prompt": "A recording of session S-0877 shows:\nget_outage: status restored; age 95 minutes.\nModel: \"Your power is back on.\" Then close_report.\nControl room, later: the outage was still live; the status came from a lagging read replica.\nWahaj's rule says a status older than 20 minutes must be checked again before a report is closed. Where should the fix live, and how is it proven?",
+      "prompt": "A recording of session S-0877 shows:\nget_outage: status restored; age 95 minutes.\nModel: \"Your power is back on.\" Then close_report.\nControl room, later: the outage was still live; the status came from a lagging read replica.\nThe distributor's rule says a status older than 20 minutes must be checked again before a report is closed. Where should the fix live, and how is it proven?",
       "options": [
         "A larger model that reads timestamps better, proven by a week of live sessions without a complaint",
         "A shorter lag on the read replica, proven by the database team's report that the lag is now below 20 minutes",
@@ -1827,7 +1827,7 @@
     {
       "id": "q-d4-loop-cost",
       "type": "single",
-      "prompt": "A runaway session made 80 model calls; input tokens grew from 127 to 3,609 per call. Why did it cost far more than 80 times the first call?",
+      "prompt": "A runaway session made 80 model calls; input tokens grew from 124 to 3,606 per call. Why did it cost far more than 80 times the first call?",
       "options": [
         "Output tokens are priced higher than input tokens by the provider",
         "The provider raised its prices while the loop was running",
@@ -1856,9 +1856,9 @@
     {
       "id": "q-d4-kill-version",
       "type": "single",
-      "prompt": "Every session of Mubadir's new version loops on the same pending status. What does the kill switch stop?",
+      "prompt": "Every session of the ticket agent's new version loops on the same pending status. What does the kill switch stop?",
       "options": [
-        "All of Mubadir, every version, until the incident is closed",
+        "The whole ticket agent, every version, until the incident is closed",
         "The outage service, so that it stops answering pending",
         "Only the sessions that have already hit the step limit",
         "That version, so the previous version or people keep serving"
@@ -1943,7 +1943,7 @@
     {
       "id": "q-d4-budget-case",
       "type": "single",
-      "prompt": "Mubadir's gateway enforces a step limit of 12 model calls per session and a daily budget of SAR 10.00 for each version. On a normal day Mubadir handles 1,500 sessions at about SAR 0.004 each. A new bundle shipped this morning. It loops whenever the outage service answers \"pending\": about 300 of the 1,500 sessions now hit the step limit, at SAR 0.011 each, and those customers get no answer. The previous bundle is still deployed and can take the traffic. The release owner and the control-room duty engineer own the kill switch. The customer care lead asks whether the budget will stop the new version before tonight. Which answer is best supported?",
+      "prompt": "The ticket agent's gateway enforces a step limit of 12 model calls per session and a daily budget of SAR 10.00 for each version. On a normal day the ticket agent handles 1,500 sessions at about SAR 0.004 each. A new bundle shipped this morning. It loops whenever the outage service answers \"pending\": about 300 of the 1,500 sessions now hit the step limit, at SAR 0.011 each, and those customers get no answer. The previous bundle is still deployed and can take the traffic. The release owner and the control-room duty engineer own the kill switch. The customer care lead asks whether the budget will stop the new version before tonight. Which answer is best supported?",
       "options": [
         "No: the day costs about SAR 8.10; switch the version off on step-limit hits and hand sessions over",
         "Yes: the daily budget stops the version as soon as the looping sessions push spend past SAR 10.00",

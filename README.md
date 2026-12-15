@@ -39,7 +39,7 @@ Participants run three systems of a fictional electricity distribution company i
 
 ## Case study
 
-**Wahaj Electricity Distribution Company.** Wahaj is a fictional electricity distributor with six regions and 4,800 feeders that runs three systems: a feeder fault-risk classifier retrained on monthly batches, Nabd, a field-crew assistant over the maintenance manuals with two tools, and Mubadir, an outage-ticket agent. Participants version, gate, release, observe and repair all three on synthetic data generated with a fixed seed: twelve monthly batches with one corrupt and one drifted, two versions of the manuals, a replayed month of traffic with two planted shifts, recorded agent traces with one incident, and a month of cost logs.
+**An electricity distribution company.** The case organisation is a fictional electricity distributor with six regions and 4,800 feeders that runs three systems: a feeder fault-risk classifier retrained on monthly batches, the crew assistant, a field-crew assistant over the maintenance manuals with two tools, and the ticket agent, an outage-ticket agent. Participants version, gate, release, observe and repair all three on synthetic data generated with a fixed seed: twelve monthly batches with one corrupt and one drifted, two versions of the manuals, a replayed month of traffic with two planted shifts, recorded agent traces with one incident, and a month of cost logs.
 
 The roles of the case: the MLOps platform lead (owns releases), the owner of the fault-risk model, the field operations supervisor, the control-room duty engineer (approves risky agent actions) and the data protection officer. The company is invented.
 
@@ -47,7 +47,7 @@ The roles of the case: the MLOps platform lead (owns releases), the owner of the
 
 The guided pre-work takes about two hours:
 
-1. Run `labs/00_setup_check.ipynb` in Google Colab or locally with `uv`. It checks the packages, asks Nabd one
+1. Run `labs/00_setup_check.ipynb` in Google Colab or locally with `uv`. It checks the packages, asks the crew assistant one
    question and says whether a free hosted model key works. Without a key every lab still runs, on a scripted stand-in
    model.
 2. Refresh two things from the prerequisite courses: building a container image with a CI workflow (AE-205), and
@@ -81,7 +81,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 3.2 | Day 3 · Session 2 | Two shifts in a replayed month | [`D3_2_drift_monitors.ipynb`](labs/D3_2_drift_monitors.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_2_drift_monitors.ipynb) |
 | 3.3 | Day 3 · Session 3 | Alerts worth waking for | [`D3_3_alert_costs.ipynb`](labs/D3_3_alert_costs.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_alert_costs.ipynb) |
 | 3.4 | Day 3 · Session 4 | A retraining trigger with a cost and an approval | [`D3_4_retraining_policy.ipynb`](labs/D3_4_retraining_policy.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_4_retraining_policy.ipynb) |
-| 4.1 | Day 4 · Session 1 | Mubadir as one versioned bundle | [`D4_1_agent_bundle.ipynb`](labs/D4_1_agent_bundle.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb) |
+| 4.1 | Day 4 · Session 1 | The ticket agent as one versioned bundle | [`D4_1_agent_bundle.ipynb`](labs/D4_1_agent_bundle.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb) |
 | 4.2 | Day 4 · Session 2 | Crash, resume, and no duplicate tickets | [`D4_2_durable_retries.ipynb`](labs/D4_2_durable_retries.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb) |
 | 4.3 | Day 4 · Session 3 | Replay incident INC-0412 | [`D4_3_replay_incident.ipynb`](labs/D4_3_replay_incident.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_3_replay_incident.ipynb) |
 | 4.4 | Day 4 · Session 4 | Limits and a kill switch at the gateway | [`D4_4_budgets_killswitch.ipynb`](labs/D4_4_budgets_killswitch.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_4_budgets_killswitch.ipynb) |
@@ -94,8 +94,8 @@ A simulated release week in which a corrupt batch, a provider model update and a
 **Submission:** A public GitHub repository with the pipeline logs, the release log, the runbook and timestamped trace files of the release week, built from the starter in labs/capstone/. Then an eight-minute live defence in which the assessor injects one further fault and the participant diagnoses it from traces and logs.
 
 The week runs from Monday 2 to Thursday 5 November 2026. On Monday the scheduled retrain meets the corrupt September
-batch. On Tuesday the corrected batch arrives. On Wednesday the provider moves Nabd's model alias to a new snapshot.
-On Thursday Mubadir opens two tickets for one report. `labs/capstone/README.md` gives the requirements, the rubric
+batch. On Tuesday the corrected batch arrives. On Wednesday the provider moves the crew assistant's model alias to a new snapshot.
+On Thursday the ticket agent opens two tickets for one report. `labs/capstone/README.md` gives the requirements, the rubric
 (pipelines and gates 25, delivery and rollback 20, observability 20, agent operations 20, runbook and
 reproducibility 15), the starter commands and the timeline. `labs/capstone/TEMPLATE_README.md` is the shape of the
 participant's README.
