@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.3.0"
+version: "2027.3.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-305/index.html"
@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-305/slides/day1.md
   - Name every part that changes the behaviour of a model, an assistant and an agent
   - Pin a provider model to an identifier that does not move
   - Write a release manifest and diff two of them
-  - [Lab 1.1: A release manifest and the unrecorded change (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_1_release_manifest.ipynb)
+  - [Lab 1.1: A release manifest and the unrecorded change](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_1_release_manifest.ipynb)
 - **Session 2: Registries and lineage**
   - Read a model version, its alias and its lineage tags
   - Rebuild a data snapshot from its content hash
   - Reproduce a colleague's model and prove it matches
-  - [Lab 1.2: Reproduce a model from the registry (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_2_registry_lineage.ipynb)
+  - [Lab 1.2: Reproduce a model from the registry](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_2_registry_lineage.ipynb)
 - **Session 3: Pipelines with validation**
   - Run a supplied data contract on every batch and count every failure
   - Add the batch checks a row schema cannot express: row count, duplicate keys, month
   - Make validation a pipeline step that stops the run with a report for the data owner
-  - [Lab 1.3: A validation step that stops training (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_3_validation_step.ipynb)
+  - [Lab 1.3: A validation step that stops training](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_3_validation_step.ipynb)
 - **Session 4: Promotion gates**
   - Check a challenger's lineage before comparing its metrics
   - Compare champion and challengers overall and by region on the same holdout, with a stated tolerance
   - Promote by moving the registry alias, with the reason logged
-  - [Lab 1.4: Champion, challenger and the regional gate (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb)
+  - [Lab 1.4: Champion, challenger and the regional gate](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb)
 
 ### Day 2: Deliver
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-305/slides/day2.md
   - Promote one artefact by digest instead of rebuilding it
   - Add a staging check and an approval step before production
   - Confirm which model version each replica serves after a registry alias moves
-  - [Lab 2.1: Merge to staging to production (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_1_delivery_pipeline.ipynb)
+  - [Lab 2.1: Merge to staging to production](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_1_delivery_pipeline.ipynb)
 - **Session 2: Language model releases**
   - Describe each language model change as a change to the release unit
   - Run a provided evaluation gate on a champion and three candidates
   - Block a release on the metric that matters, not on the average
-  - [Lab 2.2: Three changes through the evaluation gate (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb)
+  - [Lab 2.2: Three changes through the evaluation gate](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb)
 - **Session 3: The statistics of a canary decision**
   - Size a canary window for the drop it must detect
   - Compare canary and stable on the same requests, judged once per window
   - Tell when an outcome arrives too late for a canary window and needs a randomised comparison over weeks
-  - [Lab 2.3: A canary sized for the drop it must see (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb)
+  - [Lab 2.3: A canary sized for the drop it must see](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb)
 - **Session 4: Mix shift or model change**
   - Slice a quality metric by segment, with counts
   - Split a change into a mix part and a within-segment part
   - Keep or roll back a release on that evidence
-  - [Lab 2.4: Two drops after two releases (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_mix_shift.ipynb)
+  - [Lab 2.4: Two drops after two releases](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_mix_shift.ipynb)
 
 ### Day 3: Observe
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-305/slides/day3.md
   - Add GenAI spans for retrieval, model and tool calls
   - Record every part of the release unit on the root span
   - Attribute a change in behaviour by comparing traces with the release record
-  - [Lab 3.1: Traces that name the release (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb)
+  - [Lab 3.1: Traces that name the release](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb)
 - **Session 2: Drift, skew and delayed labels**
   - Compute a drift statistic per feature per day
   - Tell drift from training and serving skew
   - Tune thresholds and persistence to remove false alarms
-  - [Lab 3.2: Two shifts in a replayed month (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_2_drift_monitors.ipynb)
+  - [Lab 3.2: Two shifts in a replayed month](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_2_drift_monitors.ipynb)
 - **Session 3: Alerts worth waking for**
   - Price the two errors of an alert and choose its threshold by expected cost
   - Check a threshold against a page budget and route weak evidence to a ticket
   - Alert on the output distribution when infrastructure metrics are normal
-  - [Lab 3.3: Alerts worth waking for (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_alert_costs.ipynb)
+  - [Lab 3.3: Alerts worth waking for](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_alert_costs.ipynb)
 - **Session 4: Retraining and refresh policies**
   - Write a trigger from drift or a schedule that waits for labels
   - Estimate the cost of a retraining run
   - Require human approval and log the decision
-  - [Lab 3.4: A retraining trigger with a cost and an approval (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_4_retraining_policy.ipynb)
+  - [Lab 3.4: A retraining trigger with a cost and an approval](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_4_retraining_policy.ipynb)
 
 ### Day 4: Operate agents
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ae-305/slides/day4.md
   - Separate the session log, the harness and the sandbox
   - Version an agent as one bundle with a content hash
   - Run the agent only from a released bundle
-  - [Lab 4.1: The ticket agent as one versioned bundle (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb)
+  - [Lab 4.1: The ticket agent as one versioned bundle](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb)
 - **Session 2: Durable execution and safe retries**
   - Resume an agent's open runs from their checkpoints after a crash or a deployment
   - Explain why a retry after a timeout can repeat a write
   - Make a write tool idempotent with a key
-  - [Lab 4.2: Crash, resume, and no duplicate tickets (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb)
+  - [Lab 4.2: Crash, resume, and no duplicate tickets](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb)
 - **Session 3: Replay to reproduce incidents**
   - Replay a recorded session deterministically
   - Find the cause of an incident in the replayed trace
   - Add the incident to the regression suite
-  - [Lab 4.3: Replay incident INC-0412 (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_3_replay_incident.ipynb)
+  - [Lab 4.3: Replay incident INC-0412](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_3_replay_incident.ipynb)
 - **Session 4: Budgets, gateways and kill switches**
   - Set step and spend limits at a gateway
   - Stop a runaway agent with a kill switch
   - Keep the stopped sessions and hand them to a person
-  - [Lab 4.4: Limits and a kill switch at the gateway (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_4_budgets_killswitch.ipynb)
+  - [Lab 4.4: Limits and a kill switch at the gateway](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_4_budgets_killswitch.ipynb)
 
 ### Capstone: Capstone: a release week and its defence
 
@@ -200,4 +200,4 @@ A simulated release week in which a corrupt batch, a provider model update and a
 
 SDAIA Academy · AI Engineering Track · Operating Machine Learning and Language Model Systems
 
-Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 852cd67
+Course version 2027.3.1 · engine 1.0.5 · built 2026-12-15 · commit 5c66875

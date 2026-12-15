@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.3.0"
+version: "2027.3.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -194,7 +194,7 @@ Lab 1.1 · 25 min
 
 Hash every part of two recorded runs of the distributor's three systems into release manifests, diff them and find the change that no change log recorded.
 
-[D1_1_release_manifest.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_1_release_manifest.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_1_release_manifest.ipynb)
 
 - [ ] Read the two run folders (4 min)
 - [ ] Hash every part that changes behaviour (7 min)
@@ -295,7 +295,7 @@ Lab 1.2 · 25 min
 
 Find the champion fault-risk model in the registry, follow its tags to the data snapshot and the trainer commit, retrain it and show that the metric and the predictions match.
 
-[D1_2_registry_lineage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_2_registry_lineage.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_2_registry_lineage.ipynb)
 
 - [ ] Find the champion and read its lineage (6 min)
 - [ ] Rebuild the data snapshot and check its hash (6 min)
@@ -400,7 +400,7 @@ Lab 1.3 · 25 min
 
 Run the feeder batch's supplied contract (a pandera schema) lazily, add batch checks and make validation the step before training; on three monthly batches, two train and the corrupt one stops with a report.
 
-[D1_3_validation_step.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_3_validation_step.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_3_validation_step.ipynb)
 
 - [ ] Run the supplied contract (5 min)
 - [ ] Batch checks: row count, duplicates and month (6 min)
@@ -512,7 +512,7 @@ Lab 1.4 · 25 min
 
 Compare the champion with two challengers overall and by region; one is better overall but worse in Region R2, one passes both; promote only the one that passes.
 
-[D1_4_promotion_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb)
 
 - [ ] Score the champion and two challengers (6 min)
 - [ ] AUC overall and by region (6 min)
@@ -708,7 +708,7 @@ Lab 2.1 · 25 min
 
 Turn a single-job workflow into merge, staging and production jobs that promote one digest, add the approval step, check the workflow and simulate a release.
 
-[D2_1_delivery_pipeline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_1_delivery_pipeline.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_1_delivery_pipeline.ipynb)
 
 - [ ] Read the starting workflow (4 min)
 - [ ] Staging and production jobs that promote one digest (8 min)
@@ -813,7 +813,7 @@ Lab 2.2 · 25 min
 
 Run the crew assistant's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked.
 
-[D2_2_llm_release_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb)
 
 - [ ] The release unit of each candidate (4 min)
 - [ ] Run the gate on the champion (6 min)
@@ -965,7 +965,7 @@ Lab 2.3 · 25 min
 
 Measure the noise of a canary window from shadow pairs, write an analysis that judges quality at the drop its window can see, size the stages to deliver that sample and read where and why the canary rolled back.
 
-[D2_3_canary_rollback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb)
 
 - [ ] The noise in one window (6 min)
 - [ ] Analyse a window at the drop it can see (7 min)
@@ -1128,7 +1128,7 @@ Lab 2.4 · 25 min
 
 Read a drop in good answers after each of two crew-assistant releases, slice by language and kind of question, split each change into a mix part and a within-segment part, and log one release kept and one rolled back.
 
-[D2_4_mix_shift.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_mix_shift.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_mix_shift.ipynb)
 
 - [ ] Read the aggregate before and after (4 min)
 - [ ] Slice by language and question kind, with counts (6 min)
@@ -1332,7 +1332,7 @@ Lab 3.1 · 25 min
 
 Instrument the crew assistant with GenAI spans, put the release unit on the root span, compare production's traces with the release record to find an unrecorded configuration change, and restore it as a configuration release.
 
-[D3_1_tracing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb)
 
 - [ ] A tracer with an in-memory exporter (3 min)
 - [ ] GenAI spans for retrieval, model and tool (6 min)
@@ -1462,7 +1462,7 @@ Lab 3.2 · 25 min
 
 Replay a month of classifier inputs with two planted shifts, alert naively and count the false alarms, then tune the threshold and persistence until only the two shifts alert.
 
-[D3_2_drift_monitors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_2_drift_monitors.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_2_drift_monitors.ipynb)
 
 - [ ] Drift per feature per day (7 min)
 - [ ] Naive alerts and their false alarms (5 min)
@@ -1608,7 +1608,7 @@ Lab 3.3 · 25 min
 
 Replay a quarter of the classifier's monitor values against its incidents, price misses and false pages, choose the threshold with the lowest expected cost, check the page budget, route low-volume days to a ticket and show the output alert firing while infrastructure is normal.
 
-[D3_3_alert_costs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_alert_costs.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_alert_costs.ipynb)
 
 - [ ] Price the two errors (4 min)
 - [ ] Misses and false pages for each threshold (7 min)
@@ -1730,7 +1730,7 @@ Lab 3.4 · 25 min
 
 Write the retraining trigger with a cost estimate and a human approval, and test it end to end: the drifted batch promotes a new champion, the corrupt batch stops, both with registry lineage.
 
-[D3_4_retraining_policy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_4_retraining_policy.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_4_retraining_policy.ipynb)
 
 - [ ] Drift or schedule, and labels ready (6 min)
 - [ ] The cost estimate (5 min)
@@ -1875,7 +1875,7 @@ Lab 4.1 · 25 min
 
 Package the ticket agent's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle.
 
-[D4_1_agent_bundle.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb)
 
 - [ ] What changes the ticket agent's behaviour (5 min)
 - [ ] Build the bundle and its version (8 min)
@@ -2001,7 +2001,7 @@ Lab 4.2 · 25 min
 
 Run the ticket agent's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key.
 
-[D4_2_durable_retries.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb)
 
 - [ ] The ticket graph with a checkpointer (6 min)
 - [ ] Crash mid-task and resume (6 min)
@@ -2101,7 +2101,7 @@ Lab 4.3 · 25 min
 
 Replay the recorded session in which the ticket agent told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite.
 
-[D4_3_replay_incident.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_3_replay_incident.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_3_replay_incident.ipynb)
 
 - [ ] Read the recorded trace (5 min)
 - [ ] Replay it: the same wrong answer (7 min)
@@ -2205,7 +2205,7 @@ Lab 4.4 · 25 min
 
 Let a runaway ticket-agent session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them.
 
-[D4_4_budgets_killswitch.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_4_budgets_killswitch.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_4_budgets_killswitch.ipynb)
 
 - [ ] The runaway session without limits (4 min)
 - [ ] Step and spend limits (8 min)

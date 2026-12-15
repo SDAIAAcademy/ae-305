@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -178,7 +178,7 @@ Lab 1.1 · 25 min
 
 Hash every part of two recorded runs of the distributor's three systems into release manifests, diff them and find the change that no change log recorded.
 
-[D1_1_release_manifest.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_1_release_manifest.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_1_release_manifest.ipynb)
 
 - [ ] Read the two run folders (4 min)
 - [ ] Hash every part that changes behaviour (7 min)
@@ -279,7 +279,7 @@ Lab 1.2 · 25 min
 
 Find the champion fault-risk model in the registry, follow its tags to the data snapshot and the trainer commit, retrain it and show that the metric and the predictions match.
 
-[D1_2_registry_lineage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_2_registry_lineage.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_2_registry_lineage.ipynb)
 
 - [ ] Find the champion and read its lineage (6 min)
 - [ ] Rebuild the data snapshot and check its hash (6 min)
@@ -384,7 +384,7 @@ Lab 1.3 · 25 min
 
 Run the feeder batch's supplied contract (a pandera schema) lazily, add batch checks and make validation the step before training; on three monthly batches, two train and the corrupt one stops with a report.
 
-[D1_3_validation_step.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_3_validation_step.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_3_validation_step.ipynb)
 
 - [ ] Run the supplied contract (5 min)
 - [ ] Batch checks: row count, duplicates and month (6 min)
@@ -496,7 +496,7 @@ Lab 1.4 · 25 min
 
 Compare the champion with two challengers overall and by region; one is better overall but worse in Region R2, one passes both; promote only the one that passes.
 
-[D1_4_promotion_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D1_4_promotion_gate.ipynb)
 
 - [ ] Score the champion and two challengers (6 min)
 - [ ] AUC overall and by region (6 min)

@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -133,7 +133,7 @@ Lab 4.1 · 25 min
 
 Package the ticket agent's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle.
 
-[D4_1_agent_bundle.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_1_agent_bundle.ipynb)
 
 - [ ] What changes the ticket agent's behaviour (5 min)
 - [ ] Build the bundle and its version (8 min)
@@ -259,7 +259,7 @@ Lab 4.2 · 25 min
 
 Run the ticket agent's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key.
 
-[D4_2_durable_retries.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_2_durable_retries.ipynb)
 
 - [ ] The ticket graph with a checkpointer (6 min)
 - [ ] Crash mid-task and resume (6 min)
@@ -359,7 +359,7 @@ Lab 4.3 · 25 min
 
 Replay the recorded session in which the ticket agent told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite.
 
-[D4_3_replay_incident.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_3_replay_incident.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_3_replay_incident.ipynb)
 
 - [ ] Read the recorded trace (5 min)
 - [ ] Replay it: the same wrong answer (7 min)
@@ -463,7 +463,7 @@ Lab 4.4 · 25 min
 
 Let a runaway ticket-agent session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them.
 
-[D4_4_budgets_killswitch.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_4_budgets_killswitch.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D4_4_budgets_killswitch.ipynb)
 
 - [ ] The runaway session without limits (4 min)
 - [ ] Step and spend limits (8 min)

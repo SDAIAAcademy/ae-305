@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
-    "at": "2026-12-15T13:02:21Z",
-    "version": "2027.3.0",
-    "commit": "852cd67"
+    "at": "2026-12-15T13:29:30Z",
+    "version": "2027.3.1",
+    "commit": "5c66875"
   },
   "lang": "en",
   "dir": "ltr",
@@ -141,7 +141,7 @@
       "n": 15,
       "session": 1,
       "title": "A release manifest and the unrecorded change",
-      "text": "Lab 1.1 · 25 min A release manifest and the unrecorded change Hash every part of two recorded runs of the distributor's three systems into release manifests, diff them and find the change that no change log recorded. D1_1_release_manifest.ipynb Read the two run folders 4 min Hash every part that changes behaviour 7 min Build the manifest for each run 6 min Diff the manifests against the change log 8 min ✱ Stretch: A check that refuses a manifest whose model is a moving alias",
+      "text": "Lab 1.1 · 25 min A release manifest and the unrecorded change Hash every part of two recorded runs of the distributor's three systems into release manifests, diff them and find the change that no change log recorded. Open in Colab Read the two run folders 4 min Hash every part that changes behaviour 7 min Build the manifest for each run 6 min Diff the manifests against the change log 8 min ✱ Stretch: A check that refuses a manifest whose model is a moving alias",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -222,7 +222,7 @@
       "n": 24,
       "session": 2,
       "title": "Reproduce a model from the registry",
-      "text": "Lab 1.2 · 25 min Reproduce a model from the registry Find the champion fault-risk model in the registry, follow its tags to the data snapshot and the trainer commit, retrain it and show that the metric and the predictions match. D1_2_registry_lineage.ipynb Find the champion and read its lineage 6 min Rebuild the data snapshot and check its hash 6 min Retrain with the recorded parameters 7 min Compare metric and predictions 6 min ✱ Stretch: Show why the latest training file does not reproduce the model",
+      "text": "Lab 1.2 · 25 min Reproduce a model from the registry Find the champion fault-risk model in the registry, follow its tags to the data snapshot and the trainer commit, retrain it and show that the metric and the predictions match. Open in Colab Find the champion and read its lineage 6 min Rebuild the data snapshot and check its hash 6 min Retrain with the recorded parameters 7 min Compare metric and predictions 6 min ✱ Stretch: Show why the latest training file does not reproduce the model",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -312,7 +312,7 @@
       "n": 34,
       "session": 3,
       "title": "A validation step that stops training",
-      "text": "Lab 1.3 · 25 min A validation step that stops training Run the feeder batch's supplied contract (a pandera schema) lazily, add batch checks and make validation the step before training; on three monthly batches, two train and the corrupt one stops with a report. D1_3_validation_step.ipynb Run the supplied contract 5 min Batch checks: row count, duplicates and month 6 min The step that stops the run 8 min Run the pipeline on three batches 6 min ✱ Stretch: Quarantine the failing rows and write the report for the data owner",
+      "text": "Lab 1.3 · 25 min A validation step that stops training Run the feeder batch's supplied contract (a pandera schema) lazily, add batch checks and make validation the step before training; on three monthly batches, two train and the corrupt one stops with a report. Open in Colab Run the supplied contract 5 min Batch checks: row count, duplicates and month 6 min The step that stops the run 8 min Run the pipeline on three batches 6 min ✱ Stretch: Quarantine the failing rows and write the report for the data owner",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -402,7 +402,7 @@
       "n": 44,
       "session": 4,
       "title": "Champion, challenger and the regional gate",
-      "text": "Lab 1.4 · 25 min Champion, challenger and the regional gate Compare the champion with two challengers overall and by region; one is better overall but worse in Region R2, one passes both; promote only the one that passes. D1_4_promotion_gate.ipynb Score the champion and two challengers 6 min AUC overall and by region 6 min The gate rule 7 min Promote by moving the alias 6 min ✱ Stretch: A bootstrap interval for the regional gap",
+      "text": "Lab 1.4 · 25 min Champion, challenger and the regional gate Compare the champion with two challengers overall and by region; one is better overall but worse in Region R2, one passes both; promote only the one that passes. Open in Colab Score the champion and two challengers 6 min AUC overall and by region 6 min The gate rule 7 min Promote by moving the alias 6 min ✱ Stretch: A bootstrap interval for the regional gap",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -546,7 +546,7 @@
       "n": 14,
       "session": 1,
       "title": "Merge to staging to production",
-      "text": "Lab 2.1 · 25 min Merge to staging to production Turn a single-job workflow into merge, staging and production jobs that promote one digest, add the approval step, check the workflow and simulate a release. D2_1_delivery_pipeline.ipynb Read the starting workflow 4 min Staging and production jobs that promote one digest 8 min The approval step and its reviewers 6 min Check it and simulate a release 7 min ✱ Stretch: A rollback job that redeploys the previous digest",
+      "text": "Lab 2.1 · 25 min Merge to staging to production Turn a single-job workflow into merge, staging and production jobs that promote one digest, add the approval step, check the workflow and simulate a release. Open in Colab Read the starting workflow 4 min Staging and production jobs that promote one digest 8 min The approval step and its reviewers 6 min Check it and simulate a release 7 min ✱ Stretch: A rollback job that redeploys the previous digest",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -627,7 +627,7 @@
       "n": 23,
       "session": 2,
       "title": "Three changes through the evaluation gate",
-      "text": "Lab 2.2 · 25 min Three changes through the evaluation gate Run the crew assistant's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked. D2_2_llm_release_gate.ipynb The release unit of each candidate 4 min Run the gate on the champion 6 min Run the three candidates 8 min Read by category and write the release log 7 min ✱ Stretch: Run one candidate on a live free model and compare",
+      "text": "Lab 2.2 · 25 min Three changes through the evaluation gate Run the crew assistant's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked. Open in Colab The release unit of each candidate 4 min Run the gate on the champion 6 min Run the three candidates 8 min Read by category and write the release log 7 min ✱ Stretch: Run one candidate on a live free model and compare",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -744,7 +744,7 @@
       "n": 36,
       "session": 3,
       "title": "A canary sized for the drop it must see",
-      "text": "Lab 2.3 · 25 min A canary sized for the drop it must see Measure the noise of a canary window from shadow pairs, write an analysis that judges quality at the drop its window can see, size the stages to deliver that sample and read where and why the canary rolled back. D2_3_canary_rollback.ipynb The noise in one window 6 min Analyse a window at the drop it can see 7 min Stages that deliver the sample 6 min Read where and why it rolled back 6 min ✱ Stretch: Write the same analysis as an Argo Rollouts AnalysisTemplate",
+      "text": "Lab 2.3 · 25 min A canary sized for the drop it must see Measure the noise of a canary window from shadow pairs, write an analysis that judges quality at the drop its window can see, size the stages to deliver that sample and read where and why the canary rolled back. Open in Colab The noise in one window 6 min Analyse a window at the drop it can see 7 min Stages that deliver the sample 6 min Read where and why it rolled back 6 min ✱ Stretch: Write the same analysis as an Argo Rollouts AnalysisTemplate",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -861,7 +861,7 @@
       "n": 49,
       "session": 4,
       "title": "Two drops after two releases",
-      "text": "Lab 2.4 · 25 min Two drops after two releases Read a drop in good answers after each of two crew-assistant releases, slice by language and kind of question, split each change into a mix part and a within-segment part, and log one release kept and one rolled back. D2_4_mix_shift.ipynb Read the aggregate before and after 4 min Slice by language and question kind, with counts 6 min Split the change into a mix part and a within-segment part 7 min The second release: which segment moved 5 min Write the two decisions in the release log 3 min ✱ Stretch: Is the change in one segment larger than its noise?",
+      "text": "Lab 2.4 · 25 min Two drops after two releases Read a drop in good answers after each of two crew-assistant releases, slice by language and kind of question, split each change into a mix part and a within-segment part, and log one release kept and one rolled back. Open in Colab Read the aggregate before and after 4 min Slice by language and question kind, with counts 6 min Split the change into a mix part and a within-segment part 7 min The second release: which segment moved 5 min Write the two decisions in the release log 3 min ✱ Stretch: Is the change in one segment larger than its noise?",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -1014,7 +1014,7 @@
       "n": 15,
       "session": 1,
       "title": "Traces that name the release",
-      "text": "Lab 3.1 · 25 min Traces that name the release Instrument the crew assistant with GenAI spans, put the release unit on the root span, compare production's traces with the release record to find an unrecorded configuration change, and restore it as a configuration release. D3_1_tracing.ipynb A tracer with an in-memory exporter 3 min GenAI spans for retrieval, model and tool 6 min The release unit on the root span 5 min Production's traces against the release record 7 min Restore the configuration and log it as a release 4 min ✱ Stretch: Redact phone numbers and account numbers in span attributes",
+      "text": "Lab 3.1 · 25 min Traces that name the release Instrument the crew assistant with GenAI spans, put the release unit on the root span, compare production's traces with the release record to find an unrecorded configuration change, and restore it as a configuration release. Open in Colab A tracer with an in-memory exporter 3 min GenAI spans for retrieval, model and tool 6 min The release unit on the root span 5 min Production's traces against the release record 7 min Restore the configuration and log it as a release 4 min ✱ Stretch: Redact phone numbers and account numbers in span attributes",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -1113,7 +1113,7 @@
       "n": 26,
       "session": 2,
       "title": "Two shifts in a replayed month",
-      "text": "Lab 3.2 · 25 min Two shifts in a replayed month Replay a month of classifier inputs with two planted shifts, alert naively and count the false alarms, then tune the threshold and persistence until only the two shifts alert. D3_2_drift_monitors.ipynb Drift per feature per day 7 min Naive alerts and their false alarms 5 min Tune threshold and persistence 8 min The note: shifts found, alarms removed 5 min ✱ Stretch: Measure skew between the training snapshot and serving for one feature",
+      "text": "Lab 3.2 · 25 min Two shifts in a replayed month Replay a month of classifier inputs with two planted shifts, alert naively and count the false alarms, then tune the threshold and persistence until only the two shifts alert. Open in Colab Drift per feature per day 7 min Naive alerts and their false alarms 5 min Tune threshold and persistence 8 min The note: shifts found, alarms removed 5 min ✱ Stretch: Measure skew between the training snapshot and serving for one feature",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1221,7 +1221,7 @@
       "n": 38,
       "session": 3,
       "title": "Alerts worth waking for",
-      "text": "Lab 3.3 · 25 min Alerts worth waking for Replay a quarter of the classifier's monitor values against its incidents, price misses and false pages, choose the threshold with the lowest expected cost, check the page budget, route low-volume days to a ticket and show the output alert firing while infrastructure is normal. D3_3_alert_costs.ipynb Price the two errors 4 min Misses and false pages for each threshold 7 min Choose the threshold by expected cost 5 min Page budget and routing 4 min An output alert on days the infrastructure is normal 5 min ✱ Stretch: How wrong can the prices be before the choice changes?",
+      "text": "Lab 3.3 · 25 min Alerts worth waking for Replay a quarter of the classifier's monitor values against its incidents, price misses and false pages, choose the threshold with the lowest expected cost, check the page budget, route low-volume days to a ticket and show the output alert firing while infrastructure is normal. Open in Colab Price the two errors 4 min Misses and false pages for each threshold 7 min Choose the threshold by expected cost 5 min Page budget and routing 4 min An output alert on days the infrastructure is normal 5 min ✱ Stretch: How wrong can the prices be before the choice changes?",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1320,7 +1320,7 @@
       "n": 49,
       "session": 4,
       "title": "A retraining trigger with a cost and an approval",
-      "text": "Lab 3.4 · 25 min A retraining trigger with a cost and an approval Write the retraining trigger with a cost estimate and a human approval, and test it end to end: the drifted batch promotes a new champion, the corrupt batch stops, both with registry lineage. D3_4_retraining_policy.ipynb Drift or schedule, and labels ready 6 min The cost estimate 5 min Human approval 5 min Test on the drifted and the corrupt batch 9 min ✱ Stretch: Treat the manuals index refresh as a release under the same policy",
+      "text": "Lab 3.4 · 25 min A retraining trigger with a cost and an approval Write the retraining trigger with a cost estimate and a human approval, and test it end to end: the drifted batch promotes a new champion, the corrupt batch stops, both with registry lineage. Open in Colab Drift or schedule, and labels ready 6 min The cost estimate 5 min Human approval 5 min Test on the drifted and the corrupt batch 9 min ✱ Stretch: Treat the manuals index refresh as a release under the same policy",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1446,7 +1446,7 @@
       "n": 12,
       "session": 1,
       "title": "The ticket agent as one versioned bundle",
-      "text": "Lab 4.1 · 25 min The ticket agent as one versioned bundle Package the ticket agent's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle. D4_1_agent_bundle.ipynb What changes the ticket agent's behaviour 5 min Build the bundle and its version 8 min Change one tool schema 6 min Run the agent from the bundle 6 min ✱ Stretch: Refuse to start when the running bundle is not the released one",
+      "text": "Lab 4.1 · 25 min The ticket agent as one versioned bundle Package the ticket agent's prompt, tool schemas, harness settings and sandbox policy as one bundle with a content version, change one tool and watch the version move, then run the agent from the bundle. Open in Colab What changes the ticket agent's behaviour 5 min Build the bundle and its version 8 min Change one tool schema 6 min Run the agent from the bundle 6 min ✱ Stretch: Refuse to start when the running bundle is not the released one",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1545,7 +1545,7 @@
       "n": 23,
       "session": 2,
       "title": "Crash, resume, and no duplicate tickets",
-      "text": "Lab 4.2 · 25 min Crash, resume, and no duplicate tickets Run the ticket agent's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key. D4_2_durable_retries.ipynb The ticket graph with a checkpointer 6 min Crash mid-task and resume 6 min A retry after a timeout: two tickets 6 min An idempotency key: one ticket 7 min ✱ Stretch: Resume the session from a second process",
+      "text": "Lab 4.2 · 25 min Crash, resume, and no duplicate tickets Run the ticket agent's ticket flow as a checkpointed graph, crash it mid-task and resume, then reproduce the duplicate ticket a retry creates and fix the tool with an idempotency key. Open in Colab The ticket graph with a checkpointer 6 min Crash mid-task and resume 6 min A retry after a timeout: two tickets 6 min An idempotency key: one ticket 7 min ✱ Stretch: Resume the session from a second process",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1626,7 +1626,7 @@
       "n": 32,
       "session": 3,
       "title": "Replay incident INC-0412",
-      "text": "Lab 4.3 · 25 min Replay incident INC-0412 Replay the recorded session in which the ticket agent told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite. D4_3_replay_incident.ipynb Read the recorded trace 5 min Replay it: the same wrong answer 7 min Fix the harness 7 min The new regression case and the suite 6 min ✱ Stretch: Replay the whole suite against a new bundle",
+      "text": "Lab 4.3 · 25 min Replay incident INC-0412 Replay the recorded session in which the ticket agent told a customer that power was back while the outage was live, find the cause in the trace, fix the harness and add the case to the regression suite. Open in Colab Read the recorded trace 5 min Replay it: the same wrong answer 7 min Fix the harness 7 min The new regression case and the suite 6 min ✱ Stretch: Replay the whole suite against a new bundle",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1707,7 +1707,7 @@
       "n": 41,
       "session": 4,
       "title": "Limits and a kill switch at the gateway",
-      "text": "Lab 4.4 · 25 min Limits and a kill switch at the gateway Let a runaway ticket-agent session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them. D4_4_budgets_killswitch.ipynb The runaway session without limits 4 min Step and spend limits 8 min The kill switch 7 min Sessions kept and handed over 6 min ✱ Stretch: The same limits as a LiteLLM proxy configuration",
+      "text": "Lab 4.4 · 25 min Limits and a kill switch at the gateway Let a runaway ticket-agent session loop without limits, then set step and spend limits at the gateway, stop the agent version with the kill switch and hand its sessions to a person without losing them. Open in Colab The runaway session without limits 4 min Step and spend limits 8 min The kill switch 7 min Sessions kept and handed over 6 min ✱ Stretch: The same limits as a LiteLLM proxy configuration",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

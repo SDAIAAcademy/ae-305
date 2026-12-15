@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -192,7 +192,7 @@ Lab 3.1 · 25 min
 
 Instrument the crew assistant with GenAI spans, put the release unit on the root span, compare production's traces with the release record to find an unrecorded configuration change, and restore it as a configuration release.
 
-[D3_1_tracing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_1_tracing.ipynb)
 
 - [ ] A tracer with an in-memory exporter (3 min)
 - [ ] GenAI spans for retrieval, model and tool (6 min)
@@ -322,7 +322,7 @@ Lab 3.2 · 25 min
 
 Replay a month of classifier inputs with two planted shifts, alert naively and count the false alarms, then tune the threshold and persistence until only the two shifts alert.
 
-[D3_2_drift_monitors.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_2_drift_monitors.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_2_drift_monitors.ipynb)
 
 - [ ] Drift per feature per day (7 min)
 - [ ] Naive alerts and their false alarms (5 min)
@@ -468,7 +468,7 @@ Lab 3.3 · 25 min
 
 Replay a quarter of the classifier's monitor values against its incidents, price misses and false pages, choose the threshold with the lowest expected cost, check the page budget, route low-volume days to a ticket and show the output alert firing while infrastructure is normal.
 
-[D3_3_alert_costs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_alert_costs.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_3_alert_costs.ipynb)
 
 - [ ] Price the two errors (4 min)
 - [ ] Misses and false pages for each threshold (7 min)
@@ -590,7 +590,7 @@ Lab 3.4 · 25 min
 
 Write the retraining trigger with a cost estimate and a human approval, and test it end to end: the drifted batch promotes a new champion, the corrupt batch stops, both with registry lineage.
 
-[D3_4_retraining_policy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_4_retraining_policy.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D3_4_retraining_policy.ipynb)
 
 - [ ] Drift or schedule, and labels ready (6 min)
 - [ ] The cost estimate (5 min)

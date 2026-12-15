@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -185,7 +185,7 @@ Lab 2.1 · 25 min
 
 Turn a single-job workflow into merge, staging and production jobs that promote one digest, add the approval step, check the workflow and simulate a release.
 
-[D2_1_delivery_pipeline.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_1_delivery_pipeline.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_1_delivery_pipeline.ipynb)
 
 - [ ] Read the starting workflow (4 min)
 - [ ] Staging and production jobs that promote one digest (8 min)
@@ -290,7 +290,7 @@ Lab 2.2 · 25 min
 
 Run the crew assistant's prompt edit, model swap and index refresh through the provided evaluation gate, read the result by category and write the release log: two pass, one is blocked.
 
-[D2_2_llm_release_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_2_llm_release_gate.ipynb)
 
 - [ ] The release unit of each candidate (4 min)
 - [ ] Run the gate on the champion (6 min)
@@ -442,7 +442,7 @@ Lab 2.3 · 25 min
 
 Measure the noise of a canary window from shadow pairs, write an analysis that judges quality at the drop its window can see, size the stages to deliver that sample and read where and why the canary rolled back.
 
-[D2_3_canary_rollback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_3_canary_rollback.ipynb)
 
 - [ ] The noise in one window (6 min)
 - [ ] Analyse a window at the drop it can see (7 min)
@@ -605,7 +605,7 @@ Lab 2.4 · 25 min
 
 Read a drop in good answers after each of two crew-assistant releases, slice by language and kind of question, split each change into a mix part and a within-segment part, and log one release kept and one rolled back.
 
-[D2_4_mix_shift.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_mix_shift.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-305/blob/main/labs/D2_4_mix_shift.ipynb)
 
 - [ ] Read the aggregate before and after (4 min)
 - [ ] Slice by language and question kind, with counts (6 min)
