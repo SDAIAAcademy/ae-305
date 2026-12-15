@@ -4,18 +4,20 @@
 # Day 1 · Session 3 (Pipelines with validation) · 25 min.
 #
 # Every month the SCADA export team delivers a feeder batch, and the pipeline retrains the fault-risk model on it.
-# You write the batch's data contract as a pandera schema, add the checks a schema cannot express on one row, and
-# put validation in the pipeline as the step before training. Then you run the pipeline on three monthly batches:
-# two train, the September batch stops with a report.
+# The team and the data platform have agreed the batch's data contract (writing a contract with a producer is
+# AE-306's subject); it is supplied here as a pandera schema. You run it lazily, add the checks a row schema cannot
+# express, and put validation in the pipeline as the step before training. Then you run the pipeline on three
+# monthly batches: two train, the September batch stops with a report for the data owner.
 #
-# **Reference state.** `data/batches/feeders_2026-07.csv`, `_2026-08.csv`, `_2026-09.csv`, and the pipeline runner
-# `K.run_flow` (a small stand-in for an orchestrator such as Prefect or Airflow).
+# **Reference state.** `data/batches/feeders_2026-07.csv`, `_2026-08.csv`, `_2026-09.csv`, the supplied contract
+# `contracts.SCHEMA`, and the pipeline runner `K.run_flow` (a small stand-in for an orchestrator such as Prefect or
+# Airflow).
 #
 # **Tasks**
-# - [ ] 1 · The contract as a schema (8')
-# - [ ] 2 · Batch checks: row count and duplicates (5')
-# - [ ] 3 · The step that stops the run (7')
-# - [ ] 4 · Run the pipeline on three batches (5')
+# - [ ] 1 · Run the supplied contract (5')
+# - [ ] 2 · Batch checks: row count, duplicates and month (6')
+# - [ ] 3 · The step that stops the run (8')
+# - [ ] 4 · Run the pipeline on three batches (6')
 # - [ ] ✱ Stretch · Quarantine the failing rows and write the report for the data owner
 
 # %%
@@ -47,52 +49,45 @@ print(july.shape)
 print(july.head(3).to_string())
 
 # %% [markdown]
-# ## 1 · The contract as a schema (8')
+# ## 1 · Run the supplied contract (5')
 #
-# The contract says what every row must be: the types, the allowed values and the physical ranges. Agree it with
-# the data owner once, then check it on every batch, before any training.
+# The contract says what every row must be: the types, the allowed region codes and the physical ranges agreed
+# with engineering (`load_peak_pct` 20 to 150, a percentage of the feeder's rating). The producer owns it; this
+# pipeline is a consumer that checks it on every delivery, before any training. Read the schema first.
 #
-# ✏️ **Exercise** · Write `SCHEMA`, a `pa.DataFrameSchema` with one `pa.Column` per column of the batch:
-# `month` and `feeder_id` as strings matching `^\d{4}-\d{2}$` and `^F-\d{4}$`; `region` one of the six codes;
-# `age_years` 0 to 60; `length_km` 0.5 to 100; `overhead_share`, `vegetation` and `dust_index` 0 to 1;
-# `coast_km` 0 to 400; `peak_temp_c` 0 to 60; `load_peak_pct` 20 to 150 (a percentage of the feeder's rating);
-# `faults_90d` 0 to 10; `fault_30d` 0 or 1. No column may be null.
+# ✏️ **Exercise** · Write `contract_failures(df)`: validate `df` against `SCHEMA` lazily (every failure, not the
+# first) and return a table with one row per failing column and check and the number of rows that fail it, in a
+# column `rows`. Return an empty table when the batch meets the contract.
 
 # %%
 import contracts
 
-try:
+SCHEMA = contracts.SCHEMA  # the producer's contract, as agreed with the SCADA export team
+for name, col in SCHEMA.columns.items():
+    print(f"{name:15s} {str(col.dtype):8s}", "; ".join(str(c) for c in col.checks))
+
+
+def contract_failures(df: pd.DataFrame) -> pd.DataFrame:
     # BEGIN SOLUTION
-    SCHEMA = pa.DataFrameSchema({
-        "month": pa.Column(str, pa.Check.str_matches(r"^\d{4}-\d{2}$")),
-        "feeder_id": pa.Column(str, pa.Check.str_matches(r"^F-\d{4}$")),
-        "region": pa.Column(str, pa.Check.isin(list(K.REGIONS))),
-        "age_years": pa.Column(int, pa.Check.in_range(0, 60)),
-        "length_km": pa.Column(float, pa.Check.in_range(0.5, 100)),
-        "overhead_share": pa.Column(float, pa.Check.in_range(0, 1)),
-        "vegetation": pa.Column(float, pa.Check.in_range(0, 1)),
-        "coast_km": pa.Column(float, pa.Check.in_range(0, 400)),
-        "peak_temp_c": pa.Column(float, pa.Check.in_range(0, 60)),
-        "dust_index": pa.Column(float, pa.Check.in_range(0, 1)),
-        "load_peak_pct": pa.Column(float, pa.Check.in_range(20, 150)),
-        "faults_90d": pa.Column(int, pa.Check.in_range(0, 10)),
-        "fault_30d": pa.Column(int, pa.Check.isin([0, 1])),
-    }, strict=True)
+    try:
+        SCHEMA.validate(df, lazy=True)
+    except pa.errors.SchemaErrors as e:
+        return e.failure_cases.groupby(["column", "check"]).size().rename("rows").reset_index()
+    return pd.DataFrame(columns=["column", "check", "rows"])
     # END SOLUTION
-except NotImplementedError:  # safety net: the reference contract
-    SCHEMA = contracts.SCHEMA
+
 
 # %%
 try:
-    SCHEMA.validate(july, lazy=True)
-    schema_ok = True
-except pa.errors.SchemaErrors as e:
-    schema_ok = False
-    print(e.failure_cases.head())
-K.check(schema_ok, "the July batch meets the contract")
+    july_failures = contract_failures(july)
+except NotImplementedError:  # safety net: the reference function
+    contract_failures = contracts.contract_failures
+    july_failures = contract_failures(july)
+K.check(july_failures.empty, "the July batch meets the contract")
+print(contract_failures(K.load_batch("2026-09")).to_string(index=False))
 
 # %% [markdown]
-# ## 2 · Batch checks: row count and duplicates (5')
+# ## 2 · Batch checks: row count, duplicates and month (6')
 #
 # Some rules are about the batch, not a row: one row per feeder, every feeder present, the month the file says.
 #
@@ -126,10 +121,10 @@ except NotImplementedError:  # safety net: the reference checks
     print("July:", batch_checks(july, "2026-07") or "no problem")
 
 # %% [markdown]
-# ## 3 · The step that stops the run (7')
+# ## 3 · The step that stops the run (8')
 #
-# ✏️ **Exercise** · Write the pipeline step `validate(ctx)`: run the schema lazily (every failure, not the first)
-# and the batch checks on `ctx["df"]`. If anything fails, write a short report to `artifacts/D1_3/` and raise
+# ✏️ **Exercise** · Write the pipeline step `validate(ctx)`: run the batch checks and `contract_failures` on
+# `ctx["df"]`. If anything fails, write a short report to `artifacts/D1_3/` and raise
 # `K.StopRun` with a one-line reason; otherwise return `{"rows": len(df)}`. Training comes after it, so a
 # stopped run trains nothing.
 
@@ -142,13 +137,9 @@ def load(ctx):
 def validate(ctx):
     # BEGIN SOLUTION
     df, problems = ctx["df"], batch_checks(ctx["df"], ctx["batch"])
-    failures = pd.DataFrame()
-    try:
-        SCHEMA.validate(df, lazy=True)
-    except pa.errors.SchemaErrors as e:
-        failures = e.failure_cases
-        for (col, check), n in failures.groupby(["column", "check"]).size().items():
-            problems.append(f"{col}: {n} rows fail {check}")
+    failures = contract_failures(df)
+    for r in failures.itertuples():
+        problems.append(f"{r.column}: {r.rows} rows fail {r.check}")
     if problems:
         report = OUT / f"validation_{ctx['batch']}.txt"
         report.write_text("\n".join(problems) + "\n", encoding="utf-8")
@@ -168,7 +159,7 @@ def train(ctx):
 STEPS = [("load", load), ("validate", validate), ("train", train)]
 
 # %% [markdown]
-# ## 4 · Run the pipeline on three batches (5')
+# ## 4 · Run the pipeline on three batches (6')
 
 # %%
 try:
@@ -217,7 +208,7 @@ except NotImplementedError:
 #
 # 1. Why is validation a step before training and not a check on the trained model's metric?
 #    <details><summary>Answer</summary>A model trained on loads written as fractions can still score well on the
-#    same broken data. The contract stops the run before the damage, and names the cause.</details>
+#    same broken data. The validation step stops the run before the damage, and names the cause.</details>
 # 2. Why validate lazily?
 #    <details><summary>Answer</summary>The data owner gets every problem in one report instead of one per
 #    delivery.</details>
@@ -227,4 +218,5 @@ except NotImplementedError:
 #
 # ## Carry forward
 #
-# `validate` and `SCHEMA` are the validation step of the retraining pipeline in Lab 3.4 (which ships its own copy).
+# `validate` is the validation step of the retraining pipeline in Lab 3.4, which imports the same contract from
+# `contracts.py`.

@@ -214,14 +214,14 @@
       "prompt": "A monthly batch arrives with one region's load written as a fraction. Which design stops it doing harm?",
       "options": [
         "Train as usual, then reject the model if its AUC falls below the champion's",
-        "A contract step before training that stops the run and reports the column",
+        "A validation step before training that stops the run and names the column",
         "A cleaning step that multiplies small loads back to the expected scale",
         "Let the field crews report odd inspection lists after the model ships"
       ],
       "correct": [
         1
       ],
-      "explanation": "The contract names the broken column before any model learns from it and sends the report to the owner of the source.",
+      "explanation": "The validation step runs the producer's contract before any model learns from the batch, names the broken column and sends the report to the team that owns the source.",
       "misconceptions": [
         "A model trained and scored on broken data can still score well",
         "",
@@ -269,7 +269,7 @@
     {
       "id": "q-d1-contract-three",
       "type": "single",
-      "prompt": "The November batch for the fault-risk classifier arrives with 4,812 rows. The validation step finds 12 duplicate feeder ids, a dust index missing on 3% of Region R6's rows, and 14 rows with the region code \"R2 \" with a trailing space. The data contract stops on any duplicate key and allows at most 1% missing values per column in each region. What should the pipeline do?",
+      "prompt": "The November batch for the fault-risk classifier arrives with 4,812 rows. The validation step finds 12 duplicate feeder ids, a dust index missing on 3% of Region R6's rows, and 14 rows with the region code \"R2 \" with a trailing space. The producer's contract allows no duplicate key, only the six region codes, and at most 1% missing values per column in each region. What should the pipeline do?",
       "options": [
         "Drop the 12 duplicates, trim the region codes and train on the rows that remain",
         "Train on the batch and attach the three problems to the model version as warnings",
@@ -279,7 +279,7 @@
       "correct": [
         3
       ],
-      "explanation": "Two rules fail: duplicates (12 above 0) and missing dust in one region (3% above 1%). A contract stops the run and reports every problem, so the owner fixes the source instead of the pipeline guessing.",
+      "explanation": "Three checks fail: 12 duplicate keys where none are allowed, 3% missing dust in one region against a limit of 1%, and 14 region codes outside the allowed set. The validation step stops before training and reports every problem with its count, so the producer fixes the export instead of the pipeline guessing.",
       "misconceptions": [
         "Repairs the data silently, so the source keeps sending bad batches",
         "Lets a model train on data the contract rejects",

@@ -289,33 +289,48 @@ if not path.exists():
     </ul>
     <div class="card c-coral flat"><h4>Training does not complain</h4><p class="small mb0">Every value is a valid number or string. The model learns that Region R1 never has load, and its metric on the same broken data can look fine.</p></div>
   </div>
-  <aside class="notes"><p>The three faults are the planted problems of data/batches/feeders_2026-09.csv. Ask: which one would a metric catch? None reliably: that is why the contract is checked before training, not after.</p></aside>
+  <aside class="notes"><p>The three faults are the planted problems of data/batches/feeders_2026-09.csv. Ask: which one would a metric catch? None reliably: that is why the batch is validated before training, not after.</p></aside>
 </section>
 
-<section class="slide" data-label="Contract" id="data-contract" data-lo="LO2">
-  <div class="kicker">Data contracts</div>
-  <h2>A contract says what every row and every batch must be</h2>
+<section class="slide" data-label="Contract" id="contract-recall" data-lo="LO2">
+  <div class="kicker">Data contracts · recall from AE-306 (data quality tests and contracts)</div>
+  <h2>The producer's contract is supplied; this pipeline runs it on every delivery</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Row rules</h4><p class="small mb0">Types, patterns (<code>^F-\d{4}$</code>), allowed values, physical ranges (load 20 to 150 percent of rating), no nulls.</p></div>
-    <div class="card c-cyan"><h4>Batch rules</h4><p class="small mb0">One row per feeder, every feeder present (within 2%), the month the file claims.</p></div>
+    <div class="card c-teal"><h4>Agreed upstream</h4><p class="small mb0">The SCADA export team and the data platform wrote the feeder batch contract: types, allowed region codes, physical ranges (load 20 to 150 percent of rating), no nulls. It arrives here as a pandera schema in <code>contracts.py</code>.</p></div>
+    <div class="card c-cyan"><h4>Run here</h4><p class="small mb0">The retraining pipeline is one consumer. Its job is to run the contract on each batch before training, add the batch rules a row schema cannot see, and stop with a report.</p></div>
   </div>
-  <div class="callout tip small mt"><b>Agree it with the data owner.</b> The SCADA export team signs the contract; your pipeline enforces it on every delivery.</div>
-  <aside class="notes"><p>The contract is a shared promise, not a private check: the report goes back to the owner of the source. The ranges are physical limits agreed with engineering, not statistics of last month.</p></aside>
+  <aside class="notes"><p>AE-306 teaches how to write a contract with a producer and compile it to checks. Do not re-teach it: show the supplied schema for a minute and move to where it runs. The ranges are physical limits agreed with engineering, not statistics of last month; if a participant wants to change one, that is a request to the producer, not an edit in the pipeline.</p></aside>
 </section>
 
-<section class="slide" data-label="pandera" id="contract-as-schema" data-lo="LO2">
-  <div class="kicker">Lab 1.3 · step 1</div>
-  <h2>The contract as a pandera schema</h2>
-  <pre class="code s" data-file="Lab 1.3"><code class="language-python">import pandera.pandas as pa
-SCHEMA = pa.DataFrameSchema({
-    "feeder_id": pa.Column(str, pa.Check.str_matches(r"^F-\d{4}$")),
-    "region": pa.Column(str, pa.Check.isin(["R4", "R1", "R5", "R6", "R2", "R3"])),
-    "load_peak_pct": pa.Column(float, pa.Check.in_range(20, 150)),
-    "fault_30d": pa.Column(int, pa.Check.isin([0, 1])),
-    ...
-}, strict=True)
-SCHEMA.validate(df, lazy=True)   # every failure, not the first</code></pre>
-  <aside class="notes"><p>pandera is one example of the validation slot; recent versions import the pandas API from pandera.pandas. strict=True also fails on an unexpected column. lazy=True collects every failure into one report: the data owner fixes all of them in one delivery.</p></aside>
+<section class="slide" data-label="Lazy" id="every-failure-counted" data-lo="LO2">
+  <div class="kicker">Lab 1.3 · step 1, from the course's run</div>
+  <h2>Run it lazily: every failure, counted by column and check</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 1.3"><code class="language-python">try:
+    SCHEMA.validate(df, lazy=True)
+except pa.errors.SchemaErrors as e:
+    e.failure_cases.groupby(
+        ["column", "check"]).size()</code></pre>
+    <table class="t small">
+      <tr><th>September batch</th><th class="num">rows</th></tr>
+      <tr><td><code>load_peak_pct</code> in range 20 to 150</td><td class="num">807</td></tr>
+      <tr><td><code>region</code> one of R1 to R6</td><td class="num">14</td></tr>
+      <tr><td>July, August</td><td class="num">none</td></tr>
+    </table>
+  </div>
+  <p class="small mt">Without <code>lazy=True</code> the first failure raises and hides the rest: the owner fixes one column, re-delivers, and the next run stops on the second.</p>
+  <aside class="notes"><p>Real output of the solution run on the regenerated data. pandera is one example of the validation slot; recent versions import the pandas API from pandera.pandas. The table is what goes into the report, grouped so the owner reads two lines, not 821.</p></aside>
+</section>
+
+<section class="slide" data-label="Batch rules" id="batch-rules" data-lo="LO2">
+  <div class="kicker">Lab 1.3 · step 2</div>
+  <h2>Some rules are about the batch, not a row</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal flat"><h4>Row count</h4><p class="small mb0">Within 2% of the 4,800 feeders: a half-delivered file passes every row rule.</p></div>
+    <div class="card c-cyan flat"><h4>Duplicate keys</h4><p class="small mb0">One row per feeder: September has 36 feeders twice, each row valid on its own.</p></div>
+    <div class="card c-navy flat"><h4>The month</h4><p class="small mb0">Every row carries the month the file claims: a re-sent July passes as September otherwise.</p></div>
+  </div>
+  <aside class="notes"><p>These three are the consumer's own rules: they depend on how this pipeline reads a batch (one month, every feeder). Ask: which of the September faults would row rules alone miss? The duplicates.</p></aside>
 </section>
 
 <section class="slide" data-label="Stops" id="validation-step-stops-run" data-lo="LO2">
@@ -362,18 +377,18 @@ SCHEMA.validate(df, lazy=True)   # every failure, not the first</code></pre>
   <div class="quiz" data-type="single" data-lo="LO2">
     <p class="lead">A batch delivers one region's load as a fraction instead of a percentage. Where should the pipeline catch it?</p>
     <div class="opts">
-      <div class="opt" data-ok>In a contract step before training, which stops the run and reports the column</div>
+      <div class="opt" data-ok>In a validation step before training that stops the run and names the column</div>
       <div class="opt" data-why="Trusts the metric to notice: a model trained and scored on the same broken data can look fine">In the promotion gate, when the new model's AUC drops</div>
       <div class="opt" data-why="Moves detection to the people the model serves, after the damage">When crews complain about the inspection list</div>
       <div class="opt" data-why="Repairs a fault the owner has not confirmed and hides the broken export">In a cleaning step that multiplies values below 2 by 100</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The contract names the broken column before any model is trained on it, and the report goes to the one team that can fix the source.</div>
+    <div class="callout tip why"><b>Why.</b> The validation step names the broken column before any model is trained on it, and the report goes to the one team that can fix the source.</div>
   </div>
   <aside class="notes"><p>Answer: A. The gate is a second line, not the first.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
-  <aside class="notes"><p>Usual problems: reading feeder_id as a number; checking ranges with a tolerance copied from last month's data instead of the agreed physical limits; validating eagerly and reporting one failure. If a participant's schema fails on July, the July batch is the reference: their schema is wrong.</p></aside>
+  <aside class="notes"><p>Usual problems: validating eagerly and reporting one failure; editing the supplied schema to make September pass (a change to the contract is the producer's decision); forgetting the month check, so a re-sent file passes. If July fails, the participant's code is wrong, not the batch.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -498,7 +513,7 @@ client.set_model_version_tag("fault-risk", new, "promoted_reason",
   <div class="cols cols-3 gap-s">
     <div class="card c-teal"><h4>One release unit</h4><p class="small mb0">Seven parts, hashed together; the served model recorded.</p></div>
     <div class="card c-cyan"><h4>Lineage you can rebuild</h4><p class="small mb0">Alias, version, run, snapshot hash, code hash.</p></div>
-    <div class="card c-coral"><h4>Two gates</h4><p class="small mb0">A contract before training; a regional comparison before promotion.</p></div>
+    <div class="card c-coral"><h4>Two gates</h4><p class="small mb0">Validation before training; a regional comparison before promotion.</p></div>
   </div>
   <aside class="notes"><p>Ask each table for the one artefact of today they would put first in the capstone repository. Pipelines and gates are 25 of the rubric's 100.</p></aside>
 </section>

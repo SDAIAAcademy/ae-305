@@ -82,7 +82,7 @@ The labs closest to each part:
 |---|---|
 | a release manifest for the three systems | Lab 1.1 |
 | registry lineage and an alias promotion | Labs 1.2 and 1.4 |
-| a data contract that stops a run | Lab 1.3, `contracts.py` |
+| a validation step that runs the producer's contract and stops a run | Lab 1.3, `contracts.py` |
 | a delivery workflow that promotes one digest | Lab 2.1 |
 | the offline gate and the release log | Lab 2.2, `evalgate.py` |
 | a canary with triggers | Lab 2.3 |
