@@ -332,7 +332,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
     <tr><td>INC-0402, node failure</td><td class="num">2,900</td><td class="num">7.1%</td><td class="num">0.066</td><td class="num">0.098</td></tr>
   </table>
   <p class="small mt">Infrastructure alerts watch the service; only an output alert sees a model that answers quickly and wrongly.</p>
-  <aside class="notes"><p>A normal day: about 0.10 of feeders scored high risk, score PSI near 0.04 against the rolling reference of Session 2. INC-0381 wrote vegetation as zero for Region R2: fewer feeders scored high risk, so fewer inspections. Output alerts work before any label arrives, which matters when labels take 30 days.</p></aside>
+  <aside class="notes"><p>A normal full day: about 0.10 of feeders scored high risk, score PSI near 0.04 against the reference of Session 2. INC-0381 wrote vegetation as zero for Region R2: fewer feeders scored high risk, so fewer inspections. Output alerts work before any label arrives, which matters when labels take 30 days.</p></aside>
 </section>
 
 <section class="slide" data-label="Replay" id="replay-thresholds" data-lo="LO4">
@@ -347,7 +347,30 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
     <tr><td>0.15</td><td class="num">3</td><td class="num">1</td><td class="num">21</td><td class="num">32,300</td></tr>
     <tr><td>0.20</td><td class="num">4</td><td class="num">0</td><td class="num">24</td><td class="num">36,000</td></tr>
   </table>
-  <aside class="notes"><p>Cost = false pages × 800 + missed days × 1,500, over 92 days with three output incidents. 0.20 never pages for nothing and misses the load skew for all 16 days. 0.12 pages more than 0.10 because the skew hovers around 0.12 and pages again each time it crosses. The stretch shows 0.10 stays cheapest for a missed day priced anywhere from 300 to 5,000 SAR.</p></aside>
+  <aside class="notes"><p>Cost = false pages × 800 + missed days × 1,500, over 92 days with three output incidents. 0.20 never pages for nothing and misses the load skew for all 16 days. 0.12 pages more than 0.10 because the skew hovers around 0.12 and pages again each time it crosses. The next slide asks how wrong the prices can be before the choice changes.</p></aside>
+</section>
+
+<section class="slide" data-label="Price range" id="price-sensitivity" data-lo="LO4">
+  <div class="kicker">Lab 3.3 · stretch, worked to the exact limits</div>
+  <h2>The choice holds while a missed day costs between a third of a false page and eight</h2>
+  <pre class="code s" data-file="f = 800 for a false page, m for a missed day"><code class="language-text">0.10 against 0.12:  2f + 2m  &lt;  1f + 5m   when  m &gt; f / 3 = 267
+0.10 against 0.06:  2f + 2m  &lt;  10f + 1m  when  m &lt; 8f    = 6,400
+0.08 never wins: more false pages than 0.10 and the same missed days</code></pre>
+  <p class="small mt">Agree the ratio of the two prices, not the exact figures: for a missed day anywhere from SAR 267 to 6,400, 0.10 stays the cheapest. Rerun the replay when a price leaves that range.</p>
+  <aside class="notes"><p>The stretch searches prices from 100 to 5,000 in steps of 100 and prints 300 to 5,000; the algebra gives the exact limits, and the top of the grid is not a limit. At m = 267 the two thresholds tie at about SAR 2,130. 0.15 and 0.20 lose whenever m is above 42 and 73 (f/19 and 2f/22). Ask: which price is the team least sure of? Usually the missed day, which is why a wide range is good news.</p></aside>
+</section>
+
+<section class="slide" data-label="Ramp" id="ramp-seen-late" data-lo="LO4">
+  <div class="kicker">Lab 3.3 · step 2, the delays</div>
+  <h2>A step is seen on its first day; a ramp only when it crosses the line</h2>
+  <table class="t small">
+    <tr><th>Output incident</th><th>Shape</th><th class="num">score PSI, day 1</th><th class="num">first day above 0.10</th></tr>
+    <tr><td>INC-0381, schema change</td><td>a step</td><td class="num">0.215</td><td class="num">1</td></tr>
+    <tr><td>INC-0396, meters reading high</td><td>small and steady</td><td class="num">0.111</td><td class="num">1</td></tr>
+    <tr class="hl"><td>INC-0408, dust across the south</td><td>a ramp</td><td class="num">0.058</td><td class="num">3</td></tr>
+  </table>
+  <p class="small mt">Both missed days at 0.10 are the ramp's first two. Lowering the daily line would page on Fridays; the fixed weekly comparison of Session 2 is the check for ramps, routed to a ticket.</p>
+  <aside class="notes"><p>From data/monitor/classifier_quarter.csv: the ramp reads 0.058, 0.069, 0.104 on its first three days. At 0.12 the steady skew is seen on day 2 and the ramp on day 5, which is where 0.12's five missed days come from. A ramp against a rolling reference may never cross at all: Session 2's blind spot.</p></aside>
 </section>
 
 <section class="slide" data-label="Fatigue" id="page-budget" data-lo="LO4">
@@ -366,6 +389,18 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
     </ul>
   </div>
   <aside class="notes"><p>Site Reliability Engineering (Beyer and others, 2016), chapter 6, sets the bar: every page should be actionable and need a person's judgement; problems that are not urgent belong on a dashboard or in a ticket.</p></aside>
+</section>
+
+<section class="slide" data-label="Quiet days" id="quiet-days-baseline" data-lo="LO4">
+  <div class="kicker">Lab 3.3 · step 4, the evidence for routing</div>
+  <h2>A Friday has its own normal: score PSI on 1,200 feeders runs about twice as high</h2>
+  <table class="t small">
+    <tr><th>Days outside every incident</th><th class="num">days</th><th class="num">mean score PSI</th><th class="num">highest</th><th class="num">above 0.10</th></tr>
+    <tr><td>full days, 4,800 feeders scored</td><td class="num">43</td><td class="num">0.043</td><td class="num">0.080</td><td class="num">0</td></tr>
+    <tr class="hl"><td>Fridays, 1,200 feeders scored</td><td class="num">7</td><td class="num">0.098</td><td class="num">0.160</td><td class="num">2</td></tr>
+  </table>
+  <p class="small mt">Fewer feeders, and not a random quarter of them: the same distance means less on a Friday. A line set for full days crosses on quiet ones with nothing wrong.</p>
+  <aside class="notes"><p>Recomputed from the lab's data. The two Fridays above 0.10 are the two false pages at 0.10: 7 August, and 14 August, a very hot day (weather, not a problem). Two ways out: a separate line for quiet days, or the same line routed to a ticket on them, which the next slide prices. Six of the quarter's thirteen Fridays fell inside incidents and are left out here.</p></aside>
 </section>
 
 <section class="slide" data-label="Routing" id="page-or-ticket" data-lo="LO4">

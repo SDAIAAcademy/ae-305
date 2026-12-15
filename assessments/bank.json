@@ -1271,6 +1271,36 @@
       "weight": 1
     },
     {
+      "id": "q-d3-price-range",
+      "type": "single",
+      "prompt": "The on-call lead replays a quarter of the classifier's score PSI against its incidents for three thresholds:\n0.08: 7 false pages, 1 missed day;\n0.10: 3 false pages, 2 missed days;\n0.14: 1 false page, 6 missed days.\nA false page costs SAR 800. The reliability engineer is unsure what a missed day costs. For which range of missed-day prices is 0.10 the cheapest of the three?",
+      "options": [
+        "From SAR 400 to SAR 3,200 a missed day",
+        "From SAR 800 to SAR 3,200 a missed day",
+        "From SAR 1,600 to SAR 3,200 a missed day",
+        "At any price, because 0.10 makes the fewest errors in all"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Against 0.08, 0.10 has 4 fewer false pages and 1 more missed day, so it is cheaper while a missed day costs less than 4 × 800 = 3,200. Against 0.14, it has 2 more false pages and 4 fewer missed days, so it is cheaper while 4 × price is more than 2 × 800, that is above 400. Nothing requires a missed day to cost more than a false page; 1,600 inverts the second ratio; and counting errors ignores that at SAR 5,000 a missed day, 0.08 is cheaper.",
+      "misconceptions": [
+        "",
+        "Assumes a missed day must cost at least as much as a false page",
+        "Divides the wrong way: 4 × 800 / 2 instead of 2 × 800 / 4",
+        "Counts errors without pricing them"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "price-sensitivity",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "q-d3-labels-wait",
       "type": "single",
       "prompt": "A drift alert fires on 20 September for August's feeders. August's labels are complete on 2 October. What does the retraining policy do?",
