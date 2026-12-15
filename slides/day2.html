@@ -92,7 +92,7 @@ deploy-production:
   <div class="kicker">Lab 2.1 · step 4, from the course's run</div>
   <h2>The release waits at production until a reviewer who did not merge approves</h2>
   <div class="trace s">
-    <div class="ev call"><b>build</b>built sha256:ce56953fe2d35ec1</div>
+    <div class="ev call"><b>build</b>built sha256:098ad57388a43188</div>
     <div class="ev result"><b>staging</b>deployed the digest · smoke check passed</div>
     <div class="ev guard"><b>production</b>waiting for approval</div>
     <div class="ev guard"><b>approval</b>MLOps platform lead: refused, merged the change</div>
@@ -138,7 +138,7 @@ jobs:
   <div class="kicker">Which model is serving?</div>
   <h2>Ask each replica what it loaded, and compare with the registry</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="GET /version"><code class="language-json">{"image": "sha256:ce56953fe2d35ec1",
+    <pre class="code s" data-file="GET /version"><code class="language-json">{"image": "sha256:098ad57388a43188",
  "model": "fault-risk",
  "version": 3,
  "resolved_from": "models:/fault-risk@champion"}</code></pre>
