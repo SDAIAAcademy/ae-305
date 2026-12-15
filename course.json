@@ -331,11 +331,11 @@
         },
         {
           "title": "The statistics of a canary decision",
-          "summary": "How many requests a canary window needs, compared pair by pair and judged once, and why a pilot region is not evidence",
+          "summary": "How many requests a canary window needs, compared pair by pair and judged once, and what to do when the outcome arrives too late for a window",
           "outcomes": [
             "Size a canary window for the drop it must detect",
             "Compare canary and stable on the same requests, judged once per window",
-            "Tell a randomised live comparison from a pilot region"
+            "Tell when an outcome arrives too late for a canary window and needs a randomised comparison over weeks"
           ],
           "lo": [
             "LO3"

@@ -405,41 +405,22 @@ return "pass", why                          # the why names n and the drop</code
   <aside class="notes"><p>Ask each table for one change to the offline set. This is also why the analysis states its sample and its mix: a reviewer can see that the 5% window was English-heavy and could only have caught a large drop.</p></aside>
 </section>
 
-<section class="slide" data-label="Pilot region" id="pilot-region-not-evidence" data-lo="LO3">
-  <div class="kicker">When the outcome comes later than the answer</div>
-  <h2>The ticket agent's pilot region repeats 12.8 points less, and it already did before the change</h2>
+<section class="slide" data-label="Later outcome" id="pilot-or-randomised" data-lo="LO3">
+  <div class="kicker">When the outcome comes later than the answer · recall from AE-303 (A/B tests when offline gains do not transfer)</div>
+  <h2>A repeat contact comes a day later: no canary window sees it, and a pilot region misleads</h2>
   <div class="cols cols-2">
     <table class="t small">
-      <tr><th>Repeat contact within 24 h</th><th class="num">Region R5</th><th class="num">other regions</th><th class="num">gap</th></tr>
-      <tr><td>month before, old replies everywhere</td><td class="num">0.167</td><td class="num">0.271</td><td class="num">-0.104</td></tr>
-      <tr class="hl"><td>pilot month, new replies in Region R5</td><td class="num">0.135</td><td class="num">0.263</td><td class="num">-0.128</td></tr>
+      <tr><th>Ticket agent: repeat contact within 24 h</th><th class="num">value</th></tr>
+      <tr><td>Region R5 minus the rest, month before the change</td><td class="num">−0.104</td></tr>
+      <tr><td>the same gap, pilot month (new replies in R5 only)</td><td class="num">−0.128</td></tr>
+      <tr class="hl"><td>next month, accounts at random: new minus current, 95% interval</td><td class="num">−0.011 (−0.026 to +0.004)</td></tr>
     </table>
     <ul class="bullets small">
-      <li>Graders preferred the new reply style offline. The outcome that matters, a customer calling again, cannot be graded on the same request.</li>
-      <li>Region R5's customers differ: shorter outages, a different mix of calls. The gap is mostly the region, not the replies.</li>
+      <li>The pilot gap was there before the change: Region R5's customers differ, so most of it is the region.</li>
+      <li>The randomised month balances the groups; its interval includes zero, so keep the current style.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask: how much of the 12.8 points is the new style? The table cannot say. The month before shows a 10.4-point gap with no change at all, and every region moved between the months. Synthetic figures from labs/_tools/decision_figures.py (part B); the true effect is planted at half a point.</p></aside>
-</section>
-
-<section class="slide" data-label="Randomise" id="randomise-assignment" data-lo="LO3">
-  <div class="kicker">A randomised live comparison</div>
-  <h2>Assign accounts at random, so the two groups differ only by the reply style</h2>
-  <div class="cols cols-2">
-    <pre class="code s" data-file="Assignment"><code class="language-python">h = int(sha256(salt + account), 16)
-arm = "new" if h % 2 else "current"
-# every region and account, fixed in advance
-# outcome: repeat contact within 24 hours</code></pre>
-    <table class="t small">
-      <tr><th>Next month, randomised</th><th class="num">value</th></tr>
-      <tr><td>new style, n 6,258</td><td class="num">0.233</td></tr>
-      <tr><td>current style, n 6,142</td><td class="num">0.243</td></tr>
-      <tr class="hl"><td>difference, 95% interval</td><td class="num">-0.011 (-0.026 to +0.004)</td></tr>
-      <tr><td>Region R5 share of each arm</td><td class="num">0.18 and 0.19</td></tr>
-    </table>
-  </div>
-  <p class="small mt">The interval includes zero: no gain of the 2 points this month could detect. Keep the current style, or run longer if 1 point is worth it.</p>
-  <aside class="notes"><p>Random assignment balances every difference between customer groups, seen or unseen, so what remains is the reply style and chance; the interval measures the chance. The arm is fixed by the account, not by the request, so a customer who calls twice sees one style. Parallel example: to test a crew-assistant prompt on first-visit repairs, assign crews at random within each region, not the volunteers' depot. Same script, part B.</p></aside>
+  <aside class="notes"><p>AE-303 teaches the randomised comparison itself; here the point is operational. A canary window judges what is graded inside the window; an outcome that arrives a day later needs a comparison that runs for weeks, with each account fixed to one arm by a hash of the account. Synthetic figures from labs/_tools/decision_figures.py (part B): 6,258 and 6,142 accounts, Region R5's share of each arm 0.18 and 0.19; the true effect is planted at half a point. If a 1-point gain is worth having, run longer: the interval narrows with the square root of the sample.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO3">
@@ -520,6 +501,29 @@ total  = mix + within</code></pre>
   <aside class="notes"><p>The two parts add up exactly to the total. Other splits put the interaction term elsewhere (for example, weights at the mean of the two periods); state the one you use and keep it. Segments here: two languages times four kinds of question.</p></aside>
 </section>
 
+<section class="slide" data-label="Who moved it" id="who-moved-the-mix" data-lo="LO6">
+  <div class="kicker">Before the mix part clears a release</div>
+  <h2>A mix shift clears the release only if the release did not cause it</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>Traffic moved it</h4><p class="small mb0">Release A: Region R2's night crews, in the mountains, started that week, on a date set by the field operations plan, not by the release. The Arabic share rose with them.</p></div>
+    <div class="card c-coral flat"><h4>The release moved it</h4><p class="small mb0">A release that answers worse makes people ask again; a client change invites a new kind of question. Then the shares move because of the release, and the mix part is its effect too.</p></div>
+  </div>
+  <div class="callout tip small mt"><b>Check two things.</b> Did the shares move on the traffic's date or the release's? Did repeat questions per user rise after the release?</div>
+  <aside class="notes"><p>The split is accounting, not cause: mix plus within adds up to the change whatever caused the mix. Example to give aloud: if a release broke Arabic answers and Arabic users asked each question twice, the Arabic share would rise, the mix part would look large and the within part would be diluted. Dates and repeats per user separate the two cases in minutes.</p></aside>
+</section>
+
+<section class="slide" data-label="Which segments" id="segments-before-looking" data-lo="LO6">
+  <div class="kicker">Choosing segments</div>
+  <h2>Name the segments before you look, from what the release or the traffic could change</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal flat"><h4>Who asks</h4><p class="small mb0">Language, crews or office staff, region.</p></div>
+    <div class="card c-cyan flat"><h4>What they ask</h4><p class="small mb0">Kind of question: procedure, safety, tool, out of scope.</p></div>
+    <div class="card c-navy flat"><h4>Through what</h4><p class="small mb0">Client version, channel, retrieval index.</p></div>
+  </div>
+  <div class="callout warn small mt"><b>Chance finds a segment.</b> Read 8 segments at 2 standard errors and the chance that at least one moves that far with no real change is 1 − 0.95⁸ = 0.34. A segment found after looking is a question for the next release, not evidence for this one.</div>
+  <aside class="notes"><p>Lab 2.4 fixes its eight segments in advance: two languages times four kinds. With 40 segments, two are expected past 2 standard errors by chance alone (40 × 0.05). Write the segment list into the release plan, next to the canary's metric, so nobody chooses it after seeing the numbers.</p></aside>
+</section>
+
 <section class="slide" data-label="Release B" id="release-b-within" data-lo="LO6">
   <div class="kicker">Lab 2.4 · step 4, from the course's run</div>
   <h2>Release B: the mix held, and Arabic procedures fell from 0.848 to 0.630</h2>
@@ -535,7 +539,23 @@ total  = mix + within</code></pre>
       <li>English procedures moved 3 points, 1.7 standard errors: with eight segments, one such move is expected by chance.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The release was meant to save input tokens; two passages leave out the later steps of long Arabic procedures. The offline set has few of them, which is why the gate missed it: add them. Choose segments before looking, by what the traffic or the release could change (who asks, what they ask, which client), and read each with its count and noise: with 40 segments, two will move by two standard errors by chance. The stretch computes the standard error for one segment.</p></aside>
+  <aside class="notes"><p>The release was meant to save input tokens; two passages leave out the later steps of long Arabic procedures. The offline set has few of them, which is why the gate missed it: add them. The next two slides return to how the segments were chosen and how to read one segment's noise.</p></aside>
+</section>
+
+<section class="slide" data-label="Noise" id="segment-noise" data-lo="LO6">
+  <div class="kicker">Worked from Lab 2.4's data</div>
+  <h2>Read each segment's change against its own standard error</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="one segment"><code class="language-text">se = √( r0(1 − r0)/n0 + r1(1 − r1)/n1 )</code></pre>
+    <table class="t small">
+      <tr><th>Segment</th><th class="num">n before, after</th><th class="num">change, points</th><th class="num">se</th><th class="num">ratio</th></tr>
+      <tr class="hl"><td>B, Arabic procedures</td><td class="num">382, 370</td><td class="num">−21.8</td><td class="num">3.1</td><td class="num">−7.0</td></tr>
+      <tr><td>B, English procedures</td><td class="num">468, 470</td><td class="num">−3.0</td><td class="num">1.8</td><td class="num">−1.7</td></tr>
+      <tr><td>A, Arabic out of scope</td><td class="num">32, 84</td><td class="num">+9.8</td><td class="num">9.3</td><td class="num">+1.1</td></tr>
+    </table>
+  </div>
+  <p class="small mt">A 10-point move in a segment of 32 requests is about one standard error: noise, however large it looks.</p>
+  <aside class="notes"><p>Recomputed from data/monitor/assistant_release_checks.csv: Arabic procedures 0.848 to 0.630; English procedures 0.936 to 0.906; Arabic out-of-scope 0.688 to 0.786. The stretch of Lab 2.4 computes the second row. A segment too small to read is a reason to add cases to the offline set, not to roll back.</p></aside>
 </section>
 
 <section class="slide" data-label="Decisions" id="two-decisions" data-lo="LO6">
@@ -546,6 +566,20 @@ total  = mix + within</code></pre>
 {"release": "assistant-2026.11.7", "decision": "roll back",
  "evidence": {"total": -0.0542, "mix": 0.0007, "within": -0.0549}}</code></pre>
   <aside class="notes"><p>Rolling back A would undo prompt v2's citation fix for nothing: the new crews would still ask in Arabic. The decision for A has an owner too: the field operations supervisor hears that the crew assistant's Arabic answers are now half its work.</p></aside>
+</section>
+
+<section class="slide" data-label="Dashboard" id="standardised-dashboard" data-lo="LO6">
+  <div class="kicker">On the release dashboard</div>
+  <h2>Show the standardised rate beside the raw one, at a reference mix fixed once</h2>
+  <table class="t small">
+    <tr><th>Week</th><th class="num">Arabic share</th><th class="num">ok share, raw</th><th class="num">ok share at the reference mix</th></tr>
+    <tr><td>before release A</td><td class="num">0.20</td><td class="num">0.914</td><td class="num">0.914</td></tr>
+    <tr><td>after release A</td><td class="num">0.48</td><td class="num">0.885</td><td class="num">0.915</td></tr>
+    <tr><td>before release B</td><td class="num">0.45</td><td class="num">0.896</td><td class="num">0.914</td></tr>
+    <tr class="hl"><td>after release B</td><td class="num">0.44</td><td class="num">0.842</td><td class="num">0.885</td></tr>
+  </table>
+  <p class="small mt">The raw line fell twice; the standardised line fell once, at release B. Watch the standardised line for releases and the raw one for workload.</p>
+  <aside class="notes"><p>Recomputed from Lab 2.4's data. The reference mix is the week before release A over the eight segments: English procedures 0.40, safety 0.16, tool 0.16, out of scope 0.08; Arabic 0.10, 0.04, 0.04, 0.02. Change the reference mix only on purpose, and log the change like a release, or the line jumps for no reason.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO6">

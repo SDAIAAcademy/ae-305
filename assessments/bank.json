@@ -917,6 +917,36 @@
       "weight": 1
     },
     {
+      "id": "q-d2-segment-noise",
+      "type": "single",
+      "prompt": "A week after a crew-assistant release, the release owner reads the eight segments named in the release plan (two languages times four kinds of question). Seven moved by less than one standard error. One stands out:\nEnglish tool questions: 40 requests before, 0.90 graded ok; 45 requests after, 0.78 graded ok.\nThe mix of segments did not change. What should the release log say about this segment?",
+      "options": [
+        "Roll back the release: a 12-point drop in one segment is too large to leave in production",
+        "Keep the release: the drop is about 1.5 standard errors, so add tool cases to the offline set",
+        "Route English tool questions to the previous release and keep the new one for every other segment",
+        "Merge English and Arabic tool questions into one segment and roll back if the merged drop is significant"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The standard error of the change is about √(0.90 × 0.10 / 40 + 0.78 × 0.22 / 45) = 0.078, so a 0.12 drop is about 1.5 standard errors; among eight segments, one move this size is expected by chance. The size of a drop means nothing without its count, splitting the service needs evidence that one segment is worse, and regrouping segments after looking is a search for significance, not a test.",
+      "misconceptions": [
+        "Reads the size of a drop without the noise of a 40-request segment",
+        "",
+        "Splits the service on a change that is within chance",
+        "Chooses segments after seeing the numbers"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "segment-noise",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "q-d3-span-pii",
       "type": "single",
       "prompt": "A developer wants to record every crew question as a span attribute. Questions sometimes contain a customer's phone number. What is the rule?",
