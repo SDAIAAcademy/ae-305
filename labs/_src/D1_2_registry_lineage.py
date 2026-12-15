@@ -39,6 +39,8 @@ print("quick mode:", K.QUICK)
 
 # %%
 # The reference state: the registry as it stood in October (about a minute)
+# On a slow or busy machine, set OPS_QUICK=1 in .env and restart the kernel: smaller models, the same
+# decisions, numbers a little different from the slides.
 REG = K.lab_dir("D1_2/registry")
 client = K.seed_registry(REG, quiet=False)
 

@@ -23,6 +23,7 @@ Aligned with AE-205: AE-305 now starts where AE-205's release and monitoring bas
 - Review fixes: day 4, session 2 marks `checkpointed-graph` and `idempotency-key` as recalls of AE-302 and adds the operating side: `deploy-and-open-runs` (drain within the grace period, 30 s by default on Kubernetes, and resume the open threads at start-up) and `thread-across-releases` (record the bundle on each thread; retire a bundle when no open thread names it); its summary and first outcome follow. Day 4, session 4 is tagged LO5 only (LO6 is mix shift). The LiteLLM notes mention the per-session agent budget of the current documentation.
 - Review fixes: Lab 4.4's runaway session runs to 80 steps in both modes, as its text and `runaway-session` say (full mode ran 200 steps, 1.00 SAR and 8,885 tokens on the last call, against the slide's 80 calls and 0.169 SAR).
 - Review fixes: `lineage-chain` shows the data snapshot Lab 1.2 prints after the recode (aedaff45…, 32,400 rows), and Lab 1.4's reference decisions name Region R2.
+- Review fixes: Labs 1.2, 1.4 and 3.4 build the reference registry and say "about a minute"; on a slow or busy machine it takes far longer, so their setup cells now point to quick mode (`OPS_QUICK=1` in `.env`, then restart the kernel): smaller models, the same decisions, numbers a little different from the slides (checked by running Labs 1.4 and 3.4 in both modes).
 
 ## 2027.2.0 (2026-11-24)
 

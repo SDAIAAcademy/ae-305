@@ -11,7 +11,8 @@
 #
 # **Reference state.** The registry of Lab 1.4 before the challengers (champion v3), the label calendar below,
 # Lab 3.2's alerts, October's cost log, and the contract in `contracts.py`. The registry takes about a minute to
-# build.
+# build; on a slow or busy machine, set `OPS_QUICK=1` in `.env` and restart the kernel (smaller models, the
+# same decisions, numbers a little different from the slides).
 #
 # **Tasks**
 # - [ ] 1 · Drift or schedule, and labels ready (6')
@@ -41,6 +42,8 @@ print("quick mode:", K.QUICK)
 
 # %%
 # The reference state: the registry with the champion v3 (about a minute)
+# On a slow or busy machine, set OPS_QUICK=1 in .env and restart the kernel: smaller models, the same
+# decisions, numbers a little different from the slides.
 import json
 
 import pandas as pd

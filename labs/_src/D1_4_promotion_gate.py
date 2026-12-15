@@ -39,6 +39,8 @@ print("quick mode:", K.QUICK)
 
 # %%
 # The reference state: the October registry (about a minute)
+# On a slow or busy machine, set OPS_QUICK=1 in .env and restart the kernel: smaller models, the same
+# decisions, numbers a little different from the slides.
 import pandas as pd
 
 client = K.seed_registry(K.lab_dir("D1_4/registry"), challengers=True, quiet=False)
