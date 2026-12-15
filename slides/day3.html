@@ -43,7 +43,7 @@
   <h2>One trace per request; one span per step, nested under the request</h2>
   <div class="trace s">
     <div class="ev call"><b>invoke_agent crew-assistant</b>612 ms · release assistant-2026.10.1</div>
-    <div class="ev result"><b>· retrieval manuals</b>278 ms · index v3 · 3 hits</div>
+    <div class="ev result"><b>· retrieval</b>278 ms · index v3 · 3 hits</div>
     <div class="ev result"><b>· chat steady</b>91 ms · 327 tokens in, 16 out</div>
     <div class="ev result"><b>· execute_tool get_feeder_status</b>150 ms</div>
     <div class="ev result"><b>· chat steady</b>93 ms · 367 tokens in, 15 out</div>
@@ -58,12 +58,12 @@
   <table class="t small">
     <tr><th>Operation</th><th>Span name</th><th>Attributes</th></tr>
     <tr><td>invoke_agent</td><td>invoke_agent crew-assistant</td><td>gen_ai.agent.name</td></tr>
-    <tr><td>retrieval</td><td>retrieval manuals</td><td>the index version, the hits</td></tr>
+    <tr><td>retrieval</td><td>retrieval</td><td>gen_ai.retrieval.top_k; the index version and the hits as the distributor's own attributes</td></tr>
     <tr><td>chat</td><td>chat steady</td><td>gen_ai.request.model, gen_ai.response.model, gen_ai.usage.input_tokens and output_tokens</td></tr>
     <tr><td>execute_tool</td><td>execute_tool get_feeder_status</td><td>gen_ai.tool.name, an error status</td></tr>
   </table>
   <div class="callout warn small mt"><b>Status: Development.</b> The conventions moved to their own repository and can still change. Pin the version you follow.</div>
-  <aside class="notes"><p>Source: OpenTelemetry semantic conventions for generative AI (checked November 2026). gen_ai.request.model is what the release asked for; gen_ai.response.model is what answered. When they differ, the provider moved an alias: Day 1's unrecorded snapshot change would have shown on every chat span.</p></aside>
+  <aside class="notes"><p>Source: OpenTelemetry semantic conventions for generative AI, now in the semantic-conventions-genai repository (checked December 2026). Most spans are named operation then target; a retrieval span is named only retrieval. gen_ai.request.model is what the release asked for; gen_ai.response.model is what answered. When they differ, the provider moved an alias: Day 1's unrecorded snapshot change would have shown on every chat span.</p></aside>
 </section>
 
 <section class="slide" data-label="Tracer" id="tracer-and-exporter" data-lo="LO4">
@@ -76,7 +76,7 @@ tracer = provider.get_tracer("ops.assistant")
 
 class TracedAssistant(assistant.Assistant):
     def retrieve(self, question):
-        with tracer.start_as_current_span("retrieval manuals") as span:
+        with tracer.start_as_current_span("retrieval") as span:
             span.set_attribute("gen_ai.operation.name", "retrieval")
             return super().retrieve(question)</code></pre>
   <aside class="notes"><p>In production a BatchSpanProcessor and an OTLP exporter send spans to a collector; Jaeger, Grafana Tempo, Langfuse and Phoenix accept OTLP. The lab keeps spans in memory so nothing leaves the laptop and no account is needed.</p></aside>

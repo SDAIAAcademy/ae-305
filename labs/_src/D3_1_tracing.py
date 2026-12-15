@@ -90,13 +90,14 @@ exporter.clear()
 # %% [markdown]
 # ## 2 · GenAI spans for retrieval, model and tool (6')
 #
-# The OpenTelemetry GenAI semantic conventions (status: Development, so names can still change) name a span
-# `"{operation} {target}"` and describe it with `gen_ai.*` attributes. The operations the crew assistant uses:
+# The OpenTelemetry GenAI semantic conventions (status: Development, so names can still change) name most spans
+# `"{operation} {target}"`, a retrieval span just `retrieval`, and describe each with `gen_ai.*` attributes. The
+# operations the crew assistant uses (`ops.*` attributes are the distributor's own):
 #
 # | Step | Span name | Attributes |
 # |---|---|---|
 # | the whole request | `invoke_agent crew-assistant` | `gen_ai.operation.name`, `gen_ai.agent.name`, and the release unit (step 3) |
-# | retrieval | `retrieval manuals` | `gen_ai.operation.name`, `ops.index`, `ops.hits` |
+# | retrieval | `retrieval` | `gen_ai.operation.name`, `gen_ai.retrieval.top_k`, `ops.index`, `ops.hits` |
 # | each model call | `chat {model}` | `gen_ai.operation.name`, `gen_ai.request.model`, `gen_ai.response.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens` |
 # | each tool call | `execute_tool {name}` | `gen_ai.operation.name`, `gen_ai.tool.name`, and an error status when the tool returns an error |
 #
@@ -127,8 +128,9 @@ class TracedAssistant(assistant.Assistant):
 
     def retrieve(self, question: str) -> list[dict]:
         # BEGIN SOLUTION
-        with tracer.start_as_current_span("retrieval manuals") as span:
+        with tracer.start_as_current_span("retrieval") as span:
             span.set_attribute("gen_ai.operation.name", "retrieval")
+            span.set_attribute("gen_ai.retrieval.top_k", self.release["retrieval"]["k"])
             span.set_attribute("ops.index", self.release["index"])
             hits = super().retrieve(question)
             span.set_attribute("ops.hits", [h["ref"] for h in hits])
@@ -169,7 +171,8 @@ class ReferenceTracedAssistant(assistant.Assistant):  # safety net: the referenc
             return super().answer(question)
 
     def retrieve(self, question):
-        with self._span("retrieval manuals", "retrieval", **{"ops.index": self.release["index"]}):
+        with self._span("retrieval", "retrieval", **{"gen_ai.retrieval.top_k": self.release["retrieval"]["k"],
+                                                     "ops.index": self.release["index"]}):
             return super().retrieve(question)
 
     def call_model(self, messages):
@@ -201,7 +204,7 @@ for s in exporter.get_finished_spans():
     print(f"{s.name:28} parent={s.parent.span_id % 10000 if s.parent else '-':>5}  {(s.end_time - s.start_time) / 1e6:7.1f} ms  "
           + ", ".join(f"{k}={v}" for k, v in s.attributes.items() if k != "gen_ai.operation.name"))
 names = {s.name for s in exporter.get_finished_spans()}
-assert {"invoke_agent crew-assistant", "retrieval manuals", "execute_tool get_feeder_status"} <= names, names
+assert {"invoke_agent crew-assistant", "retrieval", "execute_tool get_feeder_status"} <= names, names
 exporter.clear()
 
 # %% [markdown]
