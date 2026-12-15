@@ -628,9 +628,9 @@
         },
         {
           "title": "Durable execution and safe retries",
-          "summary": "Checkpoints let a crashed run resume; idempotency keys make a retry safe",
+          "summary": "Keep an agent's runs whole through crashes, deployments and retries: resume from checkpoints, key every write",
           "outcomes": [
-            "Resume a crashed agent run from its last checkpoint",
+            "Resume an agent's open runs from their checkpoints after a crash or a deployment",
             "Explain why a retry after a timeout can repeat a write",
             "Make a write tool idempotent with a key"
           ],
@@ -711,8 +711,7 @@
             "Keep the stopped sessions and hand them to a person"
           ],
           "lo": [
-            "LO5",
-            "LO6"
+            "LO5"
           ],
           "lab": {
             "id": "4.4",

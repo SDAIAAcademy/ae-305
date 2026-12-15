@@ -135,8 +135,8 @@
 </section>
 
 <section class="slide" data-label="Checkpointer" id="checkpointed-graph" data-lo="LO5">
-  <div class="kicker">Durable execution</div>
-  <h2>A checkpointer saves the state after every step, under a thread id</h2>
+  <div class="kicker">Durable execution · recall from AE-302 (state graphs with checkpoints)</div>
+  <h2>The checkpointer saves the state after every step, under a thread id</h2>
   <pre class="code s" data-file="Lab 4.2"><code class="language-python">g = StateGraph(Ticket)
 g.add_node("find_customer", find_customer)   # ... get_outage, create_ticket, notify_crew
 g.add_edge(START, "find_customer")
@@ -144,7 +144,7 @@ graph = g.compile(checkpointer=SqliteSaver(sqlite3.connect("checkpoints.db")))
 
 graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202"}})
 graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a crash</code></pre>
-  <aside class="notes"><p>LangGraph with the SQLite checkpointer runs on a laptop; in production the Postgres checkpointer or a durable execution engine plays the same part. Invoking with None on the same thread resumes from the last saved step.</p></aside>
+  <aside class="notes"><p>AE-302 built a checkpointed graph with an approval gate; do not teach the API again. Here the same mechanism is the ticket agent's, and the questions are operational: what a restart does without it, and what a deployment means for the runs in flight. LangGraph with the SQLite checkpointer runs on a laptop; in production the Postgres checkpointer or a durable execution engine plays the same part. Invoking with None on the same thread resumes from the last saved step.</p></aside>
 </section>
 
 <section class="slide" data-label="Resume" id="restart-vs-resume" data-lo="LO5">
@@ -172,7 +172,7 @@ graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a
 </section>
 
 <section class="slide" data-label="Idempotency" id="idempotency-key" data-lo="LO5">
-  <div class="kicker">Lab 4.2 · step 4</div>
+  <div class="kicker">Lab 4.2 · step 4 · request keys, recall from AE-302 (tool errors, retries and request keys)</div>
   <h2>An idempotency key names one intended write; a repeat returns the first result</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 4.2"><code class="language-python">key = hash(session_id, "create_ticket", args)
@@ -196,6 +196,34 @@ graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a
   </div>
   <div class="callout tip small mt"><b>Both, for every agent that writes.</b> The capstone's agent incident is a duplicate write.</div>
   <aside class="notes"><p>Stretch: a second process reads the crashed thread's state from SQLite and sees the ticket it already holds.</p></aside>
+</section>
+
+<section class="slide" data-label="Deployments" id="deploy-and-open-runs" data-lo="LO5">
+  <div class="kicker">Operating the agent</div>
+  <h2>Every deployment restarts the agent: drain the short runs, resume the waiting ones</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><h4>Drain</h4><p class="small mb0">Stop taking new sessions on the old pod and let a run that is mid-step finish within the grace period before the pod stops (30 seconds by default on Kubernetes).</p></div>
+    <div class="card c-cyan flat"><h4>Resume</h4><p class="small mb0">A run waiting for a person or a slow service cannot drain. When the new pod starts, resume every open thread whose saved state still has a next step.</p></div>
+  </div>
+  <pre class="code s mt" data-file="on start"><code class="language-python">for thread_id in open_sessions():                 # the agent's own session table
+    cfg = {"configurable": {"thread_id": thread_id}}
+    if graph.get_state(cfg).next:                  # a step is still to run
+        graph.invoke(None, cfg)</code></pre>
+  <aside class="notes"><p>The first complaint of the session was a deployment: the release process is what kills the most runs, far more often than a crash. The resume loop runs once at start-up and is safe to repeat because finished threads have no next step. The grace period is the pod's terminationGracePeriodSeconds; a run that needs longer is a resume case, not a reason to raise it to minutes.</p></aside>
+</section>
+
+<section class="slide" data-label="Across releases" id="thread-across-releases" data-lo="LO5">
+  <div class="kicker">A thread outlives the release that started it</div>
+  <h2>A run saved under one bundle may be resumed by the next</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>The checkpoint holds the state's fields and the name of the next node.</li>
+      <li>A release that renames a node or a state field may not resume an old thread correctly.</li>
+      <li>Record the bundle version on each thread when it starts.</li>
+    </ul>
+    <div class="callout tip small"><b>The rule.</b> Resume a thread with the bundle that started it, or migrate it on purpose; retire the old bundle only when no open thread names it.</div>
+  </div>
+  <aside class="notes"><p>This ties Session 1's bundle to durable state. Most agent releases change prompts and harness settings, not node names, and resume fine; the rule matters for the release that reshapes the graph. A canary that splits traffic by session keeps each thread on one bundle for the same reason.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO5">
@@ -379,7 +407,7 @@ graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a
   <pre class="code s" data-file="POST /key/generate"><code class="language-json">{"models": ["steady"], "max_budget": 2.9, "budget_duration": "1d",
  "metadata": {"agent": "ticket-agent", "version": "ticket-agent-2026.10.2"}}</code></pre>
   <p class="small mt">Budgets need the proxy's database (PostgreSQL); rate limits answer HTTP 429. Per-session step limits stay in the harness and the gateway policy.</p>
-  <aside class="notes"><p>Sources: LiteLLM documentation on budgets and rate limits (checked November 2026). The configuration in the lab is not run: it needs a database and a proxy. Tool names are examples, not endorsements.</p></aside>
+  <aside class="notes"><p>Sources: LiteLLM documentation on budgets and rate limits (checked December 2026). The budgets page now also lists a budget for one session of an agent (max_budget_per_session); the step limit stays in the harness either way. The configuration in the lab is not run: it needs a database and a proxy. Tool names are examples, not endorsements.</p></aside>
 </section>
 
 <section class="slide" data-label="Runbook" id="agent-runbook" data-lo="LO5">
