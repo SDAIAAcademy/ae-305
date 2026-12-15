@@ -60,7 +60,7 @@ print(runaway, "| daily budget", DAILY_BUDGET, "SAR")
 # %%
 gw0 = K.Gateway()
 svc = M.Services(OUT / "svc_runaway", outages=runaway["outages"])
-r = M.run_session(runaway["report"], svc, gateway=gw0, version=VERSION, session_id="S-4400", max_steps=K.pick(200, 80))
+r = M.run_session(runaway["report"], svc, gateway=gw0, version=VERSION, session_id="S-4400", max_steps=80)
 s = gw0.sessions["S-4400"]
 print(r["status"], "after", r["steps"], "model calls;", f"{s['spend']:.4f} SAR")
 print("tools called:", pd.Series([e["tool"] for e in r["events"] if e["type"] == "tool"]).value_counts().to_dict())
@@ -109,7 +109,7 @@ except NotImplementedError:  # safety net
         return f"daily budget {DAILY_BUDGET}" if state["day_spend"] >= DAILY_BUDGET else None
 gw1 = K.Gateway(policy)
 svc = M.Services(OUT / "svc_limited", outages=runaway["outages"])
-r1 = M.run_session(runaway["report"], svc, gateway=gw1, version=VERSION, session_id="S-4401", max_steps=K.pick(200, 80))
+r1 = M.run_session(runaway["report"], svc, gateway=gw1, version=VERSION, session_id="S-4401", max_steps=80)
 print(r1["status"], "after", r1["steps"], "model calls;", f"{gw1.sessions['S-4401']['spend']:.4f} SAR")
 print(gw1.events[-1])
 svc.close()
@@ -141,7 +141,7 @@ try:
     # BEGIN SOLUTION
     for i, acc in enumerate(accounts, 1):
         res = M.run_session(f"Any news on my outage? Account {acc}.", svc, gateway=gw, version=VERSION,
-                            session_id=f"S-44{10 + i}", store=store, max_steps=K.pick(200, 80))
+                            session_id=f"S-44{10 + i}", store=store, max_steps=80)
         runs.append(res)
         stopped = sum(1 for e in gw.events if e["event"] == "refused" and e["why"].startswith("step limit"))
         if stopped >= 2 and VERSION not in gw.killed:
@@ -150,7 +150,7 @@ try:
 except NotImplementedError:  # safety net
     for i, acc in enumerate(accounts, 1):
         runs.append(M.run_session(f"Any news on my outage? Account {acc}.", svc, gateway=gw, version=VERSION,
-                                  session_id=f"S-44{10 + i}", store=store, max_steps=K.pick(200, 80)))
+                                  session_id=f"S-44{10 + i}", store=store, max_steps=80))
         if sum(e["event"] == "refused" for e in gw.events) >= 2 and VERSION not in gw.killed:
             gw.kill(VERSION, by="MLOps platform lead")
 for res in runs:
