@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.3.1 (2026-12-15)
+
+- Lab kit: `opskit.py` trains the fault-risk model on one OpenMP thread (`OMP_NUM_THREADS`, default 1; set it in `.env` or the shell to use more). With a thread per core, training on a busy machine was many times slower (756 s against 21.8 s with one thread in the course's test run). The models are identical with 1, 2, 4 and the default 14 threads, so every decision and figure on the slides is unchanged; Labs 1.2, 1.3, 1.4 and 3.4 were run again. The labs README lists the setting.
+
 ## 2027.3.0 (2026-12-14)
 
 Aligned with AE-205: AE-305 now starts where AE-205's release and monitoring basics end.

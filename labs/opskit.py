@@ -41,6 +41,17 @@ try:
 except ImportError:  # python-dotenv is optional
     pass
 
+# One thread for model training. HistGradientBoosting starts an OpenMP thread per core; the model is the same with
+# any number of threads, but on a busy machine a thread per core made training many times slower (in the course's
+# test run, 756 s with the default threads against 21.8 s with one). OMP_NUM_THREADS in .env or the shell overrides it.
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+if "sklearn" in sys.modules:  # imported before opskit: its OpenMP runtime has already read the setting
+    try:
+        from threadpoolctl import threadpool_limits
+        threadpool_limits(int(os.environ["OMP_NUM_THREADS"]), user_api="openmp")
+    except (ImportError, ValueError):
+        pass
+
 QUICK = os.environ.get("OPS_QUICK", "0") == "1"
 REGIONS = {r: f"Region {r}" for r in ("R1", "R2", "R3", "R4", "R5", "R6")}  # R2 is in the mountains, R5 on the coast
 # The one-hot columns keep the order of the first release: column order is part of the model's input signature.

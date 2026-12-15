@@ -41,6 +41,7 @@ Run `00_setup_check.ipynb` once before Day 1.
 | `OPS_MODEL_SWIFT` | `google/gemma-4-26b-a4b-it:free` | the hosted model behind `swift`, the cheaper candidate of Lab 2.2 |
 | `OPS_MODEL` | empty | `scripted` forces the stand-in model even with a key |
 | `OPS_QUICK` | `0` | `1` trains smaller models, for slow machines and for the course's own test runs |
+| `OMP_NUM_THREADS` | `1` | threads for training the fault-risk model; the model is the same with any number, and one thread avoids slow training on a busy machine |
 
 Free models change often. If a default disappears, pick another free model with tool calling.
 
