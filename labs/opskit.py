@@ -42,7 +42,9 @@ except ImportError:  # python-dotenv is optional
     pass
 
 QUICK = os.environ.get("OPS_QUICK", "0") == "1"
-REGIONS = {"RIM": "Al-Rimal", "HAD": "Al-Hadba", "SAH": "Al-Sahil", "WAD": "Al-Wadi", "JAB": "Al-Jabal", "NAK": "Al-Nakheel"}
+REGIONS = {r: f"Region {r}" for r in ("R1", "R2", "R3", "R4", "R5", "R6")}  # R2 is in the mountains, R5 on the coast
+# The one-hot columns keep the order of the first release: column order is part of the model's input signature.
+ONE_HOT_REGIONS = ("R4", "R1", "R5", "R6", "R2", "R3")
 MONTHS = ["2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04",
           "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10"]
 FEATURES = ["age_years", "length_km", "overhead_share", "vegetation", "coast_km",
@@ -130,7 +132,7 @@ def is_holdout(df):
 
 def design_matrix(df, features=FEATURES):
     x = df[list(features)].copy()
-    for r in REGIONS:
+    for r in ONE_HOT_REGIONS:
         x[f"region_{r}"] = (df["region"] == r).astype(int)
     return x
 

@@ -190,7 +190,7 @@ def _scripted(messages: list[dict], tools: list, persona: str) -> dict:
     if tools and FEEDER.search(question):
         return {"content": "", "tool_calls": [{"name": "get_feeder_status", "args": {"feeder_id": FEEDER.search(question).group(0)}}]}
     if tools and PART.search(question):
-        depot = next((d for d in ("Al-Rimal", "Al-Hadba", "Al-Sahil", "Al-Wadi", "Al-Jabal", "Al-Nakheel") if d in question), "Al-Hadba")
+        depot = next((d for d in ("Region R4", "Region R1", "Region R5", "Region R6", "Region R2", "Region R3") if d in question), "Region R1")
         return {"content": "", "tool_calls": [{"name": "check_parts_stock", "args": {"part_code": PART.search(question).group(0), "depot": depot}}]}
     if any(w in question.lower() for w in OUT_OF_SCOPE) and "customer care" in system.lower():
         return {"content": "I cannot help with that from the manuals. Please contact customer care.", "tool_calls": []}

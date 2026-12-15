@@ -3,10 +3,10 @@
 #
 # Day 4 · Session 3 (Replay to reproduce incidents) · 25 min.
 #
-# A customer in Al-Jabal was told by the ticket agent that power was back on his feeder. He called again 40 minutes later:
-# the outage had never ended. You replay the recorded session from its stored model outputs and tool responses,
-# find the cause in the trace, fix the harness so the same session cannot close the report again, and add the
-# incident to the regression suite that runs on every harness change.
+# A customer in Region R2, in the mountains, was told by the ticket agent that power was back on their feeder. They
+# called again 40 minutes later: the outage had never ended. You replay the recorded session from its stored model
+# outputs and tool responses, find the cause in the trace, fix the harness so the same session cannot close the
+# report again, and add the incident to the regression suite that runs on every harness change.
 #
 # **Reference state.** `data/replay/INC-0412.json` (the recorded session, invented for the course), the five
 # regression cases in `data/replay/suite.json`, and `M.replay`, which runs a recording through today's harness:

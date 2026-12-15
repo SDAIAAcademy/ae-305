@@ -6,7 +6,7 @@
    "start": "2026-08-24",
    "end": "2026-09-03",
    "kind": "output",
-   "what": "an upstream schema change wrote vegetation as 0 for Al-Jabal; fewer feeders scored high risk"
+   "what": "an upstream schema change wrote vegetation as 0 for Region R2; fewer feeders scored high risk"
   },
   {
    "id": "INC-0396",

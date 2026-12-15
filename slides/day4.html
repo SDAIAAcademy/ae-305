@@ -80,7 +80,7 @@
   <div class="kicker">Lab 4.1 · step 4, from the course's run</div>
   <h2>Run from the released folder, and write the bundle version into every session log</h2>
   <div class="trace s">
-    <div class="ev call"><b>find_customer</b>ACC-40000137 → feeder F-2414, Al-Wadi</div>
+    <div class="ev call"><b>find_customer</b>ACC-40000137 → feeder F-2414, Region R6</div>
     <div class="ev call"><b>get_outage</b>F-2414 → none</div>
     <div class="ev call"><b>create_ticket</b>→ OT-31001</div>
     <div class="ev call"><b>notify_crew</b>OT-31001 → notified</div>
@@ -223,7 +223,7 @@ graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a
 
 <section class="slide" data-label="The incident" id="inc-0412" data-lo="LO5">
   <div class="kicker">INC-0412 · invented for the course</div>
-  <h2>The ticket agent told a customer in Al-Jabal that power was back; it never was</h2>
+  <h2>The ticket agent told a customer in Region R2 that power was back; it never was</h2>
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Customer</span>Salam, my house has had no power for two hours. Account ACC-40005754.</div>
@@ -238,7 +238,7 @@ graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a
   <div class="kicker">Lab 4.3 · step 1</div>
   <h2>Step 2 returned "restored", 140 minutes old, and the agent closed the report on it</h2>
   <div class="trace s">
-    <div class="ev call"><b>1 find_customer</b>→ F-3350, Al-Jabal</div>
+    <div class="ev call"><b>1 find_customer</b>→ F-3350, Region R2</div>
     <div class="ev error"><b>2 get_outage</b>→ restored, ticket OT-30412, age 140 minutes</div>
     <div class="ev call"><b>3 close_report</b>→ closed</div>
     <div class="ev final"><b>4 final</b>Power is restored on your feeder F-3350.</div>
@@ -327,7 +327,7 @@ graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a
   <div class="cols cols-2">
     <div class="stat"><div class="big">80 calls · 0.169 SAR</div><div class="lbl">one session with no limits, from the course's run</div></div>
     <ul class="bullets small">
-      <li>Input tokens per call grew from 124 to 3,606: each call resends the conversation.</li>
+      <li>Input tokens per call grew from 124 to 3,605: each call resends the conversation.</li>
       <li>The cost of a loop grows with the square of its length.</li>
       <li>For three days, the ticket agent's cost per resolved report rose about eightfold.</li>
     </ul>

@@ -286,7 +286,7 @@ except NotImplementedError:
 #    retraining on it; retraining would teach the model the error.</details>
 # 3. Why can input monitors not replace accuracy monitoring?
 #    <details><summary>Answer</summary>Inputs can move without hurting the model and the model can fail with stable
-#    inputs; once labels arrive (30 days, longer in Al-Jabal), measure the model itself.</details>
+#    inputs; once labels arrive (30 days, longer in Region R2), measure the model itself.</details>
 #
 # ## Carry forward
 #

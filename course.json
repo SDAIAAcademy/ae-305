@@ -220,7 +220,7 @@
             "id": "1.4",
             "title": "Champion, challenger and the regional gate",
             "minutes": 25,
-            "summary": "Compare the champion with two challengers overall and by region; one is better overall but worse in Al-Jabal, one passes both; promote only the one that passes.",
+            "summary": "Compare the champion with two challengers overall and by region; one is better overall but worse in Region R2, one passes both; promote only the one that passes.",
             "href": "D1_4_promotion_gate.ipynb",
             "steps": [
               {

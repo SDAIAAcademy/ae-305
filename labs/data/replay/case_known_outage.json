@@ -29,7 +29,7 @@
    "result": {
     "account": "ACC-40000822",
     "feeder_id": "F-3567",
-    "region": "JAB",
+    "region": "R2",
     "life_support": false
    }
   },
@@ -39,7 +39,7 @@
    "content": "{\"tool\": \"get_outage\", \"args\": {\"feeder_id\": \"F-3567\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 173,
+    "input_tokens": 172,
     "output_tokens": 13
    }
   },
@@ -63,7 +63,7 @@
    "content": "{\"final\": \"There is a known outage on your feeder F-3567, ticket OT-30400. A crew is working on it.\"}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 218,
+    "input_tokens": 217,
     "output_tokens": 25
    }
   }

@@ -283,11 +283,11 @@ if not path.exists():
   <h2>A broken batch trains without an error</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Al-Hadba's load arrived as a fraction: feeder F-0801 reads <code>0.815</code>, not 81.5.</li>
+      <li>Region R1's load arrived as a fraction: feeder F-0801 reads <code>0.815</code>, not 81.5.</li>
       <li>36 rows arrived twice.</li>
-      <li>14 Al-Sahil rows carry the code <code>"SAH "</code>, with a trailing space.</li>
+      <li>14 Region R5 rows carry the code <code>"R5 "</code>, with a trailing space.</li>
     </ul>
-    <div class="card c-coral flat"><h4>Training does not complain</h4><p class="small mb0">Every value is a valid number or string. The model learns that Al-Hadba never has load, and its metric on the same broken data can look fine.</p></div>
+    <div class="card c-coral flat"><h4>Training does not complain</h4><p class="small mb0">Every value is a valid number or string. The model learns that Region R1 never has load, and its metric on the same broken data can look fine.</p></div>
   </div>
   <aside class="notes"><p>The three faults are the planted problems of data/batches/feeders_2026-09.csv. Ask: which one would a metric catch? None reliably: that is why the contract is checked before training, not after.</p></aside>
 </section>
@@ -309,7 +309,7 @@ if not path.exists():
   <pre class="code s" data-file="Lab 1.3"><code class="language-python">import pandera.pandas as pa
 SCHEMA = pa.DataFrameSchema({
     "feeder_id": pa.Column(str, pa.Check.str_matches(r"^F-\d{4}$")),
-    "region": pa.Column(str, pa.Check.isin(["RIM", "HAD", "SAH", "WAD", "JAB", "NAK"])),
+    "region": pa.Column(str, pa.Check.isin(["R4", "R1", "R5", "R6", "R2", "R3"])),
     "load_peak_pct": pa.Column(float, pa.Check.in_range(20, 150)),
     "fault_30d": pa.Column(int, pa.Check.isin([0, 1])),
     ...
@@ -343,7 +343,7 @@ SCHEMA.validate(df, lazy=True)   # every failure, not the first</code></pre>
     <div class="ev error"><b>2026-09</b>load ok · validate STOPPED: 3 contract problems</div>
     <div class="ev result"><b>report</b>36 duplicate feeder_id rows · load_peak_pct: 807 rows outside 20 to 150 · region: 14 rows not an allowed code</div>
   </div>
-  <aside class="notes"><p>Real output of the solution run. 807 rather than 800 because duplicated Al-Hadba rows fail the range too. August is the drifted month: it passes the contract, because drift is not corruption. Day 3 deals with drift.</p></aside>
+  <aside class="notes"><p>Real output of the solution run. 807 rather than 800 because duplicated Region R1 rows fail the range too. August is the drifted month: it passes the contract, because drift is not corruption. Day 3 deals with drift.</p></aside>
 </section>
 
 <section class="slide" data-label="Not a fix" id="report-dont-repair" data-lo="LO2">
@@ -380,7 +380,7 @@ SCHEMA.validate(df, lazy=True)   # every failure, not the first</code></pre>
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" data-label="Salt fog" id="salt-fog-drift" data-lo="LO2">
-  <div class="kicker">August in Al-Sahil</div>
+  <div class="kicker">August in Region R5, on the coast</div>
   <h2>Salt fog started tripping coastal lines, and the champion had never seen it</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
@@ -388,7 +388,7 @@ SCHEMA.validate(df, lazy=True)   # every failure, not the first</code></pre>
       <li>The champion was trained on November to July: distance to the coast never mattered.</li>
       <li>Two challengers were trained in October on February to August.</li>
     </ul>
-    <div class="stat"><div class="big">0.742</div><div class="lbl">champion's AUC in Al-Sahil on the August holdout (0.830 overall)</div></div>
+    <div class="stat"><div class="big">0.742</div><div class="lbl">champion's AUC in Region R5 on the August holdout (0.830 overall)</div></div>
   </div>
   <aside class="notes"><p>Numbers from the course's full run of Lab 1.4 (quick mode gives slightly different values). The cause is planted in the generator; manual MM-11, which arrives with the index refresh on Day 2, describes insulator washing after salt fog warnings, so the two systems tell the same story.</p></aside>
 </section>
@@ -407,14 +407,14 @@ SCHEMA.validate(df, lazy=True)   # every failure, not the first</code></pre>
 
 <section class="slide" data-label="The table" id="auc-by-region-table" data-lo="LO2">
   <div class="kicker">Lab 1.4 · step 2, from the course's run</div>
-  <h2>Both challengers win overall; one loses Al-Jabal</h2>
+  <h2>Both challengers win overall; one loses Region R2</h2>
   <table class="t small">
-    <tr><th></th><th class="num">all</th><th class="num">RIM</th><th class="num">HAD</th><th class="num">SAH</th><th class="num">WAD</th><th class="num">JAB</th><th class="num">NAK</th></tr>
-    <tr><td>champion</td><td class="num">0.830</td><td class="num">0.889</td><td class="num">0.814</td><td class="num">0.742</td><td class="num">0.774</td><td class="num">0.879</td><td class="num">0.748</td></tr>
-    <tr class="hl"><td>challenger-a</td><td class="num">0.851</td><td class="num">0.888</td><td class="num">0.812</td><td class="num">0.917</td><td class="num">0.784</td><td class="num">0.810</td><td class="num">0.809</td></tr>
-    <tr><td>challenger-b</td><td class="num">0.872</td><td class="num">0.890</td><td class="num">0.815</td><td class="num">0.919</td><td class="num">0.779</td><td class="num">0.873</td><td class="num">0.811</td></tr>
+    <tr><th></th><th class="num">all</th><th class="num">R1</th><th class="num">R2</th><th class="num">R3</th><th class="num">R4</th><th class="num">R5</th><th class="num">R6</th></tr>
+    <tr><td>champion</td><td class="num">0.830</td><td class="num">0.814</td><td class="num">0.879</td><td class="num">0.748</td><td class="num">0.889</td><td class="num">0.742</td><td class="num">0.774</td></tr>
+    <tr class="hl"><td>challenger-a</td><td class="num">0.851</td><td class="num">0.812</td><td class="num">0.810</td><td class="num">0.809</td><td class="num">0.888</td><td class="num">0.917</td><td class="num">0.784</td></tr>
+    <tr><td>challenger-b</td><td class="num">0.872</td><td class="num">0.815</td><td class="num">0.873</td><td class="num">0.811</td><td class="num">0.890</td><td class="num">0.919</td><td class="num">0.779</td></tr>
   </table>
-  <aside class="notes"><p>Full-mode run, holdout of 1,200 feeders in August. Cover the region columns first and ask the room to pick a challenger from "all" alone; then uncover Al-Jabal.</p></aside>
+  <aside class="notes"><p>Full-mode run, holdout of 1,200 feeders in August. Cover the region columns first and ask the room to pick a challenger from "all" alone; then uncover Region R2.</p></aside>
 </section>
 
 <section class="slide" data-label="Why A fails" id="first-cut-delayed-labels" data-lo="LO2">
@@ -422,13 +422,13 @@ SCHEMA.validate(df, lazy=True)   # every failure, not the first</code></pre>
   <h2>Challenger A learned from labels that had not arrived yet</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>The first cut of the August batch came before the inspections of the most wooded Al-Jabal feeders were entered.</li>
+      <li>The first cut of the August batch came before the inspections of the most wooded Region R2 feeders, in the mountains, were entered.</li>
       <li>Their faults read 0, so A learned that wooded mountain feeders are safe.</li>
       <li>The complete batch came three weeks later; challenger B was trained on it.</li>
     </ul>
     <div class="card c-coral flat"><h4>A data problem no contract catches</h4><p class="small mb0">0 is a valid label. The regional comparison shows it; the lineage rule stops it earlier.</p></div>
   </div>
-  <aside class="notes"><p>The first cut is data/late_labels/feeders_2026-08_first_cut.csv: the top fifth of Al-Jabal feeders by vegetation have their faults set to 0. Day 3, Session 2 returns to delayed labels and Session 4 makes "labels complete" a condition of the retraining trigger.</p></aside>
+  <aside class="notes"><p>The first cut is data/late_labels/feeders_2026-08_first_cut.csv: the top fifth of Region R2 feeders by vegetation have their faults set to 0. Day 3, Session 2 returns to delayed labels and Session 4 makes "labels complete" a condition of the retraining trigger.</p></aside>
 </section>
 
 <section class="slide" data-label="Lineage first" id="lineage-before-metrics" data-lo="LO1 LO2">
@@ -464,9 +464,9 @@ client.set_model_version_tag("fault-risk", new, "promoted_reason",
     <ul class="bullets small">
       <li>200 holdout feeders per region, 16 to 81 of them with a fault in August.</li>
       <li>Resample them and a region's AUC moves by a few hundredths.</li>
-      <li>Challenger B is at most 0.006 worse in any region (Al-Jabal): noise. A is 0.069 worse there: not noise.</li>
+      <li>Challenger B is at most 0.006 worse in any region (Region R2): noise. A is 0.069 worse there: not noise.</li>
     </ul>
-    <div class="callout tip small"><b>Stretch.</b> Bootstrap the Al-Wadi gap of challenger B and read whether its interval includes zero.</div>
+    <div class="callout tip small"><b>Stretch.</b> Bootstrap the Region R6 gap of challenger B and read whether its interval includes zero.</div>
   </div>
   <aside class="notes"><p>Set the tolerance from a bootstrap on your own holdout, write it into the gate, and do not change it during a release because a candidate fails by a little: that is how gates erode.</p></aside>
 </section>
@@ -475,12 +475,12 @@ client.set_model_version_tag("fault-risk", new, "promoted_reason",
   <div class="kicker">Checkpoint</div>
   <h2>Better on average</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">Challenger A beats the champion overall (0.851 against 0.830) and is 0.069 worse in Al-Jabal. The tolerance is 0.03. What happens?</p>
+    <p class="lead">Challenger A beats the champion overall (0.851 against 0.830) and is 0.069 worse in Region R2. The tolerance is 0.03. What happens?</p>
     <div class="opts">
       <div class="opt" data-why="Lets the average decide: a region's crews would inspect the wrong feeders">Promote it: the overall gain is larger than one region's loss</div>
       <div class="opt" data-why="Changes the rule during a release to let a candidate through">Raise the tolerance to 0.07 for this release</div>
       <div class="opt" data-ok>Reject it, record the region and the cause, and look at challenger B</div>
-      <div class="opt" data-why="Splits the service without evidence that a second model is needed">Use A everywhere except Al-Jabal</div>
+      <div class="opt" data-why="Splits the service without evidence that a second model is needed">Use A everywhere except Region R2</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The gate exists for exactly this case. The rule was set before the release and the regional loss is far outside the noise.</div>
   </div>

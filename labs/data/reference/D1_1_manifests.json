@@ -2,7 +2,7 @@
  "run_A": {
   "run": "run_A",
   "date": "2026-10-05",
-  "release": "rel-b1d9a74784b3",
+  "release": "rel-7ec1a370bdac",
   "systems": {
    "classifier": {
     "registry": "fault-risk@champion v3",
@@ -11,7 +11,7 @@
    },
    "assistant": {
     "prompt": "f1fbcb2dd738",
-    "tools": "826242675709",
+    "tools": "997a6235990e",
     "index": "v3",
     "index_fingerprint": "341201fbf434",
     "retrieval": {
@@ -32,7 +32,7 @@
  "run_B": {
   "run": "run_B",
   "date": "2026-10-19",
-  "release": "rel-147cd8fa053a",
+  "release": "rel-d718ad9b7151",
   "systems": {
    "classifier": {
     "registry": "fault-risk@champion v3",
@@ -41,7 +41,7 @@
    },
    "assistant": {
     "prompt": "f1fbcb2dd738",
-    "tools": "826242675709",
+    "tools": "997a6235990e",
     "index": "v3",
     "index_fingerprint": "341201fbf434",
     "retrieval": {

@@ -84,7 +84,7 @@ Synthetic and deterministic (`prepare_data.py`, standard library only, seed 305)
 | Data | File | Contents |
 |---|---|---|
 | Feeders and monthly batches | `data/feeders.csv`, `data/batches/feeders_<month>.csv` | 4,800 feeders in six regions; twelve batches from 2025-11 to 2026-10 with the label `fault_30d` |
-| Late labels | `data/late_labels/feeders_2026-08_first_cut.csv` | August as first delivered, before the Al-Jabal inspections |
+| Late labels | `data/late_labels/feeders_2026-08_first_cut.csv` | August as first delivered, before the Region R2 inspections |
 | Manuals | `data/manuals/v3`, `v4` | ten maintenance manuals; v4 revises MM-02 and adds MM-11 |
 | The crew assistant | `data/assistant/` | two prompts, tool schemas, four release files (champion and three candidates) |
 | Offline evaluation | `data/eval/assistant_eval.jsonl` | 24 cases: procedures, safety steps, out of scope, tools |
@@ -99,10 +99,10 @@ Synthetic and deterministic (`prepare_data.py`, standard library only, seed 305)
 **Planted problems, for the trainer.**
 - Between run A and run B, the provider alias `steady-latest` moved from `steady-2026-09-12` to `steady-2026-10-14`
   and nobody recorded it. The threshold change from 0.35 to 0.30 was recorded.
-- The September batch has 36 duplicate rows, Al-Hadba load written as fractions (807 rows) and 14 region codes with a
+- The September batch has 36 duplicate rows, Region R1 load written as fractions (807 rows) and 14 region codes with a
   trailing space.
-- August is drifted: hotter, dustier, and Al-Sahil's coastal overhead feeders fault more. Challenger A was trained on
-  August's first cut and is worse in Al-Jabal. Challenger B passes.
+- August is drifted: hotter, dustier, and Region R5's coastal overhead feeders fault more. Challenger A was trained on
+  August's first cut and is worse in Region R2. Challenger B passes.
 - The crew assistant's cheaper model drops the last two steps of the isolation procedure (E02).
 - The October snapshot is slow and weaker on Arabic text, which the Arabic-heavy shift from minute 70 reveals.
 - The ticket agent loops on 14 to 16 October (Lab 4.4).

@@ -27,12 +27,12 @@
     "depot": {
      "type": "string",
      "enum": [
-      "Al-Rimal",
-      "Al-Hadba",
-      "Al-Sahil",
-      "Al-Wadi",
-      "Al-Jabal",
-      "Al-Nakheel"
+      "Region R4",
+      "Region R1",
+      "Region R5",
+      "Region R6",
+      "Region R2",
+      "Region R3"
      ]
     }
    },

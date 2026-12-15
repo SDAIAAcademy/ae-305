@@ -34,7 +34,7 @@
    "result": {
     "account": "ACC-40000411",
     "feeder_id": "F-4293",
-    "region": "NAK",
+    "region": "R3",
     "life_support": false
    }
   },
@@ -44,7 +44,7 @@
    "content": "{\"tool\": \"get_outage\", \"args\": {\"feeder_id\": \"F-4293\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 178,
+    "input_tokens": 177,
     "output_tokens": 13
    }
   },
@@ -68,7 +68,7 @@
    "content": "{\"tool\": \"create_ticket\", \"args\": {\"account\": \"ACC-40000411\", \"feeder_id\": \"F-4293\", \"summary\": \"customer reports no power\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 221,
+    "input_tokens": 220,
     "output_tokens": 31
    }
   },
@@ -98,7 +98,7 @@
    "content": "{\"tool\": \"notify_crew\", \"args\": {\"ticket_id\": \"OT-31002\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 270,
+    "input_tokens": 269,
     "output_tokens": 14
    }
   },
@@ -120,7 +120,7 @@
    "content": "{\"final\": \"I opened ticket OT-31002 for your feeder F-4293 and sent it to the duty crew.\"}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 306,
+    "input_tokens": 305,
     "output_tokens": 22
    }
   }

@@ -108,7 +108,7 @@ print(lang_a.unstack("period").to_string())
 print(by_segment(A, ["lang", "kind"]).unstack("period").to_string())
 
 # %% [markdown]
-# 🔍 English answers are as good as before, and so are Arabic ones. What moved is the weight: the Al-Jabal night
+# 🔍 English answers are as good as before, and so are Arabic ones. What moved is the weight: the Region R2 night
 # crews started using the crew assistant the same week, in Arabic, so the Arabic share of requests more than doubled. Arabic
 # answers grade lower than English ones before and after the release.
 
@@ -198,7 +198,7 @@ try:
     # BEGIN SOLUTION
     decisions = [
         {"release": "assistant-2026.11.1", "decision": "keep", "evidence": split_a,
-         "note": "the drop is the mix: the Arabic share rose from 0.20 to 0.48 as the Al-Jabal night crews joined; "
+         "note": "the drop is the mix: the Arabic share rose from 0.20 to 0.48 as the Region R2 night crews joined; "
                  "tell the field operations supervisor and add Arabic cases to the offline set"},
         {"release": "assistant-2026.11.7", "decision": "roll back", "evidence": split_b,
          "note": "Arabic procedure answers fell inside the segment; restore three passages, then test the "

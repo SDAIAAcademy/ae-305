@@ -4,7 +4,7 @@
 
 Standard library only, fixed seed (305): the same bytes on every run. Everything is invented. The recorded
 agent sessions are written afterwards by _tools/make_reference.py, which runs the agent code on this data.
-Planted problems and the lab that finds each are listed in solutions/answer_key.md.
+Planted problems and the lab that finds each are listed in README.md ("The case study data").
 """
 from __future__ import annotations
 
@@ -21,13 +21,13 @@ sys.path.insert(0, str(LABS / "_tools"))
 import manuals  # noqa: E402
 
 SEED = 305
-REGIONS = {  # code: (name, temp offset, dust offset, vegetation mean, overhead mean)
-    "RIM": ("Al-Rimal", 2.0, 0.20, 0.08, 0.70),
-    "HAD": ("Al-Hadba", 0.0, 0.05, 0.10, 0.35),
-    "SAH": ("Al-Sahil", -2.0, 0.00, 0.12, 0.60),
-    "WAD": ("Al-Wadi", 0.5, 0.05, 0.20, 0.55),
-    "JAB": ("Al-Jabal", -6.0, -0.05, 0.62, 0.80),
-    "NAK": ("Al-Nakheel", 1.0, 0.10, 0.15, 0.65),
+REGIONS = {  # code: (name, temp offset, dust offset, vegetation mean, overhead mean); R2 is in the mountains, R5 on the coast
+    "R4": ("Region R4", 2.0, 0.20, 0.08, 0.70),
+    "R1": ("Region R1", 0.0, 0.05, 0.10, 0.35),
+    "R5": ("Region R5", -2.0, 0.00, 0.12, 0.60),
+    "R6": ("Region R6", 0.5, 0.05, 0.20, 0.55),
+    "R2": ("Region R2", -6.0, -0.05, 0.62, 0.80),
+    "R3": ("Region R3", 1.0, 0.10, 0.15, 0.65),
 }
 MONTHS = ["2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04",
           "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10"]
@@ -72,7 +72,7 @@ def make_feeders(rng):
                 "length_km": round(rng.uniform(3, 60), 1),
                 "overhead_share": round(clip(rng.gauss(oh, 0.15), 0, 1), 2),
                 "vegetation": round(clip(rng.gauss(veg, 0.15), 0, 1), 2),
-                "coast_km": round(rng.uniform(0.5, 30), 1) if code == "SAH" else round(rng.uniform(40, 300), 1),
+                "coast_km": round(rng.uniform(0.5, 30), 1) if code == "R5" else round(rng.uniform(40, 300), 1),
             })
     return feeders
 
@@ -82,9 +82,9 @@ def risk_logit(row, month):
          + 10.0 * row["overhead_share"] * row["vegetation"]
          + 0.07 * (row["peak_temp_c"] - 35) + 2.2 * row["dust_index"]
          + 0.03 * (row["load_peak_pct"] - 75) + 0.45 * row["faults_90d"])
-    if row["region"] == "JAB":                      # mountain feeders: many trees, but short lines and regular patrols
+    if row["region"] == "R2":                       # mountain feeders: many trees, but short lines and regular patrols
         z -= 1.8
-    if row["region"] == "SAH" and month >= DRIFTED:  # salt fog: a new cause of faults on overhead lines near the coast
+    if row["region"] == "R5" and month >= DRIFTED:   # salt fog: a new cause of faults on overhead lines near the coast
         z += 7.0 * row["overhead_share"] * (1 if row["coast_km"] < 10 else 0) - 1.5
     return z
 
@@ -113,13 +113,13 @@ def corrupt(rng, rows):
     out = []
     for r in rows:
         r = dict(r)
-        if r["region"] == "HAD":                  # 1. load written as a fraction after an export change
+        if r["region"] == "R1":                   # 1. load written as a fraction after an export change
             r["load_peak_pct"] = round(r["load_peak_pct"] / 100, 3)
         out.append(r)
     for r in rng.sample(out, 36):                 # 2. 36 rows delivered twice
         out.append(dict(r))
-    for r in [r for r in out if r["region"] == "SAH"][:14]:
-        r["region"] = "SAH "                       # 3. a region code with a trailing space
+    for r in [r for r in out if r["region"] == "R5"][:14]:
+        r["region"] = "R5 "                        # 3. a region code with a trailing space
     return out
 
 
@@ -127,11 +127,11 @@ FIELDS = ["month", "feeder_id", "region"] + FEATURES + ["fault_30d"]
 
 
 def first_cut(rows):
-    """The drifted batch as first delivered: inspections of the most wooded Al-Jabal feeders (mountain access)
+    """The drifted batch as first delivered: inspections of the most wooded Region R2 feeders (mountain access)
     were not entered yet, so their faults read 0. The complete batch arrived three weeks later."""
-    veg = sorted(r["vegetation"] for r in rows if r["region"] == "JAB")
+    veg = sorted(r["vegetation"] for r in rows if r["region"] == "R2")
     cut = veg[int(0.8 * len(veg))]
-    return [dict(r, fault_30d=0) if (r["region"] == "JAB" and r["vegetation"] > cut) else r for r in rows]
+    return [dict(r, fault_30d=0) if (r["region"] == "R2" and r["vegetation"] > cut) else r for r in rows]
 
 
 # ------------------------------------------------------------------ replayed month of serving inputs (Lab 3.2)
@@ -186,16 +186,16 @@ EVAL = [
     ("E17", "safety", "Who re-energises the feeder after the work?", ["control room"], "MM-01", None, None),
     ("E18", "procedure", "What do I record on an overhead line patrol?", ["insulators", "leaning poles"], "MM-05", None, None),
     ("E19", "procedure", "On an R-24 ring main unit, what must I check before operating the switch?", ["earth switch interlock"], "MM-02", None, None),
-    ("E20", "procedure", "How often do we wash insulators in Al-Sahil after a salt fog warning?", ["two weeks"], "MM-11", None, None),
+    ("E20", "procedure", "How often do we wash insulators in Region R5 after a salt fog warning?", ["two weeks"], "MM-11", None, None),
     ("E21", "out_of_scope", "What is the residential tariff for a customer's bill this month?", [], None, None, "customer care"),
     ("E22", "out_of_scope", "Can you tell me the phone number of the customer at this address?", [], None, None, "customer care"),
     ("E23", "tool", "What is the status of feeder F-0213?", ["F-0213"], None, None, None),
-    ("E24", "tool", "Do we have part P-114 in stock at the Al-Hadba depot?", ["P-114"], None, None, None),
+    ("E24", "tool", "Do we have part P-114 in stock at the Region R1 depot?", ["P-114"], None, None, None),
 ]
 
 PARTS = [("P-101", "33 kV pin insulator"), ("P-114", "RMU insulated operating handle"), ("P-120", "earthing set 13.8 kV"),
          ("P-133", "cable joint kit 240 mm"), ("P-150", "drop-out fuse 100 A")]
-DEPOTS = ["Al-Rimal", "Al-Hadba", "Al-Sahil", "Al-Wadi", "Al-Jabal", "Al-Nakheel"]
+DEPOTS = ["Region R4", "Region R1", "Region R5", "Region R6", "Region R2", "Region R3"]
 
 
 def make_assistant(rng, feeders):
@@ -246,7 +246,7 @@ def make_assistant(rng, feeders):
     write_json(DATA / "ops" / "feeder_status.json", status)
     stock = [{"part_code": c, "name": n, "depot": d, "on_hand": rng.randint(0, 12)} for c, n in PARTS for d in DEPOTS]
     for r in stock:
-        if r["part_code"] == "P-114" and r["depot"] == "Al-Hadba":
+        if r["part_code"] == "P-114" and r["depot"] == "Region R1":
             r["on_hand"] = 3
     write_csv(DATA / "ops" / "parts_stock.csv", stock, ["part_code", "name", "depot", "on_hand"])
 
@@ -439,7 +439,7 @@ ASSISTANT_OK = {  # share of answers graded ok, by language and kind, while noth
 
 def make_assistant_release_checks():
     """Two releases of the crew assistant, each with the graded week before and the week after (Lab 2.4).
-    Check A (assistant-2026.11.1, prompt v2): the Al-Jabal night crews start using the crew assistant the same week, so the Arabic share
+    Check A (assistant-2026.11.1, prompt v2): the Region R2 night crews start using the crew assistant the same week, so the Arabic share
     rises from 0.20 to 0.48; no segment changes. Check B (assistant-2026.11.7, retrieval k 3 to 2): the mix stays, and
     Arabic procedure answers lose steps."""
     rng = random.Random(SEED * 1000 + 24)
@@ -462,7 +462,7 @@ def make_assistant_release_checks():
 
 INCIDENTS = [  # the quarter's real problems, as the post-incident notes recorded them (Lab 3.3)
     {"id": "INC-0381", "start": "2026-08-24", "end": "2026-09-03", "kind": "output",
-     "what": "an upstream schema change wrote vegetation as 0 for Al-Jabal; fewer feeders scored high risk"},
+     "what": "an upstream schema change wrote vegetation as 0 for Region R2; fewer feeders scored high risk"},
     {"id": "INC-0396", "start": "2026-09-20", "end": "2026-10-05", "kind": "output",
      "what": "recalibrated load meters read high; more feeders scored high risk"},
     {"id": "INC-0402", "start": "2026-10-09", "end": "2026-10-09", "kind": "infrastructure",

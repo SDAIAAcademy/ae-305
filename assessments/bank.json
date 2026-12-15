@@ -269,7 +269,7 @@
     {
       "id": "q-d1-contract-three",
       "type": "single",
-      "prompt": "The November batch for the fault-risk classifier arrives with 4,812 rows. The validation step finds 12 duplicate feeder ids, a dust index missing on 3% of Al-Wadi's rows, and 14 rows with the region code \"JAB \" with a trailing space. The data contract stops on any duplicate key and allows at most 1% missing values per column in each region. What should the pipeline do?",
+      "prompt": "The November batch for the fault-risk classifier arrives with 4,812 rows. The validation step finds 12 duplicate feeder ids, a dust index missing on 3% of Region R6's rows, and 14 rows with the region code \"R2 \" with a trailing space. The data contract stops on any duplicate key and allows at most 1% missing values per column in each region. What should the pipeline do?",
       "options": [
         "Drop the 12 duplicates, trim the region codes and train on the rows that remain",
         "Train on the batch and attach the three problems to the model version as warnings",
@@ -1123,7 +1123,7 @@
     {
       "id": "q-d3-shadow-evidence",
       "type": "single",
-      "prompt": "A replacement fault-risk model has been scored in shadow for two weeks. Faults reported so far favour it slightly, but most Al-Jabal faults are found weeks later. What should you add before deciding?",
+      "prompt": "A replacement fault-risk model has been scored in shadow for two weeks. Faults reported so far favour it slightly, but most faults in Region R2, in the mountains, are found weeks later by inspection. What should you add before deciding?",
       "options": [
         "Two more weeks of the same early faults",
         "A lower alert threshold on the shadow scores",
@@ -1212,12 +1212,12 @@
     {
       "id": "q-d3-output-two",
       "type": "multi",
-      "prompt": "The classifier's monitor for one day:\np95 latency 410 ms (objective 1,000 ms); error rate 0.1% (limit 1%); feeders scored 4,800.\nShare scored high risk 0.064 (normal band 0.08 to 0.12); score PSI 0.24 against the rolling reference.\nInput PSI: vegetation in Al-Jabal 0.9; every other input below 0.05.\nWhich TWO actions should the on-call engineer take? (Choose TWO.)",
+      "prompt": "The classifier's monitor for one day:\np95 latency 410 ms (objective 1,000 ms); error rate 0.1% (limit 1%); feeders scored 4,800.\nShare scored high risk 0.064 (normal band 0.08 to 0.12); score PSI 0.24 against the rolling reference.\nInput PSI: vegetation in Region R2 0.9; every other input below 0.05.\nWhich TWO actions should the on-call engineer take? (Choose TWO.)",
       "options": [
         "Take no action today, because the service meets its latency and error objectives",
         "Retrain today on the new data, so that the model learns the shifted vegetation values",
         "Page the model owner on the output alert, although latency and errors are inside their limits",
-        "Ask the data owner about Al-Jabal's vegetation feed before anyone considers retraining"
+        "Ask the data owner about Region R2's vegetation feed before anyone considers retraining"
       ],
       "correct": [
         2,
@@ -1827,7 +1827,7 @@
     {
       "id": "q-d4-loop-cost",
       "type": "single",
-      "prompt": "A runaway session made 80 model calls; input tokens grew from 124 to 3,606 per call. Why did it cost far more than 80 times the first call?",
+      "prompt": "A runaway session made 80 model calls; input tokens grew from 124 to 3,605 per call. Why did it cost far more than 80 times the first call?",
       "options": [
         "Output tokens are priced higher than input tokens by the provider",
         "The provider raised its prices while the loop was running",

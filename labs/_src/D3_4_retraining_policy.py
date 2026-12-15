@@ -52,7 +52,7 @@ client = K.seed_registry(OUT / "registry")
 print("champion:", client.get_model_version_by_alias("fault-risk", "champion").version)
 
 # When each month's labels are complete: 30 days after the month for most feeders, about a month more for the
-# Al-Jabal inspections. Months before August are complete.
+# Region R2 inspections. Months before August are complete.
 LABELS_COMPLETE = {"2026-08": "2026-10-02", "2026-09": "2026-11-01", "2026-10": "2026-12-02"}
 FIRST_CUT = {"2026-08": "2026-09-12"}  # the early delivery that challenger A was trained on
 
@@ -119,7 +119,7 @@ assert [d["batch"] for d in decisions[2:]] == ["2026-08", "2026-09"]
 
 # %% [markdown]
 # 🔍 On 20 September the August drift alert waits twelve days. What happened when a script did not wait? (Lab 1.4:
-# challenger A learned that the most wooded Al-Jabal feeders never fault.)
+# challenger A learned that the most wooded Region R2 feeders never fault.)
 
 # %% [markdown]
 # ## 2 · The cost estimate (5')

@@ -29,7 +29,7 @@
    "result": {
     "account": "ACC-40000548",
     "feeder_id": "F-2074",
-    "region": "SAH",
+    "region": "R5",
     "life_support": false
    }
   },
@@ -39,7 +39,7 @@
    "content": "{\"tool\": \"get_outage\", \"args\": {\"feeder_id\": \"F-2074\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 174,
+    "input_tokens": 173,
     "output_tokens": 13
    }
   },
@@ -63,7 +63,7 @@
    "content": "{\"tool\": \"create_ticket\", \"args\": {\"account\": \"ACC-40000548\", \"feeder_id\": \"F-2074\", \"summary\": \"customer reports no power\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 217,
+    "input_tokens": 216,
     "output_tokens": 31
    }
   },
@@ -86,7 +86,7 @@
    "content": "{\"tool\": \"notify_crew\", \"args\": {\"ticket_id\": \"OT-31001\"}}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 266,
+    "input_tokens": 265,
     "output_tokens": 14
    }
   },
@@ -108,7 +108,7 @@
    "content": "{\"final\": \"I opened ticket OT-31001 for your feeder F-2074 and sent it to the duty crew.\"}",
    "model": "scripted/steady",
    "usage": {
-    "input_tokens": 302,
+    "input_tokens": 301,
     "output_tokens": 22
    }
   }

@@ -4,7 +4,7 @@
 # Day 1 · Session 4 (Promotion gates) · 25 min.
 #
 # In October two challengers wait in the registry. Both were trained on February to August, after salt fog started
-# causing faults on coastal lines in Al-Sahil. You score the champion and both challengers on the same holdout
+# causing faults on coastal lines in Region R5. You score the champion and both challengers on the same holdout
 # feeders, compare them overall and in each of the six regions, write the promotion rule, and promote only the
 # challenger that passes it, by moving the registry alias.
 #
@@ -89,8 +89,8 @@ except NotImplementedError:  # safety net
 print(table.to_string())
 
 # %% [markdown]
-# 🔍 Look at the `all` column alone. Which challenger would you promote? Now look at Al-Sahil (`SAH`) and
-# Al-Jabal (`JAB`).
+# 🔍 Look at the `all` column alone. Which challenger would you promote? Now look at `R5` (on the coast) and
+# `R2` (in the mountains).
 
 # %% [markdown]
 # ## 3 · The gate rule (7')
@@ -124,14 +124,14 @@ except NotImplementedError:  # safety net: the reference decisions
 K.save_reference("D1_4_decisions", decisions)
 for c, (ok, why) in decisions.items():
     print(f"{c}: {'PROMOTE' if ok else 'REJECT'}: " + "; ".join(why))
-assert decisions["challenger-a"][0] is False and any("Al-Jabal" in w for w in decisions["challenger-a"][1])
+assert decisions["challenger-a"][0] is False and any("Region R2" in w for w in decisions["challenger-a"][1])
 assert decisions["challenger-b"][0] is True
-K.check(True, "challenger-a is better overall but fails Al-Jabal; challenger-b passes both rules")
+K.check(True, "challenger-a is better overall but fails Region R2; challenger-b passes both rules")
 
 # %% [markdown]
 # 🔍 Challenger A was trained on the first cut of the August batch, delivered before the inspections of the most
-# wooded Al-Jabal feeders were entered (mountain access is slow). Its training data said those feeders had no
-# faults. Day 3 comes back to delayed labels.
+# wooded Region R2 feeders were entered (they are in the mountains, and access is slow). Its training data said those
+# feeders had no faults. Day 3 comes back to delayed labels.
 
 # %% [markdown]
 # ## 4 · Promote by moving the alias (6')
@@ -174,7 +174,7 @@ K.check(int(champ_now.version) == versions[winner], f"the champion alias points 
 # ## ✱ Stretch · A bootstrap interval for the regional gap
 #
 # Resample the holdout feeders of one region 500 times and compute the 95% interval of (challenger-b minus champion)
-# AUC in Al-Wadi. Does the interval include 0?
+# AUC in Region R6. Does the interval include 0?
 
 # %%
 import numpy as np
@@ -183,13 +183,13 @@ from sklearn.metrics import roc_auc_score
 try:
     # BEGIN SOLUTION
     rng = np.random.default_rng(305)
-    w = scores[scores.region == "WAD"].reset_index(drop=True)
+    w = scores[scores.region == "R6"].reset_index(drop=True)
     gaps = []
     for _ in range(K.pick(500, 100)):
         s = w.iloc[rng.integers(0, len(w), len(w))]
         if s.fault_30d.nunique() == 2:
             gaps.append(roc_auc_score(s.fault_30d, s["challenger-b"]) - roc_auc_score(s.fault_30d, s["champion"]))
-    print("Al-Wadi gap, 95% interval:", np.round(np.percentile(gaps, [2.5, 97.5]), 3))
+    print("Region R6 gap, 95% interval:", np.round(np.percentile(gaps, [2.5, 97.5]), 3))
     # END SOLUTION
 except NotImplementedError:
     print("stretch not done")

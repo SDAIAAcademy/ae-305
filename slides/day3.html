@@ -187,10 +187,10 @@ about account [account], ID [national-id].</code></pre>
     <div class="arrow">→</div>
     <div class="step c-teal"><b>Day 30</b>most labels known</div>
     <div class="arrow">→</div>
-    <div class="step c-coral"><b>About day 60</b>Al-Jabal inspections entered</div>
+    <div class="step c-coral"><b>About day 60</b>Region R2 (mountains) inspections entered</div>
   </div>
   <p class="small mt">Until the labels arrive, the only signals are the inputs and the scores. A first cut of the labels is not the truth: Lab 1.4's challenger A learned from one.</p>
-  <aside class="notes"><p>Mountain access is slow, so the most wooded Al-Jabal feeders are inspected last. Delayed labels are not missing at random; they are missing where the risk is highest.</p></aside>
+  <aside class="notes"><p>Mountain access is slow, so the most wooded Region R2 feeders are inspected last. Delayed labels are not missing at random; they are missing where the risk is highest.</p></aside>
 </section>
 
 <section class="slide" data-label="PSI" id="psi" data-lo="LO4">
@@ -264,13 +264,13 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
   <div class="cols cols-2">
     <div class="stat"><div class="big">338 of 499</div><div class="lbl">faults of the month reported after 14 days, in a replayed month where both models score every feeder</div></div>
     <table class="t small">
-      <tr><th>Al-Jabal's share</th><th class="num">value</th></tr>
+      <tr><th>Region R2's share</th><th class="num">value</th></tr>
       <tr><td>of the faults reported so far</td><td class="num">0.10</td></tr>
       <tr><td>of all the month's faults</td><td class="num">0.24</td></tr>
     </table>
   </div>
-  <p class="small mt">Early AUC: champion 0.706, replacement 0.724. The missing outcomes sit in Al-Jabal, where the replacement differs most, so this gap says little.</p>
-  <aside class="notes"><p>The replacement adds a dust effect in the mountains. Al-Jabal faults are found late, by inspection, so a gap measured on early outcomes leaves out exactly the feeders where the two models disagree. Synthetic figures from labs/_tools/decision_figures.py (part A).</p></aside>
+  <p class="small mt">Early AUC: champion 0.706, replacement 0.724. The missing outcomes sit in Region R2, where the replacement differs most, so this gap says little.</p>
+  <aside class="notes"><p>The replacement adds a dust effect in the mountains. Region R2 faults are found late, by inspection, so a gap measured on early outcomes leaves out exactly the feeders where the two models disagree. Synthetic figures from labs/_tools/decision_figures.py (part A).</p></aside>
 </section>
 
 <section class="slide" data-label="More evidence" id="shadow-more-evidence" data-lo="LO4">
@@ -278,8 +278,8 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
   <h2>Add evidence that does not wait: a backtest, the disagreements and a sample inspected now</h2>
   <table class="t small">
     <tr><th>Evidence</th><th>Result</th><th>What it tells you</th></tr>
-    <tr><td>Backtest on the last month with complete labels</td><td>AUC 0.731 → 0.742; Al-Jabal 0.740 → 0.827</td><td>the gain, by region, on mature outcomes</td></tr>
-    <tr><td>Shadow agreement on today's feeders</td><td>top-10% overlap 0.48; 38% of the replacement-only feeders in Al-Jabal</td><td>where the two lists differ</td></tr>
+    <tr><td>Backtest on the last month with complete labels</td><td>AUC 0.731 → 0.742; Region R2 0.740 → 0.827</td><td>the gain, by region, on mature outcomes</td></tr>
+    <tr><td>Shadow agreement on today's feeders</td><td>top-10% overlap 0.48; 38% of the replacement-only feeders in Region R2</td><td>where the two lists differ</td></tr>
     <tr class="hl"><td>40 random feeders from each disagreement list, inspected now</td><td>defects 13 (replacement only), 8 (champion only)</td><td>an early, unbiased check on the disagreement</td></tr>
   </table>
   <p class="small mt">Promote on the backtest and the inspected sample, and still score the shadow fortnight when its outcomes mature.</p>
@@ -332,7 +332,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
     <tr><td>INC-0402, node failure</td><td class="num">2,900</td><td class="num">7.1%</td><td class="num">0.066</td><td class="num">0.098</td></tr>
   </table>
   <p class="small mt">Infrastructure alerts watch the service; only an output alert sees a model that answers quickly and wrongly.</p>
-  <aside class="notes"><p>A normal day: about 0.10 of feeders scored high risk, score PSI near 0.04 against the rolling reference of Session 2. INC-0381 wrote vegetation as zero for Al-Jabal: fewer feeders scored high risk, so fewer inspections. Output alerts work before any label arrives, which matters when labels take 30 days.</p></aside>
+  <aside class="notes"><p>A normal day: about 0.10 of feeders scored high risk, score PSI near 0.04 against the rolling reference of Session 2. INC-0381 wrote vegetation as zero for Region R2: fewer feeders scored high risk, so fewer inspections. Output alerts work before any label arrives, which matters when labels take 30 days.</p></aside>
 </section>
 
 <section class="slide" data-label="Replay" id="replay-thresholds" data-lo="LO4">
@@ -423,7 +423,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
   <h2>A script retrains on a fixed day each month, whatever the data says</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>It trained challenger A on August's first cut of labels, before the Al-Jabal inspections.</li>
+      <li>It trained challenger A on August's first cut of labels, before the Region R2 inspections.</li>
       <li>It would retrain on the load skew of day 12 if it ran then.</li>
       <li>It promotes without anyone reading the evidence.</li>
     </ul>
@@ -442,7 +442,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
     <tr class="hl"><td>3 Oct</td><td>schedule</td><td>retrain</td><td>August labels complete</td></tr>
     <tr class="hl"><td>3 Nov</td><td>schedule</td><td>retrain</td><td>September labels complete</td></tr>
   </table>
-  <aside class="notes"><p>The label calendar is part of the policy: 30 days for most feeders, about a month more for Al-Jabal. Ask: which signal would the old script have acted on wrongly? All four.</p></aside>
+  <aside class="notes"><p>The label calendar is part of the policy: 30 days for most feeders, about a month more for Region R2. Ask: which signal would the old script have acted on wrongly? All four.</p></aside>
 </section>
 
 <section class="slide" data-label="Cost" id="retrain-cost" data-lo="LO2">
@@ -509,12 +509,12 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
       <div class="ev error"><b>2026-09</b>load · validate: 36 duplicates, 807 loads out of range, 14 bad region codes</div>
     </div>
     <table class="t small">
-      <tr><th>AUC</th><th class="num">all</th><th class="num">Al-Sahil</th><th class="num">Al-Jabal</th></tr>
+      <tr><th>AUC</th><th class="num">all</th><th class="num">Region R5</th><th class="num">Region R2</th></tr>
       <tr><td>champion v3</td><td class="num">0.837</td><td class="num">0.738</td><td class="num">0.877</td></tr>
       <tr class="hl"><td>challenger v4</td><td class="num">0.866</td><td class="num">0.902</td><td class="num">0.863</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Quick-mode numbers (fewer trees); the full run gives slightly different values and the same decisions. Al-Jabal is 0.014 lower, inside the 0.03 tolerance. The new version's tags: months, data snapshot, code hash, trigger, cost, approved_by, promoted_from.</p></aside>
+  <aside class="notes"><p>Quick-mode numbers (fewer trees); the full run gives slightly different values and the same decisions. Region R2 is 0.014 lower, inside the 0.03 tolerance. The new version's tags: months, data snapshot, code hash, trigger, cost, approved_by, promoted_from.</p></aside>
 </section>
 
 <section class="slide" data-label="Index refresh" id="index-refresh-policy" data-lo="LO2">

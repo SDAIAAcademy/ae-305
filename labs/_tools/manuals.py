@@ -79,7 +79,7 @@ V4_CHANGES = {
     ]),
     # MM-11 new: salt fog on the coast (the drift of the fault-risk model has a physical cause)
     "MM-11": ("Insulator washing in coastal regions", [
-        ("When to wash", "In Al-Sahil, wash overhead insulators every three months, and within two weeks after a salt fog "
+        ("When to wash", "In Region R5, wash overhead insulators every three months, and within two weeks after a salt fog "
                          "warning from the control room."),
         ("Washing steps", "Wash live insulators only with the approved demineralised-water rig, from at least 3 metres, "
                           "starting with the lowest insulator."),

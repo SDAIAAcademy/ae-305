@@ -29,7 +29,7 @@ SEED = 3051
 
 
 def redeliver_september():
-    """The corrected September batch: duplicates removed, region codes trimmed, Al-Hadba load back in percent."""
+    """The corrected September batch: duplicates removed, region codes trimmed, Region R1 load back in percent."""
     with (K.DATA / "batches" / "feeders_2026-09.csv").open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     seen, out = set(), []
@@ -39,7 +39,7 @@ def redeliver_september():
             continue
         seen.add(key)
         r = dict(r, region=r["region"].strip())
-        if r["region"] == "HAD":
+        if r["region"] == "R1":
             r["load_peak_pct"] = f"{float(r['load_peak_pct']) * 100:.1f}"
         out.append(r)
     with (WEEK / "feeders_2026-09_redelivered.csv").open("w", encoding="utf-8", newline="\n") as f:
