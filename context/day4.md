@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Version an agent as one bundle with a content hash
 - Run the agent only from a released bundle
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#meet-agent] The ticket agent is a model in a loop that reads a report, calls tools and writes tickets
 
 *The agent*
@@ -150,6 +152,8 @@ Package the ticket agent's prompt, tool schemas, harness settings and sandbox po
 - Resume an agent's open runs from their checkpoints after a crash or a deployment
 - Explain why a retry after a timeout can repeat a write
 - Make a write tool idempotent with a key
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#two-complaints] A crew sent twice to one feeder, and a session that started again from the beginning
 
@@ -277,6 +281,8 @@ Run the ticket agent's ticket flow as a checkpointed graph, crash it mid-task an
 - Find the cause of an incident in the replayed trace
 - Add the incident to the regression suite
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#inc-0412] The ticket agent told a customer in Region R2 that power was back; it never was
 
 *INC-0412 · invented for the course*
@@ -376,6 +382,8 @@ Replay the recorded session in which the ticket agent told a customer that power
 - Set step and spend limits at a gateway
 - Stop a runaway agent with a kill switch
 - Keep the stopped sessions and hand them to a person
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#runaway-session] The outage service answered "pending" and the ticket agent asked again 79 times
 

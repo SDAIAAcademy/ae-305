@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Add a staging check and an approval step before production
 - Confirm which model version each replica serves after a registry alias moves
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#push-to-production] Every push to main goes straight to production, rebuilt with the tag latest
 
 *Where the distributor starts*
@@ -203,6 +205,8 @@ Turn a single-job workflow into merge, staging and production jobs that promote 
 - Run a provided evaluation gate on a champion and three candidates
 - Block a release on the metric that matters, not on the average
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#three-llm-changes] A prompt, a model and an index are each a release of the crew assistant
 
 *Language model releases*
@@ -307,6 +311,8 @@ Run the crew assistant's prompt edit, model swap and index refresh through the p
 - Size a canary window for the drop it must detect
 - Compare canary and stable on the same requests, judged once per window
 - Tell when an outcome arrives too late for a canary window and needs a randomised comparison over weeks
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#offline-gate-not-enough] The offline set is fixed; real traffic changes through the day
 
@@ -459,6 +465,8 @@ Measure the noise of a canary window from shadow pairs, write an analysis that j
 - Slice a quality metric by segment, with counts
 - Split a change into a mix part and a within-segment part
 - Keep or roll back a release on that evidence
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#aggregate-drop] Good answers fell from 0.914 to 0.885 the week after prompt v2
 

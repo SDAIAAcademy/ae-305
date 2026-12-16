@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Record every part of the release unit on the root span
 - Attribute a change in behaviour by comparing traces with the release record
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#assistant-is-slow] Crews say the crew assistant has been slow since September, and everyone blames the model
 
 *The complaint*
@@ -211,6 +213,8 @@ Instrument the crew assistant with GenAI spans, put the release unit on the root
 - Tell drift from training and serving skew
 - Tune thresholds and persistence to remove false alarms
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#labels-arrive-late] A fault is known 30 days after the score, and later in the mountains
 
 *Why watch inputs*
@@ -339,6 +343,8 @@ Replay a month of classifier inputs with two planted shifts, alert naively and c
 - Price the two errors of an alert and choose its threshold by expected cost
 - Check a threshold against a page budget and route weak evidence to a ticket
 - Alert on the output distribution when infrastructure metrics are normal
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#price-two-errors] An alert makes two kinds of error; put a price on each
 
@@ -486,6 +492,8 @@ Replay a quarter of the classifier's monitor values against its incidents, price
 - Write a trigger from drift or a schedule that waits for labels
 - Estimate the cost of a retraining run
 - Require human approval and log the decision
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#retrain-script] A script retrains on a fixed day each month, whatever the data says
 

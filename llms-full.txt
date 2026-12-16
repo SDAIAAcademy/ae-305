@@ -105,6 +105,8 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 - Pin a provider model to an identifier that does not move
 - Write a release manifest and diff two of them
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#behaviour-changed-code-did-not] Nothing was deployed, yet two systems behave differently
 
 *Two runs, two weeks apart*
@@ -212,6 +214,8 @@ Hash every part of two recorded runs of the distributor's three systems into rel
 - Rebuild a data snapshot from its content hash
 - Reproduce a colleague's model and prove it matches
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#registry-recap] A registry holds versions; an alias says which version does which job
 
 *Recap from AE-205*
@@ -312,6 +316,8 @@ Find the champion fault-risk model in the registry, follow its tags to the data 
 - Run a supplied data contract on every batch and count every failure
 - Add the batch checks a row schema cannot express: row count, duplicate keys, month
 - Make validation a pipeline step that stops the run with a report for the data owner
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#corrupt-batch-trains-fine] A broken batch trains without an error
 
@@ -417,6 +423,8 @@ Run the feeder batch's supplied contract (a pandera schema) lazily, add batch ch
 - Check a challenger's lineage before comparing its metrics
 - Compare champion and challengers overall and by region on the same holdout, with a stated tolerance
 - Promote by moving the registry alias, with the reason logged
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#salt-fog-drift] Salt fog started tripping coastal lines, and the champion had never seen it
 
@@ -576,6 +584,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Add a staging check and an approval step before production
 - Confirm which model version each replica serves after a registry alias moves
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#push-to-production] Every push to main goes straight to production, rebuilt with the tag latest
 
 *Where the distributor starts*
@@ -726,6 +736,8 @@ Turn a single-job workflow into merge, staging and production jobs that promote 
 - Run a provided evaluation gate on a champion and three candidates
 - Block a release on the metric that matters, not on the average
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#three-llm-changes] A prompt, a model and an index are each a release of the crew assistant
 
 *Language model releases*
@@ -830,6 +842,8 @@ Run the crew assistant's prompt edit, model swap and index refresh through the p
 - Size a canary window for the drop it must detect
 - Compare canary and stable on the same requests, judged once per window
 - Tell when an outcome arrives too late for a canary window and needs a randomised comparison over weeks
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#offline-gate-not-enough] The offline set is fixed; real traffic changes through the day
 
@@ -982,6 +996,8 @@ Measure the noise of a canary window from shadow pairs, write an analysis that j
 - Slice a quality metric by segment, with counts
 - Split a change into a mix part and a within-segment part
 - Keep or roll back a release on that evidence
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#aggregate-drop] Good answers fell from 0.914 to 0.885 the week after prompt v2
 
@@ -1193,6 +1209,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Record every part of the release unit on the root span
 - Attribute a change in behaviour by comparing traces with the release record
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#assistant-is-slow] Crews say the crew assistant has been slow since September, and everyone blames the model
 
 *The complaint*
@@ -1351,6 +1369,8 @@ Instrument the crew assistant with GenAI spans, put the release unit on the root
 - Tell drift from training and serving skew
 - Tune thresholds and persistence to remove false alarms
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#labels-arrive-late] A fault is known 30 days after the score, and later in the mountains
 
 *Why watch inputs*
@@ -1479,6 +1499,8 @@ Replay a month of classifier inputs with two planted shifts, alert naively and c
 - Price the two errors of an alert and choose its threshold by expected cost
 - Check a threshold against a page budget and route weak evidence to a ticket
 - Alert on the output distribution when infrastructure metrics are normal
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#price-two-errors] An alert makes two kinds of error; put a price on each
 
@@ -1626,6 +1648,8 @@ Replay a quarter of the classifier's monitor values against its incidents, price
 - Write a trigger from drift or a schedule that waits for labels
 - Estimate the cost of a retraining run
 - Require human approval and log the decision
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#retrain-script] A script retrains on a fixed day each month, whatever the data says
 
@@ -1795,6 +1819,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Version an agent as one bundle with a content hash
 - Run the agent only from a released bundle
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#meet-agent] The ticket agent is a model in a loop that reads a report, calls tools and writes tickets
 
 *The agent*
@@ -1892,6 +1918,8 @@ Package the ticket agent's prompt, tool schemas, harness settings and sandbox po
 - Resume an agent's open runs from their checkpoints after a crash or a deployment
 - Explain why a retry after a timeout can repeat a write
 - Make a write tool idempotent with a key
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#two-complaints] A crew sent twice to one feeder, and a session that started again from the beginning
 
@@ -2019,6 +2047,8 @@ Run the ticket agent's ticket flow as a checkpointed graph, crash it mid-task an
 - Find the cause of an incident in the replayed trace
 - Add the incident to the regression suite
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#inc-0412] The ticket agent told a customer in Region R2 that power was back; it never was
 
 *INC-0412 · invented for the course*
@@ -2118,6 +2148,8 @@ Replay the recorded session in which the ticket agent told a customer that power
 - Set step and spend limits at a gateway
 - Stop a runaway agent with a kill switch
 - Keep the stopped sessions and hand them to a person
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#runaway-session] The outage service answered "pending" and the ticket agent asked again 79 times
 

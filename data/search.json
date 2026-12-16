@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T13:29:30Z",
     "version": "2027.3.1",
@@ -69,7 +69,7 @@
       "n": 7,
       "session": 1,
       "title": "What changes behaviour",
-      "text": "Session 1 What changes behaviour Name every part that changes the behaviour of a model, an assistant and an agent Pin a provider model to an identifier that does not move Write a release manifest and diff two of them 01",
+      "text": "Session 1 What changes behaviour Name every part that changes the behaviour of a model, an assistant and an agent Pin a provider model to an identifier that does not move Write a release manifest and diff two of them 01 Day 1 Version and build You are here Day 2 Deliver Day 3 Observe Day 4 Operate agents Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -150,7 +150,7 @@
       "n": 16,
       "session": 2,
       "title": "Registries and lineage",
-      "text": "Session 2 Registries and lineage Read a model version, its alias and its lineage tags Rebuild a data snapshot from its content hash Reproduce a colleague's model and prove it matches 02",
+      "text": "Session 2 Registries and lineage Read a model version, its alias and its lineage tags Rebuild a data snapshot from its content hash Reproduce a colleague's model and prove it matches 02 Day 1 Version and build You are here Day 2 Deliver Day 3 Observe Day 4 Operate agents Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -231,7 +231,7 @@
       "n": 25,
       "session": 3,
       "title": "Pipelines with validation",
-      "text": "Session 3 Pipelines with validation Run a supplied data contract on every batch and count every failure Add the batch checks a row schema cannot express: row count, duplicate keys, month Make validation a pipeline step that stops the run with a report for the data owner 03",
+      "text": "Session 3 Pipelines with validation Run a supplied data contract on every batch and count every failure Add the batch checks a row schema cannot express: row count, duplicate keys, month Make validation a pipeline step that stops the run with a report for the data owner 03 Day 1 Version and build You are here Day 2 Deliver Day 3 Observe Day 4 Operate agents Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -321,7 +321,7 @@
       "n": 35,
       "session": 4,
       "title": "Promotion gates",
-      "text": "Session 4 Promotion gates Check a challenger's lineage before comparing its metrics Compare champion and challengers overall and by region on the same holdout, with a stated tolerance Promote by moving the registry alias, with the reason logged 04",
+      "text": "Session 4 Promotion gates Check a challenger's lineage before comparing its metrics Compare champion and challengers overall and by region on the same holdout, with a stated tolerance Promote by moving the registry alias, with the reason logged 04 Day 1 Version and build You are here Day 2 Deliver Day 3 Observe Day 4 Operate agents Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -456,7 +456,7 @@
       "n": 4,
       "session": 1,
       "title": "Continuous delivery for models",
-      "text": "Session 1 Continuous delivery for models Promote one artefact by digest instead of rebuilding it Add a staging check and an approval step before production Confirm which model version each replica serves after a registry alias moves 01",
+      "text": "Session 1 Continuous delivery for models Promote one artefact by digest instead of rebuilding it Add a staging check and an approval step before production Confirm which model version each replica serves after a registry alias moves 01 Day 1 Version and build Day 2 Deliver You are here Day 3 Observe Day 4 Operate agents Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -555,7 +555,7 @@
       "n": 15,
       "session": 2,
       "title": "Language model releases",
-      "text": "Session 2 Language model releases Describe each language model change as a change to the release unit Run a provided evaluation gate on a champion and three candidates Block a release on the metric that matters, not on the average 02",
+      "text": "Session 2 Language model releases Describe each language model change as a change to the release unit Run a provided evaluation gate on a champion and three candidates Block a release on the metric that matters, not on the average 02 Day 1 Version and build Day 2 Deliver You are here Day 3 Observe Day 4 Operate agents Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -636,7 +636,7 @@
       "n": 24,
       "session": 3,
       "title": "The statistics of a canary decision",
-      "text": "Session 3 The statistics of a canary decision Size a canary window for the drop it must detect Compare canary and stable on the same requests, judged once per window Tell when an outcome arrives too late for a canary window and needs a randomised comparison over weeks 03",
+      "text": "Session 3 The statistics of a canary decision Size a canary window for the drop it must detect Compare canary and stable on the same requests, judged once per window Tell when an outcome arrives too late for a canary window and needs a randomised comparison over weeks 03 Day 1 Version and build Day 2 Deliver You are here Day 3 Observe Day 4 Operate agents Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -753,7 +753,7 @@
       "n": 37,
       "session": 4,
       "title": "Mix shift or model change",
-      "text": "Session 4 Mix shift or model change Slice a quality metric by segment, with counts Split a change into a mix part and a within-segment part Keep or roll back a release on that evidence 04",
+      "text": "Session 4 Mix shift or model change Slice a quality metric by segment, with counts Split a change into a mix part and a within-segment part Keep or roll back a release on that evidence 04 Day 1 Version and build Day 2 Deliver You are here Day 3 Observe Day 4 Operate agents Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -915,7 +915,7 @@
       "n": 4,
       "session": 1,
       "title": "Traces that name the release",
-      "text": "Session 1 Traces that name the release Add GenAI spans for retrieval, model and tool calls Record every part of the release unit on the root span Attribute a change in behaviour by comparing traces with the release record 01",
+      "text": "Session 1 Traces that name the release Add GenAI spans for retrieval, model and tool calls Record every part of the release unit on the root span Attribute a change in behaviour by comparing traces with the release record 01 Day 1 Version and build Day 2 Deliver Day 3 Observe You are here Day 4 Operate agents Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -1023,7 +1023,7 @@
       "n": 16,
       "session": 2,
       "title": "Drift, skew and delayed labels",
-      "text": "Session 2 Drift, skew and delayed labels Compute a drift statistic per feature per day Tell drift from training and serving skew Tune thresholds and persistence to remove false alarms 02",
+      "text": "Session 2 Drift, skew and delayed labels Compute a drift statistic per feature per day Tell drift from training and serving skew Tune thresholds and persistence to remove false alarms 02 Day 1 Version and build Day 2 Deliver Day 3 Observe You are here Day 4 Operate agents Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1122,7 +1122,7 @@
       "n": 27,
       "session": 3,
       "title": "Alerts worth waking for",
-      "text": "Session 3 Alerts worth waking for Price the two errors of an alert and choose its threshold by expected cost Check a threshold against a page budget and route weak evidence to a ticket Alert on the output distribution when infrastructure metrics are normal 03",
+      "text": "Session 3 Alerts worth waking for Price the two errors of an alert and choose its threshold by expected cost Check a threshold against a page budget and route weak evidence to a ticket Alert on the output distribution when infrastructure metrics are normal 03 Day 1 Version and build Day 2 Deliver Day 3 Observe You are here Day 4 Operate agents Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1230,7 +1230,7 @@
       "n": 39,
       "session": 4,
       "title": "Retraining and refresh policies",
-      "text": "Session 4 Retraining and refresh policies Write a trigger from drift or a schedule that waits for labels Estimate the cost of a retraining run Require human approval and log the decision 04",
+      "text": "Session 4 Retraining and refresh policies Write a trigger from drift or a schedule that waits for labels Estimate the cost of a retraining run Require human approval and log the decision 04 Day 1 Version and build Day 2 Deliver Day 3 Observe You are here Day 4 Operate agents Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1374,7 +1374,7 @@
       "n": 4,
       "session": 1,
       "title": "An agent is a bundle",
-      "text": "Session 1 An agent is a bundle Separate the session log, the harness and the sandbox Version an agent as one bundle with a content hash Run the agent only from a released bundle 01",
+      "text": "Session 1 An agent is a bundle Separate the session log, the harness and the sandbox Version an agent as one bundle with a content hash Run the agent only from a released bundle 01 Day 1 Version and build Day 2 Deliver Day 3 Observe Day 4 Operate agents You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1455,7 +1455,7 @@
       "n": 13,
       "session": 2,
       "title": "Durable execution and safe retries",
-      "text": "Session 2 Durable execution and safe retries Resume an agent's open runs from their checkpoints after a crash or a deployment Explain why a retry after a timeout can repeat a write Make a write tool idempotent with a key 02",
+      "text": "Session 2 Durable execution and safe retries Resume an agent's open runs from their checkpoints after a crash or a deployment Explain why a retry after a timeout can repeat a write Make a write tool idempotent with a key 02 Day 1 Version and build Day 2 Deliver Day 3 Observe Day 4 Operate agents You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1554,7 +1554,7 @@
       "n": 24,
       "session": 3,
       "title": "Replay to reproduce incidents",
-      "text": "Session 3 Replay to reproduce incidents Replay a recorded session deterministically Find the cause of an incident in the replayed trace Add the incident to the regression suite 03",
+      "text": "Session 3 Replay to reproduce incidents Replay a recorded session deterministically Find the cause of an incident in the replayed trace Add the incident to the regression suite 03 Day 1 Version and build Day 2 Deliver Day 3 Observe Day 4 Operate agents You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1635,7 +1635,7 @@
       "n": 33,
       "session": 4,
       "title": "Budgets, gateways and kill switches",
-      "text": "Session 4 Budgets, gateways and kill switches Set step and spend limits at a gateway Stop a runaway agent with a kill switch Keep the stopped sessions and hand them to a person 04",
+      "text": "Session 4 Budgets, gateways and kill switches Set step and spend limits at a gateway Stop a runaway agent with a kill switch Keep the stopped sessions and hand them to a person 04 Day 1 Version and build Day 2 Deliver Day 3 Observe Day 4 Operate agents You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {

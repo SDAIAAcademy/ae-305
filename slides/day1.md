@@ -89,6 +89,8 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 - Pin a provider model to an identifier that does not move
 - Write a release manifest and diff two of them
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#behaviour-changed-code-did-not] Nothing was deployed, yet two systems behave differently
 
 *Two runs, two weeks apart*
@@ -196,6 +198,8 @@ Hash every part of two recorded runs of the distributor's three systems into rel
 - Rebuild a data snapshot from its content hash
 - Reproduce a colleague's model and prove it matches
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#registry-recap] A registry holds versions; an alias says which version does which job
 
 *Recap from AE-205*
@@ -296,6 +300,8 @@ Find the champion fault-risk model in the registry, follow its tags to the data 
 - Run a supplied data contract on every batch and count every failure
 - Add the batch checks a row schema cannot express: row count, duplicate keys, month
 - Make validation a pipeline step that stops the run with a report for the data owner
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#corrupt-batch-trains-fine] A broken batch trains without an error
 
@@ -401,6 +407,8 @@ Run the feeder batch's supplied contract (a pandera schema) lazily, add batch ch
 - Check a challenger's lineage before comparing its metrics
 - Compare champion and challengers overall and by region on the same holdout, with a stated tolerance
 - Promote by moving the registry alias, with the reason logged
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#salt-fog-drift] Salt fog started tripping coastal lines, and the champion had never seen it
 
