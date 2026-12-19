@@ -148,14 +148,14 @@ tracer = provider.get_tracer("ops.assistant")</code></pre>
 
 <section class="slide" data-label="Personal data" id="no-pii-in-spans" data-lo="LO4">
   <div class="kicker">What not to record</div>
-  <h2>Crews type customer details into their questions. What may a span keep?</h2>
+  <h2>Crews type customer details into their questions</h2>
   <ul class="bullets small">
     <li class="frag">Traces are copied to a collector, kept for weeks and read by people outside the team.</li>
     <li class="frag">So keep questions and answers out, unless a stated purpose needs them. Then redact first.</li>
   </ul>
   <pre class="code s frag" data-file="redacted before it is recorded"><code class="language-text">Outage on F-0213; customer called from [phone]
 about account [account], ID [national-id].</code></pre>
-  <aside class="notes"><p>Ask the heading. Press 1: how far spans travel. Press 2: the rule. It follows the Personal Data Protection Law (PDPL): personal data is collected for a stated purpose and no more than it needs; the Data Management and Personal Data Protection Standards set the controls. Press 3: what a redacted question looks like; the stretch of Lab 3.1 writes the redaction. The release attributes are hashes and ids, so they carry no personal data.</p></aside>
+  <aside class="notes"><p>Ask what a span may keep. Press 1: how far spans travel. Press 2: the rule. It follows the Personal Data Protection Law (PDPL): personal data is collected for a stated purpose and no more than it needs; the Data Management and Personal Data Protection Standards set the controls. Press 3: what a redacted question looks like; the stretch of Lab 3.1 writes the redaction. The release attributes are hashes and ids, so they carry no personal data.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO4">
@@ -181,7 +181,7 @@ about account [account], ID [national-id].</code></pre>
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" data-label="Late labels" id="labels-arrive-late" data-lo="LO4">
+<section class="slide" data-label="After the score" id="labels-arrive-late" data-lo="LO4">
   <div class="kicker">The classifier scores a feeder today</div>
   <h2>When do you learn whether the score was right?</h2>
   <div class="flow">
@@ -231,7 +231,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
 
 <section class="slide" data-label="Three rules" id="three-tuning-rules" data-lo="LO4">
   <div class="kicker">The season, the quiet day, the heat spike</div>
-  <h2>What rule would silence each of the three false causes?</h2>
+  <h2>One rule for each false cause</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal frag"><h4><dfn data-term="rolling reference">Rolling reference</dfn></h4><p class="small mb0">Compare with the previous seven days: it absorbs a season, not a step.</p></div>
     <div class="card c-cyan frag"><h4>Minimum sample</h4><p class="small mb0">Do not judge a day with fewer than 200 feeders.</p></div>
@@ -262,7 +262,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
   <aside class="notes"><p>Ask the heading. Press 1: the slow one. Press 2: the fixed comparison. Press 3: what no input monitor replaces: inputs can move without hurting the model, and the model can fail on steady inputs.</p><p>Three files leave Lab 3.2: the dashboard, the alert rules, and a note the model owner signs: shifts found, alarms removed, what is no longer visible. The lab draws the dashboard as one image and writes the rules as JSON, so both run anywhere; in production the same series go to Prometheus and Grafana, or to a tool such as Evidently.</p></aside>
 </section>
 
-<section class="slide" data-label="Early outcomes" id="shadow-early-outcomes" data-lo="LO4">
+<section class="slide" data-label="Day 14" id="shadow-early-outcomes" data-lo="LO4">
   <div class="kicker">A replacement, 14 days in shadow</div>
   <h2>So far it scores an AUC of 0.724, the champion 0.706. Do you promote it?</h2>
   <div class="cols cols-2">
@@ -279,7 +279,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
 
 <section class="slide" data-label="More evidence" id="shadow-more-evidence" data-lo="LO4">
   <div class="kicker">While the outcomes are late</div>
-  <h2>What evidence does not have to wait?</h2>
+  <h2>Evidence that does not have to wait</h2>
   <table class="t small">
     <tr><th>Evidence</th><th>Result, champion and replacement</th></tr>
     <tr class="frag"><td>A <dfn>backtest</dfn>: score the last month whose labels are complete</td><td>AUC 0.731 and 0.742; Region R2 0.740 and 0.827</td></tr>
@@ -287,7 +287,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
     <tr class="frag"><td>40 random feeders from each disagreement, inspected now</td><td>defects: 8 and 13</td></tr>
   </table>
   <p class="small mt frag">Promote on the first and the third. Score the fortnight again when its outcomes are in.</p>
-  <aside class="notes"><p>Ask the heading. Press 1: old months with complete labels. Press 2: the disagreements, which show where to look. Press 3: crews sent to a few of them now. Press 4: the decision.</p><p>13 against 8 out of 40 is a small sample: it points the same way as the backtest, it does not prove the gain alone. The feeders must be drawn at random from each list, or the crews pick the easy ones. Truth, known only because the data is invented: AUC 0.711 and 0.739 at day 60. Parallel example: a spare-transformer forecast whose actuals close at quarter end: backtest on the last closed quarter and count stock now at a few random depots where the forecasts differ.</p></aside>
+  <aside class="notes"><p>Ask what the team could look at today. Press 1: old months with complete labels. Press 2: the disagreements, which show where to look. Press 3: crews sent to a few of them now. Press 4: the decision.</p><p>13 against 8 out of 40 is a small sample: it points the same way as the backtest, it does not prove the gain alone. The feeders must be drawn at random from each list, or the crews pick the easy ones. Truth, known only because the data is invented: AUC 0.711 and 0.739 at day 60. Parallel example: a spare-transformer forecast whose actuals close at quarter end: backtest on the last closed quarter and count stock now at a few random depots where the forecasts differ.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO4">
@@ -340,8 +340,8 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
 </section>
 
 <section class="slide" data-label="Six thresholds" id="replay-thresholds" data-lo="LO4">
-  <div class="kicker">A past quarter, replayed at each threshold</div>
-  <h2>Page when score PSI passes which line?</h2>
+  <div class="kicker">Where to draw the line for a page</div>
+  <h2>Six thresholds, replayed over one past quarter</h2>
   <table class="t small">
     <tr><th>Score PSI above</th><th class="num">pages</th><th class="num">false pages</th><th class="num">missed days</th><th class="num">cost, SAR</th></tr>
     <tr><td>0.06</td><td class="num">13</td><td class="num">10</td><td class="num">1</td><td class="num frag" data-frag="a">9,500</td></tr>
@@ -352,7 +352,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
     <tr><td>0.20</td><td class="num">4</td><td class="num">0</td><td class="num">24</td><td class="num frag" data-frag="a">36,000</td></tr>
   </table>
   <p class="small mt frag" data-frag="b">The cheapest is neither the quietest nor the most sensitive.</p>
-  <aside class="notes"><p>Give each table two rows to price with the last slides' sum. Press 1: all six costs. Press 2: the reading. Over 92 days with three output incidents. 0.20 never pages for nothing and misses the load skew for all 16 days. 0.12 pages more than 0.10 because the skew hovers around 0.12 and pages again each time it crosses. From the course's run of Lab 3.3, steps 2 and 3.</p></aside>
+  <aside class="notes"><p>Ask which row the room would choose, then give each table two rows to price with the last slides' sum. Press 1: all six costs. Press 2: the reading. Over 92 days with three output incidents. 0.20 never pages for nothing and misses the load skew for all 16 days. 0.12 pages more than 0.10 because the skew hovers around 0.12 and pages again each time it crosses. From the course's run of Lab 3.3, steps 2 and 3.</p></aside>
 </section>
 
 <section class="slide" data-label="Price range" id="price-sensitivity" data-lo="LO4">
@@ -377,7 +377,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
   <aside class="notes"><p>Ask the heading. Press 1: two seen at once. Press 2: the ramp, on day 3. Ask whether to lower the line. Press 3: no; a lower line pages for nothing, as the last table showed, so a ramp gets its own check.</p><p>INC-0381, INC-0396 and INC-0408, from data/monitor/classifier_quarter.csv: the ramp reads 0.058, 0.069, 0.104 on its first three days. At 0.12 the steady skew is seen on day 2 and the ramp on day 5, which is where 0.12's five missed days come from.</p></aside>
 </section>
 
-<section class="slide" data-label="Trust" id="page-budget" data-lo="LO4">
+<section class="slide" data-label="Every week" id="page-budget" data-lo="LO4">
   <div class="kicker">The cost the sum leaves out</div>
   <h2>At 0.06 a page comes every week, and three in four are false. What does the engineer do?</h2>
   <ul class="bullets small">
@@ -393,20 +393,20 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
 </section>
 
 <section class="slide" data-label="Fridays" id="quiet-days-baseline" data-lo="LO4">
-  <div class="kicker">The two false pages at 0.10</div>
-  <h2>Both came on a Friday. What is different about a Friday?</h2>
+  <div class="kicker">Looking for the cause</div>
+  <h2>The two false pages at 0.10 both came on a Friday</h2>
   <table class="t small frag">
     <tr><th>Days outside every incident</th><th class="num">days</th><th class="num">mean score PSI</th><th class="num">highest</th><th class="num">above 0.10</th></tr>
     <tr><td>full days, 4,800 feeders scored</td><td class="num">43</td><td class="num">0.043</td><td class="num">0.080</td><td class="num">0</td></tr>
     <tr><td>Fridays, 1,200 feeders scored</td><td class="num">7</td><td class="num">0.098</td><td class="num">0.160</td><td class="num">2</td></tr>
   </table>
   <p class="small mt frag">Fewer feeders, and not a random quarter of them, so PSI runs about twice as high with nothing wrong.</p>
-  <aside class="notes"><p>Ask the heading. Press 1: a maintenance freeze leaves a quarter of the feeders to score. Press 2: what that does to the number.</p><p>Recomputed from the lab's data. The two pages: 7 August, and 14 August, a very hot day (weather, not a problem). Six of the quarter's thirteen Fridays fell inside incidents and are left out here. Two ways out: a separate line for quiet days, or the same line routed elsewhere, which comes next.</p></aside>
+  <aside class="notes"><p>Ask what is different about a Friday. Press 1: a maintenance freeze leaves a quarter of the feeders to score. Press 2: what that does to the number.</p><p>Recomputed from the lab's data. The two pages: 7 August, and 14 August, a very hot day (weather, not a problem). Six of the quarter's thirteen Fridays fell inside incidents and are left out here. Two ways out: a separate line for quiet days, or the same line routed elsewhere, which comes next.</p></aside>
 </section>
 
 <section class="slide" data-label="Routing" id="page-or-ticket" data-lo="LO4">
   <div class="kicker">Routing an alert</div>
-  <h2>What should a Friday alert do, if not wake someone?</h2>
+  <h2>A Friday alert should not wake anyone</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li class="frag">Open a ticket, read in working hours: 100 SAR.</li>
@@ -414,7 +414,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
     </ul>
     <div class="stat frag"><div class="big">4,600 → 3,200 SAR</div><div class="lbl">the quarter's cost at 0.10</div></div>
   </div>
-  <aside class="notes"><p>Ask the heading; someone will say "nothing". Press 1: a ticket. Ask what that risks. Press 2: the quarter's evidence. Press 3: what it saves. Routing is not suppression: if Saturday confirms the shift, the page follows. Raising the threshold for every day instead would delay the real incidents, which start on full days. Step 4 of Lab 3.3.</p></aside>
+  <aside class="notes"><p>Ask what it should do instead; someone will say "nothing". Press 1: a ticket. Ask what that risks. Press 2: the quarter's evidence. Press 3: what it saves. Routing is not suppression: if Saturday confirms the shift, the page follows. Raising the threshold for every day instead would delay the real incidents, which start on full days. Step 4 of Lab 3.3.</p></aside>
 </section>
 
 <section class="slide" data-label="Rules" id="alert-rules-with-prices" data-lo="LO4">
@@ -456,19 +456,19 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
 
 <section class="slide" data-label="Old script" id="retrain-script" data-lo="LO2">
   <div class="kicker">What the distributor does today</div>
-  <h2>A script retrains and promotes on a fixed day each month. What can go wrong?</h2>
+  <h2>A script retrains and promotes on a fixed day each month</h2>
   <ul class="bullets small">
     <li class="frag">Labels may be missing: it trained challenger A on August's first cut.</li>
     <li class="frag">The data may be wrong: it would learn the meters' high load.</li>
     <li class="frag">Nobody reads the evidence before the promotion.</li>
   </ul>
   <div class="callout tip small mt frag"><b>A retraining policy</b> says when to consider a run, whether the data is ready, what it costs and who approves.</div>
-  <aside class="notes"><p>Ask the heading; the week so far holds three answers. Press 1: the labels. Press 2: the data. Press 3: the approval. Press 4: what replaces the script. On Day 1 the registry lineage showed the author of challenger A as "scheduled retrain script".</p></aside>
+  <aside class="notes"><p>Ask what can go wrong; the week so far holds three answers. Press 1: the labels. Press 2: the data. Press 3: the approval. Press 4: what replaces the script. On Day 1 the registry lineage showed the author of challenger A as "scheduled retrain script".</p></aside>
 </section>
 
 <section class="slide" data-label="Four signals" id="trigger-and-labels" data-lo="LO2">
   <div class="kicker">When to consider a run</div>
-  <h2>Four signals this autumn. Which ones start a retraining?</h2>
+  <h2>Four signals this autumn: run, wait or no</h2>
   <table class="t small">
     <tr><th>Date</th><th>Signal</th><th>Decision</th><th>Why</th></tr>
     <tr><td>20 Sep</td><td>dust moved</td><td class="frag" data-frag="a">wait</td><td class="frag" data-frag="a">August's labels are complete on 2 October</td></tr>
@@ -522,7 +522,7 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 
 <section class="slide" data-label="Approval" id="human-approval" data-lo="LO2">
   <div class="kicker">The last step before promotion</div>
-  <h2>Three parties try to approve the new model. Who may?</h2>
+  <h2>Three parties try to approve the new model</h2>
   <div class="trace s">
     <div class="ev call"><b>retrain pipeline</b><span class="frag" data-frag="a">refused: the requester cannot approve its own request</span></div>
     <div class="ev call"><b>field operations supervisor</b><span class="frag" data-frag="b">refused: not an approver of fault-risk</span></div>
@@ -532,7 +532,7 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 </section>
 
 <section class="slide" data-label="End to end" id="end-to-end" data-lo="LO2">
-  <div class="kicker">August's batch, through the whole pipeline</div>
+  <div class="kicker">The pipeline, run on August's batch</div>
   <h2>Challenger v4 is worse in Region R2. Does it pass the gate?</h2>
   <table class="t small">
     <tr><th>AUC</th><th class="num">all</th><th class="num">Region R5</th><th class="num">Region R2</th></tr>
@@ -548,13 +548,13 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 
 <section class="slide" data-label="Index refresh" id="index-refresh-policy" data-lo="LO2">
   <div class="kicker">The crew assistant's index</div>
-  <h2>What would the same policy ask before an index refresh?</h2>
+  <h2>The same policy, applied to an index refresh</h2>
   <ul class="bullets small">
     <li class="frag"><b>A trigger.</b> The manuals' fingerprint changed.</li>
     <li class="frag"><b>Ready data.</b> Every changed manual has a case in the evaluation set.</li>
     <li class="frag"><b>A gate and an approver.</b> Day 2's evaluation gate, then the field operations supervisor.</li>
   </ul>
-  <aside class="notes"><p>Ask the heading, one line of the policy at a time. Press 1: the trigger (v3 to v4). Press 2: readiness; MM-02 and MM-11 changed. If a changed manual had no case, write cases first: the gate cannot detect a regression it has no case for. Press 3: the gate and the approver. The stretch of Lab 3.4.</p></aside>
+  <aside class="notes"><p>Ask what the policy would want to know before a refresh, one line at a time. Press 1: the trigger (v3 to v4). Press 2: readiness; MM-02 and MM-11 changed. If a changed manual had no case, write cases first: the gate cannot detect a regression it has no case for. Press 3: the gate and the approver. The stretch of Lab 3.4.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO2">
@@ -580,7 +580,7 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 <!-- ======================= CLOSING ======================= -->
 <section class="slide" data-label="Recap" id="day-3-recap">
   <div class="kicker">Day 3 recap</div>
-  <h2>What did each session of today give the distributor?</h2>
+  <h2>What each session of today gave the distributor</h2>
   <div class="cols cols-4 gap-s">
     <div class="card c-teal frag"><h4>Traces</h4><p class="small mb0">the part that changed; 400 → 100 ms</p></div>
     <div class="card c-cyan frag"><h4>Monitors</h4><p class="small mb0">51 → 2 alerts</p></div>

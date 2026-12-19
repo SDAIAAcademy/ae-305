@@ -78,13 +78,13 @@ deploy-production:
 
 <section class="slide" data-label="Approval" id="approval-is-a-rule" data-lo="LO3">
   <div class="kicker">The approval step</div>
-  <h2>Where does the approval go, so that nobody can quietly remove it?</h2>
+  <h2>Put the approval where nobody can quietly remove it</h2>
   <ul class="bullets small">
     <li class="frag">A step in the workflow file can go with any pull request. The environment's protection rules, in the repository settings, cannot.</li>
     <li class="frag">Up to six reviewers; one starts the job. Whoever merged can be barred.</li>
   </ul>
   <div class="callout note small mt frag"><b>Plan limit.</b> On GitHub's free plans this works on public repositories only.</div>
-  <aside class="notes"><p>Ask the heading. Press 1: the two places, and the one that holds. Press 2: the reviewers. Ask who at the distributor should be a production reviewer for the crew assistant: the platform lead and the control-room duty engineer. Press 3: the plan limit; the capstone repository is public, so it is not affected.</p><p>Source: GitHub Docs, Deployments and environments (checked November 2026); a reviewer can be a person or a team. Other protection rules: a wait timer, and which branches may deploy.</p></aside>
+  <aside class="notes"><p>Ask where that is. Press 1: the two places, and the one that holds. Press 2: the reviewers. Ask who at the distributor should be a production reviewer for the crew assistant: the platform lead and the control-room duty engineer. Press 3: the plan limit; the capstone repository is public, so it is not affected.</p><p>Source: GitHub Docs, Deployments and environments (checked November 2026); a reviewer can be a person or a team. Other protection rules: a wait timer, and which branches may deploy.</p></aside>
 </section>
 
 <section class="slide" data-label="Simulated" id="simulated-release" data-lo="LO3">
@@ -173,8 +173,8 @@ jobs:
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" data-label="Three changes" id="three-llm-changes" data-lo="LO3">
-  <div class="kicker">The crew assistant</div>
-  <h2>Three changes are waiting. Which one worries you most?</h2>
+  <div class="kicker">What is in the queue</div>
+  <h2>Three changes to the crew assistant are waiting</h2>
   <table class="t small">
     <tr><th>Candidate</th><th>Release</th><th>Part changed</th><th>Why someone wants it</th></tr>
     <tr><td>Prompt edit</td><td>assistant-2026.11.1</td><td>prompt v1 to v2</td><td>always cite manual and section</td></tr>
@@ -182,7 +182,7 @@ jobs:
     <tr><td>Index refresh</td><td>assistant-2026.11.3</td><td>manuals v3 to v4</td><td>one revised, one added</td></tr>
   </table>
   <div class="callout note small mt frag">Each is a release that changes one part, so a bad result points at its cause.</div>
-  <aside class="notes"><p>Ask the heading for a show of hands and keep the count. Most rooms say the model swap; the index refresh is the one they underestimate. Do not settle it yet. Press 1: what the three have in common. Lab 2.2 step 1 checks that each candidate changes exactly one part.</p></aside>
+  <aside class="notes"><p>Ask which one worries the room most: a show of hands; keep the count. Most rooms say the model swap; the index refresh is the one they underestimate. Do not settle it yet. Press 1: what the three have in common. Lab 2.2 step 1 checks that each candidate changes exactly one part.</p></aside>
 </section>
 
 <section class="slide" data-label="The rules" id="provided-eval-gate" data-lo="LO3">
@@ -297,7 +297,7 @@ jobs:
 
 <section class="slide" data-label="Pairs" id="pairs-that-disagree" data-lo="LO3">
   <div class="kicker">Both versions answer the same requests</div>
-  <h2>Which of these 536 pairs say which version is better?</h2>
+  <h2>536 pairs, sorted by who was right</h2>
   <table class="t small">
     <tr><th>Shadow pairs</th><th class="num">pairs</th><th class="num">share</th></tr>
     <tr><td>both good, or both failed</td><td class="num">449</td><td class="num">0.838</td></tr>
@@ -308,7 +308,7 @@ jobs:
   <ul class="bullets small">
     <li class="frag" data-frag="c">A drop δ stands two standard errors out when <b>n = 4d / δ²</b>.</li>
   </ul>
-  <aside class="notes"><p>Ask the heading. Press 1: only the 87 that disagree. Ask why not compare with last week's average: the questions differ from week to week; in a pair they are the same. Press 2: the sample size that follows.</p><p>One pair's difference has a standard deviation of about √d = 0.40. Here pairing barely lowers the noise, because the two versions fail on different questions; what it removes is the bias of a window whose questions move. 4d/δ² puts a true drop of δ on the two-standard-error line, so it is seen about half the time; to catch it eight times in ten, use about 8d/δ². From the course's run of Lab 2.3, step 1.</p></aside>
+  <aside class="notes"><p>Ask which of the pairs say which version is better. Press 1: only the 87 that disagree. Ask why not compare with last week's average: the questions differ from week to week; in a pair they are the same. Press 2: the sample size that follows.</p><p>One pair's difference has a standard deviation of about √d = 0.40. Here pairing barely lowers the noise, because the two versions fail on different questions; what it removes is the bias of a window whose questions move. 4d/δ² puts a true drop of δ on the two-standard-error line, so it is seen about half the time; to catch it eight times in ten, use about 8d/δ². From the course's run of Lab 2.3, step 1.</p></aside>
 </section>
 
 <section class="slide" data-label="Sample size" id="half-the-drop" data-lo="LO3">
@@ -357,7 +357,7 @@ return "pass", why</code></pre>
 
 <section class="slide" data-label="Stopping rule" id="one-look-per-window" data-lo="LO3">
   <div class="kicker">70 requests, a 5-point trigger, a good candidate</div>
-  <h2>Why not look every 10 requests and stop at the first bad look?</h2>
+  <h2>One look at the end, or one every 10 requests</h2>
   <div class="cols cols-2">
     <div class="stack">
       <div class="stat"><div class="big">0.10</div><div class="lbl">of good candidates rolled back with one look</div></div>
@@ -461,12 +461,12 @@ return "pass", why</code></pre>
 
 <section class="slide" data-label="Same mix" id="weighted-average" data-lo="LO6">
   <div class="kicker">The arithmetic</div>
-  <h2>What would the new week score with the old mix?</h2>
+  <h2>The new week, scored with the old mix</h2>
   <pre class="code s" data-file="Release A"><code class="language-text">before: 0.80 × 0.936 + 0.20 × 0.825 = 0.914
 after:  0.52 × 0.936 + 0.48 × 0.830 = 0.885</code></pre>
   <pre class="code s frag" data-file="new rates, old mix"><code class="language-text">        0.80 × 0.936 + 0.20 × 0.830 = 0.915</code></pre>
   <p class="small mt frag">This is the <dfn data-term="standardised rate|standardised">standardised rate</dfn>. The answers did not get worse.</p>
-  <aside class="notes"><p>Walk through the two lines, then ask the room to compute the heading. Press 1: 0.915. Press 2: the name. Standardisation is an old tool: epidemiology compares death rates of populations with different age mixes the same way. Choose the reference mix once and keep it for every release.</p></aside>
+  <aside class="notes"><p>Walk through the two lines, then ask the room to compute it. Press 1: 0.915. Press 2: the name. Standardisation is an old tool: epidemiology compares death rates of populations with different age mixes the same way. Choose the reference mix once and keep it for every release.</p></aside>
 </section>
 
 <section class="slide" data-label="Split" id="mix-and-within" data-lo="LO6">
@@ -515,7 +515,7 @@ total  = mix + within</code></pre>
 
 <section class="slide" data-label="Release B" id="release-b-within" data-lo="LO6">
   <div class="kicker">Release B reads two passages instead of three</div>
-  <h2>Good answers fell again, by 5.42 points. Mix or answers?</h2>
+  <h2>Good answers fell again, by 5.42 points</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Release B</th><th class="num">points</th></tr>
@@ -525,7 +525,7 @@ total  = mix + within</code></pre>
     </table>
     <div class="stat frag" data-frag="b"><div class="big">0.848 → 0.630</div><div class="lbl">good answers to Arabic procedure questions</div></div>
   </div>
-  <aside class="notes"><p>Ask the heading. Press 1: the answers. Ask which of the eight segments could lose most from a shorter context. Press 2: Arabic procedures.</p><p>From the course's run of Lab 2.4, step 4. The release was meant to save input tokens; two passages leave out the later steps of long Arabic procedures. The offline set has few of them, which is why the gate missed it: add them.</p></aside>
+  <aside class="notes"><p>Ask: is it the mix or the answers? Press 1: the answers. Ask which of the eight segments could lose most from a shorter context. Press 2: Arabic procedures.</p><p>From the course's run of Lab 2.4, step 4. The release was meant to save input tokens; two passages leave out the later steps of long Arabic procedures. The offline set has few of them, which is why the gate missed it: add them.</p></aside>
 </section>
 
 <section class="slide" data-label="Real or not" id="segment-noise" data-lo="LO6">
@@ -544,7 +544,7 @@ total  = mix + within</code></pre>
 
 <section class="slide" data-label="Decisions" id="two-decisions" data-lo="LO6">
   <div class="kicker">Two drops, two lines in the log</div>
-  <h2>What do you decide for release A, and for release B?</h2>
+  <h2>One decision for release A, one for release B</h2>
   <pre class="code s frag" data-file="artifacts/D2_4/release_log.jsonl"><code class="language-json">{"release": "assistant-2026.11.1", "decision": "keep",
  "evidence": {"total": -0.0286, "mix": -0.0311, "within": 0.0025}}</code></pre>
   <pre class="code s frag" data-file="and release B"><code class="language-json">{"release": "assistant-2026.11.7", "decision": "roll back",
@@ -590,13 +590,13 @@ total  = mix + within</code></pre>
 <!-- ======================= CLOSING ======================= -->
 <section class="slide" data-label="Recap" id="day-2-recap">
   <div class="kicker">Day 2 recap</div>
-  <h2>What must you be able to show before, during and after a release?</h2>
+  <h2>What to show before, during and after a release</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal frag"><h4>Before</h4><p class="small mb0">One tested digest, a gate with floors, a second person's approval.</p></div>
     <div class="card c-cyan frag"><h4>During</h4><p class="small mb0">A canary whose windows can see the drop.</p></div>
     <div class="card c-coral frag"><h4>After</h4><p class="small mb0">The mix part, the within part, then the decision.</p></div>
   </div>
-  <aside class="notes"><p>Ask the heading, one word at a time. Press 1: before. Press 2: during. Press 3: after. The release log now holds two shipped releases, one rolled back on a stated metric, and two post-release decisions. Delivery and rollback are 20 of the rubric's 100.</p></aside>
+  <aside class="notes"><p>Ask for each word in turn: what must you be able to show? Press 1: before. Press 2: during. Press 3: after. The release log now holds two shipped releases, one rolled back on a stated metric, and two post-release decisions. Delivery and rollback are 20 of the rubric's 100.</p></aside>
 </section>
 
 <section class="slide dark" data-label="Tomorrow" id="tomorrow-observe">

@@ -26,7 +26,7 @@
 
 <section class="slide" data-label="Ticket agent" id="meet-agent" data-lo="LO5">
   <div class="kicker">A customer writes: no power</div>
-  <h2>Which steps does the ticket agent take on its own?</h2>
+  <h2>The ticket agent at work on one report</h2>
   <div class="flow">
     <div class="step c-navy"><b>Report</b>"no power, account ACC-…"</div>
     <div class="arrow frag" data-frag="a">→</div>
@@ -44,9 +44,9 @@
   <div class="kicker">Three things people mix up</div>
   <h2>The agent must never read out a phone number. Where does that rule live?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal frag"><h4>Harness</h4><p class="small mb0">Runs the loop: steps, retries, timeouts. <code>harness.yaml</code> and its code.</p></div>
-    <div class="card c-cyan frag"><h4><dfn data-term="sandbox">Sandbox</dfn></h4><p class="small mb0">Limits it: allowed tools, readable fields, no network. <code>sandbox.yaml</code>.</p></div>
-    <div class="card c-coral frag"><h4><dfn data-term="session log|session logs">Session log</dfn></h4><p class="small mb0">Records what one session did. Made by a run, never released.</p></div>
+    <div class="card c-teal frag"><h4>Harness</h4><p class="small mb0">Runs the loop: steps, retries, timeouts.</p></div>
+    <div class="card c-cyan frag"><h4><dfn data-term="sandbox">Sandbox</dfn></h4><p class="small mb0">Limits it: allowed tools, readable fields, no network.</p></div>
+    <div class="card c-coral frag"><h4><dfn data-term="session log|session logs">Session log</dfn></h4><p class="small mb0">Records what one session did.</p></div>
   </div>
   <p class="small mt frag">In two places: the prompt asks, the sandbox enforces.</p>
   <aside class="notes"><p>Ask the heading and collect answers. Press 1: the harness, recapped on Day 1. Press 2: the sandbox. Press 3: the session log. Ask the heading again. Press 4: the prompt, and the sandbox's hidden fields, which keep the number from the model.</p></aside>
@@ -93,7 +93,7 @@
 
 <section class="slide" data-label="Three systems" id="bundle-in-manifest" data-lo="LO1">
   <div class="kicker">Back to Day 1's manifest</div>
-  <h2>What names the release of each system?</h2>
+  <h2>One line in the release manifest for each system</h2>
   <table class="t small">
     <tr><th>System</th><th>Its line in the release manifest</th></tr>
     <tr><td>Fault-risk classifier</td><td class="frag">registry version behind the champion alias, data snapshot, code hash</td></tr>
@@ -128,12 +128,12 @@
 
 <section class="slide" data-label="Two crews" id="two-complaints" data-lo="LO5">
   <div class="kicker">What reached the platform lead this month</div>
-  <h2>A crew was sent twice to the same feeder. How could that happen?</h2>
+  <h2>A crew was sent twice to the same feeder</h2>
   <div class="cols cols-2">
-    <div class="card c-coral flat frag"><h4>Restart</h4><p class="small mb0">A deployment restarted the agent after it created the ticket, before it notified the crew. The session started over and opened a second ticket.</p></div>
-    <div class="card c-amber flat frag"><h4>Retry</h4><p class="small mb0">The ticket service wrote the ticket, then timed out. The harness tried again and wrote another.</p></div>
+    <div class="card c-coral flat frag"><h4>Restart</h4><p class="small mb0">A deployment restarted the agent after it created the ticket, before it notified the crew. The session started over.</p></div>
+    <div class="card c-amber flat frag"><h4>Retry</h4><p class="small mb0">The ticket service gave no answer in time. The harness sent the request again.</p></div>
   </div>
-  <aside class="notes"><p>Ask for guesses and write them down. Press 1: the first complaint. Press 2: the second. One symptom, two causes. Ask whether one fix could cure both; leave it open, the session answers it.</p></aside>
+  <aside class="notes"><p>Ask how that could happen, and write the guesses down. Press 1: the first complaint. Press 2: the second. One symptom, two causes. Ask whether one fix could cure both; leave it open, the session answers it.</p></aside>
 </section>
 
 <section class="slide" data-label="Saved state" id="checkpointed-graph" data-lo="LO5">
@@ -193,20 +193,20 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
   <aside class="notes"><p>Ask the heading. Press 1: the recap line; it is all the room needs, depth is in AE-302. Ask what to build the key from, and whether the time of the call would do. Press 2: the intent, not the time: a retry a second later would get a new key. Press 3: the same timeout, one ticket.</p><p>Many payment APIs work the same way. Every write tool needs a key: create_ticket, notify_crew, close_report, update_customer_record. Step 4 of Lab 4.2.</p></aside>
 </section>
 
-<section class="slide" data-label="Two fixes" id="two-fixes" data-lo="LO5">
+<section class="slide" data-label="Both failures" id="two-fixes" data-lo="LO5">
   <div class="kicker">Both complaints</div>
-  <h2>Which fix belongs to which failure?</h2>
+  <h2>Match each failure to its fix</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>The process dies between two steps</h4><p class="small mb0 frag">Saved state. Resume; finished steps do not run again.</p></div>
     <div class="card c-cyan"><h4>The answer to one write is lost</h4><p class="small mb0 frag">Idempotency key. Retry; the service does not write twice.</p></div>
   </div>
   <div class="callout tip small mt frag"><b>Every agent that writes needs both.</b></div>
-  <aside class="notes"><p>Ask for each card. Press 1: the saved state. Press 2: the key. Ask whether an agent can do with one of them. Press 3: no. The capstone's agent incident is a duplicate write. Stretch of Lab 4.2: a second process reads the crashed thread's state from SQLite and sees the ticket it already holds.</p></aside>
+  <aside class="notes"><p>Ask for each card: which fix? Press 1: the saved state. Press 2: the key. Ask whether an agent can do with one of them. Press 3: no. The capstone's agent incident is a duplicate write. Stretch of Lab 4.2: a second process reads the crashed thread's state from SQLite and sees the ticket it already holds.</p></aside>
 </section>
 
 <section class="slide" data-label="Deployments" id="deploy-and-open-runs" data-lo="LO5">
-  <div class="kicker">A release restarts the agent</div>
-  <h2>You deploy a new version. What happens to the runs that are open?</h2>
+  <div class="kicker">Releasing the agent</div>
+  <h2>You deploy a new version while runs are open</h2>
   <div class="cols cols-2">
     <div class="card c-teal flat frag"><h4>Short runs: <dfn>drain</dfn></h4><p class="small mb0">Take no new sessions, and let runs finish before the process stops. Kubernetes waits 30 seconds by default.</p></div>
     <div class="card c-cyan flat frag"><h4>Waiting runs: resume</h4><p class="small mb0">A run that waits for a person cannot finish in time. The new process resumes every open thread.</p></div>
@@ -215,7 +215,7 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
     cfg = {"configurable": {"thread_id": thread_id}}
     if graph.get_state(cfg).next:                  # a step is still to run
         graph.invoke(None, cfg)</code></pre>
-  <aside class="notes"><p>Ask the heading; the first complaint was a deployment. Releases end more runs than crashes do. Press 1: runs that are nearly done. Press 2: runs that wait. Press 3: the loop at start-up; it is safe to repeat because finished threads have no next step. The grace period is the pod's terminationGracePeriodSeconds; a run that needs longer is a resume case, not a reason to raise it to minutes.</p></aside>
+  <aside class="notes"><p>Ask what happens to them; the first complaint was a deployment. Releases end more runs than crashes do. Press 1: runs that are nearly done. Press 2: runs that wait. Press 3: the loop at start-up; it is safe to repeat because finished threads have no next step. The grace period is the pod's terminationGracePeriodSeconds; a run that needs longer is a resume case, not a reason to raise it to minutes.</p></aside>
 </section>
 
 <section class="slide" data-label="Across releases" id="thread-across-releases" data-lo="LO5">
@@ -266,8 +266,8 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
 </section>
 
 <section class="slide" data-label="Four steps" id="read-the-trace" data-lo="LO5">
-  <div class="kicker">The recorded session</div>
-  <h2>In which step did it go wrong?</h2>
+  <div class="kicker">INC-0412 from the inside</div>
+  <h2>The recorded session, step by step</h2>
   <div class="trace s">
     <div class="ev call"><b>1 find_customer</b>→ F-3350, Region R2</div>
     <div class="ev call"><b>2 get_outage</b>→ restored, ticket OT-30412, age 140 minutes</div>
@@ -278,7 +278,7 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
     <li class="frag">Step 2: the status was 140 minutes old. The service had read a copy of its database that had fallen behind.</li>
     <li class="frag">Step 3: nothing in the harness asked how old it was. The model did what its prompt says.</li>
   </ul>
-  <aside class="notes"><p>Give the room a minute with the four lines. Press 1: the stale status; the copy is called a read replica, and it lagged during a database failover. Press 2: the step that should have stopped it. The fix belongs where the tool runs. Step 1 of Lab 4.3.</p></aside>
+  <aside class="notes"><p>Give the room a minute with the four lines and ask in which step it went wrong. Press 1: the stale status; the copy is called a read replica, and it lagged during a database failover. Press 2: the step that should have stopped it. The fix belongs where the tool runs. Step 1 of Lab 4.3.</p></aside>
 </section>
 
 <section class="slide" data-label="Again?" id="replay-not-rerun" data-lo="LO5">
@@ -293,9 +293,9 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
 </section>
 
 <section class="slide" data-label="The fix" id="freshness-guard" data-lo="LO5">
-  <div class="kicker">Fixing it where the tool runs</div>
-  <h2>What should be checked before a report is closed?</h2>
-  <p class="small frag">A <dfn data-term="guard|guards">guard</dfn> is a check in the harness that runs before a tool call and can refuse it.</p>
+  <div class="kicker">After the replay</div>
+  <h2>Would one more line in the prompt prevent this?</h2>
+  <p class="small frag">Most of the time. A <dfn data-term="guard|guards">guard</dfn>, a check in the harness, runs before every tool call and can refuse it.</p>
   <pre class="code s frag" data-file="Lab 4.3"><code class="language-python">def freshness_guard(action, history):
     if action["tool"] != "close_report":
         return None
@@ -305,7 +305,7 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
     if last["age_minutes"] &gt; 15:
         return f"status is {last['age_minutes']} minutes old: confirm with the control room"</code></pre>
   <p class="small mt frag">Replayed with the guard: refused at step 3, "status is 140 minutes old (limit 15)".</p>
-  <aside class="notes"><p>Ask the heading, then ask why not just add a line to the prompt. Press 1: a guard runs on every call; a prompt instruction is followed most of the time. Press 2: two conditions, restored and recent. Press 3: the incident, replayed. The 15 minutes is the course's assumption: set it with the control room. Step 3 of Lab 4.3.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: most of the time is not enough for a write; a guard runs every time. Ask what this one should test. Press 2: two conditions, restored and recent. Press 3: the incident, replayed. The 15 minutes is the course's assumption: set it with the control room. Step 3 of Lab 4.3.</p></aside>
 </section>
 
 <section class="slide" data-label="Six cases" id="regression-suite" data-lo="LO5">
@@ -323,12 +323,12 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
 
 <section class="slide" data-label="A new bundle" id="suite-new-bundle" data-lo="LO5">
   <div class="kicker">The same six cases, another change</div>
-  <h2>A new bundle may no longer close reports. Which case changes its result?</h2>
+  <h2>A new bundle may no longer close reports</h2>
   <ul class="bullets small">
     <li class="frag">"Restored 6 minutes ago" now fails: closing goes to a person. The other five pass.</li>
     <li class="frag">That is the change the release intends. Update the expected result in the same change, with the reason.</li>
   </ul>
-  <aside class="notes"><p>Ask the heading; put the six cases of the last slide in view if needed. Press 1: one case. Ask whether a failing suite must block this release. Press 2: not when the change is intended and written down. An unexplained change is a regression. The sandbox no longer allows close_report; this is the stretch of Lab 4.3.</p></aside>
+  <aside class="notes"><p>Ask which case changes its result; put the six cases of the last slide in view if needed. Press 1: one case. Ask whether a failing suite must block this release. Press 2: not when the change is intended and written down. An unexplained change is a regression. The sandbox no longer allows close_report; this is the stretch of Lab 4.3.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO5">
@@ -356,7 +356,7 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
 
 <section class="slide" data-label="Pending" id="runaway-session" data-lo="LO5">
   <div class="kicker">14 October, a version with no step limit</div>
-  <h2>The outage service keeps answering "pending". What does the ticket agent do?</h2>
+  <h2>The outage service keeps answering "pending"</h2>
   <div class="cols cols-2">
     <div class="stat frag"><div class="big">80 calls · 0.169 SAR</div><div class="lbl">in one session: it asked again 79 times</div></div>
     <ul class="bullets small">
@@ -364,7 +364,7 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
       <li class="frag">For three days, the cost per resolved report rose about eightfold.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask the heading. Press 1: it asks again. Ask whether call 80 costs the same as call 1. Press 2: no, and why. Press 3: what it did to the bill. Prices are the course's assumptions; the shape is what matters. From the course's run of Lab 4.4.</p></aside>
+  <aside class="notes"><p>Ask what the ticket agent does. Press 1: it asks again. Ask whether call 80 costs the same as call 1. Press 2: no, and why. Press 3: what it did to the bill. Prices are the course's assumptions; the shape is what matters. From the course's run of Lab 4.4.</p></aside>
 </section>
 
 <section class="slide" data-label="The limit" id="gateway-policy" data-lo="LO5">
@@ -395,7 +395,7 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
 
 <section class="slide" data-label="Six customers" id="sessions-kept" data-lo="LO5">
   <div class="kicker">After the switch</div>
-  <h2>Six sessions were cut off. What happens to the six customers?</h2>
+  <h2>Six sessions were cut off, each with a customer waiting</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li class="frag" data-frag="a">Every session is in the store, with its messages and status.</li>
@@ -404,7 +404,7 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
     </ul>
     <div class="stat frag" data-frag="b"><div class="big">6 of 6</div><div class="lbl">handed over, none lost</div></div>
   </div>
-  <aside class="notes"><p>Ask the heading. Press 1: nothing was lost. Press 2: the handover. Ask what should not be in that file. Press 3: the second use of the store. The handover file holds the account number but no phone number or name: customer care looks them up in its own system. Step 4 of Lab 4.4.</p></aside>
+  <aside class="notes"><p>Ask what happens to the six customers. Press 1: nothing was lost. Press 2: the handover. Ask what should not be in that file. Press 3: the second use of the store. The handover file holds the account number but no phone number or name: customer care looks them up in its own system. Step 4 of Lab 4.4.</p></aside>
 </section>
 
 <section class="slide" data-label="In a proxy" id="litellm-budgets" data-lo="LO5">
@@ -455,7 +455,7 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
 <!-- ======================= CLOSING AND CAPSTONE KICKOFF ======================= -->
 <section class="slide" data-label="Recap" id="day-4-recap">
   <div class="kicker">Day 4 recap</div>
-  <h2>What can you do with an agent now that you could not do this morning?</h2>
+  <h2>Four things you can now do with an agent</h2>
   <div class="cols cols-4 gap-s">
     <div class="card c-teal frag"><h4>Name it</h4><p class="small mb0">four files, one bundle version</p></div>
     <div class="card c-cyan frag"><h4>Resume it</h4><p class="small mb0">saved state and idempotency key</p></div>

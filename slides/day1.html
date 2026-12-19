@@ -129,7 +129,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
 
 <section class="slide" data-label="One name" id="manifest-by-hash" data-lo="LO1">
   <div class="kicker">Naming a release</div>
-  <h2>How do seven parts get one name?</h2>
+  <h2>Give seven parts one name</h2>
   <div class="frag">
   <p class="small">A hash is a short fingerprint of content. Hash each part:</p>
   <pre class="code s" data-file="Lab 1.1"><code class="language-python">parts = {
@@ -159,12 +159,12 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
 
 <section class="slide" data-label="Maturity" id="maturity-manual-to-automated" data-lo="LO1">
   <div class="kicker">From manual to automated</div>
-  <h2>Where does your own organisation stand?</h2>
+  <h2>Place your own organisation on four levels</h2>
   <div class="ladder" style="--n:4">
-    <div class="rung c-navy off frag"><b>Manual</b>a notebook and a copied file<small>no record</small></div>
-    <div class="rung c-teal on frag"><b>Versioned</b>every release has a manifest<small>Day 1</small></div>
-    <div class="rung c-cyan off frag"><b>Pipelined</b>checks and delivery run by themselves<small>Days 1 and 2</small></div>
-    <div class="rung c-coral off frag"><b>Closed loop</b>what you observe starts the next run<small>Day 3</small></div>
+    <div class="rung c-navy frag"><b>Manual</b>a notebook and a copied file<small>no record</small></div>
+    <div class="rung c-teal frag"><b>Versioned</b>every release has a manifest<small>Day 1</small></div>
+    <div class="rung c-cyan frag"><b>Pipelined</b>checks and delivery run by themselves<small>Days 1 and 2</small></div>
+    <div class="rung c-coral frag"><b>Closed loop</b>what you observe starts the next run<small>Day 3</small></div>
   </div>
   <aside class="notes"><p>Press 1, Press 2, Press 3 and Press 4 show one rung each; give each one sentence. Each level automates one more step and keeps the evidence of it. Then let each table say where their organisation sits for its models, and for its language model applications: usually two different rungs. The point is that automation without the versioned rung automates confusion.</p></aside>
 </section>
@@ -194,7 +194,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
 
 <section class="slide" data-label="Registry" id="registry-recap" data-lo="LO1 LO2">
   <div class="kicker">Where trained models are kept</div>
-  <h2>Three models are stored. Which one is in service?</h2>
+  <h2>Three models are stored, and one of them is in service</h2>
   <div class="callout recap small"><b>Recap.</b> A <dfn data-term="registry|model registry">model registry</dfn> keeps every trained version of a model, with the run that made it.</div>
   <div class="cols cols-3 gap-s mt-s">
     <div class="card c-teal frag"><h4>Version</h4><p class="small mb0">One trained model and its metrics. It never changes.</p></div>
@@ -330,8 +330,8 @@ if not path.exists():
 </section>
 
 <section class="slide" data-label="Counting failures" id="every-failure-counted" data-lo="LO2">
-  <div class="kicker">Running the contract</div>
-  <h2>Stop at the first failure, or collect them all?</h2>
+  <div class="kicker">When a batch breaks the contract</div>
+  <h2>Two ways to run the same contract</h2>
   <p class="small frag" data-frag="a">Stop at the first, and the owner fixes one column, sends the file again, and the next run stops on the second.</p>
   <div class="cols cols-2">
     <div class="frag" data-frag="b">
@@ -348,7 +348,7 @@ except pa.errors.SchemaErrors as e:
       <tr><td><code>region</code> one of R1 to R6</td><td class="num">14</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Ask what each choice costs the data owner. Press 1: the cost of stopping early. Press 2: the other way, in code. Press 3: September's report: two lines to read, not 821.</p><p>Real output of Lab 1.3's solution, step 1. July and August give an empty table. pandera is one example of a validation tool; recent versions import the pandas API from pandera.pandas.</p></aside>
+  <aside class="notes"><p>A run can stop at the first failure, or collect them all. Ask what each choice costs the data owner. Press 1: the cost of stopping early. Press 2: the other way, in code. Press 3: September's report: two lines to read, not 821.</p><p>Real output of Lab 1.3's solution, step 1. July and August give an empty table. pandera is one example of a validation tool; recent versions import the pandas API from pandera.pandas.</p></aside>
 </section>
 
 <section class="slide" data-label="Batch rules" id="batch-rules" data-lo="LO2">
@@ -364,7 +364,7 @@ except pa.errors.SchemaErrors as e:
 
 <section class="slide" data-label="The pipeline" id="validation-step-stops-run" data-lo="LO2">
   <div class="kicker">The retraining pipeline</div>
-  <h2>In which order should the steps run?</h2>
+  <h2>The steps of the run, in order</h2>
   <div class="flow">
     <div class="step c-navy"><b>load</b>the batch</div>
     <div class="arrow frag" data-frag="a">→</div>
@@ -440,7 +440,7 @@ except pa.errors.SchemaErrors as e:
 
 <section class="slide" data-label="The rule" id="champion-challenger-gate" data-lo="LO2">
   <div class="kicker">Champion and challenger</div>
-  <h2>What must a challenger show before it replaces the champion?</h2>
+  <h2>What a challenger must show before it replaces the champion</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal frag"><h4>On the same holdout</h4><p class="small mb0">The quarter of feeders no model trained on, in the newest month whose outcomes are complete.</p></div>
     <div class="card c-cyan frag"><h4>Better overall</h4><p class="small mb0">A higher AUC than the champion's.</p></div>
@@ -493,7 +493,7 @@ except pa.errors.SchemaErrors as e:
 
 <section class="slide" data-label="Promote" id="promote-by-alias" data-lo="LO2">
   <div class="kicker">Challenger B passed</div>
-  <h2>How do you promote a model so that you can undo it?</h2>
+  <h2>Promote a model so that you can undo it</h2>
   <pre class="code s frag" data-file="Lab 1.4"><code class="language-python">old = client.get_model_version_by_alias("fault-risk", "champion").version
 new = client.get_model_version_by_alias("fault-risk", "challenger-b").version
 client.set_registered_model_alias("fault-risk", "previous-champion", old)
@@ -540,7 +540,7 @@ client.set_registered_model_alias("fault-risk", "champion", new)</code></pre>
 <!-- ======================= CLOSING ======================= -->
 <section class="slide" data-label="Recap" id="day-1-recap">
   <div class="kicker">Day 1 recap</div>
-  <h2>What would you put first in the capstone repository?</h2>
+  <h2>Three things to put first in the capstone repository</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal frag"><h4>One release unit</h4><p class="small mb0">Seven parts, hashed together; the served model recorded.</p></div>
     <div class="card c-cyan frag"><h4>Lineage you can rebuild</h4><p class="small mb0">Alias, version, run, data hash, code hash.</p></div>
