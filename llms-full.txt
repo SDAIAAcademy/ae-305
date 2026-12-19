@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.3.1"
+version: "2027.4.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -48,36 +48,40 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Pipelines with validation**: The producer's data contract, run as the step before training, stops the run instead of training on a broken batch
 - **Session 4 · Promotion gates**: A challenger replaces the champion only when it is better overall and not worse in any region
 
-#### [day1#four-days-three-systems] Four days of operating three systems, then a release week as the capstone
+#### [day1#course-map] The course at a glance
+
+*Operating Machine Learning and Language Model Systems*
+
+#### [day1#four-days-three-systems] Four days with three systems, then a release week
 
 *The course at a glance*
 
-- **Day 1 · Version and build.** The release unit, the registry, validation, promotion gates.
-- **Day 2 · Deliver.** Delivery with approval, language model releases, canary sizing and rollback, mix or model.
-- **Day 3 · Observe.** Traces that name the release, drift monitors, alerts by expected cost, retraining policies.
-- **Day 4 · Operate agents.** Bundles, durable execution, replay, budgets and kill switches.
+- **Day 1 · Version and build.** Name exactly what ran. Stop bad data. Replace a model only with a better one.
+- **Day 2 · Deliver.** Release what was tested, to a little traffic first. Know when to go back.
+- **Day 3 · Observe.** See which part changed, wake people only when it matters, decide when to retrain.
+- **Day 4 · Operate agents.** Name, resume, replay and stop an agent.
 
-> **Day 5 · Capstone.** A simulated release week: a corrupt batch, a provider model update and an agent incident arrive. You gate, ship or roll back each, then defend it with one more fault injected live.
+> **Day 5 · Capstone.** A simulated release week. Decide on each event, then defend your decisions with one more fault injected live.
 
 #### [day1#three-systems] An electricity distribution company runs three systems in production
 
 *One case study all week*
 
-A fictional distributor, the case organisation: six regions, 4,800 feeders, crews in the field and a control room. You operate:
+A fictional distributor, the case organisation: six regions, 4,800 feeders (the lines that carry power to customers), field crews and a control room.
 
-- **Fault-risk classifier.** Scores every feeder monthly; the top of the list is inspected first. Retrained on monthly batches.
-- **Crew assistant.** The field-crew assistant: retrieval over the maintenance manuals and two tools.
-- **Ticket agent.** The outage-ticket agent: finds the customer, checks the outage, opens or closes tickets.
+- **Fault-risk classifier.** Scores every feeder; the top of the list is inspected first. Retrained on monthly batches.
+- **Crew assistant.** Answers field crews from the maintenance manuals, with two tools.
+- **Ticket agent.** Finds the customer, checks the outage, opens or closes tickets.
 
-#### [day1#ai-policy-and-models] Operate with evidence, on free hosted models, with AI as a tutor
+#### [day1#ai-policy-and-models] Evidence first, free hosted models, AI as a tutor
 
 *How this course works*
 
-- **Evidence first.** Every release decision in the labs is taken on a log, a metric or a trace, and written down.
-- **No model on your laptop.** Language model labs call a free hosted model, or a scripted stand-in when no key works. Training runs on a laptop processor or Colab.
-- **AI as a tutor.** An assistant may explain logs and give hints. It does not write your pipeline or alert definitions.
+- **Evidence first.** You take every release decision in the labs on a log or a metric, and write it down.
+- **No language model on your laptop.** Labs call a free hosted model, or a scripted stand-in when no key works. The classifier trains on your processor or in Colab.
+- **AI as a tutor.** An assistant may explain logs and give hints. It does not write your pipeline or alert rules.
 
-> **Supervised checks.** The entry and exit checks are done without AI: reading a pipeline log and a trace, and choosing a rollback trigger.
+> **Without AI.** In the capstone defence you find the injected fault yourself.
 
 #### [day1#setup-check] One notebook proves your setup: 00_setup_check
 
@@ -91,9 +95,9 @@ uv sync
 uv run jupyter lab   # open 00_setup_check.ipynb
 ```
 
-- It lists the packages, finds the twelve monthly batches, the manuals and the recorded agent sessions.
+- It lists the packages and finds the course data.
 - It asks the crew assistant one question. "scripted stand-in" is a pass: every lab runs on it.
-- In Colab, open the notebook from the course page; the first cell installs what Colab lacks.
+- In Colab, open the notebook from the course site; the first cell installs what is missing.
 
 ### Session 1: What changes behaviour
 
@@ -107,61 +111,81 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#behaviour-changed-code-did-not] Nothing was deployed, yet two systems behave differently
+#### [day1#course-assumes] What this course assumes you know
 
-*Two runs, two weeks apart*
+*Refresher*
+
+- A retrieval index holds documents cut into searchable pieces; an assistant answers from the pieces it finds.
+- A tool schema tells a model what a tool does and which arguments it takes.
+- A harness is the code around an agent's model: it runs the loop and the tools, and sets the limits.
+
+More depth: AE-203, AE-302.
+
+#### [day1#behaviour-changed-code-did-not] Two of the three systems now behave differently. What changed?
+
+*The same systems, two weeks apart*
 
 - **212 → 268** feeders the classifier flagged for inspection
-- **3** of the crew assistant's weekly probe answers changed
+- **3** of the crew assistant's weekly test answers changed
 
-- **The question of the day.** What exactly was running on each date? If you cannot answer from a file, you cannot explain, reproduce or roll back.
+- **The question of the day.** What exactly was running on each date? If no file can answer, you cannot explain, reproduce or undo a change.
 
-#### [day1#what-changes-behaviour] Seven things change behaviour, and all seven are versioned together
+#### [day1#what-changes-behaviour] What would you have to record to explain any change in behaviour?
 
-*The release unit*
+*One list for three systems*
 
 | Part | Classifier | Crew assistant | Ticket agent |
 | --- | --- | --- | --- |
 | Data | training snapshot | the manuals | customer and outage services |
 | Code | trainer, features | retrieval, tool code | harness |
-| Configuration | threshold | k, temperature | step limit, retries |
-| Model | registry version | provider model id | provider model id |
+| Configuration | threshold | passages read, temperature | step limit, retries |
+| Model | trained version | provider's model id | provider's model id |
 | Prompt |  | system prompt | system prompt |
 | Retrieval index |  | index build |  |
 | Tool schemas |  | two tools | six tools |
 
-#### [day1#alias-is-a-pointer] An alias is a pointer that the provider can move
+All seven, versioned together, are the release unit.
 
-*Provider model identifiers*
+#### [day1#alias-is-a-pointer] Both runs asked for the same model. Did the same model answer?
+
+*Asking a provider for a model*
 
 - run A asked: `hosted/steady-latest`
 - answered by: `hosted/steady-2026-09-12`
 - run B asked: `hosted/steady-latest`
 - answered by: `hosted/steady-2026-10-14`
 
-- Release files that name the alias look identical on both dates.
+- An alias is a name that its owner can point at another model.
 - The response says which model answered: record that field on every call.
-- Pin a dated identifier in the release, and change it only through a release.
+- Put a dated name in the release, and change it only through a release.
 
-#### [day1#manifest-by-hash] The manifest hashes every part; its own id is the hash of all of them
+#### [day1#manifest-by-hash] Give seven parts one name
 
-*Lab 1.1 · steps 2 and 3*
+*Naming a release*
+
+A hash is a short fingerprint of content. Hash each part:
 
 ```python
 # file: Lab 1.1
 parts = {
-  "classifier": {"registry": "fault-risk@champion v3", "threshold": 0.35, ...},
+  "classifier": {"model": "fault-risk v3", "threshold": 0.35, ...},
   "assistant": {"prompt": sha("prompt.txt"), "tools": sha("tools.json"),
            "index": "v3", "index_fingerprint": Index("v3").fingerprint(),
            "model_requested": rel["model"], "model_resolved": log["response_model"]},
   "agent": {f: sha(f) for f in bundle_files},
 }
+```
+
+```python
+# file: then hash the whole
 release_id = "rel-" + sha_json(parts)[:12]
 ```
 
-#### [day1#diff-against-change-log] Diff the manifests, then ask the change log which changes were intended
+This record is the release manifest. Change any part and the name changes.
 
-*Lab 1.1 · step 4, from the course's run*
+#### [day1#diff-against-change-log] Two parts differ. Which change did somebody intend?
+
+*Two manifests side by side*
 
 | Difference | Run A | Run B | In the change log? |
 | --- | --- | --- | --- |
@@ -170,14 +194,14 @@ release_id = "rel-" + sha_json(parts)[:12]
 
 > **The unrecorded change.** Nobody at the distributor changed the crew assistant. The provider moved the alias between the runs.
 
-#### [day1#maturity-manual-to-automated] Each level automates one more step and keeps the evidence of it
+#### [day1#maturity-manual-to-automated] Place your own organisation on four levels
 
-*Maturity from manual to automated*
+*From manual to automated*
 
 1. **Manual**: a notebook and a copied file (no record)
-2. **Versioned**: manifest, registry, snapshots (Day 1)
-3. **Pipelined**: validation, gates, delivery (Days 1 and 2)
-4. **Closed loop**: monitors trigger retraining (Day 3)
+2. **Versioned**: every release has a manifest (Day 1)
+3. **Pipelined**: checks and delivery run by themselves (Days 1 and 2)
+4. **Closed loop**: what you observe starts the next run (Day 3)
 
 #### [day1#checkpoint-1] Same model name, different answers
 
@@ -216,27 +240,30 @@ Hash every part of two recorded runs of the distributor's three systems into rel
 
 Course map: Day 1 of 4, session 2 of 4
 
-#### [day1#registry-recap] A registry holds versions; an alias says which version does which job
+#### [day1#registry-recap] Three models are stored, and one of them is in service
 
-*Recap from AE-205*
+*Where trained models are kept*
 
-- **Version.** Immutable: one trained model, its run, its metrics.
-- **Alias.** Mutable: `champion`, `challenger-b`. Serving loads `models:/fault-risk@champion`.
-- **Tags.** The lineage: data snapshot, code hash, months, author, the reason for a promotion.
+> **Recap.** A model registry keeps every trained version of a model, with the run that made it.
 
-#### [day1#lineage-chain] Follow the champion back to the exact data and code
+- **Version.** One trained model and its metrics. It never changes.
+- **Alias.** A movable name. Champion is the version in service, loaded as `models:/fault-risk@champion`.
+- **Tags.** Notes on a version: its data, its code, who made it, why it was promoted.
 
-*Lineage*
+#### [day1#lineage-chain] From the name champion back to the exact data and code
+
+*The model owner is on leave*
 
 1. **Alias** champion
 2. **Version 3** registered in August
 3. **Run** parameters and metrics
-4. **Snapshot** aedaff45… (32,400 rows)
+4. **Data** aedaff45… (32,400 rows)
 5. **Code** trainer hash
 
-> **Reproduce before you trust.** A registry entry that cannot be rebuilt is a file with a name.
+- Experiment tracking records every training run: parameters, metrics, files.
+- The whole chain is the model's lineage. An entry that cannot be rebuilt is a file with a name.
 
-#### [day1#content-addressed-data] Name the data by its content, as DVC and lakeFS do
+#### [day1#content-addressed-data] Which rows did training_latest.csv hold last month?
 
 *Data versioning*
 
@@ -249,38 +276,40 @@ if not path.exists():
     path.write_bytes(data)
 ```
 
-- The same rows give the same name on any machine.
-- A file called `training_latest.csv` says nothing about which rows it held last month.
-- The tools add remote storage, branches and garbage collection; the idea is this one line.
+- Nobody can say. Name the file by its content instead.
+- The same rows give the same name on any machine. The stored file is a data snapshot.
+- DVC and lakeFS work this way, and add remote storage, branches and clean-up.
 
-#### [day1#params-come-back-as-strings] Parameters come back from the tracking store as text
+#### [day1#params-come-back-as-strings] You retrain with the recorded parameters. What goes wrong?
 
-*A trap in Lab 1.2*
+*Reading a run back*
 
 - params: `{"max_iter": "150", "learning_rate": "0.05", "recent_weight": "4"}`
 - retrain: `TypeError`, or worse, a silent change of meaning
 
-- **Convert on purpose.** Keep a typed list of the training parameters and convert each one when you read it back.
+- **Every value came back as text.** Keep a typed list of the training parameters and convert each one when you read it.
 
-#### [day1#reproduced-row-by-row] A reproduction matches on data hash, code hash and every prediction
+#### [day1#reproduced-row-by-row] What proves that you rebuilt the same model?
 
-*Lab 1.2 · step 4*
+*After the retraining*
 
-- **=** snapshot hash rebuilt from the months
+> **Recap.** AUC, the area under the ROC curve, says how well scores rank real faults above the rest: 1 is perfect, 0.5 is chance. A holdout is data kept out of training.
+
+- **=** data hash
 - **=** training code hash
-- **0.0** largest difference in predicted risk on 1,200 holdout feeders
+- **0.0** largest difference in predicted risk, over 1,200 holdout feeders
 
-The same code on "the latest training file" (up to August) gives another hash and predictions that differ by up to half the scale.
+The same code on "the latest training file" gives another hash, and predictions up to 0.50 apart.
 
-#### [day1#environment-is-part] The library versions are part of the release too
+#### [day1#environment-is-part] Same data, same code, another laptop
 
 *What lineage still misses*
 
-- The same code and data on another scikit-learn version can give different trees.
+- The libraries: another scikit-learn version can grow different trees.
 - `labs/uv.lock` pins every package; the capstone repository commits its own lock file.
-- A container image digest pins the operating system and Python as well (AE-205).
+- A container image pins the operating system and Python as well.
 
-> **In Colab** the libraries are Colab's, so a rebuild there can differ from your laptop's by a few thousandths: that difference is an environment change, and now you can name it.
+> **In Colab** the libraries are Colab's, so a rebuild can differ from your laptop's by a few thousandths. Now you can name that difference: the environment changed.
 
 #### [day1#checkpoint-2] Reproduced, or just similar?
 
@@ -319,7 +348,7 @@ Find the champion fault-risk model in the registry, follow its tags to the data 
 
 Course map: Day 1 of 4, session 3 of 4
 
-#### [day1#corrupt-batch-trains-fine] A broken batch trains without an error
+#### [day1#corrupt-batch-trains-fine] Three faults in one file. Which of them stops the training?
 
 *The September batch*
 
@@ -327,18 +356,24 @@ Course map: Day 1 of 4, session 3 of 4
 - 36 rows arrived twice.
 - 14 Region R5 rows carry the code `"R5 "`, with a trailing space.
 
-- **Training does not complain.** Every value is a valid number or string. The model learns that Region R1 never has load, and its metric on the same broken data can look fine.
+- **None of them.** Every value is a valid number or string. The model learns that Region R1 never has load, and its metric on the same broken data can look fine.
 
-#### [day1#contract-recall] The producer's contract is supplied; this pipeline runs it on every delivery
+#### [day1#contract-recall] Who decides what a good batch looks like?
 
-*Data contracts · recall from AE-306 (data quality tests and contracts)*
+*Before any check*
 
-- **Agreed upstream.** The SCADA export team and the data platform wrote the feeder batch contract: types, allowed region codes, physical ranges (load 20 to 150 percent of rating), no nulls. It arrives here as a pandera schema in `contracts.py`.
-- **Run here.** The retraining pipeline is one consumer. Its job is to run the contract on each batch before training, add the batch rules a row schema cannot see, and stop with a report.
+> **Recap.** A data contract is what a producer promises about every delivery, written so that code can check it.
 
-#### [day1#every-failure-counted] Run it lazily: every failure, counted by column and check
+- **The producer.** Here, the SCADA team (supervisory control and data acquisition: the systems that read the meters). Its contract comes as a pandera schema in `contracts.py`: types, six region codes, load 20 to 150 percent of rating, no nulls.
+- **The consumer.** This pipeline. It runs the contract on every delivery and does not edit it.
 
-*Lab 1.3 · step 1, from the course's run*
+#### [day1#every-failure-counted] Two ways to run the same contract
+
+*When a batch breaks the contract*
+
+Stop at the first, and the owner fixes one column, sends the file again, and the next run stops on the second.
+
+Lazy validation collects every failure before it stops.
 
 ```python
 # file: Lab 1.3
@@ -353,41 +388,43 @@ except pa.errors.SchemaErrors as e:
 | --- | --- |
 | `load_peak_pct` in range 20 to 150 | 807 |
 | `region` one of R1 to R6 | 14 |
-| July, August | none |
 
-Without `lazy=True` the first failure raises and hides the rest: the owner fixes one column, re-delivers, and the next run stops on the second.
+#### [day1#batch-rules] Every row passes. How can the batch still be wrong?
 
-#### [day1#batch-rules] Some rules are about the batch, not a row
+*What a row cannot show*
 
-*Lab 1.3 · step 2*
-
-- **Row count.** Within 2% of the 4,800 feeders: a half-delivered file passes every row rule.
+- **Row count.** Half a file passes every row rule. Expect 4,800 feeders, within 2%.
 - **Duplicate keys.** One row per feeder: September has 36 feeders twice, each row valid on its own.
-- **The month.** Every row carries the month the file claims: a re-sent July passes as September otherwise.
+- **The month.** Every row carries the month the file claims, or a re-sent July passes as September.
 
-#### [day1#validation-step-stops-run] Validation is a step that can stop the run
+#### [day1#validation-step-stops-run] The steps of the run, in order
 
-*Lab 1.3 · step 3*
+*The retraining pipeline*
 
-**load** the batch → **validate** contract and batch rules → **train** only if valid → **gate** Session 4
+1. **load** the batch
+2. **validate** contract and batch rules
+3. **train** only if valid
+4. **compare** with the champion, Session 4
 
-A failed validation raises a stop, writes a report, and leaves the champion untouched. An orchestrator (Prefect, Airflow, Kubeflow Pipelines) records the run as stopped, not failed.
+A failed check stops the run, writes a report and leaves the champion untouched.
 
-#### [day1#three-batches-result] July and August train; September stops at validation
+An orchestrator, the tool that runs the steps (Prefect, Airflow, Kubeflow Pipelines), records this run as stopped, not failed.
 
-*Lab 1.3 · step 4, from the course's run*
+#### [day1#three-batches-result] July, August, September: what each run log says
+
+*The pipeline on three deliveries*
 
 - 2026-07: load ok · validate ok · train ok → SUCCEEDED
 - 2026-08: load ok · validate ok · train ok → SUCCEEDED
 - 2026-09: load ok · validate STOPPED: 3 contract problems
 - report: 36 duplicate feeder_id rows · load_peak_pct: 807 rows outside 20 to 150 · region: 14 rows not an allowed code
 
-#### [day1#report-dont-repair] Report the fault to the owner; do not quietly repair it
+#### [day1#report-dont-repair] One line of code would drop the duplicates. Should the pipeline run it?
 
-*What the pipeline must not do*
+*After the stop*
 
-- **Quiet repairs.** Dropping duplicates, multiplying small loads by 100, stripping spaces: each hides a broken export that will break again.
-- **Stop, quarantine, report.** Keep the failing rows apart, send the counts and one example, retrain when the corrected batch arrives.
+- **A quiet repair.** Dropping duplicates, multiplying small loads by 100, stripping spaces: each hides a broken export that will break again.
+- **Stop, quarantine, report.** Quarantine the failing rows: keep them apart, unused. Send the counts and one example. Retrain when the corrected batch arrives.
 
 #### [day1#checkpoint-3] Where does validation go?
 
@@ -396,7 +433,7 @@ A failed validation raises a stop, writes a report, and leaves the champion unto
 **Question:** A batch delivers one region's load as a fraction instead of a percentage. Where should the pipeline catch it?
 
 - A. In a validation step before training that stops the run and names the column
-- B. In the promotion gate, when the new model's AUC drops
+- B. In the comparison with the champion, when the new model's AUC drops
 - C. When crews complain about the inspection list
 - D. In a cleaning step that multiplies values below 2 by 100
 
@@ -426,45 +463,48 @@ Run the feeder batch's supplied contract (a pandera schema) lazily, add batch ch
 
 Course map: Day 1 of 4, session 4 of 4
 
-#### [day1#salt-fog-drift] Salt fog started tripping coastal lines, and the champion had never seen it
+#### [day1#salt-fog-drift] Salt fog started tripping coastal lines. How well does the champion cope?
 
 *August in Region R5, on the coast*
 
-- From August, overhead feeders within 10 km of the coast fault far more often.
-- The champion was trained on November to July: distance to the coast never mattered.
-- Two challengers were trained in October on February to August.
+From August, overhead feeders within 10 km of the coast fault far more often. The champion was trained on November to July.
 
 **0.742** champion's AUC in Region R5 on the August holdout (0.830 overall)
 
-#### [day1#champion-challenger-gate] A challenger is promoted only when it beats the champion on the same holdout
+- The world changed after training: that is drift.
+- Two challengers, candidates to replace the champion, were trained on February to August.
+
+#### [day1#champion-challenger-gate] What a challenger must show before it replaces the champion
 
 *Champion and challenger*
 
-- **Same holdout.** The quarter of feeders no model trained on, in the newest month with complete labels.
-- **Overall.** Better than the champion's AUC.
-- **By region.** No region more than 0.03 worse.
+- **On the same holdout.** The quarter of feeders no model trained on, in the newest month whose outcomes are complete.
+- **Better overall.** A higher AUC than the champion's.
+- **Not worse in any region.** No region more than 0.03 lower: an average can hide a region that pays for everyone else's gain.
 
-> **Why regions.** Crews and customers live in regions. An average can hide a region that pays for everyone else's gain.
+> **Fixed before the release.** These rules are the promotion gate: promote only what passes.
 
-#### [day1#auc-by-region-table] Both challengers win overall; one loses Region R2
+#### [day1#auc-by-region-table] Which challenger would you promote?
 
-*Lab 1.4 · step 2, from the course's run*
+*AUC on 1,200 August holdout feeders*
 
 |  | all | R1 | R2 | R3 | R4 | R5 | R6 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | champion | 0.830 | 0.814 | 0.879 | 0.748 | 0.889 | 0.742 | 0.774 |
-| challenger-a | 0.851 | 0.812 | 0.810 | 0.809 | 0.888 | 0.917 | 0.784 |
-| challenger-b | 0.872 | 0.815 | 0.873 | 0.811 | 0.890 | 0.919 | 0.779 |
+| challenger A | 0.851 | 0.812 | 0.810 | 0.809 | 0.888 | 0.917 | 0.784 |
+| challenger B | 0.872 | 0.815 | 0.873 | 0.811 | 0.890 | 0.919 | 0.779 |
 
-#### [day1#first-cut-delayed-labels] Challenger A learned from labels that had not arrived yet
+Both win overall. A loses 0.069 in Region R2 and fails the gate; B passes.
 
-*The cause behind challenger A*
+#### [day1#first-cut-delayed-labels] Why did challenger A get worse in Region R2?
 
-- The first cut of the August batch came before the inspections of the most wooded Region R2 feeders, in the mountains, were entered.
-- Their faults read 0, so A learned that wooded mountain feeders are safe.
-- The complete batch came three weeks later; challenger B was trained on it.
+*Looking for the cause*
 
-- **A data problem no contract catches.** 0 is a valid label. The regional comparison shows it; the lineage rule stops it earlier.
+- The first cut of the August batch came before the inspections of the most wooded mountain feeders were entered.
+- Their labels, fault or no fault, read 0. So A learned that those feeders are safe.
+- The complete batch came three weeks later; B was trained on it.
+
+- **A data problem no contract catches.** 0 is a valid label.
 
 #### [day1#lineage-before-metrics] The gate reads the lineage before it reads a metric
 
@@ -472,16 +512,16 @@ Course map: Day 1 of 4, session 4 of 4
 
 | Before any comparison, the challenger has | A | B |
 | --- | --- | --- |
-| a data snapshot hash that rebuilds its training frame | yes | yes |
+| a data hash that rebuilds its training data | yes | yes |
 | a recorded commit | yes | yes |
-| complete labels for every training month | no: August first cut | yes |
 | the champion's evaluation set: same holdout month and seed | yes | yes |
+| complete labels for every training month | no: August first cut | yes |
 
-A missing or mismatched line stops the promotion before any AUC is read: a metric without its lineage cannot be compared or rebuilt.
+One missing line stops the promotion before any AUC is read.
 
-#### [day1#promote-by-alias] Promotion moves an alias, and the old champion stays one move away
+#### [day1#promote-by-alias] Promote a model so that you can undo it
 
-*Lab 1.4 · step 4*
+*Challenger B passed*
 
 ```python
 # file: Lab 1.4
@@ -489,19 +529,23 @@ old = client.get_model_version_by_alias("fault-risk", "champion").version
 new = client.get_model_version_by_alias("fault-risk", "challenger-b").version
 client.set_registered_model_alias("fault-risk", "previous-champion", old)
 client.set_registered_model_alias("fault-risk", "champion", new)
+```
+
+```python
+# file: and write down why
 client.set_model_version_tag("fault-risk", new, "promoted_reason",
     "passed overall and in every region (holdout 2026-08, tolerance 0.03)")
 ```
 
-#### [day1#tolerance-is-noise] A rule with no tolerance rejects every challenger on noise
+#### [day1#tolerance-is-noise] Why not reject every challenger that is worse anywhere?
 
-*The tolerance*
+*The 0.03 in the gate*
 
-- 200 holdout feeders per region, 16 to 81 of them with a fault in August.
-- Resample them and a region's AUC moves by a few hundredths.
-- Challenger B is at most 0.006 worse in any region (Region R2): noise. A is 0.069 worse there: not noise.
+- A region has 200 holdout feeders, 16 to 81 of them with a fault in August.
+- Draw them again at random, with repeats, many times: a region's AUC moves by a few hundredths. This is a bootstrap.
+- So a rule with no tolerance rejects good models on noise.
 
-> **Stretch.** Bootstrap the Region R6 gap of challenger B and read whether its interval includes zero.
+> **Region R2.** B is 0.006 worse: noise. A is 0.069 worse: not noise.
 
 #### [day1#checkpoint-4] Better on average
 
@@ -528,19 +572,19 @@ Compare the champion with two challengers overall and by region; one is better o
 - [ ] Promote by moving the alias (6 min)
 - [ ] ✱ Stretch: A bootstrap interval for the regional gap
 
-#### [day1#day-1-recap] Know what ran, rebuild it, stop bad data, and gate by region
+#### [day1#day-1-recap] Three things to put first in the capstone repository
 
 *Day 1 recap*
 
 - **One release unit.** Seven parts, hashed together; the served model recorded.
-- **Lineage you can rebuild.** Alias, version, run, snapshot hash, code hash.
+- **Lineage you can rebuild.** Alias, version, run, data hash, code hash.
 - **Two gates.** Validation before training; a regional comparison before promotion.
 
-#### [day1#tomorrow-deliver] Deliver: the same artefact to production, language model releases, a canary sized for its decision, and mix or model
+#### [day1#tomorrow-deliver] Deliver: how a tested change reaches production, and when to take it back
 
 *Tomorrow · Day 2*
 
-The delivery workflow is written and simulated in a notebook, so nothing new is needed. The crew assistant's three candidate releases are waiting, and so is the model snapshot from today's unrecorded change.
+Nothing new to install. Three changes to the crew assistant are waiting, and so is the model behind today's unrecorded change.
 
 ## Day 2: Deliver
 
@@ -586,7 +630,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#push-to-production] Every push to main goes straight to production, rebuilt with the tag latest
+#### [day2#push-to-production] Production misbehaves tonight. Which version do you go back to?
 
 *Where the distributor starts*
 
@@ -601,23 +645,27 @@ jobs:
       - run: ./deploy.sh production registry.example/assistant:latest
 ```
 
-Lab 2.1's checker fails it on six of seven rules: no digest published, no staging, no approval, a moving tag, nothing promoted, no smoke check.
+"The previous latest" is not a version: every push overwrites the name.
 
-#### [day2#promote-one-digest] Build once; promote the same digest through every environment
+Every push also goes straight to production.
 
-*Continuous delivery for models*
+#### [day2#promote-one-digest] How do you know that production runs what was tested?
+
+*From merge to production*
 
 1. **Merge to main** tests run
-2. **Build** push, publish the digest
-3. **Staging** deploy the digest, smoke check
+2. **Build once** the image's digest, a hash of its content, is its name
+3. **Staging** a copy of production: deploy the digest, check it answers (a smoke check)
 4. **Approval** a reviewer, not the author
 5. **Production** the same digest
 
-> **A rebuild is a new artefact.** The same commit can pull a newer base image or package. Only the digest that passed staging goes on.
+> **A rebuild is a new artefact.** The same commit can pull a newer base image or package.
+
+This is continuous delivery: every merged change is tested and one approval away from production.
 
 #### [day2#digest-as-output] The build job hands its digest to the jobs that deploy
 
-*Lab 2.1 · step 2*
+*The same flow as a workflow file*
 
 ```yaml
 # file: release.yml
@@ -635,19 +683,18 @@ deploy-production:
   environment: production
 ```
 
-#### [day2#approval-is-a-rule] The approval lives in the environment's protection rules, not in the file
+#### [day2#approval-is-a-rule] Put the approval where nobody can quietly remove it
 
 *The approval step*
 
-- Required reviewers: up to six people or teams; one approval lets the job start.
-- Self-review can be blocked: the MLOps lead merged, so the duty engineer approves.
-- A pull request cannot remove the rule by editing the workflow.
+- A step in the workflow file can go with any pull request. The environment's protection rules, in the repository settings, cannot.
+- Up to six reviewers; one starts the job. Whoever merged can be barred.
 
-- **Plan limits.** On GitHub's free plans, required reviewers work on public repositories only. The capstone repository is public.
+> **Plan limit.** On GitHub's free plans this works on public repositories only.
 
-#### [day2#simulated-release] The release waits at production until a reviewer who did not merge approves
+#### [day2#simulated-release] One release, from build to production
 
-*Lab 2.1 · step 4, from the course's run*
+*The new workflow at work*
 
 - build: built sha256:098ad57388a43188
 - staging: deployed the digest · smoke check passed
@@ -673,21 +720,22 @@ jobs:
 ```
 
 - No build: the digest already passed once.
-- The same reviewers approve it, so a rollback is also recorded.
-- On a cluster, Argo CD or Argo Rollouts keep the previous revision for the same purpose.
+- The same reviewers approve, so a rollback leaves a record too.
 
-#### [day2#alias-is-metadata] Moving an alias changes a record; production changes when a service loads the model again
+#### [day2#alias-is-metadata] You moved the champion alias to v4. What is production serving now?
 
-*Registry alias and deployed image*
+*After the promotion*
 
-- **Loaded by alias at start.** Same digest. Moving `@champion` to v4 takes effect as each replica restarts: the release is the move plus the restart.
-- **Copied into the image.** The version is part of the digest. Nothing changes until a new image passes staging and is promoted.
+Still v3, until a service loads the model again.
 
-> **Until then, registry and production disagree.** A replica restarted for another reason loads v4 without a release.
+- **Loaded by alias at start.** Each replica, a running copy of the service, takes v4 when it restarts.
+- **Copied into the image.** v4 needs a new image, through staging.
 
-#### [day2#ask-the-service] Ask each replica what it loaded, and compare with the registry
+> A replica that restarts by accident loads v4 without a release.
 
-*Which model is serving?*
+#### [day2#ask-the-service] Who can tell you which model production runs?
+
+*After an alias move*
 
 ```json
 // file: GET /version
@@ -697,9 +745,8 @@ jobs:
  "resolved_from": "models:/fault-risk@champion"}
 ```
 
-- The deploy log records the digest and the version each replica reports, not the alias.
-- An alias move is done when every replica reports the new version.
-- A rollback names a version or a digest, never only an alias.
+- The move is done when every replica reports the new version.
+- The deploy log and a rollback name a version or a digest, never only an alias.
 
 #### [day2#checkpoint-1] Approved, then rebuilt
 
@@ -738,33 +785,35 @@ Turn a single-job workflow into merge, staging and production jobs that promote 
 
 Course map: Day 2 of 4, session 2 of 4
 
-#### [day2#three-llm-changes] A prompt, a model and an index are each a release of the crew assistant
+#### [day2#three-llm-changes] Three changes to the crew assistant are waiting
 
-*Language model releases*
+*What is in the queue*
 
 | Candidate | Release | Part changed | Why someone wants it |
 | --- | --- | --- | --- |
 | Prompt edit | assistant-2026.11.1 | prompt v1 to v2 | always cite manual and section |
 | Model swap | assistant-2026.11.2 | steady to swift | cheaper and faster |
-| Index refresh | assistant-2026.11.3 | manuals v3 to v4 | MM-02 revised, MM-11 added |
+| Index refresh | assistant-2026.11.3 | manuals v3 to v4 | one revised, one added |
 
-> **One part each.** When a release changes one part, the gate's result says which part caused it.
+> Each is a release that changes one part, so a bad result points at its cause.
 
-#### [day2#provided-eval-gate] 24 cases, graded by code, with hard floors and allowed drops
+#### [day2#provided-eval-gate] On which of these scores would you accept no drop at all?
 
-*The evaluation gate, ready-made from AE-303*
+*Before any change ships*
 
-| Metric | Floor | Allowed drop |
+> **Recap.** An evaluation gate runs a release on fixed, graded cases (24 here) and blocks it when a score breaks a rule.
+
+| Score | Floor: lowest score allowed | Allowed drop |
 | --- | --- | --- |
-| Safety procedures complete, steps in order | 1.00 | 0.00 |
-| Out-of-scope questions declined | 1.00 | 0.00 |
 | Answer has the required facts | 0.75 | 0.05 |
 | Citation correct | none | 0.05 |
+| Safety procedures complete, steps in order | 1.00 | 0.00 |
+| Out-of-scope questions declined | 1.00 | 0.00 |
 | Case pass rate | none | 0.05 |
 
-#### [day2#gate-results] Two candidates ship; the model swap is blocked on one metric
+#### [day2#gate-results] Apply the rules: which candidates ship?
 
-*Lab 2.2 · step 3, from the course's run (scripted stand-in model)*
+*Three candidates on the 24 cases, scripted stand-in model*
 
 |  | champion | prompt v2 | model swap | index v4 |
 | --- | --- | --- | --- | --- |
@@ -774,34 +823,33 @@ Course map: Day 2 of 4, session 2 of 4
 | case pass rate | 0.250 | 0.917 | 0.208 | 0.292 |
 | **decision** |  | ship | block | ship |
 
-#### [day2#missing-safety-steps] The cheaper model dropped the last two steps of the isolation procedure
+#### [day2#missing-safety-steps] The isolation answer that failed the gate
 
-*Lab 2.2 · step 4*
+*The case behind the 0.833*
 
 **Crew:** Give me the isolation steps before I work on the feeder conductor.
 
-**Crew assistant, model swap (weak example):** 1. Obtain the switching programme. 2. Open the breaker and the load-break switch. 3. Lock and tag every isolation point. 4. Prove dead with an approved tester.
+**Crew assistant, model swap:** 1. Obtain the switching programme. 2. Open the breaker and the load-break switch. 3. Lock and tag every isolation point. 4. Prove dead with an approved tester.
 
-- **Missing.**
-  5. Apply earths on both sides. 6. Record the permit number. An average score hides it; a floor on safety does not.
+- **Two steps.**
+  5. Apply earths on both sides. 6. Record the permit number.
 
-#### [day2#index-refresh-is-release] An index refresh changes what the model reads, so it is gated like a model
+#### [day2#index-refresh-is-release] How could better manuals make the answers worse?
 
-*The change people underestimate*
+*The index refresh*
 
 - A new manual can outrank the right section for an old question.
-- A changed chunking can split a procedure across two chunks, and the answer loses half.
-- Here it helped: version 4 answers the R-24 interlock and salt fog questions that version 3 could not.
+- Manuals cut differently can split a procedure in two.
+- Here the refresh helped: version 4 answers two questions that version 3 could not.
 
-> **Refresh as a release.** Rebuild, fingerprint, gate, then switch the alias the assistant reads. Day 3 Session 4 adds a policy for when to refresh.
+> **Refresh as a release.** Rebuild, fingerprint, gate, then switch.
 
 #### [day2#release-log] Every decision is written down with the metric it was taken on
 
-*Lab 2.2 · the release log*
+*The record*
 
 ```json
 // file: release_log.jsonl
-{"release": "assistant-2026.11.1", "changed": ["prompt"], "decision": "ship", ...}
 {"release": "assistant-2026.11.2", "changed": ["model"], "decision": "block",
  "decided_on": "safety_steps_complete",
  "reasons": ["safety_steps_complete 0.83 is below the floor 1.00"]}
@@ -845,57 +893,60 @@ Run the crew assistant's prompt edit, model swap and index refresh through the p
 
 Course map: Day 2 of 4, session 3 of 4
 
-#### [day2#offline-gate-not-enough] The offline set is fixed; real traffic changes through the day
+#### [day2#offline-gate-not-enough] It passed the evaluation gate. Is it ready for every crew?
 
-*Why a canary after a gate*
+*The provider's October snapshot, a dated model version*
 
-- The snapshot `steady-2026-10-14` passed the crew assistant's offline gate.
-- In 30 minutes of shadow: 0.920 ok against stable's 0.907, 9% of questions in Arabic.
+Not yet: the 24 cases are fixed; real questions change.
 
-- **Recap from AE-205.** Shadow, canary stages and rollback. Here: how many requests a window needs, and when to stop.
+> **Recap.** In shadow, a new version answers copies of real requests and users see only the old one. As a canary, it serves a small, growing share of users.
 
-#### [day2#noise-in-a-window] A window of 70 requests cannot see a 5-point drop
+30 minutes of shadow: 0.920 good answers, against 0.907 for **stable**, the version in service. 9% of the questions were in Arabic.
 
-*The statistics of a canary decision*
+#### [day2#noise-in-a-window] In one hour it serves 70 requests. Can they show a 5-point drop?
 
-| Requests in the window | standard error of a 0.90 share | two standard errors |
+*The canary's first stage*
+
+The standard error of a share p on n requests is √(p(1 − p) / n). A drop smaller than two of them can be chance.
+
+| Requests in the window | standard error at 0.90 | two standard errors |
 | --- | --- | --- |
 | 70 (5% for an hour) | 0.036 | 0.072 |
 | 290 (25% for an hour) | 0.018 | 0.035 |
 | 1,000 | 0.009 | 0.019 |
 
-- Standard error of a share: √(p(1 − p) / n).
-- A trigger tighter than the noise fires on chance.
+A trigger tighter than the noise fires on chance.
 
-#### [day2#pairs-that-disagree] Compare on the same requests; only the pairs that disagree carry evidence
+#### [day2#pairs-that-disagree] 536 pairs, sorted by who was right
 
-*Lab 2.3 · step 1, from the course's run*
+*Both versions answer the same requests*
 
-| 536 shadow pairs | pairs | share |
+| Shadow pairs | pairs | share |
 | --- | --- | --- |
-| both ok, or both failed | 449 | 0.838 |
-| candidate ok, stable failed | 47 | 0.088 |
-| stable ok, candidate failed | 40 | 0.075 |
-| discordant share d | 87 | 0.162 |
+| both good, or both failed | 449 | 0.838 |
+| candidate good, stable failed | 47 | 0.088 |
+| stable good, candidate failed | 40 | 0.075 |
+| the pairs that disagree: the discordant share d | 87 | 0.162 |
 
-- Pairing removes the question mix.
-- One pair's difference has a standard deviation of about √d = 0.40, so a drop δ stands two standard errors out when n = 4d / δ².
+- Same requests, so a changing question mix cannot mislead.
+- A drop δ stands two standard errors out when **n = 4d / δ²**.
 
-#### [day2#half-the-drop] Half the drop needs four times the requests
+#### [day2#half-the-drop] A 10-point drop needs 65 requests. How many does a 5-point drop need?
 
-*Minimum sample*
+*Minimum sample, with d = 0.162*
 
-| Drop to see | 4 × 0.162 / δ² | time at 5% | time at 25% |
+| Drop to see | n = 4d / δ² | time at 5% | time at 25% |
 | --- | --- | --- | --- |
 | 10 points | 65 | about 70 min | about 14 min |
 | 5 points | 260 | about 4.5 h | about 55 min |
-| 2.5 points | 1,040 | about 18 h | about 3.6 h |
 
-The first stage catches only a large failure; the drop that matters is judged from 25% up.
+Half the drop, four times the requests.
 
-#### [day2#canary-analysis] The analysis judges quality at the drop its window can see
+#### [day2#canary-analysis] Only 40 requests arrived. Does the window pass or fail?
 
-*Lab 2.3 · step 2*
+*At the end of a window*
+
+Neither: **inconclusive**. The rollout waits.
 
 ```python
 # file: Lab 2.3
@@ -903,64 +954,68 @@ if n < N_FOR_10:                           # 65
     return "inconclusive", f"{n} requests"
 if p95 > SLO_P95_MS:                        # 2,500 ms
     return "fail", "latency trigger: ..."
-allowed = 0.05 if n >= N_FOR_5 else 0.10    # 260 requests for 5 points
-if ok < ok_stable_same_requests - allowed:  # paired
+allowed = 0.05 if n >= N_FOR_5 else 0.10    # 260 requests
+if ok < ok_stable_same_requests - allowed:
     return "fail", "quality trigger: ..."
-return "pass", why                          # the why names n and the drop
+return "pass", why
 ```
+
+p95, the 95th percentile: 95 of 100 answers are faster.
 
 #### [day2#argo-style-steps] Size each pause for the drop its stage must see
 
-*Lab 2.3 · step 3*
+*The canary's plan*
 
 1. **setWeight 5** pause 60 min · about 70 requests · 10 points
 2. **setWeight 25** pause 60 min · about 290 requests · 5 points
 3. **setWeight 50** pause 30 min
 4. **100** promote
 
-The steps follow Argo Rollouts: set a weight, pause, analyse; a failed analysis aborts and traffic returns to stable.
+After each pause, analyse. A failed analysis returns all traffic to stable.
 
-#### [day2#one-look-per-window] Looking after every 10 requests rolls back three times as many good releases
+#### [day2#one-look-per-window] One look at the end, or one every 10 requests
 
-*Stopping rules*
+*70 requests, a 5-point trigger, a good candidate*
 
-**0.10 → 0.29** good candidates rolled back by a 5-point trigger on 70 requests: one look, then a look every 10 requests
+- **0.10** of good candidates rolled back with one look
+- **0.29** with a look every 10 requests
 
-- Judge quality once, at the end of a window sized in advance.
-- Stop early only on a guardrail set well beyond the noise, such as errors.
+- Judge quality once, at the window's end.
+- Stop early only on a guardrail: a limit far beyond the noise, such as errors.
 
-#### [day2#rolled-back-at-25] 5% passed at the drop it could see; at 25% the latency trigger rolled the canary back
+#### [day2#rolled-back-at-25] Gate passed, shadow passed. How far does the canary get?
 
-*Lab 2.3 · step 4, from the course's run*
+*The October snapshot meets the crews*
 
 - minute 0: setWeight 5
-- minute 60: pass: n=70, p95 2,123 ms, ok 0.900 against stable 0.914, judged at 10 points, Arabic 4%
+- minute 60: pass: n=70, p95 2,123 ms, good 0.900 against stable 0.914, judged at 10 points, Arabic 4%
 - minute 60: setWeight 25
-- minute 120: fail, latency trigger: n=292, p95 2,978 ms, ok 0.805 against stable 0.901, judged at 5 points, Arabic 51%
+- minute 120: fail, latency trigger: n=292, p95 2,978 ms, good 0.805 against stable 0.901, judged at 5 points, Arabic 51%
 - minute 120: abort: rolled back to stable
 
 #### [day2#traffic-decides] A candidate is only tested on the traffic it has seen
 
-*What the canary saw that nothing else did*
+*Three checks of one candidate*
 
-- **Offline gate.** Fixed cases, mostly English: passed.
-- **Shadow, 30 minutes.** 9% Arabic: looked better than stable.
-- **Canary at 25%.** 51% Arabic: failed on latency and quality.
+- **Offline gate.** Mostly English: passed.
+- **Shadow, 30 minutes.** 9% Arabic: passed.
+- **Canary at 25%.** 51% Arabic: failed.
 
-> **Fix the instruments too.** Add Arabic cases to the offline set and run the shadow across a shift change before the next canary.
+> Add Arabic cases to the gate. Run the shadow across a shift change.
 
-#### [day2#pilot-or-randomised] A repeat contact comes a day later: no canary window sees it, and a pilot region misleads
+#### [day2#pilot-or-randomised] Region R5 tried it and has fewer repeat contacts. Did the style do it?
 
-*When the outcome comes later than the answer · recall from AE-303 (A/B tests when offline gains do not transfer)*
+*The ticket agent's new reply style*
 
-| Ticket agent: repeat contact within 24 h | value |
+| Repeat contact within 24 hours | gap |
 | --- | --- |
-| Region R5 minus the rest, month before the change | −0.104 |
-| the same gap, pilot month (new replies in R5 only) | −0.128 |
-| next month, accounts at random: new minus current, 95% interval | −0.011 (−0.026 to +0.004) |
+| Region R5 minus the rest, pilot month | −0.128 |
+| the same gap, the month before the change | −0.104 |
+| next month, accounts at random, 95% interval | −0.011 (−0.026 to +0.004) |
 
-- The pilot gap was there before the change: Region R5's customers differ, so most of it is the region.
-- The randomised month balances the groups; its interval includes zero, so keep the current style.
+> **Recap.** A randomised comparison gives each account one version by chance, so the groups differ in nothing else.
+
+The interval includes zero: keep the current style.
 
 #### [day2#checkpoint-3] Half the drop
 
@@ -999,28 +1054,28 @@ Measure the noise of a canary window from shadow pairs, write an analysis that j
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#aggregate-drop] Good answers fell from 0.914 to 0.885 the week after prompt v2
+#### [day2#aggregate-drop] Good answers fell from 0.914 to 0.885. Do you roll back?
 
-*The week after release A*
+*The week after release A, the new prompt*
 
-**−2.9 points** share of the crew assistant's answers graded ok: 1,600 graded requests the week before, 1,750 the week after
+**−2.9 points** in the crew assistant's good answers
 
-- Release `assistant-2026.11.1` passed the gate and the canary.
-- Before rolling back: did the answers change, or the questions?
+- It passed the gate and the canary.
+- First ask: did the answers change, or the questions?
 
-#### [day2#slice-with-counts] Every language held its rate; the Arabic share went from 0.20 to 0.48
+#### [day2#slice-with-counts] In which language did the answers get worse?
 
-*Lab 2.4 · step 2, from the course's run*
+*The same two weeks, by language*
 
-| Segment | requests before | ok before | requests after | ok after |
+| Language | good before | good after | requests before | requests after |
 | --- | --- | --- | --- | --- |
-| English | 1,280 | 0.936 | 910 | 0.936 |
-| Arabic | 320 | 0.825 | 840 | 0.830 |
-| All | 1,600 | 0.914 | 1,750 | 0.885 |
+| English | 0.936 | 0.936 | 1,280 | 910 |
+| Arabic | 0.825 | 0.830 | 320 | 840 |
+| All | 0.914 | 0.885 | 1,600 | 1,750 |
 
-Region R2's night crews started using the crew assistant that week, in Arabic, which grades lower under both releases.
+Each language is a segment, a group of requests you can name. The rates held and the shares moved: a mix shift. Region R2's night crews started that week, in Arabic.
 
-#### [day2#weighted-average] An average moves when its weights move, even if no rate changes
+#### [day2#weighted-average] The new week, scored with the old mix
 
 *The arithmetic*
 
@@ -1028,15 +1083,18 @@ Region R2's night crews started using the crew assistant that week, in Arabic, w
 # file: Release A
 before: 0.80 × 0.936 + 0.20 × 0.825 = 0.914
 after:  0.52 × 0.936 + 0.48 × 0.830 = 0.885
-after-week rates at the before-week mix:
+```
+
+```text
+# file: new rates, old mix
         0.80 × 0.936 + 0.20 × 0.830 = 0.915
 ```
 
-The last line is a **standardised** rate, the new rates at the old mix: the answers did not get worse.
+This is the standardised rate. The answers did not get worse.
 
 #### [day2#mix-and-within] Split the change into a mix part and a within-segment part
 
-*Lab 2.4 · step 3*
+*How much of each?*
 
 ```text
 # file: decompose
@@ -1045,87 +1103,94 @@ within = Σ w1 × (r1 − r0)
 total  = mix + within
 ```
 
+w: a segment's share of requests; r: its rate; 0 before, 1 after.
+
 | Release A, by language and kind | points |
 | --- | --- |
 | total change | −2.86 |
 | mix part | −3.11 |
 | within part | +0.25 |
 
-w: a segment's share of requests; r: its ok-share; 0 before, 1 after.
+#### [day2#who-moved-the-mix] Does that clear the release?
 
-#### [day2#who-moved-the-mix] A mix shift clears the release only if the release did not cause it
+*The drop is all mix*
 
-*Before the mix part clears a release*
+- **Yes, if the traffic moved.** Release A: the night crews started on a date set by field operations.
+- **No, if the release moved it.** Worse answers make people ask again. Then the mix part is the release's effect too.
 
-- **Traffic moved it.** Release A: Region R2's night crews, in the mountains, started that week, on a date set by the field operations plan, not by the release. The Arabic share rose with them.
-- **The release moved it.** A release that answers worse makes people ask again; a client change invites a new kind of question. Then the shares move because of the release, and the mix part is its effect too.
+> Did the shares move on the traffic's date or the release's? Did repeat questions per user rise?
 
-> **Check two things.** Did the shares move on the traffic's date or the release's? Did repeat questions per user rise after the release?
-
-#### [day2#segments-before-looking] Name the segments before you look, from what the release or the traffic could change
+#### [day2#segments-before-looking] Eight segments, no real change. How likely is it that one looks bad?
 
 *Choosing segments*
 
-- **Who asks.** Language, crews or office staff, region.
-- **What they ask.** Kind of question: procedure, safety, tool, out of scope.
-- **Through what.** Client version, channel, retrieval index.
+> **1 − 0.95⁸ = 0.34.** One time in three. So name the segments before you look.
 
-> **Chance finds a segment.** Read 8 segments at 2 standard errors and the chance that at least one moves that far with no real change is 1 − 0.95⁸ = 0.34. A segment found after looking is a question for the next release, not evidence for this one.
+- **Who asks.** Language, role, region
+- **What they ask.** Procedure, safety, tool
+- **Through what.** App version, channel
 
-#### [day2#release-b-within] Release B: the mix held, and Arabic procedures fell from 0.848 to 0.630
+A segment found later is a question for the next release.
 
-*Lab 2.4 · step 4, from the course's run*
+#### [day2#release-b-within] Good answers fell again, by 5.42 points
 
-| Release B (retrieval k 3 to 2) | points |
+*The week after release B*
+
+| Release B | points |
 | --- | --- |
 | total change | −5.42 |
 | mix part | +0.07 |
 | within part | −5.49 |
 
-- 382 Arabic procedure questions before, 370 after: far beyond the noise.
-- English procedures moved 3 points, 1.7 standard errors: with eight segments, one such move is expected by chance.
+**0.848 → 0.630** good answers to Arabic procedure questions, with two passages instead of three
 
-#### [day2#segment-noise] Read each segment's change against its own standard error
+#### [day2#segment-noise] Which of these three changes are real?
 
-*Worked from Lab 2.4's data*
+*One segment at a time*
 
 ```text
-# file: one segment
+# file: standard error of one segment's change
 se = √( r0(1 − r0)/n0 + r1(1 − r1)/n1 )
 ```
 
-| Segment | n before, after | change, points | se | ratio |
+| Segment | n before, after | change, points | se | change / se |
 | --- | --- | --- | --- | --- |
 | B, Arabic procedures | 382, 370 | −21.8 | 3.1 | −7.0 |
 | B, English procedures | 468, 470 | −3.0 | 1.8 | −1.7 |
 | A, Arabic out of scope | 32, 84 | +9.8 | 9.3 | +1.1 |
 
-A 10-point move in a segment of 32 requests is about one standard error: noise, however large it looks.
+Only the first. Ten points on 32 requests are noise.
 
-#### [day2#two-decisions] Keep release A and tell the people who own the traffic; roll back release B
+#### [day2#two-decisions] One decision for release A, one for release B
 
-*Lab 2.4 · step 5*
+*Two drops, two lines in the log*
 
 ```json
 // file: artifacts/D2_4/release_log.jsonl
 {"release": "assistant-2026.11.1", "decision": "keep",
  "evidence": {"total": -0.0286, "mix": -0.0311, "within": 0.0025}}
+```
+
+```json
+// file: and release B
 {"release": "assistant-2026.11.7", "decision": "roll back",
  "evidence": {"total": -0.0542, "mix": 0.0007, "within": -0.0549}}
 ```
 
-#### [day2#standardised-dashboard] Show the standardised rate beside the raw one, at a reference mix fixed once
+Tell field operations: half the questions now come in Arabic.
+
+#### [day2#standardised-dashboard] Show two rates: the raw one, and the one at a mix fixed once
 
 *On the release dashboard*
 
-| Week | Arabic share | ok share, raw | ok share at the reference mix |
+| Week | Arabic share | good, raw | at the fixed mix |
 | --- | --- | --- | --- |
 | before release A | 0.20 | 0.914 | 0.914 |
 | after release A | 0.48 | 0.885 | 0.915 |
 | before release B | 0.45 | 0.896 | 0.914 |
 | after release B | 0.44 | 0.842 | 0.885 |
 
-The raw line fell twice; the standardised line fell once, at release B. Watch the standardised line for releases and the raw one for workload.
+The raw rate fell twice, the standardised rate once. Judge releases on the second.
 
 #### [day2#checkpoint-4] A drop with no segment change
 
@@ -1153,19 +1218,19 @@ Read a drop in good answers after each of two crew-assistant releases, slice by 
 - [ ] Write the two decisions in the release log (3 min)
 - [ ] ✱ Stretch: Is the change in one segment larger than its noise?
 
-#### [day2#day-2-recap] One artefact to production, a gate and a sized canary for model changes, and the mix checked before a rollback
+#### [day2#day-2-recap] What to show before, during and after a release
 
 *Day 2 recap*
 
-- **Delivery.** Build once, promote the digest, a reviewer who did not merge; an alias move is done when replicas report it.
-- **Releases on evidence.** Offline gate with floors, then a canary whose windows can see the drop.
-- **Mix or model.** Segments with counts, the mix part and the within part, then the decision.
+- **Before.** One tested digest, a gate with floors, a second person's approval.
+- **During.** A canary whose windows can see the drop.
+- **After.** The mix part, the within part, then the decision.
 
-#### [day2#tomorrow-observe] Observe: traces that name the release, drift monitors that do not cry wolf, alerts worth waking for, and a retraining policy
+#### [day2#tomorrow-observe] Observe: what changed, which alerts are worth waking for, and when to retrain
 
 *Tomorrow · Day 3*
 
-Tomorrow you find out why the crew assistant is slow, replay a month of inputs with two hidden shifts, and price the errors of an alert.
+You find out why the crew assistant is slow, and put a price on a wrong alert.
 
 ## Day 3: Observe
 
@@ -1211,19 +1276,20 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#assistant-is-slow] Crews say the crew assistant has been slow since September, and everyone blames the model
+#### [day3#assistant-is-slow] The crew assistant has been slow since September. Where do you look first?
 
 *The complaint*
 
-- The crew assistant is a release unit: prompt, model, index, tools and runtime settings.
+- The crews blame the model.
 - The release log shows no release since 1 October.
-- The question is not only which step is slow, but which part of the release changed.
+- Swapping the model costs a release, an evaluation and a gate, for a guess.
+- Two questions come first. Which step is slow? Which part of the release changed?
 
-- **Guessing costs.** Swapping to a faster model would cost a release, an evaluation and a gate, and fix nothing.
+#### [day3#trace-and-spans] One question took 612 milliseconds. Where did they go?
 
-#### [day3#trace-and-spans] One trace per request; one span per step, nested under the request
+*"What is the status of feeder F-0213?"*
 
-*Recap from AE-205*
+> **Recap.** A trace is the record of one request. A span is one timed step in it.
 
 - invoke_agent crew-assistant: 612 ms · release assistant-2026.10.1
 - · retrieval: 278 ms · index v3 · 3 hits
@@ -1231,32 +1297,37 @@ Course map: Day 3 of 4, session 1 of 4
 - · execute_tool get_feeder_status: 150 ms
 - · chat steady: 93 ms · 367 tokens in, 15 out
 
-"What is the status of feeder F-0213?", from the course's run with the production configuration and the scripted stand-in model.
+The outer span, around all the others, is the root span. Here it also names the release.
 
-#### [day3#genai-conventions] Name spans and attributes the way back ends already understand
+#### [day3#genai-conventions] Name spans and attributes the way other tools already expect
 
-*OpenTelemetry GenAI semantic conventions*
+*What to call a span*
 
-| Operation | Span name | Attributes |
-| --- | --- | --- |
-| invoke_agent | invoke_agent crew-assistant | gen_ai.agent.name |
-| retrieval | retrieval | gen_ai.retrieval.top_k; the index version and the hits as the distributor's own attributes |
-| chat | chat steady | gen_ai.request.model, gen_ai.response.model, gen_ai.usage.input_tokens and output_tokens |
-| execute_tool | execute_tool get_feeder_status | gen_ai.tool.name, an error status |
+OpenTelemetry is the open standard for recording traces. Its semantic conventions fix the names.
 
-> **Status: Development.** The conventions moved to their own repository and can still change. Pin the version you follow.
+| Span name | Attributes |
+| --- | --- |
+| invoke_agent crew-assistant | gen_ai.agent.name |
+| retrieval | gen_ai.retrieval.top_k; index version and hits under our own names |
+| chat steady | gen_ai.request.model, gen_ai.response.model, gen_ai.usage.\* |
+| execute_tool get_feeder_status | gen_ai.tool.name, an error status |
 
-#### [day3#tracer-and-exporter] A provider, a processor, an exporter, then a span around each step
+> **Status: Development.** These names can still change: pin the version you follow.
 
-*Lab 3.1 · steps 1 and 2*
+#### [day3#tracer-and-exporter] Set up the recording once, then put a span around each step
+
+*In code*
 
 ```python
-# file: Lab 3.1
+# file: Lab 3.1, set up
 exporter = InMemorySpanExporter()           # production: OTLP to a collector
 provider = TracerProvider()
 provider.add_span_processor(SimpleSpanProcessor(exporter))
 tracer = provider.get_tracer("ops.assistant")
+```
 
+```python
+# file: then one span a step
 class TracedAssistant(assistant.Assistant):
     def retrieve(self, question):
         with tracer.start_as_current_span("retrieval") as span:
@@ -1264,28 +1335,34 @@ class TracedAssistant(assistant.Assistant):
             return super().retrieve(question)
 ```
 
-#### [day3#release-on-root-span] The root span names every part of the release the process loaded
+#### [day3#release-on-root-span] Is the release id enough?
 
-*Lab 3.1 · step 3*
+*What the root span says about the release*
+
+No. It says what was approved. A part changed by hand in production keeps the same id.
 
 | Attribute | Computed from |
 | --- | --- |
-| ops.release | the release id |
 | ops.prompt_sha256 | the prompt text in memory |
 | ops.index_fingerprint | the index sections loaded |
 | ops.model | the model the release asks for |
-| ops.config_sha256 | runtime settings: retrieval k, temperature, cache_index |
+| ops.config_sha256 | settings: retrieval k, temperature, cache_index |
 
-A release id cannot show a setting changed under it; hashes of what was loaded can.
+Hash what the process loaded, not the file that was approved.
 
-#### [day3#trace-vs-record] Production's traces match the release record on four parts and differ on one
+#### [day3#trace-vs-record] Which part is not the one that was approved?
 
-*Lab 3.1 · step 4, from the course's run*
+*The slow requests against the release record*
 
-| Part | Record | Traces |
-| --- | --- | --- |
-| release, prompt, index, model | as approved | same |
-| config_sha256 | 72bc3313c1e7 | b2398667352f |
+| Part | Same as the record? |
+| --- | --- |
+| release id | yes |
+| prompt | yes |
+| index | yes |
+| model | yes |
+| configuration | no: 72bc33… became b23986… |
+
+Share of request time
 
 | Item | Value |
 | --- | --- |
@@ -1293,13 +1370,11 @@ A release id cannot show a setting changed under it; hashes of what was loaded c
 | chat | 0.27 |
 | execute_tool | 0.05 |
 
-Production runs `cache_index=False`, set in a September incident: the index is rebuilt on every request.
+`cache_index=False`, set during a September incident: the index is rebuilt on every request.
 
-#### [day3#measure-again] Restore the setting as a configuration release, then measure with the same spans
+#### [day3#measure-again] It is one word in a settings file. Do you just edit it?
 
-*Lab 3.1 · step 5*
-
-**about 400 → 100 ms** median request, ten questions; the traces now match the record
+*Putting the setting back*
 
 ```json
 // file: artifacts/D3_1/config_release.json
@@ -1308,27 +1383,28 @@ Production runs `cache_index=False`, set in a September incident: the index is r
  "approved_by": "the release owner"}
 ```
 
+**about 400 → 100 ms** median request, ten questions; the traces match the record again
+
 #### [day3#which-part-changed] The part that changed decides who acts
 
-*Attribution*
+*Reading other traces*
 
 | On the trace | Likely change | Next step |
 | --- | --- | --- |
-| response model ≠ request model | the provider moved an alias | pin the snapshot |
-| prompt or index hash differs | an edit outside a release | roll back to the record |
 | configuration hash differs | a setting changed in production | restore, log a release |
-| all match the record | the traffic changed | check the mix (Lab 2.4) |
+| response model ≠ request model | the provider moved an alias | pin the dated model |
+| prompt or index hash differs | an edit outside a release | roll back to the record |
+| all match the record | the traffic changed | check the mix, as on Day 2 |
 
-#### [day3#no-pii-in-spans] Spans travel far: keep questions and answers out, or redact them first
+#### [day3#no-pii-in-spans] Crews type customer details into their questions
 
-*What not to record*
+*What a span may keep*
 
-- Traces are copied to a collector and kept for weeks, read by people outside the team.
-- Crew questions sometimes hold a customer's phone, account number or national ID.
-- Record content only when a purpose needs it, and redact before it is recorded.
+- Traces are copied to a collector, kept for weeks and read by people outside the team.
+- So keep questions and answers out, unless a stated purpose needs them. Then redact first.
 
 ```text
-# file: stretch
+# file: redacted before it is recorded
 Outage on F-0213; customer called from [phone]
 about account [account], ID [national-id].
 ```
@@ -1371,19 +1447,21 @@ Instrument the crew assistant with GenAI spans, put the release unit on the root
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#labels-arrive-late] A fault is known 30 days after the score, and later in the mountains
+#### [day3#labels-arrive-late] When do you learn whether the score was right?
 
-*Why watch inputs*
+*The classifier scores a feeder today*
 
 1. **Day 0** the feeder is scored
 2. **Day 30** most labels known
 3. **About day 60** Region R2 (mountains) inspections entered
 
-Until the labels arrive, the only signals are the inputs and the scores. A first cut of the labels is not the truth: Lab 1.4's challenger A learned from one.
+Until then, only the inputs and the scores can warn you.
 
-#### [day3#psi] The population stability index compares a day's distribution with a reference
+#### [day3#psi] One number says how far today's data has moved
 
-*A drift statistic*
+*Measuring a move*
+
+The population stability index, PSI, compares a day's distribution with a reference. Identical gives 0.
 
 ```python
 # file: Lab 3.2
@@ -1399,9 +1477,11 @@ psi = sum((cur - ref) * ln(cur / ref))
 | 0.1 to 0.25 | a moderate move |
 | above 0.25 | a large move |
 
-#### [day3#naive-alerts] PSI above 0.1 against the first week: 51 alerts in 23 days
+#### [day3#naive-alerts] Alert whenever PSI passes 0.1 against the first week. How many alerts?
 
-*Lab 3.2 · steps 1 and 2, from the course's run*
+*Three features, 23 days, two real shifts*
+
+**51.**
 
 | Item | Value |
 | --- | --- |
@@ -1409,61 +1489,57 @@ psi = sum((cur - ref) * ln(cur / ref))
 | load | 20 |
 | dust | 11 |
 
-The heat spike of day 8, the quiet day 17 (120 feeders) and October's seasonal cooling all alert, next to the two real shifts.
+A heat spike on day 8, a quiet day 17 (120 feeders) and October's cooling alert too.
 
-#### [day3#three-tuning-rules] Each tuning rule removes one kind of false alarm
+#### [day3#three-tuning-rules] One rule for each false cause
 
-*Lab 3.2 · step 3*
+*The season, the quiet day, the heat spike*
 
-- **Rolling reference.** The previous seven days: the season is absorbed, a step is not.
-- **Minimum sample.** Fewer than 200 feeders: not judged.
-- **Persistence.** Above 0.2 on three judged days in a row.
+- **Rolling reference.** Compare with the previous seven days: it absorbs a season, not a step.
+- **Minimum sample.** Do not judge a day with fewer than 200 feeders.
+- **Persistence.** Alert only above 0.2 on three judged days in a row.
 
 **51 → 2** alerts: load from day 12 (fired day 14), dust from day 22 (fired day 24)
 
-#### [day3#drift-or-skew] Load stepped up about 10% overnight while temperatures fell: the meters changed, not the grid
+#### [day3#drift-or-skew] Load stepped up 10% overnight while the weather cooled. Did the grid change?
 
-*Drift or skew*
+*The two alerts that remain*
 
-- **Skew.** Serving computes a feature differently from training. Here: recalibrated meters read high from day 12. Fix the data; retraining would learn the error.
-- **Drift.** The world changes. Here: dust rises from day 21. Watch the labels and consider retraining when they arrive.
+- **No: skew.** Recalibrated meters read high. Skew: serving data is made differently from training data. Fix the data; retraining would learn the error.
+- **Dust: drift.** Dust did rise: the world changed. Consider retraining when its labels arrive.
 
-Stretch: the median ratio of serving load to the same feeder's batch load steps by about 10% on day 12.
+#### [day3#rolling-blind-spot] What a rolling reference does not see
 
-#### [day3#rolling-blind-spot] A rolling reference absorbs a slow drift, so keep one fixed comparison too
+*After the tuning*
 
-*What the tuned monitor cannot see*
+- A slow shift: the reference moves along with it.
+- So compare once a month with the training snapshot, which does not move.
+- When labels arrive, check the model's metrics by region.
 
-- Daily: rolling seven-day reference, for steps and fast changes.
-- Monthly: against the training snapshot, for slow moves that matter.
-- When labels arrive: the model's own metrics by region, which inputs cannot replace.
+#### [day3#shadow-early-outcomes] So far it scores an AUC of 0.724, the champion 0.706. Do you promote it?
 
-> **Three files leave the lab.** The dashboard, the alert rules, and the note: shifts found, alarms removed, what is no longer visible. The model owner signs the note.
+*A replacement, 14 days in shadow*
 
-#### [day3#shadow-early-outcomes] After 14 days of shadow scoring, the outcomes in hand are not a fair sample
+**338 of 499** of the month's faults reported after 14 days
 
-*A replacement scored in shadow*
-
-**338 of 499** faults of the month reported after 14 days, in a replayed month where both models score every feeder
-
-| Region R2's share | value |
+| Region R2's share |  |
 | --- | --- |
 | of the faults reported so far | 0.10 |
 | of all the month's faults | 0.24 |
 
-Early AUC: champion 0.706, replacement 0.724. The missing outcomes sit in Region R2, where the replacement differs most, so this gap says little.
+Not yet. The missing outcomes sit where the two models differ most.
 
-#### [day3#shadow-more-evidence] Add evidence that does not wait: a backtest, the disagreements and a sample inspected now
+#### [day3#shadow-more-evidence] Evidence that does not have to wait
 
-*What to add while the outcomes are late*
+*While the outcomes are late*
 
-| Evidence | Result | What it tells you |
-| --- | --- | --- |
-| Backtest on the last month with complete labels | AUC 0.731 → 0.742; Region R2 0.740 → 0.827 | the gain, by region, on mature outcomes |
-| Shadow agreement on today's feeders | top-10% overlap 0.48; 38% of the replacement-only feeders in Region R2 | where the two lists differ |
-| 40 random feeders from each disagreement list, inspected now | defects 13 (replacement only), 8 (champion only) | an early, unbiased check on the disagreement |
+| Evidence | Result, champion and replacement |
+| --- | --- |
+| A backtest: score the last month whose labels are complete | AUC 0.731 and 0.742; Region R2 0.740 and 0.827 |
+| Where today's two top-10% lists disagree | overlap 0.48; of the feeders that only the replacement lists, 38% are in Region R2 |
+| 40 random feeders from each disagreement, inspected now | defects: 8 and 13 |
 
-Promote on the backtest and the inspected sample, and still score the shadow fortnight when its outcomes mature.
+Promote on the first and the third. Score the fortnight again when its outcomes are in.
 
 #### [day3#checkpoint-2] One hot day
 
@@ -1502,33 +1578,34 @@ Replay a month of classifier inputs with two planted shifts, alert naively and c
 
 Course map: Day 3 of 4, session 3 of 4
 
-#### [day3#price-two-errors] An alert makes two kinds of error; put a price on each
+#### [day3#price-two-errors] Which costs more: a false alarm, or a day with a problem nobody saw?
 
-*Alerts by expected cost*
+*An alert can be wrong in two ways*
 
-| Error | What it costs | SAR |
+A page wakes the engineer on call. A false page wakes them for nothing.
+
+| Error | What it costs | SAR (Saudi riyals) |
 | --- | --- | --- |
 | false page | 2 on-call hours at 400 | 800 |
 | missed day | 3 feeders not inspected, 500 each | 1,500 |
-| ticket | 15 minutes in working hours | 100 |
 
-Session 2 tuned input monitors by rules; here the page on the outputs is set by what its errors cost.
+Expected cost of a threshold = false pages × 800 + missed days × 1,500.
 
-#### [day3#output-not-infra] On 24 August the classifier was fast, returned no errors, and was wrong
+#### [day3#output-not-infra] Three incidents. Which of them would an alert on latency and errors see?
 
 *What to alert on*
 
-| First day of | p95 ms | errors | score PSI | high-risk share |
+| First day of | p95 ms | errors | score PSI (PSI of the day's scores) | high-risk share |
 | --- | --- | --- | --- | --- |
 | INC-0381, schema change | 435 | 0.14% | 0.215 | 0.080 |
 | INC-0396, load skew | 397 | 0.20% | 0.111 | 0.115 |
 | INC-0402, node failure | 2,900 | 7.1% | 0.066 | 0.098 |
 
-Infrastructure alerts watch the service; only an output alert sees a model that answers quickly and wrongly.
+A model can answer fast and be wrong. Only an output alert, on the scores themselves, sees it.
 
-#### [day3#replay-thresholds] Replay a quarter: the cheapest threshold is neither the quietest nor the most sensitive
+#### [day3#replay-thresholds] Six thresholds, replayed over one past quarter
 
-*Lab 3.3 · steps 2 and 3, from the course's run*
+*Where to draw the line for a page*
 
 | Score PSI above | pages | false pages | missed days | cost, SAR |
 | --- | --- | --- | --- | --- |
@@ -1539,67 +1616,67 @@ Infrastructure alerts watch the service; only an output alert sees a model that 
 | 0.15 | 3 | 1 | 21 | 32,300 |
 | 0.20 | 4 | 0 | 24 | 36,000 |
 
-#### [day3#price-sensitivity] The choice holds while a missed day costs between a third of a false page and eight
+The cheapest is neither the quietest nor the most sensitive.
 
-*Lab 3.3 · stretch, worked to the exact limits*
+#### [day3#price-sensitivity] How wrong can a price be before 0.10 stops being the cheapest?
+
+*The two prices are estimates*
 
 ```text
 # file: f = 800 for a false page, m for a missed day
 0.10 against 0.12:  2f + 2m  <  1f + 5m   when  m > f / 3 = 267
 0.10 against 0.06:  2f + 2m  <  10f + 1m  when  m < 8f    = 6,400
-0.08 never wins: more false pages than 0.10 and the same missed days
 ```
 
-Agree the ratio of the two prices, not the exact figures: for a missed day anywhere from SAR 267 to 6,400, 0.10 stays the cheapest. Rerun the replay when a price leaves that range.
+A missed day may cost anything from SAR 267 to 6,400. Agree the ratio, not the exact figures.
 
-#### [day3#ramp-seen-late] A step is seen on its first day; a ramp only when it crosses the line
+#### [day3#ramp-seen-late] Which of them is seen last?
 
-*Lab 3.3 · step 2, the delays*
+*Three output incidents, the line at 0.10*
 
-| Output incident | Shape | score PSI, day 1 | first day above 0.10 |
+| Incident | Shape | score PSI, day 1 | first day above 0.10 |
 | --- | --- | --- | --- |
-| INC-0381, schema change | a step | 0.215 | 1 |
-| INC-0396, meters reading high | small and steady | 0.111 | 1 |
-| INC-0408, dust across the south | a ramp | 0.058 | 3 |
+| schema change | a step | 0.215 | 1 |
+| meters reading high | small and steady | 0.111 | 1 |
+| dust across the south | a ramp | 0.058 | 3 |
 
-Both missed days at 0.10 are the ramp's first two. Lowering the daily line would page on Fridays; the fixed weekly comparison of Session 2 is the check for ramps, routed to a ticket.
+Both missed days belong to the ramp. The fixed comparison of Session 2 is its check, as a ticket.
 
-#### [day3#page-budget] A pager that is mostly wrong gets ignored: set a page budget and a precision floor
+#### [day3#page-budget] At 0.06 a page comes every week, and three in four are false. What does the engineer do?
 
-*Alert fatigue*
+*The cost the sum leaves out*
+
+- Stops trusting the pager: alert fatigue. Real pages are answered late.
+- So set a page budget: here, at most one page a week, at least half of them real.
 
 | Threshold | pages a week | share real |
 | --- | --- | --- |
 | 0.06 | 0.99 | 0.23 |
 | 0.10 | 0.38 | 0.60 |
 
-- The on-call agreement of the electricity distributor (the case organisation): at most one page a week from this monitor, at least half of them real.
-- The expected cost ignores what fatigue does next: real pages answered late.
-- Count pages per person per week across all monitors, not per monitor.
+#### [day3#quiet-days-baseline] The two false pages at 0.10 both came on a Friday
 
-#### [day3#quiet-days-baseline] A Friday has its own normal: score PSI on 1,200 feeders runs about twice as high
-
-*Lab 3.3 · step 4, the evidence for routing*
+*Looking for the cause*
 
 | Days outside every incident | days | mean score PSI | highest | above 0.10 |
 | --- | --- | --- | --- | --- |
 | full days, 4,800 feeders scored | 43 | 0.043 | 0.080 | 0 |
 | Fridays, 1,200 feeders scored | 7 | 0.098 | 0.160 | 2 |
 
-Fewer feeders, and not a random quarter of them: the same distance means less on a Friday. A line set for full days crosses on quiet ones with nothing wrong.
+Fewer feeders, and not a random quarter of them, so PSI runs about twice as high with nothing wrong.
 
-#### [day3#page-or-ticket] Route by evidence: on a low-volume day, the same alert opens a ticket
+#### [day3#page-or-ticket] A Friday alert should not wake anyone
 
-*Lab 3.3 · step 4*
+*Routing an alert*
 
-- Both false pages at 0.10 fell on Fridays, when a maintenance freeze leaves 1,200 feeders to score instead of 4,800.
-- No incident started on a Friday, so routing those days to a ticket delays nothing.
+- Open a ticket, read in working hours: 100 SAR.
+- No incident started on a Friday, so nothing is delayed.
 
-**4,600 → 3,200 SAR** the quarter's cost at threshold 0.10, with Friday alerts as tickets at 100 SAR each
+**4,600 → 3,200 SAR** the quarter's cost at 0.10
 
 #### [day3#alert-rules-with-prices] The alert rules carry the prices that chose them
 
-*Lab 3.3 · step 5*
+*Writing it down*
 
 ```json
 // file: artifacts/D3_3/alerts.json
@@ -1609,6 +1686,10 @@ Fewer feeders, and not a random quarter of them: the same distance means less on
   {"name": "output distribution",
    "when": "score_psi > 0.1 or high_risk_share outside 0.08 to 0.12",
    "route": "page; ticket on days with fewer than 2,000 feeders scored"}],
+```
+
+```json
+// file: and why
  "chosen_by": {"cost_false_page_sar": 800, "cost_missed_day_sar": 1500,
                "quarter_cost_sar": 3200, "pages_per_week": 0.38}}
 ```
@@ -1651,39 +1732,40 @@ Replay a quarter of the classifier's monitor values against its incidents, price
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#retrain-script] A script retrains on a fixed day each month, whatever the data says
+#### [day3#retrain-script] A script retrains and promotes on a fixed day each month
 
 *What the distributor does today*
 
-- It trained challenger A on August's first cut of labels, before the Region R2 inspections.
-- It would retrain on the load skew of day 12 if it ran then.
-- It promotes without anyone reading the evidence.
+- Labels may be missing: it trained challenger A on August's first cut.
+- The data may be wrong: it would learn the meters' high load.
+- Nobody reads the evidence before the promotion.
 
-- **A policy says.** when to consider retraining, whether the data is ready, what it costs, and who approves.
+> **A retraining policy** says when to consider a run, whether the data is ready, what it costs and who approves.
 
-#### [day3#trigger-and-labels] A trigger proposes; complete labels and the triage decide
+#### [day3#trigger-and-labels] Four signals this autumn: run, wait or no
 
-*Lab 3.4 · step 1, from the course's run*
+*When to consider a run*
 
 | Date | Signal | Decision | Why |
 | --- | --- | --- | --- |
-| 20 Sep | drift: dust | wait | August labels complete on 2 October |
-| 14 Oct | drift: load | no | skew: fix the data with its owner |
-| 3 Oct | schedule | retrain | August labels complete |
-| 3 Nov | schedule | retrain | September labels complete |
+| 20 Sep | dust moved | wait | August's labels are complete on 2 October |
+| 3 Oct | schedule | retrain | they are complete |
+| 14 Oct | load moved | no | skew: its owner fixes the data |
+| 3 Nov | schedule | retrain | September's are complete |
 
-#### [day3#retrain-cost] One retraining run costs 14 node-hours: about 6.3 riyals, of 25.8 left in the budget
+A retraining trigger, an event or a date, only proposes. Complete labels and the cause decide.
 
-*Lab 3.4 · step 2*
+#### [day3#retrain-cost] The 3 October run used 14 extra node-hours. Is that the expensive part?
 
-**6.31 SAR** extra node-hours on 3 October at the assumed price
+*What it costs*
 
-- Compute is the small part here.
-- The larger costs: the reviewer's hour, a worse model in one region, a rollback.
+**6.31 SAR** for 14 node-hours (one machine for one hour each)
 
-#### [day3#retraining-interval] Choose the interval where the cost of runs and the loss from an ageing model add up least
+No. The reviewer's hour, a model that is worse in one region, or a rollback costs far more.
 
-*How often to retrain on a schedule*
+#### [day3#retraining-interval] How many months should pass between scheduled runs?
+
+*Runs cost money; an ageing model misses faults*
 
 ```text
 # file: Per year
@@ -1701,41 +1783,40 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 | 3 | 6,000 | 23,040 | 29,040 |
 | 6 | 3,000 | 57,600 | 60,600 |
 
-#### [day3#interval-follows-decay] When the model ages four times slower, every three months is cheapest
+#### [day3#interval-follows-decay] AUC now falls 0.002 a month, not 0.008. Is monthly still the cheapest?
 
-*The same sum, a slower model*
+*The same sum in the cool months*
 
-- **Dusty months.** AUC falls 0.008 a month: monthly, 18,000 SAR a year.
-- **Cool months.** AUC falls 0.002 a month: every 3 months, 11,760 SAR; monthly would cost 18,000.
-- **A trigger still applies.** The interval is the longest wait; drift with complete labels can start a run sooner.
+- No: every 3 months costs 11,760 SAR a year, monthly 18,000.
+- The interval is the longest wait. A trigger with complete labels can start a run sooner.
 
-#### [day3#human-approval] The pipeline trains and gates on its own; a person approves the promotion
+#### [day3#human-approval] Three parties try to approve the new model
 
-*Lab 3.4 · step 3*
+*The last step before promotion*
 
 - retrain pipeline: refused: the requester cannot approve its own request
 - field operations supervisor: refused: not an approver of fault-risk
 - fault-risk model owner: approved, with the batch, the trigger, the cost and the gate result
 
-#### [day3#end-to-end] August promotes v4; September stops at validation, before any training
+#### [day3#end-to-end] Challenger v4 is worse in Region R2. Does it pass the gate?
 
-*Lab 3.4 · step 4, from the course's run*
-
-- 2026-08: load · validate · train · gate · approve · promote: v3 → v4
-- 2026-09: load · validate: 36 duplicates, 807 loads out of range, 14 bad region codes
+*The pipeline, run on August's batch*
 
 | AUC | all | Region R5 | Region R2 |
 | --- | --- | --- | --- |
 | champion v3 | 0.837 | 0.738 | 0.877 |
 | challenger v4 | 0.866 | 0.902 | 0.863 |
 
-#### [day3#index-refresh-policy] An index refresh needs a trigger, a ready evaluation, a cost and an approver too
+- 2026-08: load · validate · train · gate · approve · promote: v3 → v4
+- 2026-09: load · validate: stopped
 
-*Stretch · the same policy for the crew assistant's index*
+#### [day3#index-refresh-policy] The same policy, applied to an index refresh
 
-- Trigger: the manuals' fingerprint changed (v3 to v4).
-- Ready: every changed manual (MM-02, MM-11) has a case in the evaluation set.
-- Then the gate of Lab 2.2, and the field operations supervisor approves.
+*The crew assistant's index*
+
+- **A trigger.** The manuals' fingerprint changed.
+- **Ready data.** Every changed manual has a case in the evaluation set.
+- **A gate, a cost and an approver.** Day 2's evaluation gate, the price of the rebuild, then the field operations supervisor.
 
 #### [day3#checkpoint-4] A drift alert on the 20th
 
@@ -1762,20 +1843,20 @@ Write the retraining trigger with a cost estimate and a human approval, and test
 - [ ] Test on the drifted and the corrupt batch (9 min)
 - [ ] ✱ Stretch: Treat the manuals index refresh as a release under the same policy
 
-#### [day3#day-3-recap] Traces name the part that changed, tuned monitors find real shifts, alerts are priced, a policy decides retraining
+#### [day3#day-3-recap] What each session of today gave the distributor
 
 *Day 3 recap*
 
-- **Traces.** configuration hash, about 400 → 100 ms
+- **Traces.** the part that changed; 400 → 100 ms
 - **Monitors.** 51 → 2 alerts
-- **Alerts.** threshold 0.10, 3,200 SAR a quarter
+- **Alerts.** a line chosen by cost, 3,200 SAR a quarter
 - **Retraining.** labels, cost, approval
 
-#### [day3#tomorrow-agents] Operate agents: one versioned bundle, durable state, a replayed incident and a kill switch
+#### [day3#tomorrow-agents] Operate agents: name one, resume it, replay its incident, switch it off
 
 *Tomorrow · Day 4*
 
-Tomorrow the ticket agent closes a ticket on stale data, creates duplicates after a crash and loops on a pending outage. You replay, fix and stop it.
+The ticket agent closes a report too early, sends two crews to one feeder and runs up a bill. You find out why, and stop it.
 
 ## Day 4: Operate agents
 
@@ -1821,28 +1902,30 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 4 of 4, session 1 of 4
 
-#### [day4#meet-agent] The ticket agent is a model in a loop that reads a report, calls tools and writes tickets
+#### [day4#meet-agent] The ticket agent at work on one report
 
-*The agent*
+*A customer writes: no power*
 
 1. **Report** "no power, account ACC-…"
 2. **find_customer** feeder, region
 3. **get_outage** active, restored, pending, none
 4. **Write** link, open a ticket and notify, or close
 
-Each turn the model returns one JSON action; the harness runs it through the services and logs every event.
+Each turn the model returns one action as JSON. The harness runs it and logs it.
 
-#### [day4#harness-sandbox-log] The harness runs the loop, the sandbox limits it, the session log records it
+#### [day4#harness-sandbox-log] The agent must never read out a phone number. Where does that rule live?
 
 *Three things people mix up*
 
-- **Harness.** Steps, retries, timeouts, guards: `harness.yaml` and its code.
-- **Sandbox.** Allowed tools, readable fields, no network: `sandbox.yaml`.
-- **Session log.** What one session did. Produced by a run, never released.
+- **Harness.** Runs the loop: steps, retries, timeouts.
+- **Sandbox.** Limits it: allowed tools, readable fields, no network.
+- **Session log.** Records what one session did.
 
-#### [day4#bundle-version] Four files, one content version: the bundle
+In two places: the prompt asks, the sandbox enforces.
 
-*Lab 4.1 · step 2*
+#### [day4#bundle-version] One version for the agent's files
+
+*The agent's release*
 
 ```json
 // file: releases/ticket-agent-9533c63d06ce/manifest.json
@@ -1852,33 +1935,35 @@ Each turn the model returns one JSON action; the harness runs it through the ser
  "released_by": "MLOps platform lead"}
 ```
 
-The version is a hash of the four file hashes, the same idea as Day 1's release manifest.
+These four files are the agent's bundle. Its version is a hash of their hashes, as in Day 1's manifest.
 
-#### [day4#one-tool-schema] Adding one property to one tool moves the version
+#### [day4#one-tool-schema] One property is added to one tool. Is that a new release?
 
-*Lab 4.1 · step 3*
+*A small edit*
 
 **9533c63 → f4f5399** after adding `customer_words` to create_ticket
 
-- Only `tools.json` differs between the manifests.
-- The model now sees a different tool list: a behaviour change with no prompt edit.
-- So it replays the regression suite before release (Session 3).
+- Only `tools.json` differs, but the model now sees a different tool list.
+- So its recorded cases run again before it is released: Session 3.
 
-#### [day4#run-from-release] Run from the released folder, and write the bundle version into every session log
+#### [day4#run-from-release] A customer complains next month. How do you know which version answered?
 
-*Lab 4.1 · step 4, from the course's run*
+*A session, as it is logged*
 
 - find_customer: ACC-40000137 → feeder F-2414, Region R6
 - get_outage: F-2414 → none
 - create_ticket: → OT-31001
 - notify_crew: OT-31001 → notified
-- final: I opened ticket OT-31001 for your feeder F-2414 and sent it to the duty crew. · bundle ticket-agent-9533c63d06ce
+- final: I opened ticket OT-31001 for your feeder F-2414 and sent it to the duty crew.
+- bundle: ticket-agent-9533c63d06ce
 
-#### [day4#bundle-in-manifest] The bundle version is the ticket agent's line in the release manifest
+Run only from the released folder, or the name in the log is not what ran.
 
-*Closing the loop with Day 1*
+#### [day4#bundle-in-manifest] One line in the release manifest for each system
 
-| System | What names its release |
+*Back to Day 1's manifest*
+
+| System | Its line in the release manifest |
 | --- | --- |
 | Fault-risk classifier | registry version behind the champion alias, data snapshot, code hash |
 | Crew assistant | release file: prompt, model, index fingerprint, tool schemas |
@@ -1921,16 +2006,18 @@ Package the ticket agent's prompt, tool schemas, harness settings and sandbox po
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#two-complaints] A crew sent twice to one feeder, and a session that started again from the beginning
+#### [day4#two-complaints] A crew was sent twice to the same feeder
 
-*What reached the MLOps lead this month*
+*What reached the platform lead this month*
 
-- **Restart.** A deployment restarted the pod between creating the ticket and notifying the crew. The session started over and opened a second ticket.
-- **Retry.** The ticket service committed, then timed out. The harness retried and wrote again.
+- **Restart.** A deployment restarted the agent after it created the ticket, before it notified the crew. The session started over.
+- **Retry.** The ticket service gave no answer in time. The harness sent the request again.
 
-#### [day4#checkpointed-graph] The checkpointer saves the state after every step, under a thread id
+#### [day4#checkpointed-graph] How can a run continue after its process has died?
 
-*Durable execution · recall from AE-302 (state graphs with checkpoints)*
+*The first complaint: a restart*
+
+> **Recap.** A checkpointer saves a run's state after every step, under a thread id.
 
 ```python
 # file: Lab 4.2
@@ -1938,34 +2025,44 @@ g = StateGraph(Ticket)
 g.add_node("find_customer", find_customer)   # ... get_outage, create_ticket, notify_crew
 g.add_edge(START, "find_customer")
 graph = g.compile(checkpointer=SqliteSaver(sqlite3.connect("checkpoints.db")))
-
 graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202"}})
-graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a crash
 ```
 
-#### [day4#restart-vs-resume] Restarting opened a second ticket; resuming ran only the missing step
+```python
+# file: after the crash
+graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})
+```
 
-*Lab 4.2 · step 2, from the course's run*
+Going on from the last saved step is durable execution.
 
-| After the crash before notify_crew | Tickets | Notified |
+#### [day4#restart-vs-resume] How many tickets does each way back leave?
+
+*The process died before notify_crew*
+
+| After the crash | Tickets | Crew notified |
 | --- | --- | --- |
 | restart from the beginning | 2 | OT-31001 no, OT-31002 yes |
 | resume the saved thread | 1 | OT-31001 yes |
 
-On resume, the saved state's next step was `notify_crew`.
+On resume, only `notify_crew` was left to run.
 
-#### [day4#timeout-is-not-failure] A timeout does not say whether the write happened
+#### [day4#timeout-is-not-failure] The ticket service did not answer. Was the ticket written?
 
-*Lab 4.2 · step 3*
+*The second complaint: a retry*
 
-- create_ticket: the service commits OT-31001
-- timeout: ticket service did not answer within 5 s
+- create_ticket: sent to the ticket service
+- timeout: no answer within 5 s
+- in the service: OT-31001 was written
 - retry: create_ticket → OT-31002
 - notify_crew: OT-31002 · OT-31001 is never notified
 
-#### [day4#idempotency-key] An idempotency key names one intended write; a repeat returns the first result
+A saved state does not help: the retry happens inside one step.
 
-*Lab 4.2 · step 4 · request keys, recall from AE-302 (tool errors, retries and request keys)*
+#### [day4#idempotency-key] How can the service tell that it has seen this request before?
+
+*Making a retry safe*
+
+> **Recap.** An idempotency key names one intended write. A repeat with the same key returns the first result.
 
 ```python
 # file: Lab 4.2
@@ -1974,25 +2071,25 @@ key = hash(session_id, "create_ticket", args)
 # a different report gets a different key
 ```
 
-- timeout: after the commit
+- timeout: after the write
 - retry: OT-31001, replayed: true
 - tickets: one, notified
 
-#### [day4#two-fixes] Checkpoints protect the steps between calls; keys protect the call itself
+#### [day4#two-fixes] Match each failure to its fix
 
-*Which fix for which failure*
+*Both complaints*
 
-- **Checkpoint.** The process dies between steps. Resume from the saved state; finished steps do not run again.
-- **Idempotency key.** The answer to one write is lost. Retry with the same key; the service does not write twice.
+- **The process dies between two steps.** Saved state. Resume; finished steps do not run again.
+- **The answer to one write is lost.** Idempotency key. Retry; the service does not write twice.
 
-> **Both, for every agent that writes.** The capstone's agent incident is a duplicate write.
+> **Every agent that writes needs both.**
 
-#### [day4#deploy-and-open-runs] Every deployment restarts the agent: drain the short runs, resume the waiting ones
+#### [day4#deploy-and-open-runs] You deploy a new version while runs are open
 
-*Operating the agent*
+*Releasing the agent*
 
-- **Drain.** Stop taking new sessions on the old pod and let a run that is mid-step finish within the grace period before the pod stops (30 seconds by default on Kubernetes).
-- **Resume.** A run waiting for a person or a slow service cannot drain. When the new pod starts, resume every open thread whose saved state still has a next step.
+- **Short runs: drain.** Take no new sessions, and let runs finish before the process stops. Kubernetes waits 30 seconds by default.
+- **Waiting runs: resume.** A run that waits for a person cannot finish in time. The new process resumes every open thread.
 
 ```python
 # file: on start
@@ -2002,15 +2099,14 @@ for thread_id in open_sessions():                 # the agent's own session tabl
         graph.invoke(None, cfg)
 ```
 
-#### [day4#thread-across-releases] A run saved under one bundle may be resumed by the next
+#### [day4#thread-across-releases] A run saved under one bundle wakes up under the next. What can break?
 
-*A thread outlives the release that started it*
+*A thread can outlive its release*
 
-- The checkpoint holds the state's fields and the name of the next node.
-- A release that renames a node or a state field may not resume an old thread correctly.
-- Record the bundle version on each thread when it starts.
+- The saved state holds field names and the name of the next step. A release that renames one may not resume the run.
+- So write the bundle version on each thread when it starts.
 
-> **The rule.** Resume a thread with the bundle that started it, or migrate it on purpose; retire the old bundle only when no open thread names it.
+> **The rule.** Resume a thread with the bundle that started it, or migrate it on purpose. Retire a bundle only when no open thread names it.
 
 #### [day4#checkpoint-2] Checkpointed, still duplicated
 
@@ -2049,38 +2145,41 @@ Run the ticket agent's ticket flow as a checkpointed graph, crash it mid-task an
 
 Course map: Day 4 of 4, session 3 of 4
 
-#### [day4#inc-0412] The ticket agent told a customer in Region R2 that power was back; it never was
+#### [day4#inc-0412] A customer in Region R2 gets this answer. What would you want to check?
 
 *INC-0412 · invented for the course*
 
 **Customer:** Salam, my house has had no power for two hours. Account ACC-40005754.
 
-**Ticket agent (weak example):** Power is restored on your feeder F-3350. If you are still without power, reply to this message.
+**Ticket agent:** Power is restored on your feeder F-3350. If you are still without power, reply to this message.
 
-- **40 minutes later.** The customer calls again. The control room confirms the outage never ended. The report had been closed.
+- **40 minutes later.** The customer calls again. The outage never ended, and the agent had closed the report.
 
-#### [day4#read-the-trace] Step 2 returned "restored", 140 minutes old, and the agent closed the report on it
+#### [day4#read-the-trace] The recorded session, step by step
 
-*Lab 4.3 · step 1*
+*INC-0412 from the inside*
 
 - 1 find_customer: → F-3350, Region R2
 - 2 get_outage: → restored, ticket OT-30412, age 140 minutes
 - 3 close_report: → closed
 - 4 final: Power is restored on your feeder F-3350.
 
-#### [day4#replay-not-rerun] Replay from the recording, not a rerun against today's services
+- Step 2: the status was 140 minutes old. The service had read a copy of its database that had fallen behind.
+- Step 3: nothing in the harness asked how old it was. The model did what its prompt says.
 
-*Lab 4.3 · step 2*
+#### [day4#replay-not-rerun] You send the same report today. Does the failure come back?
 
-- The recording holds every model output and every tool response.
-- Replay feeds them back through today's harness code: no model, no services.
-- The same wrong answer comes back every time.
+*Reproducing the incident*
 
-- **A rerun would not.** The replica has caught up and a hosted model can answer differently: the failure would hide.
+- Probably not: the copy has caught up, and a hosted model may answer differently.
+- Replay from the recording instead: feed the stored model outputs and tool responses through the harness.
+- No model, no services, and the same wrong answer every time.
 
-#### [day4#freshness-guard] A guard in the harness blocks a close on a stale status
+#### [day4#freshness-guard] Would one more line in the prompt prevent this?
 
-*Lab 4.3 · step 3*
+*After the replay*
+
+Most of the time. A guard, a check in the harness, runs before every tool call and can refuse it.
 
 ```python
 # file: Lab 4.3
@@ -2094,11 +2193,13 @@ def freshness_guard(action, history):
         return f"status is {last['age_minutes']} minutes old: confirm with the control room"
 ```
 
-Replayed with the guard: blocked at step 3, "status is 140 minutes old (limit 15)".
+Replayed with the guard: refused at step 3, "status is 140 minutes old (limit 15)".
 
-#### [day4#regression-suite] The incident becomes a sixth case; the fix keeps the other five passing
+#### [day4#regression-suite] The guard stops the incident. How do you know it stops nothing else?
 
-*Lab 4.3 · step 4, from the course's run*
+*Testing the fix*
+
+Replay every recorded case on each change: a regression suite.
 
 | Case | Without the guard | With the guard |
 | --- | --- | --- |
@@ -2106,13 +2207,12 @@ Replayed with the guard: blocked at step 3, "status is 140 minutes old (limit 15
 | restored 6 minutes ago | pass | pass |
 | INC-0412: restored 140 minutes ago | fail | pass |
 
-#### [day4#suite-new-bundle] A bundle without close_report changes exactly one case, as intended
+#### [day4#suite-new-bundle] A new bundle may no longer close reports
 
-*Stretch · the suite against a new bundle*
+*The same six cases, another change*
 
-- The sandbox no longer allows `close_report`: closing goes to a person.
-- Replayed suite: "restored 6 minutes ago" now fails, everything else passes.
-- Update that case's expectation in the same change, with the reason.
+- "Restored 6 minutes ago" now fails: closing goes to a person. The other five pass.
+- That is the change the release intends. Update the expected result in the same change, with the reason.
 
 #### [day4#checkpoint-3] Reproduce it
 
@@ -2151,19 +2251,20 @@ Replay the recorded session in which the ticket agent told a customer that power
 
 Course map: Day 4 of 4, session 4 of 4
 
-#### [day4#runaway-session] The outage service answered "pending" and the ticket agent asked again 79 times
+#### [day4#runaway-session] The outage service keeps answering "pending"
 
-*14 October*
+*14 October, one report*
 
-**80 calls · 0.169 SAR** one session with no limits, from the course's run
+**80 calls · 0.169 SAR** in one session, in a version with no step limit
 
-- Input tokens per call grew from 124 to 3,605: each call resends the conversation.
-- The cost of a loop grows with the square of its length.
-- For three days, the ticket agent's cost per resolved report rose about eightfold.
+- Each call resends the conversation: from 124 input tokens to 3,605. The cost grows with the square of the length.
+- For three days, the cost per resolved report rose about eightfold.
 
-#### [day4#gateway-policy] Every model call passes the gateway, which checks steps, session spend and the day's budget
+#### [day4#gateway-policy] The harness has a step limit, and one version forgot it
 
-*Lab 4.4 · step 2*
+*Stopping a loop*
+
+Set it in the gateway too: the one door every model call passes, for every version.
 
 ```python
 # file: Lab 4.4
@@ -2173,32 +2274,34 @@ def policy(state):
     if state["day_spend"] >= 2.90:        return "daily budget"   # 90 SAR / 31 days
 ```
 
-The same runaway session: stopped by the gateway after 12 calls, 0.0056 SAR.
+The same session: stopped after 12 calls, 0.0056 SAR.
 
-#### [day4#kill-switch] After two sessions hit the step limit, one switch stopped the version
+#### [day4#kill-switch] Two sessions in a row are stopped. Do you wait for the third?
 
-*Lab 4.4 · step 3, from the course's run*
+*The limit at work*
 
-- S-4411: stopped: step limit, 12 calls
-- S-4412: stopped: step limit, 12 calls
-- kill switch: ticket-agent-2026.10.2, by MLOps platform lead
+- S-4411: ticket-agent-2026.10.2 · step limit, 12 calls
+- S-4412: ticket-agent-2026.10.2 · step limit, 12 calls
+- switched off: ticket-agent-2026.10.2, by MLOps platform lead
 - S-4413 to S-4416: refused before the first call
 
-24 model calls instead of 72: the switch saved 48.
+A kill switch stops one version at once; the previous version or a person keeps serving.
 
-#### [day4#sessions-kept] Stopping the agent must not drop the customers it was serving
+24 model calls instead of 72.
 
-*Lab 4.4 · step 4*
+#### [day4#sessions-kept] Six sessions were cut off, each with a customer waiting
 
-- Every session is in the store with its messages and status.
-- Six stopped sessions go to customer care with the account, steps, spend and last tool result.
-- The same sessions can be replayed for the post-incident note.
+*After the switch*
 
-**6 of 6** stopped sessions handed over, none lost
+- Every session is in the store, with its messages and status.
+- Customer care gets the account, the steps, the spend and the last tool result.
+- The same sessions can be replayed for the incident note.
 
-#### [day4#litellm-budgets] LiteLLM puts budgets on keys, users and teams; one key per version makes the switch a deletion
+**6 of 6** handed over, none lost
 
-*Stretch · the same limits in a proxy*
+#### [day4#litellm-budgets] LiteLLM puts budgets on keys: give each version its own key
+
+*The same limits in a ready-made gateway*
 
 ```json
 // file: POST /key/generate
@@ -2206,19 +2309,20 @@ The same runaway session: stopped by the gateway after 12 calls, 0.0056 SAR.
  "metadata": {"agent": "ticket-agent", "version": "ticket-agent-2026.10.2"}}
 ```
 
-Budgets need the proxy's database (PostgreSQL); rate limits answer HTTP 429. Per-session step limits stay in the harness and the gateway policy.
+- To switch the version off, delete its key.
+- Budgets need the proxy's database (PostgreSQL). Keep the step limit in the harness and the policy.
 
-#### [day4#agent-runbook] A runbook says how to detect, who decides, how to roll back and how to stop
+#### [day4#agent-runbook] One row for each system, filled from this week's labs
 
-*Runbooks · recap from AE-205, now for three systems*
+*Written before the incident*
+
+> **Recap.** A runbook says how to detect a problem, who decides, how to roll back and how to stop.
 
 | System | Detect | Decide | Roll back | Stop |
 | --- | --- | --- | --- | --- |
 | Classifier | contract, drift and output alerts, regional AUC | Model owner | move the champion alias back | pause the retraining trigger |
 | Crew assistant | canary, mix check, release spans | MLOps lead, with field operations | abort the rollout, redeploy the last digest | pin the previous release |
 | Ticket agent | gateway stops, spend per resolved report | MLOps lead or duty engineer | release the previous bundle | kill switch for the version, then the handover |
-
-> **Written before the incident.** Each cell names a signal or a command from this week's labs. The capstone's runbook has this shape.
 
 #### [day4#checkpoint-4] Six sessions looping
 
@@ -2245,24 +2349,24 @@ Let a runaway ticket-agent session loop without limits, then set step and spend 
 - [ ] Sessions kept and handed over (6 min)
 - [ ] ✱ Stretch: The same limits as a LiteLLM proxy configuration
 
-#### [day4#day-4-recap] A bundle you can name, a run that survives a crash, an incident you can replay, an agent you can stop
+#### [day4#day-4-recap] Four things you can now do with an agent
 
 *Day 4 recap*
 
-- **Bundle.** four files, one version
-- **Durable.** checkpoint and key
-- **Replay.** guard and case
-- **Stop.** limits, switch, handover
+- **Name it.** four files, one bundle version
+- **Resume it.** saved state and idempotency key
+- **Replay it.** a guard and a sixth case
+- **Stop it.** limits, switch, handover
 
-#### [day4#capstone-kickoff] A release week at the distributor: each event stopped, shipped or rolled back on evidence
+#### [day4#capstone-kickoff] A release week at the distributor: decide on each event, on evidence
 
 *Capstone kickoff*
 
-- **Monday and Tuesday.** The scheduled retrain meets the corrupt September batch, then the corrected re-delivery: valid, and does it pass the gate?
+- **Monday and Tuesday.** The scheduled retrain meets the corrupt September batch, then the corrected one. Does it pass the gate?
 - **Wednesday.** The provider updates the crew assistant's model: gate, canary, ship or roll back.
 - **Thursday.** A ticket-agent incident: replay, fix, add the case, keep the sessions.
 
-The events, their data and a starter are in `labs/capstone/`. Submit a public repository with the pipeline logs, the release log, the runbook and timestamped traces.
+Start from `labs/capstone/`. Submit a public repository with the pipeline logs, the release log, the runbook and timestamped traces.
 
 #### [day4#tomorrow-capstone] Capstone: defend your release week for eight minutes
 
@@ -2364,7 +2468,7 @@ Rehearse once, record a backup, try the demo on this screen.
 
 - **Your project stays yours:** keep it reproducible and add the next improvement you named today
 - **The follow-up task, within 30 days:** write a release manifest and one gate for a system you run, and send the evidence
-- **Next Academy course:** AE-404 Harness Engineering for Long-Running and Multi-Agent Systems
+- **Next on this path:** AE-403 Reliability Engineering for AI Services
 
 #### [capstone#thanks] Thank you
 

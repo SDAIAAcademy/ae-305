@@ -90,7 +90,7 @@ Synthetic and deterministic (`prepare_data.py`, standard library only, seed 305)
 | The crew assistant | `data/assistant/` | two prompts, tool schemas, four release files (champion and three candidates) |
 | Offline evaluation | `data/eval/assistant_eval.jsonl` | 24 cases: procedures, safety steps, out of scope, tools |
 | The ticket agent | `data/agent/`, `data/ops/customers.csv` | the bundle (prompt, tools, harness, sandbox); 300 customers |
-| Two runs | `data/runs/run_A`, `run_B` | the same three systems a week apart, with a changelog (Lab 1.1) |
+| Two runs | `data/runs/run_A`, `run_B` | the same three systems two weeks apart, with a changelog (Lab 1.1) |
 | Delivery | `data/delivery/release_start.yml` | the workflow the distributor starts from (Lab 2.1) |
 | Replays | `data/replay/` | four hours of canary traffic (Lab 2.3); INC-0412 and five regression cases (Lab 4.3) |
 | Monitor data | `data/monitor/` | graded requests the week before and after two crew-assistant releases (Lab 2.4); 92 days of the classifier's daily monitor values and the quarter's incidents (Lab 3.3) |
@@ -125,7 +125,7 @@ Synthetic and deterministic (`prepare_data.py`, standard library only, seed 305)
 |---|---|
 | `opskit.py` | paths and quick mode; batches, training and the registry (`seed_registry`, `register_fault_model`, `load_registered`, `auc_by_region`); a small flow runner (`run_flow`, `StopRun`); the delivery checker and simulator; `run_rollout` with Argo Rollouts step semantics; `chat` (hosted model or stand-in); prices, `Gateway`, `SessionStore` |
 | `contracts.py` | the producer's data contract of a monthly batch (pandera), `contract_failures` and `validate_step` |
-| `graders.py`, `evalgate.py` | the provided graders and the offline evaluation gate, built the AE-303 way |
+| `graders.py`, `evalgate.py` | the provided graders and the offline evaluation gate |
 | `assistant.py` | The crew assistant: the BM25 index, the two tools, the four steps of a request, its stand-in model |
 | `agent.py` | The ticket agent: the services on SQLite, the harness, the session log, `replay`, its stand-in model |
 

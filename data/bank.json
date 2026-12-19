@@ -6,7 +6,7 @@
     "code": "AE-305",
     "title": "Operating Machine Learning and Language Model Systems",
     "lang": "en",
-    "version": "2027.3.1"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -75,7 +75,7 @@
       "prompt": "A batch delivers one region's load as a fraction instead of a percentage. Where should the pipeline catch it?",
       "options": [
         "In a validation step before training that stops the run and names the column",
-        "In the promotion gate, when the new model's AUC drops",
+        "In the comparison with the champion, when the new model's AUC drops",
         "When crews complain about the inspection list",
         "In a cleaning step that multiplies values below 2 by 100"
       ],
@@ -645,7 +645,7 @@
         "No: only the documents changed, while the code and the prompt stayed the same",
         "No, unless the graded answers get worse once it is in production",
         "Yes: the index is part of what changes behaviour",
-        "Only if the rebuilt index holds more chunks than the previous one"
+        "Only if the rebuilt index holds more pieces than the previous one"
       ],
       "correct": [
         2
@@ -1222,7 +1222,7 @@
       "type": "single",
       "prompt": "The platform team refreshes the crew assistant's manuals index without changing code, prompt or model. Should the refresh go through the evaluation gate?",
       "options": [
-        "Only if the number of chunks changes",
+        "Only if the number of pieces changes",
         "No: no code changed",
         "No: new manuals can only improve answers",
         "Yes: it changes what the model reads"
@@ -1232,7 +1232,7 @@
       ],
       "explanation": "The index decides the context; a refresh is a release and is gated like one.",
       "misconceptions": [
-        "Content can change with the same chunk count",
+        "Content can change with the same number of pieces",
         "Treats code as the only part that changes behaviour",
         "A new section can outrank the right one or split a procedure",
         ""
@@ -2198,7 +2198,7 @@
         "Nothing: the harness is infrastructure, and a bundle versions only the prompt text and the tool schemas",
         "Twenty steps is too many; the change is right if the limit stays at 15 or fewer",
         "The change belongs in the prompt, which should tell the model to finish within 20 steps",
-        "The step limit is part of the bundle, so it needs a new bundle version and the regression suite"
+        "The step limit is part of the bundle, so it needs a new bundle version and a replay of the recorded cases"
       ],
       "correct": [
         3

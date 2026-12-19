@@ -2,30 +2,30 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T13:29:30Z",
-    "version": "2027.3.1",
-    "commit": "5c66875"
+    "at": "2026-12-19T21:32:48Z",
+    "version": "2027.4.0",
+    "commit": "4577c36"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
-    "slides": 203,
-    "words": 13717,
-    "notes": 181,
+    "slides": 205,
+    "words": 13042,
+    "notes": 183,
     "notes_ratio": 0.89,
     "activities": 19,
     "styles": 12,
     "slide_minutes": null,
     "components": {
-      "cards": 84,
+      "cards": 76,
       "pills": 0,
-      "callouts": 40,
+      "callouts": 49,
       "tables": 39,
-      "code": 29,
+      "code": 36,
       "tokens": 0,
       "flows": 6,
-      "stats": 16,
+      "stats": 18,
       "bars": 3,
       "meters": 0,
       "agendas": 5,
@@ -39,10 +39,10 @@
       "figures": 0,
       "matrices": 0,
       "timers": 2,
-      "columns": 85,
+      "columns": 71,
       "images": 0,
       "drawings": 16,
-      "fragments": 0
+      "fragments": 533
     },
     "minutes": 800
   },
@@ -52,19 +52,19 @@
       "kind": "day",
       "label": "Day 1",
       "title": "Version and build",
-      "slides": 46,
-      "words": 3155,
-      "notes": 41,
-      "notes_ratio": 0.89,
+      "slides": 48,
+      "words": 3236,
+      "notes": 43,
+      "notes_ratio": 0.9,
       "activities": 4,
       "styles": 1,
       "slide_minutes": null,
       "components": {
         "cards": 30,
         "pills": 0,
-        "callouts": 11,
+        "callouts": 13,
         "tables": 5,
-        "code": 5,
+        "code": 7,
         "tokens": 0,
         "flows": 2,
         "stats": 6,
@@ -84,7 +84,7 @@
         "columns": 24,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 146
       },
       "minutes": 200,
       "sessions": [
@@ -92,10 +92,10 @@
           "n": 1,
           "label": "Session 1",
           "title": "What changes behaviour",
-          "slides": 9,
-          "words": 573,
-          "notes": 8,
-          "notes_ratio": 0.89,
+          "slides": 10,
+          "words": 663,
+          "notes": 9,
+          "notes_ratio": 0.9,
           "activities": 1,
           "styles": 1,
           "slide_minutes": null,
@@ -104,7 +104,7 @@
             "pills": 0,
             "callouts": 2,
             "tables": 2,
-            "code": 1,
+            "code": 2,
             "tokens": 0,
             "flows": 0,
             "stats": 2,
@@ -124,7 +124,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 26
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -134,7 +134,7 @@
           "label": "Session 2",
           "title": "Registries and lineage",
           "slides": 9,
-          "words": 564,
+          "words": 610,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -143,7 +143,7 @@
           "components": {
             "cards": 4,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 4,
             "tables": 0,
             "code": 1,
             "tokens": 0,
@@ -165,7 +165,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 27
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -175,7 +175,7 @@
           "label": "Session 3",
           "title": "Pipelines with validation",
           "slides": 10,
-          "words": 721,
+          "words": 716,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -184,7 +184,7 @@
           "components": {
             "cards": 8,
             "pills": 0,
-            "callouts": 1,
+            "callouts": 2,
             "tables": 1,
             "code": 1,
             "tokens": 0,
@@ -206,7 +206,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 24
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -216,7 +216,7 @@
           "label": "Session 4",
           "title": "Promotion gates",
           "slides": 12,
-          "words": 779,
+          "words": 751,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -227,7 +227,7 @@
             "pills": 0,
             "callouts": 3,
             "tables": 2,
-            "code": 1,
+            "code": 2,
             "tokens": 0,
             "flows": 0,
             "stats": 1,
@@ -247,7 +247,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 54
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -260,21 +260,21 @@
       "label": "Day 2",
       "title": "Deliver",
       "slides": 51,
-      "words": 3679,
+      "words": 3295,
       "notes": 46,
       "notes_ratio": 0.9,
       "activities": 5,
       "styles": 0,
       "slide_minutes": null,
       "components": {
-        "cards": 16,
+        "cards": 14,
         "pills": 0,
-        "callouts": 12,
+        "callouts": 16,
         "tables": 12,
-        "code": 10,
+        "code": 12,
         "tokens": 0,
         "flows": 2,
-        "stats": 2,
+        "stats": 4,
         "bars": 0,
         "meters": 0,
         "agendas": 1,
@@ -288,10 +288,10 @@
         "figures": 0,
         "matrices": 0,
         "timers": 0,
-        "columns": 22,
+        "columns": 16,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 132
       },
       "minutes": 200,
       "sessions": [
@@ -300,16 +300,16 @@
           "label": "Session 1",
           "title": "Continuous delivery for models",
           "slides": 11,
-          "words": 723,
+          "words": 665,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
           "components": {
-            "cards": 3,
+            "cards": 2,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 4,
             "tables": 0,
             "code": 4,
             "tokens": 0,
@@ -328,10 +328,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 5,
+            "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 29
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -341,7 +341,7 @@
           "label": "Session 2",
           "title": "Language model releases",
           "slides": 9,
-          "words": 627,
+          "words": 577,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -350,7 +350,7 @@
           "components": {
             "cards": 1,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 4,
             "tables": 3,
             "code": 1,
             "tokens": 0,
@@ -372,7 +372,7 @@
             "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 17
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -382,21 +382,21 @@
           "label": "Session 3",
           "title": "The statistics of a canary decision",
           "slides": 13,
-          "words": 965,
+          "words": 897,
           "notes": 12,
           "notes_ratio": 0.92,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
           "components": {
-            "cards": 4,
+            "cards": 3,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 4,
             "tables": 4,
             "code": 1,
             "tokens": 0,
             "flows": 1,
-            "stats": 1,
+            "stats": 2,
             "bars": 0,
             "meters": 0,
             "agendas": 0,
@@ -410,10 +410,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 7,
+            "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 46
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -423,7 +423,7 @@
           "label": "Session 4",
           "title": "Mix shift or model change",
           "slides": 15,
-          "words": 1106,
+          "words": 898,
           "notes": 14,
           "notes_ratio": 0.93,
           "activities": 1,
@@ -434,10 +434,10 @@
             "pills": 0,
             "callouts": 3,
             "tables": 5,
-            "code": 4,
+            "code": 6,
             "tokens": 0,
             "flows": 0,
-            "stats": 1,
+            "stats": 2,
             "bars": 0,
             "meters": 0,
             "agendas": 0,
@@ -451,10 +451,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 8,
+            "columns": 7,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 40
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -467,18 +467,18 @@
       "label": "Day 3",
       "title": "Observe",
       "slides": 51,
-      "words": 3595,
+      "words": 3273,
       "notes": 46,
       "notes_ratio": 0.9,
       "activities": 5,
       "styles": 6,
       "slide_minutes": null,
       "components": {
-        "cards": 14,
+        "cards": 9,
         "pills": 0,
-        "callouts": 7,
+        "callouts": 8,
         "tables": 16,
-        "code": 7,
+        "code": 9,
         "tokens": 0,
         "flows": 1,
         "stats": 5,
@@ -495,10 +495,10 @@
         "figures": 0,
         "matrices": 0,
         "timers": 0,
-        "columns": 20,
+        "columns": 14,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 136
       },
       "minutes": 200,
       "sessions": [
@@ -507,18 +507,18 @@
           "label": "Session 1",
           "title": "Traces that name the release",
           "slides": 12,
-          "words": 811,
+          "words": 796,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
           "styles": 3,
           "slide_minutes": null,
           "components": {
-            "cards": 1,
+            "cards": 0,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 3,
             "tables": 4,
-            "code": 3,
+            "code": 4,
             "tokens": 0,
             "flows": 0,
             "stats": 1,
@@ -535,10 +535,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 5,
+            "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 31
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -548,7 +548,7 @@
           "label": "Session 2",
           "title": "Drift, skew and delayed labels",
           "slides": 11,
-          "words": 795,
+          "words": 669,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -557,7 +557,7 @@
           "components": {
             "cards": 5,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 1,
             "tables": 3,
             "code": 1,
             "tokens": 0,
@@ -579,7 +579,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 25
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -589,7 +589,7 @@
           "label": "Session 3",
           "title": "Alerts worth waking for",
           "slides": 12,
-          "words": 941,
+          "words": 819,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -600,7 +600,7 @@
             "pills": 0,
             "callouts": 1,
             "tables": 6,
-            "code": 2,
+            "code": 3,
             "tokens": 0,
             "flows": 0,
             "stats": 1,
@@ -617,10 +617,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 3,
+            "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 43
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -630,16 +630,16 @@
           "label": "Session 4",
           "title": "Retraining and refresh policies",
           "slides": 13,
-          "words": 797,
+          "words": 738,
           "notes": 12,
           "notes_ratio": 0.92,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
           "components": {
-            "cards": 8,
+            "cards": 4,
             "pills": 0,
-            "callouts": 1,
+            "callouts": 2,
             "tables": 3,
             "code": 1,
             "tokens": 0,
@@ -658,10 +658,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 7,
+            "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 37
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -674,18 +674,18 @@
       "label": "Day 4",
       "title": "Operate agents",
       "slides": 44,
-      "words": 2860,
+      "words": 2811,
       "notes": 39,
       "notes_ratio": 0.89,
       "activities": 5,
       "styles": 0,
       "slide_minutes": null,
       "components": {
-        "cards": 18,
+        "cards": 17,
         "pills": 0,
-        "callouts": 8,
+        "callouts": 10,
         "tables": 4,
-        "code": 7,
+        "code": 8,
         "tokens": 0,
         "flows": 1,
         "stats": 3,
@@ -702,10 +702,10 @@
         "figures": 0,
         "matrices": 0,
         "timers": 0,
-        "columns": 17,
+        "columns": 15,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 103
       },
       "minutes": 200,
       "sessions": [
@@ -714,7 +714,7 @@
           "label": "Session 1",
           "title": "An agent is a bundle",
           "slides": 9,
-          "words": 545,
+          "words": 539,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -745,7 +745,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 21
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -755,7 +755,7 @@
           "label": "Session 2",
           "title": "Durable execution and safe retries",
           "slides": 11,
-          "words": 719,
+          "words": 682,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -764,9 +764,9 @@
           "components": {
             "cards": 6,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 5,
             "tables": 1,
-            "code": 3,
+            "code": 4,
             "tokens": 0,
             "flows": 0,
             "stats": 0,
@@ -783,10 +783,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 6,
+            "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 27
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -796,14 +796,14 @@
           "label": "Session 3",
           "title": "Replay to reproduce incidents",
           "slides": 9,
-          "words": 552,
+          "words": 582,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
           "components": {
-            "cards": 2,
+            "cards": 1,
             "pills": 0,
             "callouts": 1,
             "tables": 1,
@@ -824,10 +824,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 3,
+            "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 19
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -837,7 +837,7 @@
           "label": "Session 4",
           "title": "Budgets, gateways and kill switches",
           "slides": 12,
-          "words": 803,
+          "words": 767,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -868,7 +868,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 36
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -881,7 +881,7 @@
       "label": "Capstone",
       "title": "Capstone: a release week and its defence",
       "slides": 11,
-      "words": 428,
+      "words": 427,
       "notes": 9,
       "notes_ratio": 0.82,
       "activities": 0,
@@ -912,7 +912,7 @@
         "columns": 2,
         "images": 0,
         "drawings": 0,
-        "fragments": 0
+        "fragments": 16
       },
       "minutes": null,
       "sessions": []
@@ -924,6 +924,7 @@
       "text": "Prepare a release manifest that versions data, code, configuration, model, prompt, retrieval index and tool schemas as one unit, given two runs of the three systems that behave differently",
       "level": "Applied",
       "slides": [
+        "day1#course-assumes",
         "day1#behaviour-changed-code-did-not",
         "day1#what-changes-behaviour",
         "day1#alias-is-a-pointer",

@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -55,19 +55,20 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#assistant-is-slow] Crews say the crew assistant has been slow since September, and everyone blames the model
+#### [day3#assistant-is-slow] The crew assistant has been slow since September. Where do you look first?
 
 *The complaint*
 
-- The crew assistant is a release unit: prompt, model, index, tools and runtime settings.
+- The crews blame the model.
 - The release log shows no release since 1 October.
-- The question is not only which step is slow, but which part of the release changed.
+- Swapping the model costs a release, an evaluation and a gate, for a guess.
+- Two questions come first. Which step is slow? Which part of the release changed?
 
-- **Guessing costs.** Swapping to a faster model would cost a release, an evaluation and a gate, and fix nothing.
+#### [day3#trace-and-spans] One question took 612 milliseconds. Where did they go?
 
-#### [day3#trace-and-spans] One trace per request; one span per step, nested under the request
+*"What is the status of feeder F-0213?"*
 
-*Recap from AE-205*
+> **Recap.** A trace is the record of one request. A span is one timed step in it.
 
 - invoke_agent crew-assistant: 612 ms · release assistant-2026.10.1
 - · retrieval: 278 ms · index v3 · 3 hits
@@ -75,32 +76,37 @@ Course map: Day 3 of 4, session 1 of 4
 - · execute_tool get_feeder_status: 150 ms
 - · chat steady: 93 ms · 367 tokens in, 15 out
 
-"What is the status of feeder F-0213?", from the course's run with the production configuration and the scripted stand-in model.
+The outer span, around all the others, is the root span. Here it also names the release.
 
-#### [day3#genai-conventions] Name spans and attributes the way back ends already understand
+#### [day3#genai-conventions] Name spans and attributes the way other tools already expect
 
-*OpenTelemetry GenAI semantic conventions*
+*What to call a span*
 
-| Operation | Span name | Attributes |
-| --- | --- | --- |
-| invoke_agent | invoke_agent crew-assistant | gen_ai.agent.name |
-| retrieval | retrieval | gen_ai.retrieval.top_k; the index version and the hits as the distributor's own attributes |
-| chat | chat steady | gen_ai.request.model, gen_ai.response.model, gen_ai.usage.input_tokens and output_tokens |
-| execute_tool | execute_tool get_feeder_status | gen_ai.tool.name, an error status |
+OpenTelemetry is the open standard for recording traces. Its semantic conventions fix the names.
 
-> **Status: Development.** The conventions moved to their own repository and can still change. Pin the version you follow.
+| Span name | Attributes |
+| --- | --- |
+| invoke_agent crew-assistant | gen_ai.agent.name |
+| retrieval | gen_ai.retrieval.top_k; index version and hits under our own names |
+| chat steady | gen_ai.request.model, gen_ai.response.model, gen_ai.usage.\* |
+| execute_tool get_feeder_status | gen_ai.tool.name, an error status |
 
-#### [day3#tracer-and-exporter] A provider, a processor, an exporter, then a span around each step
+> **Status: Development.** These names can still change: pin the version you follow.
 
-*Lab 3.1 · steps 1 and 2*
+#### [day3#tracer-and-exporter] Set up the recording once, then put a span around each step
+
+*In code*
 
 ```python
-# file: Lab 3.1
+# file: Lab 3.1, set up
 exporter = InMemorySpanExporter()           # production: OTLP to a collector
 provider = TracerProvider()
 provider.add_span_processor(SimpleSpanProcessor(exporter))
 tracer = provider.get_tracer("ops.assistant")
+```
 
+```python
+# file: then one span a step
 class TracedAssistant(assistant.Assistant):
     def retrieve(self, question):
         with tracer.start_as_current_span("retrieval") as span:
@@ -108,28 +114,34 @@ class TracedAssistant(assistant.Assistant):
             return super().retrieve(question)
 ```
 
-#### [day3#release-on-root-span] The root span names every part of the release the process loaded
+#### [day3#release-on-root-span] Is the release id enough?
 
-*Lab 3.1 · step 3*
+*What the root span says about the release*
+
+No. It says what was approved. A part changed by hand in production keeps the same id.
 
 | Attribute | Computed from |
 | --- | --- |
-| ops.release | the release id |
 | ops.prompt_sha256 | the prompt text in memory |
 | ops.index_fingerprint | the index sections loaded |
 | ops.model | the model the release asks for |
-| ops.config_sha256 | runtime settings: retrieval k, temperature, cache_index |
+| ops.config_sha256 | settings: retrieval k, temperature, cache_index |
 
-A release id cannot show a setting changed under it; hashes of what was loaded can.
+Hash what the process loaded, not the file that was approved.
 
-#### [day3#trace-vs-record] Production's traces match the release record on four parts and differ on one
+#### [day3#trace-vs-record] Which part is not the one that was approved?
 
-*Lab 3.1 · step 4, from the course's run*
+*The slow requests against the release record*
 
-| Part | Record | Traces |
-| --- | --- | --- |
-| release, prompt, index, model | as approved | same |
-| config_sha256 | 72bc3313c1e7 | b2398667352f |
+| Part | Same as the record? |
+| --- | --- |
+| release id | yes |
+| prompt | yes |
+| index | yes |
+| model | yes |
+| configuration | no: 72bc33… became b23986… |
+
+Share of request time
 
 | Item | Value |
 | --- | --- |
@@ -137,13 +149,11 @@ A release id cannot show a setting changed under it; hashes of what was loaded c
 | chat | 0.27 |
 | execute_tool | 0.05 |
 
-Production runs `cache_index=False`, set in a September incident: the index is rebuilt on every request.
+`cache_index=False`, set during a September incident: the index is rebuilt on every request.
 
-#### [day3#measure-again] Restore the setting as a configuration release, then measure with the same spans
+#### [day3#measure-again] It is one word in a settings file. Do you just edit it?
 
-*Lab 3.1 · step 5*
-
-**about 400 → 100 ms** median request, ten questions; the traces now match the record
+*Putting the setting back*
 
 ```json
 // file: artifacts/D3_1/config_release.json
@@ -152,27 +162,28 @@ Production runs `cache_index=False`, set in a September incident: the index is r
  "approved_by": "the release owner"}
 ```
 
+**about 400 → 100 ms** median request, ten questions; the traces match the record again
+
 #### [day3#which-part-changed] The part that changed decides who acts
 
-*Attribution*
+*Reading other traces*
 
 | On the trace | Likely change | Next step |
 | --- | --- | --- |
-| response model ≠ request model | the provider moved an alias | pin the snapshot |
-| prompt or index hash differs | an edit outside a release | roll back to the record |
 | configuration hash differs | a setting changed in production | restore, log a release |
-| all match the record | the traffic changed | check the mix (Lab 2.4) |
+| response model ≠ request model | the provider moved an alias | pin the dated model |
+| prompt or index hash differs | an edit outside a release | roll back to the record |
+| all match the record | the traffic changed | check the mix, as on Day 2 |
 
-#### [day3#no-pii-in-spans] Spans travel far: keep questions and answers out, or redact them first
+#### [day3#no-pii-in-spans] Crews type customer details into their questions
 
-*What not to record*
+*What a span may keep*
 
-- Traces are copied to a collector and kept for weeks, read by people outside the team.
-- Crew questions sometimes hold a customer's phone, account number or national ID.
-- Record content only when a purpose needs it, and redact before it is recorded.
+- Traces are copied to a collector, kept for weeks and read by people outside the team.
+- So keep questions and answers out, unless a stated purpose needs them. Then redact first.
 
 ```text
-# file: stretch
+# file: redacted before it is recorded
 Outage on F-0213; customer called from [phone]
 about account [account], ID [national-id].
 ```
@@ -215,19 +226,21 @@ Instrument the crew assistant with GenAI spans, put the release unit on the root
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#labels-arrive-late] A fault is known 30 days after the score, and later in the mountains
+#### [day3#labels-arrive-late] When do you learn whether the score was right?
 
-*Why watch inputs*
+*The classifier scores a feeder today*
 
 1. **Day 0** the feeder is scored
 2. **Day 30** most labels known
 3. **About day 60** Region R2 (mountains) inspections entered
 
-Until the labels arrive, the only signals are the inputs and the scores. A first cut of the labels is not the truth: Lab 1.4's challenger A learned from one.
+Until then, only the inputs and the scores can warn you.
 
-#### [day3#psi] The population stability index compares a day's distribution with a reference
+#### [day3#psi] One number says how far today's data has moved
 
-*A drift statistic*
+*Measuring a move*
+
+The population stability index, PSI, compares a day's distribution with a reference. Identical gives 0.
 
 ```python
 # file: Lab 3.2
@@ -243,9 +256,11 @@ psi = sum((cur - ref) * ln(cur / ref))
 | 0.1 to 0.25 | a moderate move |
 | above 0.25 | a large move |
 
-#### [day3#naive-alerts] PSI above 0.1 against the first week: 51 alerts in 23 days
+#### [day3#naive-alerts] Alert whenever PSI passes 0.1 against the first week. How many alerts?
 
-*Lab 3.2 · steps 1 and 2, from the course's run*
+*Three features, 23 days, two real shifts*
+
+**51.**
 
 | Item | Value |
 | --- | --- |
@@ -253,61 +268,57 @@ psi = sum((cur - ref) * ln(cur / ref))
 | load | 20 |
 | dust | 11 |
 
-The heat spike of day 8, the quiet day 17 (120 feeders) and October's seasonal cooling all alert, next to the two real shifts.
+A heat spike on day 8, a quiet day 17 (120 feeders) and October's cooling alert too.
 
-#### [day3#three-tuning-rules] Each tuning rule removes one kind of false alarm
+#### [day3#three-tuning-rules] One rule for each false cause
 
-*Lab 3.2 · step 3*
+*The season, the quiet day, the heat spike*
 
-- **Rolling reference.** The previous seven days: the season is absorbed, a step is not.
-- **Minimum sample.** Fewer than 200 feeders: not judged.
-- **Persistence.** Above 0.2 on three judged days in a row.
+- **Rolling reference.** Compare with the previous seven days: it absorbs a season, not a step.
+- **Minimum sample.** Do not judge a day with fewer than 200 feeders.
+- **Persistence.** Alert only above 0.2 on three judged days in a row.
 
 **51 → 2** alerts: load from day 12 (fired day 14), dust from day 22 (fired day 24)
 
-#### [day3#drift-or-skew] Load stepped up about 10% overnight while temperatures fell: the meters changed, not the grid
+#### [day3#drift-or-skew] Load stepped up 10% overnight while the weather cooled. Did the grid change?
 
-*Drift or skew*
+*The two alerts that remain*
 
-- **Skew.** Serving computes a feature differently from training. Here: recalibrated meters read high from day 12. Fix the data; retraining would learn the error.
-- **Drift.** The world changes. Here: dust rises from day 21. Watch the labels and consider retraining when they arrive.
+- **No: skew.** Recalibrated meters read high. Skew: serving data is made differently from training data. Fix the data; retraining would learn the error.
+- **Dust: drift.** Dust did rise: the world changed. Consider retraining when its labels arrive.
 
-Stretch: the median ratio of serving load to the same feeder's batch load steps by about 10% on day 12.
+#### [day3#rolling-blind-spot] What a rolling reference does not see
 
-#### [day3#rolling-blind-spot] A rolling reference absorbs a slow drift, so keep one fixed comparison too
+*After the tuning*
 
-*What the tuned monitor cannot see*
+- A slow shift: the reference moves along with it.
+- So compare once a month with the training snapshot, which does not move.
+- When labels arrive, check the model's metrics by region.
 
-- Daily: rolling seven-day reference, for steps and fast changes.
-- Monthly: against the training snapshot, for slow moves that matter.
-- When labels arrive: the model's own metrics by region, which inputs cannot replace.
+#### [day3#shadow-early-outcomes] So far it scores an AUC of 0.724, the champion 0.706. Do you promote it?
 
-> **Three files leave the lab.** The dashboard, the alert rules, and the note: shifts found, alarms removed, what is no longer visible. The model owner signs the note.
+*A replacement, 14 days in shadow*
 
-#### [day3#shadow-early-outcomes] After 14 days of shadow scoring, the outcomes in hand are not a fair sample
+**338 of 499** of the month's faults reported after 14 days
 
-*A replacement scored in shadow*
-
-**338 of 499** faults of the month reported after 14 days, in a replayed month where both models score every feeder
-
-| Region R2's share | value |
+| Region R2's share |  |
 | --- | --- |
 | of the faults reported so far | 0.10 |
 | of all the month's faults | 0.24 |
 
-Early AUC: champion 0.706, replacement 0.724. The missing outcomes sit in Region R2, where the replacement differs most, so this gap says little.
+Not yet. The missing outcomes sit where the two models differ most.
 
-#### [day3#shadow-more-evidence] Add evidence that does not wait: a backtest, the disagreements and a sample inspected now
+#### [day3#shadow-more-evidence] Evidence that does not have to wait
 
-*What to add while the outcomes are late*
+*While the outcomes are late*
 
-| Evidence | Result | What it tells you |
-| --- | --- | --- |
-| Backtest on the last month with complete labels | AUC 0.731 → 0.742; Region R2 0.740 → 0.827 | the gain, by region, on mature outcomes |
-| Shadow agreement on today's feeders | top-10% overlap 0.48; 38% of the replacement-only feeders in Region R2 | where the two lists differ |
-| 40 random feeders from each disagreement list, inspected now | defects 13 (replacement only), 8 (champion only) | an early, unbiased check on the disagreement |
+| Evidence | Result, champion and replacement |
+| --- | --- |
+| A backtest: score the last month whose labels are complete | AUC 0.731 and 0.742; Region R2 0.740 and 0.827 |
+| Where today's two top-10% lists disagree | overlap 0.48; of the feeders that only the replacement lists, 38% are in Region R2 |
+| 40 random feeders from each disagreement, inspected now | defects: 8 and 13 |
 
-Promote on the backtest and the inspected sample, and still score the shadow fortnight when its outcomes mature.
+Promote on the first and the third. Score the fortnight again when its outcomes are in.
 
 #### [day3#checkpoint-2] One hot day
 
@@ -346,33 +357,34 @@ Replay a month of classifier inputs with two planted shifts, alert naively and c
 
 Course map: Day 3 of 4, session 3 of 4
 
-#### [day3#price-two-errors] An alert makes two kinds of error; put a price on each
+#### [day3#price-two-errors] Which costs more: a false alarm, or a day with a problem nobody saw?
 
-*Alerts by expected cost*
+*An alert can be wrong in two ways*
 
-| Error | What it costs | SAR |
+A page wakes the engineer on call. A false page wakes them for nothing.
+
+| Error | What it costs | SAR (Saudi riyals) |
 | --- | --- | --- |
 | false page | 2 on-call hours at 400 | 800 |
 | missed day | 3 feeders not inspected, 500 each | 1,500 |
-| ticket | 15 minutes in working hours | 100 |
 
-Session 2 tuned input monitors by rules; here the page on the outputs is set by what its errors cost.
+Expected cost of a threshold = false pages × 800 + missed days × 1,500.
 
-#### [day3#output-not-infra] On 24 August the classifier was fast, returned no errors, and was wrong
+#### [day3#output-not-infra] Three incidents. Which of them would an alert on latency and errors see?
 
 *What to alert on*
 
-| First day of | p95 ms | errors | score PSI | high-risk share |
+| First day of | p95 ms | errors | score PSI (PSI of the day's scores) | high-risk share |
 | --- | --- | --- | --- | --- |
 | INC-0381, schema change | 435 | 0.14% | 0.215 | 0.080 |
 | INC-0396, load skew | 397 | 0.20% | 0.111 | 0.115 |
 | INC-0402, node failure | 2,900 | 7.1% | 0.066 | 0.098 |
 
-Infrastructure alerts watch the service; only an output alert sees a model that answers quickly and wrongly.
+A model can answer fast and be wrong. Only an output alert, on the scores themselves, sees it.
 
-#### [day3#replay-thresholds] Replay a quarter: the cheapest threshold is neither the quietest nor the most sensitive
+#### [day3#replay-thresholds] Six thresholds, replayed over one past quarter
 
-*Lab 3.3 · steps 2 and 3, from the course's run*
+*Where to draw the line for a page*
 
 | Score PSI above | pages | false pages | missed days | cost, SAR |
 | --- | --- | --- | --- | --- |
@@ -383,67 +395,67 @@ Infrastructure alerts watch the service; only an output alert sees a model that 
 | 0.15 | 3 | 1 | 21 | 32,300 |
 | 0.20 | 4 | 0 | 24 | 36,000 |
 
-#### [day3#price-sensitivity] The choice holds while a missed day costs between a third of a false page and eight
+The cheapest is neither the quietest nor the most sensitive.
 
-*Lab 3.3 · stretch, worked to the exact limits*
+#### [day3#price-sensitivity] How wrong can a price be before 0.10 stops being the cheapest?
+
+*The two prices are estimates*
 
 ```text
 # file: f = 800 for a false page, m for a missed day
 0.10 against 0.12:  2f + 2m  <  1f + 5m   when  m > f / 3 = 267
 0.10 against 0.06:  2f + 2m  <  10f + 1m  when  m < 8f    = 6,400
-0.08 never wins: more false pages than 0.10 and the same missed days
 ```
 
-Agree the ratio of the two prices, not the exact figures: for a missed day anywhere from SAR 267 to 6,400, 0.10 stays the cheapest. Rerun the replay when a price leaves that range.
+A missed day may cost anything from SAR 267 to 6,400. Agree the ratio, not the exact figures.
 
-#### [day3#ramp-seen-late] A step is seen on its first day; a ramp only when it crosses the line
+#### [day3#ramp-seen-late] Which of them is seen last?
 
-*Lab 3.3 · step 2, the delays*
+*Three output incidents, the line at 0.10*
 
-| Output incident | Shape | score PSI, day 1 | first day above 0.10 |
+| Incident | Shape | score PSI, day 1 | first day above 0.10 |
 | --- | --- | --- | --- |
-| INC-0381, schema change | a step | 0.215 | 1 |
-| INC-0396, meters reading high | small and steady | 0.111 | 1 |
-| INC-0408, dust across the south | a ramp | 0.058 | 3 |
+| schema change | a step | 0.215 | 1 |
+| meters reading high | small and steady | 0.111 | 1 |
+| dust across the south | a ramp | 0.058 | 3 |
 
-Both missed days at 0.10 are the ramp's first two. Lowering the daily line would page on Fridays; the fixed weekly comparison of Session 2 is the check for ramps, routed to a ticket.
+Both missed days belong to the ramp. The fixed comparison of Session 2 is its check, as a ticket.
 
-#### [day3#page-budget] A pager that is mostly wrong gets ignored: set a page budget and a precision floor
+#### [day3#page-budget] At 0.06 a page comes every week, and three in four are false. What does the engineer do?
 
-*Alert fatigue*
+*The cost the sum leaves out*
+
+- Stops trusting the pager: alert fatigue. Real pages are answered late.
+- So set a page budget: here, at most one page a week, at least half of them real.
 
 | Threshold | pages a week | share real |
 | --- | --- | --- |
 | 0.06 | 0.99 | 0.23 |
 | 0.10 | 0.38 | 0.60 |
 
-- The on-call agreement of the electricity distributor (the case organisation): at most one page a week from this monitor, at least half of them real.
-- The expected cost ignores what fatigue does next: real pages answered late.
-- Count pages per person per week across all monitors, not per monitor.
+#### [day3#quiet-days-baseline] The two false pages at 0.10 both came on a Friday
 
-#### [day3#quiet-days-baseline] A Friday has its own normal: score PSI on 1,200 feeders runs about twice as high
-
-*Lab 3.3 · step 4, the evidence for routing*
+*Looking for the cause*
 
 | Days outside every incident | days | mean score PSI | highest | above 0.10 |
 | --- | --- | --- | --- | --- |
 | full days, 4,800 feeders scored | 43 | 0.043 | 0.080 | 0 |
 | Fridays, 1,200 feeders scored | 7 | 0.098 | 0.160 | 2 |
 
-Fewer feeders, and not a random quarter of them: the same distance means less on a Friday. A line set for full days crosses on quiet ones with nothing wrong.
+Fewer feeders, and not a random quarter of them, so PSI runs about twice as high with nothing wrong.
 
-#### [day3#page-or-ticket] Route by evidence: on a low-volume day, the same alert opens a ticket
+#### [day3#page-or-ticket] A Friday alert should not wake anyone
 
-*Lab 3.3 · step 4*
+*Routing an alert*
 
-- Both false pages at 0.10 fell on Fridays, when a maintenance freeze leaves 1,200 feeders to score instead of 4,800.
-- No incident started on a Friday, so routing those days to a ticket delays nothing.
+- Open a ticket, read in working hours: 100 SAR.
+- No incident started on a Friday, so nothing is delayed.
 
-**4,600 → 3,200 SAR** the quarter's cost at threshold 0.10, with Friday alerts as tickets at 100 SAR each
+**4,600 → 3,200 SAR** the quarter's cost at 0.10
 
 #### [day3#alert-rules-with-prices] The alert rules carry the prices that chose them
 
-*Lab 3.3 · step 5*
+*Writing it down*
 
 ```json
 // file: artifacts/D3_3/alerts.json
@@ -453,6 +465,10 @@ Fewer feeders, and not a random quarter of them: the same distance means less on
   {"name": "output distribution",
    "when": "score_psi > 0.1 or high_risk_share outside 0.08 to 0.12",
    "route": "page; ticket on days with fewer than 2,000 feeders scored"}],
+```
+
+```json
+// file: and why
  "chosen_by": {"cost_false_page_sar": 800, "cost_missed_day_sar": 1500,
                "quarter_cost_sar": 3200, "pages_per_week": 0.38}}
 ```
@@ -495,39 +511,40 @@ Replay a quarter of the classifier's monitor values against its incidents, price
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#retrain-script] A script retrains on a fixed day each month, whatever the data says
+#### [day3#retrain-script] A script retrains and promotes on a fixed day each month
 
 *What the distributor does today*
 
-- It trained challenger A on August's first cut of labels, before the Region R2 inspections.
-- It would retrain on the load skew of day 12 if it ran then.
-- It promotes without anyone reading the evidence.
+- Labels may be missing: it trained challenger A on August's first cut.
+- The data may be wrong: it would learn the meters' high load.
+- Nobody reads the evidence before the promotion.
 
-- **A policy says.** when to consider retraining, whether the data is ready, what it costs, and who approves.
+> **A retraining policy** says when to consider a run, whether the data is ready, what it costs and who approves.
 
-#### [day3#trigger-and-labels] A trigger proposes; complete labels and the triage decide
+#### [day3#trigger-and-labels] Four signals this autumn: run, wait or no
 
-*Lab 3.4 · step 1, from the course's run*
+*When to consider a run*
 
 | Date | Signal | Decision | Why |
 | --- | --- | --- | --- |
-| 20 Sep | drift: dust | wait | August labels complete on 2 October |
-| 14 Oct | drift: load | no | skew: fix the data with its owner |
-| 3 Oct | schedule | retrain | August labels complete |
-| 3 Nov | schedule | retrain | September labels complete |
+| 20 Sep | dust moved | wait | August's labels are complete on 2 October |
+| 3 Oct | schedule | retrain | they are complete |
+| 14 Oct | load moved | no | skew: its owner fixes the data |
+| 3 Nov | schedule | retrain | September's are complete |
 
-#### [day3#retrain-cost] One retraining run costs 14 node-hours: about 6.3 riyals, of 25.8 left in the budget
+A retraining trigger, an event or a date, only proposes. Complete labels and the cause decide.
 
-*Lab 3.4 · step 2*
+#### [day3#retrain-cost] The 3 October run used 14 extra node-hours. Is that the expensive part?
 
-**6.31 SAR** extra node-hours on 3 October at the assumed price
+*What it costs*
 
-- Compute is the small part here.
-- The larger costs: the reviewer's hour, a worse model in one region, a rollback.
+**6.31 SAR** for 14 node-hours (one machine for one hour each)
 
-#### [day3#retraining-interval] Choose the interval where the cost of runs and the loss from an ageing model add up least
+No. The reviewer's hour, a model that is worse in one region, or a rollback costs far more.
 
-*How often to retrain on a schedule*
+#### [day3#retraining-interval] How many months should pass between scheduled runs?
+
+*Runs cost money; an ageing model misses faults*
 
 ```text
 # file: Per year
@@ -545,41 +562,40 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 | 3 | 6,000 | 23,040 | 29,040 |
 | 6 | 3,000 | 57,600 | 60,600 |
 
-#### [day3#interval-follows-decay] When the model ages four times slower, every three months is cheapest
+#### [day3#interval-follows-decay] AUC now falls 0.002 a month, not 0.008. Is monthly still the cheapest?
 
-*The same sum, a slower model*
+*The same sum in the cool months*
 
-- **Dusty months.** AUC falls 0.008 a month: monthly, 18,000 SAR a year.
-- **Cool months.** AUC falls 0.002 a month: every 3 months, 11,760 SAR; monthly would cost 18,000.
-- **A trigger still applies.** The interval is the longest wait; drift with complete labels can start a run sooner.
+- No: every 3 months costs 11,760 SAR a year, monthly 18,000.
+- The interval is the longest wait. A trigger with complete labels can start a run sooner.
 
-#### [day3#human-approval] The pipeline trains and gates on its own; a person approves the promotion
+#### [day3#human-approval] Three parties try to approve the new model
 
-*Lab 3.4 · step 3*
+*The last step before promotion*
 
 - retrain pipeline: refused: the requester cannot approve its own request
 - field operations supervisor: refused: not an approver of fault-risk
 - fault-risk model owner: approved, with the batch, the trigger, the cost and the gate result
 
-#### [day3#end-to-end] August promotes v4; September stops at validation, before any training
+#### [day3#end-to-end] Challenger v4 is worse in Region R2. Does it pass the gate?
 
-*Lab 3.4 · step 4, from the course's run*
-
-- 2026-08: load · validate · train · gate · approve · promote: v3 → v4
-- 2026-09: load · validate: 36 duplicates, 807 loads out of range, 14 bad region codes
+*The pipeline, run on August's batch*
 
 | AUC | all | Region R5 | Region R2 |
 | --- | --- | --- | --- |
 | champion v3 | 0.837 | 0.738 | 0.877 |
 | challenger v4 | 0.866 | 0.902 | 0.863 |
 
-#### [day3#index-refresh-policy] An index refresh needs a trigger, a ready evaluation, a cost and an approver too
+- 2026-08: load · validate · train · gate · approve · promote: v3 → v4
+- 2026-09: load · validate: stopped
 
-*Stretch · the same policy for the crew assistant's index*
+#### [day3#index-refresh-policy] The same policy, applied to an index refresh
 
-- Trigger: the manuals' fingerprint changed (v3 to v4).
-- Ready: every changed manual (MM-02, MM-11) has a case in the evaluation set.
-- Then the gate of Lab 2.2, and the field operations supervisor approves.
+*The crew assistant's index*
+
+- **A trigger.** The manuals' fingerprint changed.
+- **Ready data.** Every changed manual has a case in the evaluation set.
+- **A gate, a cost and an approver.** Day 2's evaluation gate, the price of the rebuild, then the field operations supervisor.
 
 #### [day3#checkpoint-4] A drift alert on the 20th
 
@@ -606,17 +622,17 @@ Write the retraining trigger with a cost estimate and a human approval, and test
 - [ ] Test on the drifted and the corrupt batch (9 min)
 - [ ] ✱ Stretch: Treat the manuals index refresh as a release under the same policy
 
-#### [day3#day-3-recap] Traces name the part that changed, tuned monitors find real shifts, alerts are priced, a policy decides retraining
+#### [day3#day-3-recap] What each session of today gave the distributor
 
 *Day 3 recap*
 
-- **Traces.** configuration hash, about 400 → 100 ms
+- **Traces.** the part that changed; 400 → 100 ms
 - **Monitors.** 51 → 2 alerts
-- **Alerts.** threshold 0.10, 3,200 SAR a quarter
+- **Alerts.** a line chosen by cost, 3,200 SAR a quarter
 - **Retraining.** labels, cost, approval
 
-#### [day3#tomorrow-agents] Operate agents: one versioned bundle, durable state, a replayed incident and a kill switch
+#### [day3#tomorrow-agents] Operate agents: name one, resume it, replay its incident, switch it off
 
 *Tomorrow · Day 4*
 
-Tomorrow the ticket agent closes a ticket on stale data, creates duplicates after a crash and loops on a pending outage. You replay, fix and stop it.
+The ticket agent closes a report too early, sends two crews to one feeder and runs up a bill. You find out why, and stop it.

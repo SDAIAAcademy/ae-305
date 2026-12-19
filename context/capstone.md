@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -105,7 +105,7 @@ Rehearse once, record a backup, try the demo on this screen.
 
 - **Your project stays yours:** keep it reproducible and add the next improvement you named today
 - **The follow-up task, within 30 days:** write a release manifest and one gate for a system you run, and send the evidence
-- **Next Academy course:** AE-404 Harness Engineering for Long-Running and Multi-Agent Systems
+- **Next on this path:** AE-403 Reliability Engineering for AI Services
 
 #### [capstone#thanks] Thank you
 

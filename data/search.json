@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T13:29:30Z",
-    "version": "2027.3.1",
-    "commit": "5c66875"
+    "at": "2026-12-19T21:32:48Z",
+    "version": "2027.4.0",
+    "commit": "4577c36"
   },
   "lang": "en",
   "dir": "ltr",
@@ -29,44 +29,53 @@
     },
     {
       "deck": "day1",
-      "id": "four-days-three-systems",
+      "id": "course-map",
       "n": 3,
       "session": 0,
-      "title": "Four days of operating three systems, then a release week as the capstone",
-      "text": "The course at a glance Four days of operating three systems, then a release week as the capstone Day 1 · Version and build The release unit, the registry, validation, promotion gates. Day 2 · Deliver Delivery with approval, language model releases, canary sizing and rollback, mix or model. Day 3 · Observe Traces that name the release, drift monitors, alerts by expected cost, retraining policies. Day 4 · Operate agents Bundles, durable execution, replay, budgets and kill switches. Day 5 · Capstone. A simulated release week: a corrupt batch, a provider model update and an agent incident arrive. You gate, ship or roll back each, then defend it with one more fault injected live.",
+      "title": "The course at a glance",
+      "text": "Operating Machine Learning and Language Model Systems The course at a glance Day 1 You are here Version and build What changes behaviour Lab 1.1 Registries and lineage Lab 1.2 Pipelines with validation Lab 1.3 Promotion gates Lab 1.4 Day 2 Deliver Continuous delivery for models Lab 2.1 Language model releases Lab 2.2 The statistics of a canary decision Lab 2.3 Mix shift or model change Lab 2.4 Day 3 Observe Traces that name the release Lab 3.1 Drift, skew and delayed labels Lab 3.2 Alerts worth waking for Lab 3.3 Retraining and refresh policies Lab 3.4 Day 4 Operate agents An agent is a bundle Lab 4.1 Durable execution and safe retries Lab 4.2 Replay to reproduce incidents Lab 4.3 Budgets, gateways and kill switches Lab 4.4 Capstone A release week and its defence",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "four-days-three-systems",
+      "n": 4,
+      "session": 0,
+      "title": "Four days with three systems, then a release week",
+      "text": "The course at a glance Four days with three systems, then a release week Day 1 · Version and build Name exactly what ran. Stop bad data. Replace a model only with a better one. Day 2 · Deliver Release what was tested, to a little traffic first. Know when to go back. Day 3 · Observe See which part changed, wake people only when it matters, decide when to retrain. Day 4 · Operate agents Name, resume, replay and stop an agent. Day 5 · Capstone. A simulated release week. Decide on each event, then defend your decisions with one more fault injected live.",
       "href": "../slides/day1.html#four-days-three-systems"
     },
     {
       "deck": "day1",
       "id": "three-systems",
-      "n": 4,
+      "n": 5,
       "session": 0,
       "title": "An electricity distribution company runs three systems in production",
-      "text": "One case study all week An electricity distribution company runs three systems in production A fictional distributor, the case organisation: six regions, 4,800 feeders, crews in the field and a control room. You operate: Fault-risk classifier Scores every feeder monthly; the top of the list is inspected first. Retrained on monthly batches. Crew assistant The field-crew assistant: retrieval over the maintenance manuals and two tools. Ticket agent The outage-ticket agent: finds the customer, checks the outage, opens or closes tickets.",
+      "text": "One case study all week An electricity distribution company runs three systems in production A fictional distributor, the case organisation: six regions, 4,800 feeders (the lines that carry power to customers), field crews and a control room. Fault-risk classifier Scores every feeder; the top of the list is inspected first. Retrained on monthly batches. Crew assistant Answers field crews from the maintenance manuals, with two tools. Ticket agent Finds the customer, checks the outage, opens or closes tickets.",
       "href": "../slides/day1.html#three-systems"
     },
     {
       "deck": "day1",
       "id": "ai-policy-and-models",
-      "n": 5,
+      "n": 6,
       "session": 0,
-      "title": "Operate with evidence, on free hosted models, with AI as a tutor",
-      "text": "How this course works Operate with evidence, on free hosted models, with AI as a tutor Evidence first Every release decision in the labs is taken on a log, a metric or a trace, and written down. No model on your laptop Language model labs call a free hosted model, or a scripted stand-in when no key works. Training runs on a laptop processor or Colab. AI as a tutor An assistant may explain logs and give hints. It does not write your pipeline or alert definitions. Supervised checks. The entry and exit checks are done without AI: reading a pipeline log and a trace, and choosing a rollback trigger.",
+      "title": "Evidence first, free hosted models, AI as a tutor",
+      "text": "How this course works Evidence first, free hosted models, AI as a tutor Evidence first You take every release decision in the labs on a log or a metric, and write it down. No language model on your laptop Labs call a free hosted model, or a scripted stand-in when no key works. The classifier trains on your processor or in Colab. AI as a tutor An assistant may explain logs and give hints. It does not write your pipeline or alert rules. Without AI. In the capstone defence you find the injected fault yourself.",
       "href": "../slides/day1.html#ai-policy-and-models"
     },
     {
       "deck": "day1",
       "id": "setup-check",
-      "n": 6,
+      "n": 7,
       "session": 0,
       "title": "One notebook proves your setup: 00_setup_check",
-      "text": "Before Session 1 One notebook proves your setup: 00_setup_check git clone https://github.com/SDAIAAcademy/ae-305 cd ae-305/labs uv sync uv run jupyter lab # open 00_setup_check.ipynb It lists the packages, finds the twelve monthly batches, the manuals and the recorded agent sessions. It asks the crew assistant one question. \"scripted stand-in\" is a pass: every lab runs on it. In Colab, open the notebook from the course page; the first cell installs what Colab lacks.",
+      "text": "Before Session 1 One notebook proves your setup: 00_setup_check git clone https://github.com/SDAIAAcademy/ae-305 cd ae-305/labs uv sync uv run jupyter lab # open 00_setup_check.ipynb It lists the packages and finds the course data. It asks the crew assistant one question. \"scripted stand-in\" is a pass: every lab runs on it. In Colab, open the notebook from the course site; the first cell installs what is missing.",
       "href": "../slides/day1.html#setup-check"
     },
     {
       "deck": "day1",
       "id": "s1",
-      "n": 7,
+      "n": 8,
       "session": 1,
       "title": "What changes behaviour",
       "text": "Session 1 What changes behaviour Name every part that changes the behaviour of a model, an assistant and an agent Pin a provider model to an identifier that does not move Write a release manifest and diff two of them 01 Day 1 Version and build You are here Day 2 Deliver Day 3 Observe Day 4 Operate agents Capstone",
@@ -74,62 +83,71 @@
     },
     {
       "deck": "day1",
-      "id": "behaviour-changed-code-did-not",
-      "n": 8,
+      "id": "course-assumes",
+      "n": 9,
       "session": 1,
-      "title": "Nothing was deployed, yet two systems behave differently",
-      "text": "Two runs, two weeks apart Nothing was deployed, yet two systems behave differently 212 → 268 feeders the classifier flagged for inspection 3 of the crew assistant's weekly probe answers changed The question of the day What exactly was running on each date? If you cannot answer from a file, you cannot explain, reproduce or roll back.",
+      "title": "What this course assumes you know",
+      "text": "Refresher What this course assumes you know A retrieval index holds documents cut into searchable pieces; an assistant answers from the pieces it finds. A tool schema tells a model what a tool does and which arguments it takes. A harness is the code around an agent's model: it runs the loop and the tools, and sets the limits. More depth: AE-203, AE-302.",
+      "href": "../slides/day1.html#course-assumes"
+    },
+    {
+      "deck": "day1",
+      "id": "behaviour-changed-code-did-not",
+      "n": 10,
+      "session": 1,
+      "title": "Two of the three systems now behave differently. What changed?",
+      "text": "The same systems, two weeks apart Two of the three systems now behave differently. What changed? 212 → 268 feeders the classifier flagged for inspection 3 of the crew assistant's weekly test answers changed The question of the day What exactly was running on each date? If no file can answer, you cannot explain, reproduce or undo a change.",
       "href": "../slides/day1.html#behaviour-changed-code-did-not"
     },
     {
       "deck": "day1",
       "id": "what-changes-behaviour",
-      "n": 9,
+      "n": 11,
       "session": 1,
-      "title": "Seven things change behaviour, and all seven are versioned together",
-      "text": "The release unit Seven things change behaviour, and all seven are versioned together Part Classifier Crew assistant Ticket agent Data training snapshot the manuals customer and outage services Code trainer, features retrieval, tool code harness Configuration threshold k, temperature step limit, retries Model registry version provider model id provider model id Prompt system prompt system prompt Retrieval index index build Tool schemas two tools six tools",
+      "title": "What would you have to record to explain any change in behaviour?",
+      "text": "One list for three systems What would you have to record to explain any change in behaviour? Part Classifier Crew assistant Ticket agent Data training snapshot the manuals customer and outage services Code trainer, features retrieval, tool code harness Configuration threshold passages read, temperature step limit, retries Model trained version provider's model id provider's model id Prompt system prompt system prompt Retrieval index index build Tool schemas two tools six tools All seven, versioned together, are the release unit.",
       "href": "../slides/day1.html#what-changes-behaviour"
     },
     {
       "deck": "day1",
       "id": "alias-is-a-pointer",
-      "n": 10,
+      "n": 12,
       "session": 1,
-      "title": "An alias is a pointer that the provider can move",
-      "text": "Provider model identifiers An alias is a pointer that the provider can move run A asked hosted/steady-latest answered by hosted/steady-2026-09-12 run B asked hosted/steady-latest answered by hosted/steady-2026-10-14 Release files that name the alias look identical on both dates. The response says which model answered: record that field on every call. Pin a dated identifier in the release, and change it only through a release.",
+      "title": "Both runs asked for the same model. Did the same model answer?",
+      "text": "Asking a provider for a model Both runs asked for the same model. Did the same model answer? run A asked hosted/steady-latest answered by hosted/steady-2026-09-12 run B asked hosted/steady-latest answered by hosted/steady-2026-10-14 An alias is a name that its owner can point at another model. The response says which model answered: record that field on every call. Put a dated name in the release, and change it only through a release.",
       "href": "../slides/day1.html#alias-is-a-pointer"
     },
     {
       "deck": "day1",
       "id": "manifest-by-hash",
-      "n": 11,
+      "n": 13,
       "session": 1,
-      "title": "The manifest hashes every part; its own id is the hash of all of them",
-      "text": "Lab 1.1 · steps 2 and 3 The manifest hashes every part; its own id is the hash of all of them parts = { \"classifier\": {\"registry\": \"fault-risk@champion v3\", \"threshold\": 0.35, ...}, \"assistant\": {\"prompt\": sha(\"prompt.txt\"), \"tools\": sha(\"tools.json\"), \"index\": \"v3\", \"index_fingerprint\": Index(\"v3\").fingerprint(), \"model_requested\": rel[\"model\"], \"model_resolved\": log[\"response_model\"]}, \"agent\": {f: sha(f) for f in bundle_files}, } release_id = \"rel-\" + sha_json(parts)[:12]",
+      "title": "Give seven parts one name",
+      "text": "Naming a release Give seven parts one name A hash is a short fingerprint of content. Hash each part: parts = { \"classifier\": {\"model\": \"fault-risk v3\", \"threshold\": 0.35, ...}, \"assistant\": {\"prompt\": sha(\"prompt.txt\"), \"tools\": sha(\"tools.json\"), \"index\": \"v3\", \"index_fingerprint\": Index(\"v3\").fingerprint(), \"model_requested\": rel[\"model\"], \"model_resolved\": log[\"response_model\"]}, \"agent\": {f: sha(f) for f in bundle_files}, } release_id = \"rel-\" + sha_json(parts)[:12] This record is the release manifest. Change any part and the name changes.",
       "href": "../slides/day1.html#manifest-by-hash"
     },
     {
       "deck": "day1",
       "id": "diff-against-change-log",
-      "n": 12,
+      "n": 14,
       "session": 1,
-      "title": "Diff the manifests, then ask the change log which changes were intended",
-      "text": "Lab 1.1 · step 4, from the course's run Diff the manifests, then ask the change log which changes were intended Difference Run A Run B In the change log? classifier.threshold 0.35 0.30 yes: approved by the model owner assistant.model_resolved steady-2026-09-12 steady-2026-10-14 no The unrecorded change. Nobody at the distributor changed the crew assistant. The provider moved the alias between the runs.",
+      "title": "Two parts differ. Which change did somebody intend?",
+      "text": "Two manifests side by side Two parts differ. Which change did somebody intend? Difference Run A Run B In the change log? classifier.threshold 0.35 0.30 yes: approved by the model owner assistant.model_resolved steady-2026-09-12 steady-2026-10-14 no The unrecorded change. Nobody at the distributor changed the crew assistant. The provider moved the alias between the runs.",
       "href": "../slides/day1.html#diff-against-change-log"
     },
     {
       "deck": "day1",
       "id": "maturity-manual-to-automated",
-      "n": 13,
+      "n": 15,
       "session": 1,
-      "title": "Each level automates one more step and keeps the evidence of it",
-      "text": "Maturity from manual to automated Each level automates one more step and keeps the evidence of it Manual a notebook and a copied file no record Versioned manifest, registry, snapshots Day 1 Pipelined validation, gates, delivery Days 1 and 2 Closed loop monitors trigger retraining Day 3",
+      "title": "Place your own organisation on four levels",
+      "text": "From manual to automated Place your own organisation on four levels Manual a notebook and a copied file no record Versioned every release has a manifest Day 1 Pipelined checks and delivery run by themselves Days 1 and 2 Closed loop what you observe starts the next run Day 3",
       "href": "../slides/day1.html#maturity-manual-to-automated"
     },
     {
       "deck": "day1",
       "id": "checkpoint-1",
-      "n": 14,
+      "n": 16,
       "session": 1,
       "title": "Same model name, different answers",
       "text": "Checkpoint Same model name, different answers The crew assistant's release file names hosted/steady-latest on both dates, and its answers changed. What should the release record so this cannot hide again? Nothing more: the model name is already in the release The identifier the provider answered with, and a pinned dated identifier in the release The date and time of every call A message to the team whenever answers look different",
@@ -138,7 +156,7 @@
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 15,
+      "n": 17,
       "session": 1,
       "title": "A release manifest and the unrecorded change",
       "text": "Lab 1.1 · 25 min A release manifest and the unrecorded change Hash every part of two recorded runs of the distributor's three systems into release manifests, diff them and find the change that no change log recorded. Open in Colab Read the two run folders 4 min Hash every part that changes behaviour 7 min Build the manifest for each run 6 min Diff the manifests against the change log 8 min ✱ Stretch: A check that refuses a manifest whose model is a moving alias",
@@ -147,7 +165,7 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 16,
+      "n": 18,
       "session": 2,
       "title": "Registries and lineage",
       "text": "Session 2 Registries and lineage Read a model version, its alias and its lineage tags Rebuild a data snapshot from its content hash Reproduce a colleague's model and prove it matches 02 Day 1 Version and build You are here Day 2 Deliver Day 3 Observe Day 4 Operate agents Capstone",
@@ -156,61 +174,61 @@
     {
       "deck": "day1",
       "id": "registry-recap",
-      "n": 17,
+      "n": 19,
       "session": 2,
-      "title": "A registry holds versions; an alias says which version does which job",
-      "text": "Recap from AE-205 A registry holds versions; an alias says which version does which job Version Immutable: one trained model, its run, its metrics. Alias Mutable: champion, challenger-b. Serving loads models:/fault-risk@champion. Tags The lineage: data snapshot, code hash, months, author, the reason for a promotion.",
+      "title": "Three models are stored, and one of them is in service",
+      "text": "Where trained models are kept Three models are stored, and one of them is in service Recap. A model registry keeps every trained version of a model, with the run that made it. Version One trained model and its metrics. It never changes. Alias A movable name. Champion is the version in service, loaded as models:/fault-risk@champion. Tags Notes on a version: its data, its code, who made it, why it was promoted.",
       "href": "../slides/day1.html#registry-recap"
     },
     {
       "deck": "day1",
       "id": "lineage-chain",
-      "n": 18,
+      "n": 20,
       "session": 2,
-      "title": "Follow the champion back to the exact data and code",
-      "text": "Lineage Follow the champion back to the exact data and code Alias champion → Version 3 registered in August → Run parameters and metrics → Snapshot aedaff45… (32,400 rows) → Code trainer hash Reproduce before you trust. A registry entry that cannot be rebuilt is a file with a name.",
+      "title": "From the name champion back to the exact data and code",
+      "text": "The model owner is on leave From the name champion back to the exact data and code Alias champion → Version 3 registered in August → Run parameters and metrics → Data aedaff45… (32,400 rows) → Code trainer hash Experiment tracking records every training run: parameters, metrics, files. The whole chain is the model's lineage. An entry that cannot be rebuilt is a file with a name.",
       "href": "../slides/day1.html#lineage-chain"
     },
     {
       "deck": "day1",
       "id": "content-addressed-data",
-      "n": 19,
+      "n": 21,
       "session": 2,
-      "title": "Name the data by its content, as DVC and lakeFS do",
-      "text": "Data versioning Name the data by its content, as DVC and lakeFS do data = df.to_csv(index=False).encode() h = sha256(data) path = store / h[:2] / f\"{h}.csv\" if not path.exists(): path.write_bytes(data) The same rows give the same name on any machine. A file called training_latest.csv says nothing about which rows it held last month. The tools add remote storage, branches and garbage collection; the idea is this one line.",
+      "title": "Which rows did training_latest.csv hold last month?",
+      "text": "Data versioning Which rows did training_latest.csv hold last month? data = df.to_csv(index=False).encode() h = sha256(data) path = store / h[:2] / f\"{h}.csv\" if not path.exists(): path.write_bytes(data) Nobody can say. Name the file by its content instead. The same rows give the same name on any machine. The stored file is a data snapshot. DVC and lakeFS work this way, and add remote storage, branches and clean-up.",
       "href": "../slides/day1.html#content-addressed-data"
     },
     {
       "deck": "day1",
       "id": "params-come-back-as-strings",
-      "n": 20,
+      "n": 22,
       "session": 2,
-      "title": "Parameters come back from the tracking store as text",
-      "text": "A trap in Lab 1.2 Parameters come back from the tracking store as text params {\"max_iter\": \"150\", \"learning_rate\": \"0.05\", \"recent_weight\": \"4\"} retrain TypeError, or worse, a silent change of meaning Convert on purpose Keep a typed list of the training parameters and convert each one when you read it back.",
+      "title": "You retrain with the recorded parameters. What goes wrong?",
+      "text": "Reading a run back You retrain with the recorded parameters. What goes wrong? params {\"max_iter\": \"150\", \"learning_rate\": \"0.05\", \"recent_weight\": \"4\"} retrain TypeError, or worse, a silent change of meaning Every value came back as text Keep a typed list of the training parameters and convert each one when you read it.",
       "href": "../slides/day1.html#params-come-back-as-strings"
     },
     {
       "deck": "day1",
       "id": "reproduced-row-by-row",
-      "n": 21,
+      "n": 23,
       "session": 2,
-      "title": "A reproduction matches on data hash, code hash and every prediction",
-      "text": "Lab 1.2 · step 4 A reproduction matches on data hash, code hash and every prediction = snapshot hash rebuilt from the months = training code hash 0.0 largest difference in predicted risk on 1,200 holdout feeders The same code on \"the latest training file\" (up to August) gives another hash and predictions that differ by up to half the scale.",
+      "title": "What proves that you rebuilt the same model?",
+      "text": "After the retraining What proves that you rebuilt the same model? Recap. AUC, the area under the ROC curve, says how well scores rank real faults above the rest: 1 is perfect, 0.5 is chance. A holdout is data kept out of training. = data hash = training code hash 0.0 largest difference in predicted risk, over 1,200 holdout feeders The same code on \"the latest training file\" gives another hash, and predictions up to 0.50 apart.",
       "href": "../slides/day1.html#reproduced-row-by-row"
     },
     {
       "deck": "day1",
       "id": "environment-is-part",
-      "n": 22,
+      "n": 24,
       "session": 2,
-      "title": "The library versions are part of the release too",
-      "text": "What lineage still misses The library versions are part of the release too The same code and data on another scikit-learn version can give different trees. labs/uv.lock pins every package; the capstone repository commits its own lock file. A container image digest pins the operating system and Python as well (AE-205). In Colab the libraries are Colab's, so a rebuild there can differ from your laptop's by a few thousandths: that difference is an environment change, and now you can name it.",
+      "title": "Same data, same code, another laptop",
+      "text": "What lineage still misses Same data, same code, another laptop The libraries: another scikit-learn version can grow different trees. labs/uv.lock pins every package; the capstone repository commits its own lock file. A container image pins the operating system and Python as well. In Colab the libraries are Colab's, so a rebuild can differ from your laptop's by a few thousandths. Now you can name that difference: the environment changed.",
       "href": "../slides/day1.html#environment-is-part"
     },
     {
       "deck": "day1",
       "id": "checkpoint-2",
-      "n": 23,
+      "n": 25,
       "session": 2,
       "title": "Reproduced, or just similar?",
       "text": "Checkpoint Reproduced, or just similar? You retrain the fault-risk model from the shared training file and get the same AUC to three decimals, but the data hash differs from the registry tag. What do you conclude? It is reproduced: the AUC matches The hash function is unreliable across machines Update the registry tag to the new hash It is a different model: rebuild the snapshot from the months in the lineage",
@@ -219,7 +237,7 @@
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 24,
+      "n": 26,
       "session": 2,
       "title": "Reproduce a model from the registry",
       "text": "Lab 1.2 · 25 min Reproduce a model from the registry Find the champion fault-risk model in the registry, follow its tags to the data snapshot and the trainer commit, retrain it and show that the metric and the predictions match. Open in Colab Find the champion and read its lineage 6 min Rebuild the data snapshot and check its hash 6 min Retrain with the recorded parameters 7 min Compare metric and predictions 6 min ✱ Stretch: Show why the latest training file does not reproduce the model",
@@ -228,7 +246,7 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 25,
+      "n": 27,
       "session": 3,
       "title": "Pipelines with validation",
       "text": "Session 3 Pipelines with validation Run a supplied data contract on every batch and count every failure Add the batch checks a row schema cannot express: row count, duplicate keys, month Make validation a pipeline step that stops the run with a report for the data owner 03 Day 1 Version and build You are here Day 2 Deliver Day 3 Observe Day 4 Operate agents Capstone",
@@ -237,79 +255,79 @@
     {
       "deck": "day1",
       "id": "corrupt-batch-trains-fine",
-      "n": 26,
+      "n": 28,
       "session": 3,
-      "title": "A broken batch trains without an error",
-      "text": "The September batch A broken batch trains without an error Region R1's load arrived as a fraction: feeder F-0801 reads 0.815, not 81.5. 36 rows arrived twice. 14 Region R5 rows carry the code \"R5 \", with a trailing space. Training does not complain Every value is a valid number or string. The model learns that Region R1 never has load, and its metric on the same broken data can look fine.",
+      "title": "Three faults in one file. Which of them stops the training?",
+      "text": "The September batch Three faults in one file. Which of them stops the training? Region R1's load arrived as a fraction: feeder F-0801 reads 0.815, not 81.5. 36 rows arrived twice. 14 Region R5 rows carry the code \"R5 \", with a trailing space. None of them Every value is a valid number or string. The model learns that Region R1 never has load, and its metric on the same broken data can look fine.",
       "href": "../slides/day1.html#corrupt-batch-trains-fine"
     },
     {
       "deck": "day1",
       "id": "contract-recall",
-      "n": 27,
+      "n": 29,
       "session": 3,
-      "title": "The producer's contract is supplied; this pipeline runs it on every delivery",
-      "text": "Data contracts · recall from AE-306 (data quality tests and contracts) The producer's contract is supplied; this pipeline runs it on every delivery Agreed upstream The SCADA export team and the data platform wrote the feeder batch contract: types, allowed region codes, physical ranges (load 20 to 150 percent of rating), no nulls. It arrives here as a pandera schema in contracts.py. Run here The retraining pipeline is one consumer. Its job is to run the contract on each batch before training, add the batch rules a row schema cannot see, and stop with a report.",
+      "title": "Who decides what a good batch looks like?",
+      "text": "Before any check Who decides what a good batch looks like? Recap. A data contract is what a producer promises about every delivery, written so that code can check it. The producer Here, the SCADA team (supervisory control and data acquisition: the systems that read the meters). Its contract comes as a pandera schema in contracts.py: types, six region codes, load 20 to 150 percent of rating, no nulls. The consumer This pipeline. It runs the contract on every delivery and does not edit it.",
       "href": "../slides/day1.html#contract-recall"
     },
     {
       "deck": "day1",
       "id": "every-failure-counted",
-      "n": 28,
+      "n": 30,
       "session": 3,
-      "title": "Run it lazily: every failure, counted by column and check",
-      "text": "Lab 1.3 · step 1, from the course's run Run it lazily: every failure, counted by column and check try: SCHEMA.validate(df, lazy=True) except pa.errors.SchemaErrors as e: e.failure_cases.groupby( [\"column\", \"check\"]).size() September batch rows load_peak_pct in range 20 to 150 807 region one of R1 to R6 14 July, August none Without lazy=True the first failure raises and hides the rest: the owner fixes one column, re-delivers, and the next run stops on the second.",
+      "title": "Two ways to run the same contract",
+      "text": "When a batch breaks the contract Two ways to run the same contract Stop at the first, and the owner fixes one column, sends the file again, and the next run stops on the second. Lazy validation collects every failure before it stops. try: SCHEMA.validate(df, lazy=True) except pa.errors.SchemaErrors as e: e.failure_cases.groupby( [\"column\", \"check\"]).size() September batch rows load_peak_pct in range 20 to 150 807 region one of R1 to R6 14",
       "href": "../slides/day1.html#every-failure-counted"
     },
     {
       "deck": "day1",
       "id": "batch-rules",
-      "n": 29,
+      "n": 31,
       "session": 3,
-      "title": "Some rules are about the batch, not a row",
-      "text": "Lab 1.3 · step 2 Some rules are about the batch, not a row Row count Within 2% of the 4,800 feeders: a half-delivered file passes every row rule. Duplicate keys One row per feeder: September has 36 feeders twice, each row valid on its own. The month Every row carries the month the file claims: a re-sent July passes as September otherwise.",
+      "title": "Every row passes. How can the batch still be wrong?",
+      "text": "What a row cannot show Every row passes. How can the batch still be wrong? Row count Half a file passes every row rule. Expect 4,800 feeders, within 2%. Duplicate keys One row per feeder: September has 36 feeders twice, each row valid on its own. The month Every row carries the month the file claims, or a re-sent July passes as September.",
       "href": "../slides/day1.html#batch-rules"
     },
     {
       "deck": "day1",
       "id": "validation-step-stops-run",
-      "n": 30,
+      "n": 32,
       "session": 3,
-      "title": "Validation is a step that can stop the run",
-      "text": "Lab 1.3 · step 3 Validation is a step that can stop the run load the batch → validate contract and batch rules → train only if valid → gate Session 4 A failed validation raises a stop, writes a report, and leaves the champion untouched. An orchestrator (Prefect, Airflow, Kubeflow Pipelines) records the run as stopped, not failed.",
+      "title": "The steps of the run, in order",
+      "text": "The retraining pipeline The steps of the run, in order load the batch → validate contract and batch rules → train only if valid → compare with the champion, Session 4 A failed check stops the run, writes a report and leaves the champion untouched. An orchestrator, the tool that runs the steps (Prefect, Airflow, Kubeflow Pipelines), records this run as stopped, not failed.",
       "href": "../slides/day1.html#validation-step-stops-run"
     },
     {
       "deck": "day1",
       "id": "three-batches-result",
-      "n": 31,
+      "n": 33,
       "session": 3,
-      "title": "July and August train; September stops at validation",
-      "text": "Lab 1.3 · step 4, from the course's run July and August train; September stops at validation 2026-07 load ok · validate ok · train ok → SUCCEEDED 2026-08 load ok · validate ok · train ok → SUCCEEDED 2026-09 load ok · validate STOPPED: 3 contract problems report 36 duplicate feeder_id rows · load_peak_pct: 807 rows outside 20 to 150 · region: 14 rows not an allowed code",
+      "title": "July, August, September: what each run log says",
+      "text": "The pipeline on three deliveries July, August, September: what each run log says 2026-07 load ok · validate ok · train ok → SUCCEEDED 2026-08 load ok · validate ok · train ok → SUCCEEDED 2026-09 load ok · validate STOPPED: 3 contract problems report 36 duplicate feeder_id rows · load_peak_pct: 807 rows outside 20 to 150 · region: 14 rows not an allowed code",
       "href": "../slides/day1.html#three-batches-result"
     },
     {
       "deck": "day1",
       "id": "report-dont-repair",
-      "n": 32,
+      "n": 34,
       "session": 3,
-      "title": "Report the fault to the owner; do not quietly repair it",
-      "text": "What the pipeline must not do Report the fault to the owner; do not quietly repair it Quiet repairs Dropping duplicates, multiplying small loads by 100, stripping spaces: each hides a broken export that will break again. Stop, quarantine, report Keep the failing rows apart, send the counts and one example, retrain when the corrected batch arrives.",
+      "title": "One line of code would drop the duplicates. Should the pipeline run it?",
+      "text": "After the stop One line of code would drop the duplicates. Should the pipeline run it? A quiet repair Dropping duplicates, multiplying small loads by 100, stripping spaces: each hides a broken export that will break again. Stop, quarantine, report Quarantine the failing rows: keep them apart, unused. Send the counts and one example. Retrain when the corrected batch arrives.",
       "href": "../slides/day1.html#report-dont-repair"
     },
     {
       "deck": "day1",
       "id": "checkpoint-3",
-      "n": 33,
+      "n": 35,
       "session": 3,
       "title": "Where does validation go?",
-      "text": "Checkpoint Where does validation go? A batch delivers one region's load as a fraction instead of a percentage. Where should the pipeline catch it? In a validation step before training that stops the run and names the column In the promotion gate, when the new model's AUC drops When crews complain about the inspection list In a cleaning step that multiplies values below 2 by 100",
+      "text": "Checkpoint Where does validation go? A batch delivers one region's load as a fraction instead of a percentage. Where should the pipeline catch it? In a validation step before training that stops the run and names the column In the comparison with the champion, when the new model's AUC drops When crews complain about the inspection list In a cleaning step that multiplies values below 2 by 100",
       "href": "../slides/day1.html#checkpoint-3"
     },
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 34,
+      "n": 36,
       "session": 3,
       "title": "A validation step that stops training",
       "text": "Lab 1.3 · 25 min A validation step that stops training Run the feeder batch's supplied contract (a pandera schema) lazily, add batch checks and make validation the step before training; on three monthly batches, two train and the corrupt one stops with a report. Open in Colab Run the supplied contract 5 min Batch checks: row count, duplicates and month 6 min The step that stops the run 8 min Run the pipeline on three batches 6 min ✱ Stretch: Quarantine the failing rows and write the report for the data owner",
@@ -318,7 +336,7 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 35,
+      "n": 37,
       "session": 4,
       "title": "Promotion gates",
       "text": "Session 4 Promotion gates Check a challenger's lineage before comparing its metrics Compare champion and challengers overall and by region on the same holdout, with a stated tolerance Promote by moving the registry alias, with the reason logged 04 Day 1 Version and build You are here Day 2 Deliver Day 3 Observe Day 4 Operate agents Capstone",
@@ -327,70 +345,70 @@
     {
       "deck": "day1",
       "id": "salt-fog-drift",
-      "n": 36,
+      "n": 38,
       "session": 4,
-      "title": "Salt fog started tripping coastal lines, and the champion had never seen it",
-      "text": "August in Region R5, on the coast Salt fog started tripping coastal lines, and the champion had never seen it From August, overhead feeders within 10 km of the coast fault far more often. The champion was trained on November to July: distance to the coast never mattered. Two challengers were trained in October on February to August. 0.742 champion's AUC in Region R5 on the August holdout (0.830 overall)",
+      "title": "Salt fog started tripping coastal lines. How well does the champion cope?",
+      "text": "August in Region R5, on the coast Salt fog started tripping coastal lines. How well does the champion cope? From August, overhead feeders within 10 km of the coast fault far more often. The champion was trained on November to July. 0.742 champion's AUC in Region R5 on the August holdout (0.830 overall) The world changed after training: that is drift. Two challengers, candidates to replace the champion, were trained on February to August.",
       "href": "../slides/day1.html#salt-fog-drift"
     },
     {
       "deck": "day1",
       "id": "champion-challenger-gate",
-      "n": 37,
+      "n": 39,
       "session": 4,
-      "title": "A challenger is promoted only when it beats the champion on the same holdout",
-      "text": "Champion and challenger A challenger is promoted only when it beats the champion on the same holdout Same holdout The quarter of feeders no model trained on, in the newest month with complete labels. Overall Better than the champion's AUC. By region No region more than 0.03 worse. Why regions. Crews and customers live in regions. An average can hide a region that pays for everyone else's gain.",
+      "title": "What a challenger must show before it replaces the champion",
+      "text": "Champion and challenger What a challenger must show before it replaces the champion On the same holdout The quarter of feeders no model trained on, in the newest month whose outcomes are complete. Better overall A higher AUC than the champion's. Not worse in any region No region more than 0.03 lower: an average can hide a region that pays for everyone else's gain. Fixed before the release. These rules are the promotion gate: promote only what passes.",
       "href": "../slides/day1.html#champion-challenger-gate"
     },
     {
       "deck": "day1",
       "id": "auc-by-region-table",
-      "n": 38,
+      "n": 40,
       "session": 4,
-      "title": "Both challengers win overall; one loses Region R2",
-      "text": "Lab 1.4 · step 2, from the course's run Both challengers win overall; one loses Region R2 all R1 R2 R3 R4 R5 R6 champion 0.830 0.814 0.879 0.748 0.889 0.742 0.774 challenger-a 0.851 0.812 0.810 0.809 0.888 0.917 0.784 challenger-b 0.872 0.815 0.873 0.811 0.890 0.919 0.779",
+      "title": "Which challenger would you promote?",
+      "text": "AUC on 1,200 August holdout feeders Which challenger would you promote? all R1 R2 R3 R4 R5 R6 champion 0.830 0.814 0.879 0.748 0.889 0.742 0.774 challenger A 0.851 0.812 0.810 0.809 0.888 0.917 0.784 challenger B 0.872 0.815 0.873 0.811 0.890 0.919 0.779 Both win overall. A loses 0.069 in Region R2 and fails the gate; B passes.",
       "href": "../slides/day1.html#auc-by-region-table"
     },
     {
       "deck": "day1",
       "id": "first-cut-delayed-labels",
-      "n": 39,
+      "n": 41,
       "session": 4,
-      "title": "Challenger A learned from labels that had not arrived yet",
-      "text": "The cause behind challenger A Challenger A learned from labels that had not arrived yet The first cut of the August batch came before the inspections of the most wooded Region R2 feeders, in the mountains, were entered. Their faults read 0, so A learned that wooded mountain feeders are safe. The complete batch came three weeks later; challenger B was trained on it. A data problem no contract catches 0 is a valid label. The regional comparison shows it; the lineage rule stops it earlier.",
+      "title": "Why did challenger A get worse in Region R2?",
+      "text": "Looking for the cause Why did challenger A get worse in Region R2? The first cut of the August batch came before the inspections of the most wooded mountain feeders were entered. Their labels, fault or no fault, read 0. So A learned that those feeders are safe. The complete batch came three weeks later; B was trained on it. A data problem no contract catches 0 is a valid label.",
       "href": "../slides/day1.html#first-cut-delayed-labels"
     },
     {
       "deck": "day1",
       "id": "lineage-before-metrics",
-      "n": 40,
+      "n": 42,
       "session": 4,
       "title": "The gate reads the lineage before it reads a metric",
-      "text": "Lineage as a promotion criterion The gate reads the lineage before it reads a metric Before any comparison, the challenger has A B a data snapshot hash that rebuilds its training frame yes yes a recorded commit yes yes complete labels for every training month no: August first cut yes the champion's evaluation set: same holdout month and seed yes yes A missing or mismatched line stops the promotion before any AUC is read: a metric without its lineage cannot be compared or rebuilt.",
+      "text": "Lineage as a promotion criterion The gate reads the lineage before it reads a metric Before any comparison, the challenger has A B a data hash that rebuilds its training data yes yes a recorded commit yes yes the champion's evaluation set: same holdout month and seed yes yes complete labels for every training month no: August first cut yes One missing line stops the promotion before any AUC is read.",
       "href": "../slides/day1.html#lineage-before-metrics"
     },
     {
       "deck": "day1",
       "id": "promote-by-alias",
-      "n": 41,
+      "n": 43,
       "session": 4,
-      "title": "Promotion moves an alias, and the old champion stays one move away",
-      "text": "Lab 1.4 · step 4 Promotion moves an alias, and the old champion stays one move away old = client.get_model_version_by_alias(\"fault-risk\", \"champion\").version new = client.get_model_version_by_alias(\"fault-risk\", \"challenger-b\").version client.set_registered_model_alias(\"fault-risk\", \"previous-champion\", old) client.set_registered_model_alias(\"fault-risk\", \"champion\", new) client.set_model_version_tag(\"fault-risk\", new, \"promoted_reason\", \"passed overall and in every region (holdout 2026-08, tolerance 0.03)\")",
+      "title": "Promote a model so that you can undo it",
+      "text": "Challenger B passed Promote a model so that you can undo it old = client.get_model_version_by_alias(\"fault-risk\", \"champion\").version new = client.get_model_version_by_alias(\"fault-risk\", \"challenger-b\").version client.set_registered_model_alias(\"fault-risk\", \"previous-champion\", old) client.set_registered_model_alias(\"fault-risk\", \"champion\", new) client.set_model_version_tag(\"fault-risk\", new, \"promoted_reason\", \"passed overall and in every region (holdout 2026-08, tolerance 0.03)\")",
       "href": "../slides/day1.html#promote-by-alias"
     },
     {
       "deck": "day1",
       "id": "tolerance-is-noise",
-      "n": 42,
+      "n": 44,
       "session": 4,
-      "title": "A rule with no tolerance rejects every challenger on noise",
-      "text": "The tolerance A rule with no tolerance rejects every challenger on noise 200 holdout feeders per region, 16 to 81 of them with a fault in August. Resample them and a region's AUC moves by a few hundredths. Challenger B is at most 0.006 worse in any region (Region R2): noise. A is 0.069 worse there: not noise. Stretch. Bootstrap the Region R6 gap of challenger B and read whether its interval includes zero.",
+      "title": "Why not reject every challenger that is worse anywhere?",
+      "text": "The 0.03 in the gate Why not reject every challenger that is worse anywhere? A region has 200 holdout feeders, 16 to 81 of them with a fault in August. Draw them again at random, with repeats, many times: a region's AUC moves by a few hundredths. This is a bootstrap. So a rule with no tolerance rejects good models on noise. Region R2. B is 0.006 worse: noise. A is 0.069 worse: not noise.",
       "href": "../slides/day1.html#tolerance-is-noise"
     },
     {
       "deck": "day1",
       "id": "checkpoint-4",
-      "n": 43,
+      "n": 45,
       "session": 4,
       "title": "Better on average",
       "text": "Checkpoint Better on average Challenger A beats the champion overall (0.851 against 0.830) and is 0.069 worse in Region R2. The tolerance is 0.03. What happens? Promote it: the overall gain is larger than one region's loss Raise the tolerance to 0.07 for this release Reject it, record the region and the cause, and look at challenger B Use A everywhere except Region R2",
@@ -399,7 +417,7 @@
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 44,
+      "n": 46,
       "session": 4,
       "title": "Champion, challenger and the regional gate",
       "text": "Lab 1.4 · 25 min Champion, challenger and the regional gate Compare the champion with two challengers overall and by region; one is better overall but worse in Region R2, one passes both; promote only the one that passes. Open in Colab Score the champion and two challengers 6 min AUC overall and by region 6 min The gate rule 7 min Promote by moving the alias 6 min ✱ Stretch: A bootstrap interval for the regional gap",
@@ -408,19 +426,19 @@
     {
       "deck": "day1",
       "id": "day-1-recap",
-      "n": 45,
+      "n": 47,
       "session": 4,
-      "title": "Know what ran, rebuild it, stop bad data, and gate by region",
-      "text": "Day 1 recap Know what ran, rebuild it, stop bad data, and gate by region One release unit Seven parts, hashed together; the served model recorded. Lineage you can rebuild Alias, version, run, snapshot hash, code hash. Two gates Validation before training; a regional comparison before promotion.",
+      "title": "Three things to put first in the capstone repository",
+      "text": "Day 1 recap Three things to put first in the capstone repository One release unit Seven parts, hashed together; the served model recorded. Lineage you can rebuild Alias, version, run, data hash, code hash. Two gates Validation before training; a regional comparison before promotion.",
       "href": "../slides/day1.html#day-1-recap"
     },
     {
       "deck": "day1",
       "id": "tomorrow-deliver",
-      "n": 46,
+      "n": 48,
       "session": 4,
-      "title": "Deliver: the same artefact to production, language model releases, a canary sized for its decision, and mix or model",
-      "text": "Tomorrow · Day 2 Deliver: the same artefact to production, language model releases, a canary sized for its decision, and mix or model The delivery workflow is written and simulated in a notebook, so nothing new is needed. The crew assistant's three candidate releases are waiting, and so is the model snapshot from today's unrecorded change.",
+      "title": "Deliver: how a tested change reaches production, and when to take it back",
+      "text": "Tomorrow · Day 2 Deliver: how a tested change reaches production, and when to take it back Nothing new to install. Three changes to the crew assistant are waiting, and so is the model behind today's unrecorded change.",
       "href": "../slides/day1.html#tomorrow-deliver"
     },
     {
@@ -464,8 +482,8 @@
       "id": "push-to-production",
       "n": 5,
       "session": 1,
-      "title": "Every push to main goes straight to production, rebuilt with the tag latest",
-      "text": "Where the distributor starts Every push to main goes straight to production, rebuilt with the tag latest jobs: deploy: steps: - run: make test - run: docker build -t registry.example/assistant:latest . - run: docker push registry.example/assistant:latest - run: ./deploy.sh production registry.example/assistant:latest Lab 2.1's checker fails it on six of seven rules: no digest published, no staging, no approval, a moving tag, nothing promoted, no smoke check.",
+      "title": "Production misbehaves tonight. Which version do you go back to?",
+      "text": "Where the distributor starts Production misbehaves tonight. Which version do you go back to? jobs: deploy: steps: - run: make test - run: docker build -t registry.example/assistant:latest . - run: docker push registry.example/assistant:latest - run: ./deploy.sh production registry.example/assistant:latest \"The previous latest\" is not a version: every push overwrites the name. Every push also goes straight to production.",
       "href": "../slides/day2.html#push-to-production"
     },
     {
@@ -473,8 +491,8 @@
       "id": "promote-one-digest",
       "n": 6,
       "session": 1,
-      "title": "Build once; promote the same digest through every environment",
-      "text": "Continuous delivery for models Build once; promote the same digest through every environment Merge to main tests run → Build push, publish the digest → Staging deploy the digest, smoke check → Approval a reviewer, not the author → Production the same digest A rebuild is a new artefact. The same commit can pull a newer base image or package. Only the digest that passed staging goes on.",
+      "title": "How do you know that production runs what was tested?",
+      "text": "From merge to production How do you know that production runs what was tested? Merge to main tests run → Build once the image's digest, a hash of its content, is its name → Staging a copy of production: deploy the digest, check it answers (a smoke check) → Approval a reviewer, not the author → Production the same digest A rebuild is a new artefact. The same commit can pull a newer base image or package. This is continuous delivery: every merged change is tested and one approval away from production.",
       "href": "../slides/day2.html#promote-one-digest"
     },
     {
@@ -483,7 +501,7 @@
       "n": 7,
       "session": 1,
       "title": "The build job hands its digest to the jobs that deploy",
-      "text": "Lab 2.1 · step 2 The build job hands its digest to the jobs that deploy build: outputs: digest: ${{ steps.push.outputs.digest }} deploy-staging: needs: build environment: staging steps: - run: ./deploy.sh staging ${{ needs.build.outputs.digest }} - run: ./smoke_check.sh staging deploy-production: needs: [build, deploy-staging] environment: production",
+      "text": "The same flow as a workflow file The build job hands its digest to the jobs that deploy build: outputs: digest: ${{ steps.push.outputs.digest }} deploy-staging: needs: build environment: staging steps: - run: ./deploy.sh staging ${{ needs.build.outputs.digest }} - run: ./smoke_check.sh staging deploy-production: needs: [build, deploy-staging] environment: production",
       "href": "../slides/day2.html#digest-as-output"
     },
     {
@@ -491,8 +509,8 @@
       "id": "approval-is-a-rule",
       "n": 8,
       "session": 1,
-      "title": "The approval lives in the environment's protection rules, not in the file",
-      "text": "The approval step The approval lives in the environment's protection rules, not in the file Required reviewers: up to six people or teams; one approval lets the job start. Self-review can be blocked: the MLOps lead merged, so the duty engineer approves. A pull request cannot remove the rule by editing the workflow. Plan limits On GitHub's free plans, required reviewers work on public repositories only. The capstone repository is public.",
+      "title": "Put the approval where nobody can quietly remove it",
+      "text": "The approval step Put the approval where nobody can quietly remove it A step in the workflow file can go with any pull request. The environment's protection rules, in the repository settings, cannot. Up to six reviewers; one starts the job. Whoever merged can be barred. Plan limit. On GitHub's free plans this works on public repositories only.",
       "href": "../slides/day2.html#approval-is-a-rule"
     },
     {
@@ -500,8 +518,8 @@
       "id": "simulated-release",
       "n": 9,
       "session": 1,
-      "title": "The release waits at production until a reviewer who did not merge approves",
-      "text": "Lab 2.1 · step 4, from the course's run The release waits at production until a reviewer who did not merge approves build built sha256:098ad57388a43188 staging deployed the digest · smoke check passed production waiting for approval approval MLOps platform lead: refused, merged the change production approved by control-room duty engineer · deployed the same digest",
+      "title": "One release, from build to production",
+      "text": "The new workflow at work One release, from build to production build built sha256:098ad57388a43188 staging deployed the digest · smoke check passed production waiting for approval approval MLOps platform lead: refused, merged the change production approved by control-room duty engineer · deployed the same digest",
       "href": "../slides/day2.html#simulated-release"
     },
     {
@@ -510,7 +528,7 @@
       "n": 10,
       "session": 1,
       "title": "A rollback redeploys a recorded digest through the same gate",
-      "text": "The other direction A rollback redeploys a recorded digest through the same gate on: workflow_dispatch: inputs: digest: {required: true} jobs: rollback-production: environment: production steps: - run: ./deploy.sh production ${{ inputs.digest }} No build: the digest already passed once. The same reviewers approve it, so a rollback is also recorded. On a cluster, Argo CD or Argo Rollouts keep the previous revision for the same purpose.",
+      "text": "The other direction A rollback redeploys a recorded digest through the same gate on: workflow_dispatch: inputs: digest: {required: true} jobs: rollback-production: environment: production steps: - run: ./deploy.sh production ${{ inputs.digest }} No build: the digest already passed once. The same reviewers approve, so a rollback leaves a record too.",
       "href": "../slides/day2.html#rollback-is-a-redeploy"
     },
     {
@@ -518,8 +536,8 @@
       "id": "alias-is-metadata",
       "n": 11,
       "session": 1,
-      "title": "Moving an alias changes a record; production changes when a service loads the model again",
-      "text": "Registry alias and deployed image Moving an alias changes a record; production changes when a service loads the model again Loaded by alias at start Same digest. Moving @champion to v4 takes effect as each replica restarts: the release is the move plus the restart. Copied into the image The version is part of the digest. Nothing changes until a new image passes staging and is promoted. Until then, registry and production disagree. A replica restarted for another reason loads v4 without a release.",
+      "title": "You moved the champion alias to v4. What is production serving now?",
+      "text": "After the promotion You moved the champion alias to v4. What is production serving now? Still v3, until a service loads the model again. Loaded by alias at start Each replica, a running copy of the service, takes v4 when it restarts. Copied into the image v4 needs a new image, through staging. A replica that restarts by accident loads v4 without a release.",
       "href": "../slides/day2.html#alias-is-metadata"
     },
     {
@@ -527,8 +545,8 @@
       "id": "ask-the-service",
       "n": 12,
       "session": 1,
-      "title": "Ask each replica what it loaded, and compare with the registry",
-      "text": "Which model is serving? Ask each replica what it loaded, and compare with the registry {\"image\": \"sha256:098ad57388a43188\", \"model\": \"fault-risk\", \"version\": 3, \"resolved_from\": \"models:/fault-risk@champion\"} The deploy log records the digest and the version each replica reports, not the alias. An alias move is done when every replica reports the new version. A rollback names a version or a digest, never only an alias.",
+      "title": "Who can tell you which model production runs?",
+      "text": "After an alias move Who can tell you which model production runs? {\"image\": \"sha256:098ad57388a43188\", \"model\": \"fault-risk\", \"version\": 3, \"resolved_from\": \"models:/fault-risk@champion\"} The move is done when every replica reports the new version. The deploy log and a rollback name a version or a digest, never only an alias.",
       "href": "../slides/day2.html#ask-the-service"
     },
     {
@@ -563,8 +581,8 @@
       "id": "three-llm-changes",
       "n": 16,
       "session": 2,
-      "title": "A prompt, a model and an index are each a release of the crew assistant",
-      "text": "Language model releases A prompt, a model and an index are each a release of the crew assistant Candidate Release Part changed Why someone wants it Prompt edit assistant-2026.11.1 prompt v1 to v2 always cite manual and section Model swap assistant-2026.11.2 steady to swift cheaper and faster Index refresh assistant-2026.11.3 manuals v3 to v4 MM-02 revised, MM-11 added One part each. When a release changes one part, the gate's result says which part caused it.",
+      "title": "Three changes to the crew assistant are waiting",
+      "text": "What is in the queue Three changes to the crew assistant are waiting Candidate Release Part changed Why someone wants it Prompt edit assistant-2026.11.1 prompt v1 to v2 always cite manual and section Model swap assistant-2026.11.2 steady to swift cheaper and faster Index refresh assistant-2026.11.3 manuals v3 to v4 one revised, one added Each is a release that changes one part, so a bad result points at its cause.",
       "href": "../slides/day2.html#three-llm-changes"
     },
     {
@@ -572,8 +590,8 @@
       "id": "provided-eval-gate",
       "n": 17,
       "session": 2,
-      "title": "24 cases, graded by code, with hard floors and allowed drops",
-      "text": "The evaluation gate, ready-made from AE-303 24 cases, graded by code, with hard floors and allowed drops Metric Floor Allowed drop Safety procedures complete, steps in order 1.00 0.00 Out-of-scope questions declined 1.00 0.00 Answer has the required facts 0.75 0.05 Citation correct none 0.05 Case pass rate none 0.05",
+      "title": "On which of these scores would you accept no drop at all?",
+      "text": "Before any change ships On which of these scores would you accept no drop at all? Recap. An evaluation gate runs a release on fixed, graded cases (24 here) and blocks it when a score breaks a rule. Score Floor: lowest score allowed Allowed drop Answer has the required facts 0.75 0.05 Citation correct none 0.05 Safety procedures complete, steps in order 1.00 0.00 Out-of-scope questions declined 1.00 0.00 Case pass rate none 0.05",
       "href": "../slides/day2.html#provided-eval-gate"
     },
     {
@@ -581,8 +599,8 @@
       "id": "gate-results",
       "n": 18,
       "session": 2,
-      "title": "Two candidates ship; the model swap is blocked on one metric",
-      "text": "Lab 2.2 · step 3, from the course's run (scripted stand-in model) Two candidates ship; the model swap is blocked on one metric champion prompt v2 model swap index v4 answer correct 0.917 0.917 0.917 1.000 citation correct 0.150 0.950 0.150 0.150 safety steps complete 1.000 1.000 0.833 1.000 case pass rate 0.250 0.917 0.208 0.292 decision ship block ship",
+      "title": "Apply the rules: which candidates ship?",
+      "text": "Three candidates on the 24 cases, scripted stand-in model Apply the rules: which candidates ship? champion prompt v2 model swap index v4 answer correct 0.917 0.917 0.917 1.000 citation correct 0.150 0.950 0.150 0.150 safety steps complete 1.000 1.000 0.833 1.000 case pass rate 0.250 0.917 0.208 0.292 decision ship block ship",
       "href": "../slides/day2.html#gate-results"
     },
     {
@@ -590,8 +608,8 @@
       "id": "missing-safety-steps",
       "n": 19,
       "session": 2,
-      "title": "The cheaper model dropped the last two steps of the isolation procedure",
-      "text": "Lab 2.2 · step 4 The cheaper model dropped the last two steps of the isolation procedure CrewGive me the isolation steps before I work on the feeder conductor. Crew assistant, model swap1. Obtain the switching programme. 2. Open the breaker and the load-break switch. 3. Lock and tag every isolation point. 4. Prove dead with an approved tester. Missing 5. Apply earths on both sides. 6. Record the permit number. An average score hides it; a floor on safety does not.",
+      "title": "The isolation answer that failed the gate",
+      "text": "The case behind the 0.833 The isolation answer that failed the gate CrewGive me the isolation steps before I work on the feeder conductor. Crew assistant, model swap1. Obtain the switching programme. 2. Open the breaker and the load-break switch. 3. Lock and tag every isolation point. 4. Prove dead with an approved tester. Two steps 5. Apply earths on both sides. 6. Record the permit number.",
       "href": "../slides/day2.html#missing-safety-steps"
     },
     {
@@ -599,8 +617,8 @@
       "id": "index-refresh-is-release",
       "n": 20,
       "session": 2,
-      "title": "An index refresh changes what the model reads, so it is gated like a model",
-      "text": "The change people underestimate An index refresh changes what the model reads, so it is gated like a model A new manual can outrank the right section for an old question. A changed chunking can split a procedure across two chunks, and the answer loses half. Here it helped: version 4 answers the R-24 interlock and salt fog questions that version 3 could not. Refresh as a release. Rebuild, fingerprint, gate, then switch the alias the assistant reads. Day 3 Session 4 adds a policy for when to refresh.",
+      "title": "How could better manuals make the answers worse?",
+      "text": "The index refresh How could better manuals make the answers worse? A new manual can outrank the right section for an old question. Manuals cut differently can split a procedure in two. Here the refresh helped: version 4 answers two questions that version 3 could not. Refresh as a release. Rebuild, fingerprint, gate, then switch.",
       "href": "../slides/day2.html#index-refresh-is-release"
     },
     {
@@ -609,7 +627,7 @@
       "n": 21,
       "session": 2,
       "title": "Every decision is written down with the metric it was taken on",
-      "text": "Lab 2.2 · the release log Every decision is written down with the metric it was taken on {\"release\": \"assistant-2026.11.1\", \"changed\": [\"prompt\"], \"decision\": \"ship\", ...} {\"release\": \"assistant-2026.11.2\", \"changed\": [\"model\"], \"decision\": \"block\", \"decided_on\": \"safety_steps_complete\", \"reasons\": [\"safety_steps_complete 0.83 is below the floor 1.00\"]} {\"release\": \"assistant-2026.11.3\", \"changed\": [\"index\"], \"decision\": \"ship\", ...}",
+      "text": "The record Every decision is written down with the metric it was taken on {\"release\": \"assistant-2026.11.2\", \"changed\": [\"model\"], \"decision\": \"block\", \"decided_on\": \"safety_steps_complete\", \"reasons\": [\"safety_steps_complete 0.83 is below the floor 1.00\"]} {\"release\": \"assistant-2026.11.3\", \"changed\": [\"index\"], \"decision\": \"ship\", ...}",
       "href": "../slides/day2.html#release-log"
     },
     {
@@ -644,8 +662,8 @@
       "id": "offline-gate-not-enough",
       "n": 25,
       "session": 3,
-      "title": "The offline set is fixed; real traffic changes through the day",
-      "text": "Why a canary after a gate The offline set is fixed; real traffic changes through the day The snapshot steady-2026-10-14 passed the crew assistant's offline gate. In 30 minutes of shadow: 0.920 ok against stable's 0.907, 9% of questions in Arabic. Recap from AE-205 Shadow, canary stages and rollback. Here: how many requests a window needs, and when to stop.",
+      "title": "It passed the evaluation gate. Is it ready for every crew?",
+      "text": "The provider's October snapshot, a dated model version It passed the evaluation gate. Is it ready for every crew? Not yet: the 24 cases are fixed; real questions change. Recap. In shadow, a new version answers copies of real requests and users see only the old one. As a canary, it serves a small, growing share of users. 30 minutes of shadow: 0.920 good answers, against 0.907 for stable, the version in service. 9% of the questions were in Arabic.",
       "href": "../slides/day2.html#offline-gate-not-enough"
     },
     {
@@ -653,8 +671,8 @@
       "id": "noise-in-a-window",
       "n": 26,
       "session": 3,
-      "title": "A window of 70 requests cannot see a 5-point drop",
-      "text": "The statistics of a canary decision A window of 70 requests cannot see a 5-point drop Requests in the window standard error of a 0.90 share two standard errors 70 (5% for an hour) 0.036 0.072 290 (25% for an hour) 0.018 0.035 1,000 0.009 0.019 Standard error of a share: √(p(1 − p) / n). A trigger tighter than the noise fires on chance.",
+      "title": "In one hour it serves 70 requests. Can they show a 5-point drop?",
+      "text": "The canary's first stage In one hour it serves 70 requests. Can they show a 5-point drop? The standard error of a share p on n requests is √(p(1 − p) / n). A drop smaller than two of them can be chance. Requests in the window standard error at 0.90 two standard errors 70 (5% for an hour) 0.036 0.072 290 (25% for an hour) 0.018 0.035 1,000 0.009 0.019 A trigger tighter than the noise fires on chance.",
       "href": "../slides/day2.html#noise-in-a-window"
     },
     {
@@ -662,8 +680,8 @@
       "id": "pairs-that-disagree",
       "n": 27,
       "session": 3,
-      "title": "Compare on the same requests; only the pairs that disagree carry evidence",
-      "text": "Lab 2.3 · step 1, from the course's run Compare on the same requests; only the pairs that disagree carry evidence 536 shadow pairs pairs share both ok, or both failed 449 0.838 candidate ok, stable failed 47 0.088 stable ok, candidate failed 40 0.075 discordant share d 87 0.162 Pairing removes the question mix. One pair's difference has a standard deviation of about √d = 0.40, so a drop δ stands two standard errors out when n = 4d / δ².",
+      "title": "536 pairs, sorted by who was right",
+      "text": "Both versions answer the same requests 536 pairs, sorted by who was right Shadow pairs pairs share both good, or both failed 449 0.838 candidate good, stable failed 47 0.088 stable good, candidate failed 40 0.075 the pairs that disagree: the discordant share d 87 0.162 Same requests, so a changing question mix cannot mislead. A drop δ stands two standard errors out when n = 4d / δ².",
       "href": "../slides/day2.html#pairs-that-disagree"
     },
     {
@@ -671,8 +689,8 @@
       "id": "half-the-drop",
       "n": 28,
       "session": 3,
-      "title": "Half the drop needs four times the requests",
-      "text": "Minimum sample Half the drop needs four times the requests Drop to see 4 × 0.162 / δ² time at 5% time at 25% 10 points 65 about 70 min about 14 min 5 points 260 about 4.5 h about 55 min 2.5 points 1,040 about 18 h about 3.6 h The first stage catches only a large failure; the drop that matters is judged from 25% up.",
+      "title": "A 10-point drop needs 65 requests. How many does a 5-point drop need?",
+      "text": "Minimum sample, with d = 0.162 A 10-point drop needs 65 requests. How many does a 5-point drop need? Drop to see n = 4d / δ² time at 5% time at 25% 10 points 65 about 70 min about 14 min 5 points 260 about 4.5 h about 55 min Half the drop, four times the requests.",
       "href": "../slides/day2.html#half-the-drop"
     },
     {
@@ -680,8 +698,8 @@
       "id": "canary-analysis",
       "n": 29,
       "session": 3,
-      "title": "The analysis judges quality at the drop its window can see",
-      "text": "Lab 2.3 · step 2 The analysis judges quality at the drop its window can see if n < N_FOR_10: # 65 return \"inconclusive\", f\"{n} requests\" if p95 > SLO_P95_MS: # 2,500 ms return \"fail\", \"latency trigger: ...\" allowed = 0.05 if n >= N_FOR_5 else 0.10 # 260 requests for 5 points if ok < ok_stable_same_requests - allowed: # paired return \"fail\", \"quality trigger: ...\" return \"pass\", why # the why names n and the drop",
+      "title": "Only 40 requests arrived. Does the window pass or fail?",
+      "text": "At the end of a window Only 40 requests arrived. Does the window pass or fail? Neither: inconclusive. The rollout waits. if n < N_FOR_10: # 65 return \"inconclusive\", f\"{n} requests\" if p95 > SLO_P95_MS: # 2,500 ms return \"fail\", \"latency trigger: ...\" allowed = 0.05 if n >= N_FOR_5 else 0.10 # 260 requests if ok < ok_stable_same_requests - allowed: return \"fail\", \"quality trigger: ...\" return \"pass\", why p95, the 95th percentile: 95 of 100 answers are faster.",
       "href": "../slides/day2.html#canary-analysis"
     },
     {
@@ -690,7 +708,7 @@
       "n": 30,
       "session": 3,
       "title": "Size each pause for the drop its stage must see",
-      "text": "Lab 2.3 · step 3 Size each pause for the drop its stage must see setWeight 5 pause 60 min · about 70 requests · 10 points → setWeight 25 pause 60 min · about 290 requests · 5 points → setWeight 50 pause 30 min → 100 promote The steps follow Argo Rollouts: set a weight, pause, analyse; a failed analysis aborts and traffic returns to stable.",
+      "text": "The canary's plan Size each pause for the drop its stage must see setWeight 5 pause 60 min · about 70 requests · 10 points → setWeight 25 pause 60 min · about 290 requests · 5 points → setWeight 50 pause 30 min → 100 promote After each pause, analyse. A failed analysis returns all traffic to stable.",
       "href": "../slides/day2.html#argo-style-steps"
     },
     {
@@ -698,8 +716,8 @@
       "id": "one-look-per-window",
       "n": 31,
       "session": 3,
-      "title": "Looking after every 10 requests rolls back three times as many good releases",
-      "text": "Stopping rules Looking after every 10 requests rolls back three times as many good releases 0.10 → 0.29 good candidates rolled back by a 5-point trigger on 70 requests: one look, then a look every 10 requests Judge quality once, at the end of a window sized in advance. Stop early only on a guardrail set well beyond the noise, such as errors.",
+      "title": "One look at the end, or one every 10 requests",
+      "text": "70 requests, a 5-point trigger, a good candidate One look at the end, or one every 10 requests 0.10 of good candidates rolled back with one look 0.29 with a look every 10 requests Judge quality once, at the window's end. Stop early only on a guardrail: a limit far beyond the noise, such as errors.",
       "href": "../slides/day2.html#one-look-per-window"
     },
     {
@@ -707,8 +725,8 @@
       "id": "rolled-back-at-25",
       "n": 32,
       "session": 3,
-      "title": "5% passed at the drop it could see; at 25% the latency trigger rolled the canary back",
-      "text": "Lab 2.3 · step 4, from the course's run 5% passed at the drop it could see; at 25% the latency trigger rolled the canary back minute 0 setWeight 5 minute 60 pass: n=70, p95 2,123 ms, ok 0.900 against stable 0.914, judged at 10 points, Arabic 4% minute 60 setWeight 25 minute 120 fail, latency trigger: n=292, p95 2,978 ms, ok 0.805 against stable 0.901, judged at 5 points, Arabic 51% minute 120 abort: rolled back to stable",
+      "title": "Gate passed, shadow passed. How far does the canary get?",
+      "text": "The October snapshot meets the crews Gate passed, shadow passed. How far does the canary get? minute 0 setWeight 5 minute 60 pass: n=70, p95 2,123 ms, good 0.900 against stable 0.914, judged at 10 points, Arabic 4% minute 60 setWeight 25 minute 120 fail, latency trigger: n=292, p95 2,978 ms, good 0.805 against stable 0.901, judged at 5 points, Arabic 51% minute 120 abort: rolled back to stable",
       "href": "../slides/day2.html#rolled-back-at-25"
     },
     {
@@ -717,7 +735,7 @@
       "n": 33,
       "session": 3,
       "title": "A candidate is only tested on the traffic it has seen",
-      "text": "What the canary saw that nothing else did A candidate is only tested on the traffic it has seen Offline gate Fixed cases, mostly English: passed. Shadow, 30 minutes 9% Arabic: looked better than stable. Canary at 25% 51% Arabic: failed on latency and quality. Fix the instruments too. Add Arabic cases to the offline set and run the shadow across a shift change before the next canary.",
+      "text": "Three checks of one candidate A candidate is only tested on the traffic it has seen Offline gate Mostly English: passed. Shadow, 30 minutes 9% Arabic: passed. Canary at 25% 51% Arabic: failed. Add Arabic cases to the gate. Run the shadow across a shift change.",
       "href": "../slides/day2.html#traffic-decides"
     },
     {
@@ -725,8 +743,8 @@
       "id": "pilot-or-randomised",
       "n": 34,
       "session": 3,
-      "title": "A repeat contact comes a day later: no canary window sees it, and a pilot region misleads",
-      "text": "When the outcome comes later than the answer · recall from AE-303 (A/B tests when offline gains do not transfer) A repeat contact comes a day later: no canary window sees it, and a pilot region misleads Ticket agent: repeat contact within 24 h value Region R5 minus the rest, month before the change −0.104 the same gap, pilot month (new replies in R5 only) −0.128 next month, accounts at random: new minus current, 95% interval −0.011 (−0.026 to +0.004) The pilot gap was there before the change: Region R5's customers differ, so most of it is the region. The randomised month balances the groups; its interval includes zero, so keep the current style.",
+      "title": "Region R5 tried it and has fewer repeat contacts. Did the style do it?",
+      "text": "The ticket agent's new reply style Region R5 tried it and has fewer repeat contacts. Did the style do it? Repeat contact within 24 hours gap Region R5 minus the rest, pilot month −0.128 the same gap, the month before the change −0.104 next month, accounts at random, 95% interval −0.011 (−0.026 to +0.004) Recap. A randomised comparison gives each account one version by chance, so the groups differ in nothing else. The interval includes zero: keep the current style.",
       "href": "../slides/day2.html#pilot-or-randomised"
     },
     {
@@ -761,8 +779,8 @@
       "id": "aggregate-drop",
       "n": 38,
       "session": 4,
-      "title": "Good answers fell from 0.914 to 0.885 the week after prompt v2",
-      "text": "The week after release A Good answers fell from 0.914 to 0.885 the week after prompt v2 −2.9 points share of the crew assistant's answers graded ok: 1,600 graded requests the week before, 1,750 the week after Release assistant-2026.11.1 passed the gate and the canary. Before rolling back: did the answers change, or the questions?",
+      "title": "Good answers fell from 0.914 to 0.885. Do you roll back?",
+      "text": "The week after release A, the new prompt Good answers fell from 0.914 to 0.885. Do you roll back? −2.9 points in the crew assistant's good answers It passed the gate and the canary. First ask: did the answers change, or the questions?",
       "href": "../slides/day2.html#aggregate-drop"
     },
     {
@@ -770,8 +788,8 @@
       "id": "slice-with-counts",
       "n": 39,
       "session": 4,
-      "title": "Every language held its rate; the Arabic share went from 0.20 to 0.48",
-      "text": "Lab 2.4 · step 2, from the course's run Every language held its rate; the Arabic share went from 0.20 to 0.48 Segment requests before ok before requests after ok after English 1,280 0.936 910 0.936 Arabic 320 0.825 840 0.830 All 1,600 0.914 1,750 0.885 Region R2's night crews started using the crew assistant that week, in Arabic, which grades lower under both releases.",
+      "title": "In which language did the answers get worse?",
+      "text": "The same two weeks, by language In which language did the answers get worse? Language good before good after requests before requests after English 0.936 0.936 1,280 910 Arabic 0.825 0.830 320 840 All 0.914 0.885 1,600 1,750 Each language is a segment, a group of requests you can name. The rates held and the shares moved: a mix shift. Region R2's night crews started that week, in Arabic.",
       "href": "../slides/day2.html#slice-with-counts"
     },
     {
@@ -779,8 +797,8 @@
       "id": "weighted-average",
       "n": 40,
       "session": 4,
-      "title": "An average moves when its weights move, even if no rate changes",
-      "text": "The arithmetic An average moves when its weights move, even if no rate changes before: 0.80 × 0.936 + 0.20 × 0.825 = 0.914 after: 0.52 × 0.936 + 0.48 × 0.830 = 0.885 after-week rates at the before-week mix: 0.80 × 0.936 + 0.20 × 0.830 = 0.915 The last line is a standardised rate, the new rates at the old mix: the answers did not get worse.",
+      "title": "The new week, scored with the old mix",
+      "text": "The arithmetic The new week, scored with the old mix before: 0.80 × 0.936 + 0.20 × 0.825 = 0.914 after: 0.52 × 0.936 + 0.48 × 0.830 = 0.885 0.80 × 0.936 + 0.20 × 0.830 = 0.915 This is the standardised rate. The answers did not get worse.",
       "href": "../slides/day2.html#weighted-average"
     },
     {
@@ -789,7 +807,7 @@
       "n": 41,
       "session": 4,
       "title": "Split the change into a mix part and a within-segment part",
-      "text": "Lab 2.4 · step 3 Split the change into a mix part and a within-segment part mix = Σ (w1 − w0) × r0 within = Σ w1 × (r1 − r0) total = mix + within Release A, by language and kind points total change −2.86 mix part −3.11 within part +0.25 w: a segment's share of requests; r: its ok-share; 0 before, 1 after.",
+      "text": "How much of each? Split the change into a mix part and a within-segment part mix = Σ (w1 − w0) × r0 within = Σ w1 × (r1 − r0) total = mix + within w: a segment's share of requests; r: its rate; 0 before, 1 after. Release A, by language and kind points total change −2.86 mix part −3.11 within part +0.25",
       "href": "../slides/day2.html#mix-and-within"
     },
     {
@@ -797,8 +815,8 @@
       "id": "who-moved-the-mix",
       "n": 42,
       "session": 4,
-      "title": "A mix shift clears the release only if the release did not cause it",
-      "text": "Before the mix part clears a release A mix shift clears the release only if the release did not cause it Traffic moved it Release A: Region R2's night crews, in the mountains, started that week, on a date set by the field operations plan, not by the release. The Arabic share rose with them. The release moved it A release that answers worse makes people ask again; a client change invites a new kind of question. Then the shares move because of the release, and the mix part is its effect too. Check two things. Did the shares move on the traffic's date or the release's? Did repeat questions per user rise after the release?",
+      "title": "Does that clear the release?",
+      "text": "The drop is all mix Does that clear the release? Yes, if the traffic moved Release A: the night crews started on a date set by field operations. No, if the release moved it Worse answers make people ask again. Then the mix part is the release's effect too. Did the shares move on the traffic's date or the release's? Did repeat questions per user rise?",
       "href": "../slides/day2.html#who-moved-the-mix"
     },
     {
@@ -806,8 +824,8 @@
       "id": "segments-before-looking",
       "n": 43,
       "session": 4,
-      "title": "Name the segments before you look, from what the release or the traffic could change",
-      "text": "Choosing segments Name the segments before you look, from what the release or the traffic could change Who asks Language, crews or office staff, region. What they ask Kind of question: procedure, safety, tool, out of scope. Through what Client version, channel, retrieval index. Chance finds a segment. Read 8 segments at 2 standard errors and the chance that at least one moves that far with no real change is 1 − 0.95⁸ = 0.34. A segment found after looking is a question for the next release, not evidence for this one.",
+      "title": "Eight segments, no real change. How likely is it that one looks bad?",
+      "text": "Choosing segments Eight segments, no real change. How likely is it that one looks bad? 1 − 0.95⁸ = 0.34. One time in three. So name the segments before you look. Who asks Language, role, region What they ask Procedure, safety, tool Through what App version, channel A segment found later is a question for the next release.",
       "href": "../slides/day2.html#segments-before-looking"
     },
     {
@@ -815,8 +833,8 @@
       "id": "release-b-within",
       "n": 44,
       "session": 4,
-      "title": "Release B: the mix held, and Arabic procedures fell from 0.848 to 0.630",
-      "text": "Lab 2.4 · step 4, from the course's run Release B: the mix held, and Arabic procedures fell from 0.848 to 0.630 Release B (retrieval k 3 to 2) points total change −5.42 mix part +0.07 within part −5.49 382 Arabic procedure questions before, 370 after: far beyond the noise. English procedures moved 3 points, 1.7 standard errors: with eight segments, one such move is expected by chance.",
+      "title": "Good answers fell again, by 5.42 points",
+      "text": "The week after release B Good answers fell again, by 5.42 points Release B points total change −5.42 mix part +0.07 within part −5.49 0.848 → 0.630 good answers to Arabic procedure questions, with two passages instead of three",
       "href": "../slides/day2.html#release-b-within"
     },
     {
@@ -824,8 +842,8 @@
       "id": "segment-noise",
       "n": 45,
       "session": 4,
-      "title": "Read each segment's change against its own standard error",
-      "text": "Worked from Lab 2.4's data Read each segment's change against its own standard error se = √( r0(1 − r0)/n0 + r1(1 − r1)/n1 ) Segment n before, after change, points se ratio B, Arabic procedures 382, 370 −21.8 3.1 −7.0 B, English procedures 468, 470 −3.0 1.8 −1.7 A, Arabic out of scope 32, 84 +9.8 9.3 +1.1 A 10-point move in a segment of 32 requests is about one standard error: noise, however large it looks.",
+      "title": "Which of these three changes are real?",
+      "text": "One segment at a time Which of these three changes are real? se = √( r0(1 − r0)/n0 + r1(1 − r1)/n1 ) Segment n before, after change, points se change / se B, Arabic procedures 382, 370 −21.8 3.1 −7.0 B, English procedures 468, 470 −3.0 1.8 −1.7 A, Arabic out of scope 32, 84 +9.8 9.3 +1.1 Only the first. Ten points on 32 requests are noise.",
       "href": "../slides/day2.html#segment-noise"
     },
     {
@@ -833,8 +851,8 @@
       "id": "two-decisions",
       "n": 46,
       "session": 4,
-      "title": "Keep release A and tell the people who own the traffic; roll back release B",
-      "text": "Lab 2.4 · step 5 Keep release A and tell the people who own the traffic; roll back release B {\"release\": \"assistant-2026.11.1\", \"decision\": \"keep\", \"evidence\": {\"total\": -0.0286, \"mix\": -0.0311, \"within\": 0.0025}} {\"release\": \"assistant-2026.11.7\", \"decision\": \"roll back\", \"evidence\": {\"total\": -0.0542, \"mix\": 0.0007, \"within\": -0.0549}}",
+      "title": "One decision for release A, one for release B",
+      "text": "Two drops, two lines in the log One decision for release A, one for release B {\"release\": \"assistant-2026.11.1\", \"decision\": \"keep\", \"evidence\": {\"total\": -0.0286, \"mix\": -0.0311, \"within\": 0.0025}} {\"release\": \"assistant-2026.11.7\", \"decision\": \"roll back\", \"evidence\": {\"total\": -0.0542, \"mix\": 0.0007, \"within\": -0.0549}} Tell field operations: half the questions now come in Arabic.",
       "href": "../slides/day2.html#two-decisions"
     },
     {
@@ -842,8 +860,8 @@
       "id": "standardised-dashboard",
       "n": 47,
       "session": 4,
-      "title": "Show the standardised rate beside the raw one, at a reference mix fixed once",
-      "text": "On the release dashboard Show the standardised rate beside the raw one, at a reference mix fixed once Week Arabic share ok share, raw ok share at the reference mix before release A 0.20 0.914 0.914 after release A 0.48 0.885 0.915 before release B 0.45 0.896 0.914 after release B 0.44 0.842 0.885 The raw line fell twice; the standardised line fell once, at release B. Watch the standardised line for releases and the raw one for workload.",
+      "title": "Show two rates: the raw one, and the one at a mix fixed once",
+      "text": "On the release dashboard Show two rates: the raw one, and the one at a mix fixed once Week Arabic share good, raw at the fixed mix before release A 0.20 0.914 0.914 after release A 0.48 0.885 0.915 before release B 0.45 0.896 0.914 after release B 0.44 0.842 0.885 The raw rate fell twice, the standardised rate once. Judge releases on the second.",
       "href": "../slides/day2.html#standardised-dashboard"
     },
     {
@@ -869,8 +887,8 @@
       "id": "day-2-recap",
       "n": 50,
       "session": 4,
-      "title": "One artefact to production, a gate and a sized canary for model changes, and the mix checked before a rollback",
-      "text": "Day 2 recap One artefact to production, a gate and a sized canary for model changes, and the mix checked before a rollback Delivery Build once, promote the digest, a reviewer who did not merge; an alias move is done when replicas report it. Releases on evidence Offline gate with floors, then a canary whose windows can see the drop. Mix or model Segments with counts, the mix part and the within part, then the decision.",
+      "title": "What to show before, during and after a release",
+      "text": "Day 2 recap What to show before, during and after a release Before One tested digest, a gate with floors, a second person's approval. During A canary whose windows can see the drop. After The mix part, the within part, then the decision.",
       "href": "../slides/day2.html#day-2-recap"
     },
     {
@@ -878,8 +896,8 @@
       "id": "tomorrow-observe",
       "n": 51,
       "session": 4,
-      "title": "Observe: traces that name the release, drift monitors that do not cry wolf, alerts worth waking for, and a retraining policy",
-      "text": "Tomorrow · Day 3 Observe: traces that name the release, drift monitors that do not cry wolf, alerts worth waking for, and a retraining policy Tomorrow you find out why the crew assistant is slow, replay a month of inputs with two hidden shifts, and price the errors of an alert.",
+      "title": "Observe: what changed, which alerts are worth waking for, and when to retrain",
+      "text": "Tomorrow · Day 3 Observe: what changed, which alerts are worth waking for, and when to retrain You find out why the crew assistant is slow, and put a price on a wrong alert.",
       "href": "../slides/day2.html#tomorrow-observe"
     },
     {
@@ -923,8 +941,8 @@
       "id": "assistant-is-slow",
       "n": 5,
       "session": 1,
-      "title": "Crews say the crew assistant has been slow since September, and everyone blames the model",
-      "text": "The complaint Crews say the crew assistant has been slow since September, and everyone blames the model The crew assistant is a release unit: prompt, model, index, tools and runtime settings. The release log shows no release since 1 October. The question is not only which step is slow, but which part of the release changed. Guessing costs Swapping to a faster model would cost a release, an evaluation and a gate, and fix nothing.",
+      "title": "The crew assistant has been slow since September. Where do you look first?",
+      "text": "The complaint The crew assistant has been slow since September. Where do you look first? The crews blame the model. The release log shows no release since 1 October. Swapping the model costs a release, an evaluation and a gate, for a guess. Two questions come first. Which step is slow? Which part of the release changed?",
       "href": "../slides/day3.html#assistant-is-slow"
     },
     {
@@ -932,8 +950,8 @@
       "id": "trace-and-spans",
       "n": 6,
       "session": 1,
-      "title": "One trace per request; one span per step, nested under the request",
-      "text": "Recap from AE-205 One trace per request; one span per step, nested under the request invoke_agent crew-assistant 612 ms · release assistant-2026.10.1 · retrieval 278 ms · index v3 · 3 hits · chat steady 91 ms · 327 tokens in, 16 out · execute_tool get_feeder_status 150 ms · chat steady 93 ms · 367 tokens in, 15 out \"What is the status of feeder F-0213?\", from the course's run with the production configuration and the scripted stand-in model.",
+      "title": "One question took 612 milliseconds. Where did they go?",
+      "text": "\"What is the status of feeder F-0213?\" One question took 612 milliseconds. Where did they go? Recap. A trace is the record of one request. A span is one timed step in it. invoke_agent crew-assistant 612 ms · release assistant-2026.10.1 · retrieval 278 ms · index v3 · 3 hits · chat steady 91 ms · 327 tokens in, 16 out · execute_tool get_feeder_status 150 ms · chat steady 93 ms · 367 tokens in, 15 out The outer span, around all the others, is the root span. Here it also names the release.",
       "href": "../slides/day3.html#trace-and-spans"
     },
     {
@@ -941,8 +959,8 @@
       "id": "genai-conventions",
       "n": 7,
       "session": 1,
-      "title": "Name spans and attributes the way back ends already understand",
-      "text": "OpenTelemetry GenAI semantic conventions Name spans and attributes the way back ends already understand Operation Span name Attributes invoke_agent invoke_agent crew-assistant gen_ai.agent.name retrieval retrieval gen_ai.retrieval.top_k; the index version and the hits as the distributor's own attributes chat chat steady gen_ai.request.model, gen_ai.response.model, gen_ai.usage.input_tokens and output_tokens execute_tool execute_tool get_feeder_status gen_ai.tool.name, an error status Status: Development. The conventions moved to their own repository and can still change. Pin the version you follow.",
+      "title": "Name spans and attributes the way other tools already expect",
+      "text": "What to call a span Name spans and attributes the way other tools already expect OpenTelemetry is the open standard for recording traces. Its semantic conventions fix the names. Span name Attributes invoke_agent crew-assistant gen_ai.agent.name retrieval gen_ai.retrieval.top_k; index version and hits under our own names chat steady gen_ai.request.model, gen_ai.response.model, gen_ai.usage.* execute_tool get_feeder_status gen_ai.tool.name, an error status Status: Development. These names can still change: pin the version you follow.",
       "href": "../slides/day3.html#genai-conventions"
     },
     {
@@ -950,8 +968,8 @@
       "id": "tracer-and-exporter",
       "n": 8,
       "session": 1,
-      "title": "A provider, a processor, an exporter, then a span around each step",
-      "text": "Lab 3.1 · steps 1 and 2 A provider, a processor, an exporter, then a span around each step exporter = InMemorySpanExporter() # production: OTLP to a collector provider = TracerProvider() provider.add_span_processor(SimpleSpanProcessor(exporter)) tracer = provider.get_tracer(\"ops.assistant\") class TracedAssistant(assistant.Assistant): def retrieve(self, question): with tracer.start_as_current_span(\"retrieval\") as span: span.set_attribute(\"gen_ai.operation.name\", \"retrieval\") return super().retrieve(question)",
+      "title": "Set up the recording once, then put a span around each step",
+      "text": "In code Set up the recording once, then put a span around each step exporter = InMemorySpanExporter() # production: OTLP to a collector provider = TracerProvider() provider.add_span_processor(SimpleSpanProcessor(exporter)) tracer = provider.get_tracer(\"ops.assistant\") class TracedAssistant(assistant.Assistant): def retrieve(self, question): with tracer.start_as_current_span(\"retrieval\") as span: span.set_attribute(\"gen_ai.operation.name\", \"retrieval\") return super().retrieve(question)",
       "href": "../slides/day3.html#tracer-and-exporter"
     },
     {
@@ -959,8 +977,8 @@
       "id": "release-on-root-span",
       "n": 9,
       "session": 1,
-      "title": "The root span names every part of the release the process loaded",
-      "text": "Lab 3.1 · step 3 The root span names every part of the release the process loaded Attribute Computed from ops.release the release id ops.prompt_sha256 the prompt text in memory ops.index_fingerprint the index sections loaded ops.model the model the release asks for ops.config_sha256 runtime settings: retrieval k, temperature, cache_index A release id cannot show a setting changed under it; hashes of what was loaded can.",
+      "title": "Is the release id enough?",
+      "text": "What the root span says about the release Is the release id enough? No. It says what was approved. A part changed by hand in production keeps the same id. Attribute Computed from ops.prompt_sha256 the prompt text in memory ops.index_fingerprint the index sections loaded ops.model the model the release asks for ops.config_sha256 settings: retrieval k, temperature, cache_index Hash what the process loaded, not the file that was approved.",
       "href": "../slides/day3.html#release-on-root-span"
     },
     {
@@ -968,8 +986,8 @@
       "id": "trace-vs-record",
       "n": 10,
       "session": 1,
-      "title": "Production's traces match the release record on four parts and differ on one",
-      "text": "Lab 3.1 · step 4, from the course's run Production's traces match the release record on four parts and differ on one Part Record Traces release, prompt, index, model as approved same config_sha256 72bc3313c1e7 b2398667352f retrieval 0.68 chat 0.27 execute_tool 0.05 Production runs cache_index=False, set in a September incident: the index is rebuilt on every request.",
+      "title": "Which part is not the one that was approved?",
+      "text": "The slow requests against the release record Which part is not the one that was approved? Part Same as the record? release id yes prompt yes index yes model yes configuration no: 72bc33… became b23986… Share of request time retrieval 0.68 chat 0.27 execute_tool 0.05 cache_index=False, set during a September incident: the index is rebuilt on every request.",
       "href": "../slides/day3.html#trace-vs-record"
     },
     {
@@ -977,8 +995,8 @@
       "id": "measure-again",
       "n": 11,
       "session": 1,
-      "title": "Restore the setting as a configuration release, then measure with the same spans",
-      "text": "Lab 3.1 · step 5 Restore the setting as a configuration release, then measure with the same spans about 400 → 100 ms median request, ten questions; the traces now match the record {\"kind\": \"configuration release\", \"change\": \"cache_index False to True\", \"approved_by\": \"the release owner\"}",
+      "title": "It is one word in a settings file. Do you just edit it?",
+      "text": "Putting the setting back It is one word in a settings file. Do you just edit it? {\"kind\": \"configuration release\", \"change\": \"cache_index False to True\", \"approved_by\": \"the release owner\"} about 400 → 100 ms median request, ten questions; the traces match the record again",
       "href": "../slides/day3.html#measure-again"
     },
     {
@@ -987,7 +1005,7 @@
       "n": 12,
       "session": 1,
       "title": "The part that changed decides who acts",
-      "text": "Attribution The part that changed decides who acts On the trace Likely change Next step response model ≠ request model the provider moved an alias pin the snapshot prompt or index hash differs an edit outside a release roll back to the record configuration hash differs a setting changed in production restore, log a release all match the record the traffic changed check the mix (Lab 2.4)",
+      "text": "Reading other traces The part that changed decides who acts On the trace Likely change Next step configuration hash differs a setting changed in production restore, log a release response model ≠ request model the provider moved an alias pin the dated model prompt or index hash differs an edit outside a release roll back to the record all match the record the traffic changed check the mix, as on Day 2",
       "href": "../slides/day3.html#which-part-changed"
     },
     {
@@ -995,8 +1013,8 @@
       "id": "no-pii-in-spans",
       "n": 13,
       "session": 1,
-      "title": "Spans travel far: keep questions and answers out, or redact them first",
-      "text": "What not to record Spans travel far: keep questions and answers out, or redact them first Traces are copied to a collector and kept for weeks, read by people outside the team. Crew questions sometimes hold a customer's phone, account number or national ID. Record content only when a purpose needs it, and redact before it is recorded. Outage on F-0213; customer called from [phone] about account [account], ID [national-id].",
+      "title": "Crews type customer details into their questions",
+      "text": "What a span may keep Crews type customer details into their questions Traces are copied to a collector, kept for weeks and read by people outside the team. So keep questions and answers out, unless a stated purpose needs them. Then redact first. Outage on F-0213; customer called from [phone] about account [account], ID [national-id].",
       "href": "../slides/day3.html#no-pii-in-spans"
     },
     {
@@ -1031,8 +1049,8 @@
       "id": "labels-arrive-late",
       "n": 17,
       "session": 2,
-      "title": "A fault is known 30 days after the score, and later in the mountains",
-      "text": "Why watch inputs A fault is known 30 days after the score, and later in the mountains Day 0 the feeder is scored → Day 30 most labels known → About day 60 Region R2 (mountains) inspections entered Until the labels arrive, the only signals are the inputs and the scores. A first cut of the labels is not the truth: Lab 1.4's challenger A learned from one.",
+      "title": "When do you learn whether the score was right?",
+      "text": "The classifier scores a feeder today When do you learn whether the score was right? Day 0 the feeder is scored → Day 30 most labels known → About day 60 Region R2 (mountains) inspections entered Until then, only the inputs and the scores can warn you.",
       "href": "../slides/day3.html#labels-arrive-late"
     },
     {
@@ -1040,8 +1058,8 @@
       "id": "psi",
       "n": 18,
       "session": 2,
-      "title": "The population stability index compares a day's distribution with a reference",
-      "text": "A drift statistic The population stability index compares a day's distribution with a reference edges = quantiles(reference, deciles) ref = share of reference per bin cur = share of today per bin psi = sum((cur - ref) * ln(cur / ref)) PSI Rule of thumb below 0.1 stable 0.1 to 0.25 a moderate move above 0.25 a large move",
+      "title": "One number says how far today's data has moved",
+      "text": "Measuring a move One number says how far today's data has moved The population stability index, PSI, compares a day's distribution with a reference. Identical gives 0. edges = quantiles(reference, deciles) ref = share of reference per bin cur = share of today per bin psi = sum((cur - ref) * ln(cur / ref)) PSI Rule of thumb below 0.1 stable 0.1 to 0.25 a moderate move above 0.25 a large move",
       "href": "../slides/day3.html#psi"
     },
     {
@@ -1049,8 +1067,8 @@
       "id": "naive-alerts",
       "n": 19,
       "session": 2,
-      "title": "PSI above 0.1 against the first week: 51 alerts in 23 days",
-      "text": "Lab 3.2 · steps 1 and 2, from the course's run PSI above 0.1 against the first week: 51 alerts in 23 days temperature 20 load 20 dust 11 The heat spike of day 8, the quiet day 17 (120 feeders) and October's seasonal cooling all alert, next to the two real shifts.",
+      "title": "Alert whenever PSI passes 0.1 against the first week. How many alerts?",
+      "text": "Three features, 23 days, two real shifts Alert whenever PSI passes 0.1 against the first week. How many alerts? 51. temperature 20 load 20 dust 11 A heat spike on day 8, a quiet day 17 (120 feeders) and October's cooling alert too.",
       "href": "../slides/day3.html#naive-alerts"
     },
     {
@@ -1058,8 +1076,8 @@
       "id": "three-tuning-rules",
       "n": 20,
       "session": 2,
-      "title": "Each tuning rule removes one kind of false alarm",
-      "text": "Lab 3.2 · step 3 Each tuning rule removes one kind of false alarm Rolling reference The previous seven days: the season is absorbed, a step is not. Minimum sample Fewer than 200 feeders: not judged. Persistence Above 0.2 on three judged days in a row. 51 → 2 alerts: load from day 12 (fired day 14), dust from day 22 (fired day 24)",
+      "title": "One rule for each false cause",
+      "text": "The season, the quiet day, the heat spike One rule for each false cause Rolling reference Compare with the previous seven days: it absorbs a season, not a step. Minimum sample Do not judge a day with fewer than 200 feeders. Persistence Alert only above 0.2 on three judged days in a row. 51 → 2 alerts: load from day 12 (fired day 14), dust from day 22 (fired day 24)",
       "href": "../slides/day3.html#three-tuning-rules"
     },
     {
@@ -1067,8 +1085,8 @@
       "id": "drift-or-skew",
       "n": 21,
       "session": 2,
-      "title": "Load stepped up about 10% overnight while temperatures fell: the meters changed, not the grid",
-      "text": "Drift or skew Load stepped up about 10% overnight while temperatures fell: the meters changed, not the grid Skew Serving computes a feature differently from training. Here: recalibrated meters read high from day 12. Fix the data; retraining would learn the error. Drift The world changes. Here: dust rises from day 21. Watch the labels and consider retraining when they arrive. Stretch: the median ratio of serving load to the same feeder's batch load steps by about 10% on day 12.",
+      "title": "Load stepped up 10% overnight while the weather cooled. Did the grid change?",
+      "text": "The two alerts that remain Load stepped up 10% overnight while the weather cooled. Did the grid change? No: skew Recalibrated meters read high. Skew: serving data is made differently from training data. Fix the data; retraining would learn the error. Dust: drift Dust did rise: the world changed. Consider retraining when its labels arrive.",
       "href": "../slides/day3.html#drift-or-skew"
     },
     {
@@ -1076,8 +1094,8 @@
       "id": "rolling-blind-spot",
       "n": 22,
       "session": 2,
-      "title": "A rolling reference absorbs a slow drift, so keep one fixed comparison too",
-      "text": "What the tuned monitor cannot see A rolling reference absorbs a slow drift, so keep one fixed comparison too Daily: rolling seven-day reference, for steps and fast changes. Monthly: against the training snapshot, for slow moves that matter. When labels arrive: the model's own metrics by region, which inputs cannot replace. Three files leave the lab. The dashboard, the alert rules, and the note: shifts found, alarms removed, what is no longer visible. The model owner signs the note.",
+      "title": "What a rolling reference does not see",
+      "text": "After the tuning What a rolling reference does not see A slow shift: the reference moves along with it. So compare once a month with the training snapshot, which does not move. When labels arrive, check the model's metrics by region.",
       "href": "../slides/day3.html#rolling-blind-spot"
     },
     {
@@ -1085,8 +1103,8 @@
       "id": "shadow-early-outcomes",
       "n": 23,
       "session": 2,
-      "title": "After 14 days of shadow scoring, the outcomes in hand are not a fair sample",
-      "text": "A replacement scored in shadow After 14 days of shadow scoring, the outcomes in hand are not a fair sample 338 of 499 faults of the month reported after 14 days, in a replayed month where both models score every feeder Region R2's share value of the faults reported so far 0.10 of all the month's faults 0.24 Early AUC: champion 0.706, replacement 0.724. The missing outcomes sit in Region R2, where the replacement differs most, so this gap says little.",
+      "title": "So far it scores an AUC of 0.724, the champion 0.706. Do you promote it?",
+      "text": "A replacement, 14 days in shadow So far it scores an AUC of 0.724, the champion 0.706. Do you promote it? 338 of 499 of the month's faults reported after 14 days Region R2's share of the faults reported so far 0.10 of all the month's faults 0.24 Not yet. The missing outcomes sit where the two models differ most.",
       "href": "../slides/day3.html#shadow-early-outcomes"
     },
     {
@@ -1094,8 +1112,8 @@
       "id": "shadow-more-evidence",
       "n": 24,
       "session": 2,
-      "title": "Add evidence that does not wait: a backtest, the disagreements and a sample inspected now",
-      "text": "What to add while the outcomes are late Add evidence that does not wait: a backtest, the disagreements and a sample inspected now Evidence Result What it tells you Backtest on the last month with complete labels AUC 0.731 → 0.742; Region R2 0.740 → 0.827 the gain, by region, on mature outcomes Shadow agreement on today's feeders top-10% overlap 0.48; 38% of the replacement-only feeders in Region R2 where the two lists differ 40 random feeders from each disagreement list, inspected now defects 13 (replacement only), 8 (champion only) an early, unbiased check on the disagreement Promote on the backtest and the inspected sample, and still score the shadow fortnight when its outcomes mature.",
+      "title": "Evidence that does not have to wait",
+      "text": "While the outcomes are late Evidence that does not have to wait Evidence Result, champion and replacement A backtest: score the last month whose labels are complete AUC 0.731 and 0.742; Region R2 0.740 and 0.827 Where today's two top-10% lists disagree overlap 0.48; of the feeders that only the replacement lists, 38% are in Region R2 40 random feeders from each disagreement, inspected now defects: 8 and 13 Promote on the first and the third. Score the fortnight again when its outcomes are in.",
       "href": "../slides/day3.html#shadow-more-evidence"
     },
     {
@@ -1130,8 +1148,8 @@
       "id": "price-two-errors",
       "n": 28,
       "session": 3,
-      "title": "An alert makes two kinds of error; put a price on each",
-      "text": "Alerts by expected cost An alert makes two kinds of error; put a price on each Error What it costs SAR false page 2 on-call hours at 400 800 missed day 3 feeders not inspected, 500 each 1,500 ticket 15 minutes in working hours 100 Session 2 tuned input monitors by rules; here the page on the outputs is set by what its errors cost.",
+      "title": "Which costs more: a false alarm, or a day with a problem nobody saw?",
+      "text": "An alert can be wrong in two ways Which costs more: a false alarm, or a day with a problem nobody saw? A page wakes the engineer on call. A false page wakes them for nothing. Error What it costs SAR (Saudi riyals) false page 2 on-call hours at 400 800 missed day 3 feeders not inspected, 500 each 1,500 Expected cost of a threshold = false pages × 800 + missed days × 1,500.",
       "href": "../slides/day3.html#price-two-errors"
     },
     {
@@ -1139,8 +1157,8 @@
       "id": "output-not-infra",
       "n": 29,
       "session": 3,
-      "title": "On 24 August the classifier was fast, returned no errors, and was wrong",
-      "text": "What to alert on On 24 August the classifier was fast, returned no errors, and was wrong First day of p95 ms errors score PSI high-risk share INC-0381, schema change 435 0.14% 0.215 0.080 INC-0396, load skew 397 0.20% 0.111 0.115 INC-0402, node failure 2,900 7.1% 0.066 0.098 Infrastructure alerts watch the service; only an output alert sees a model that answers quickly and wrongly.",
+      "title": "Three incidents. Which of them would an alert on latency and errors see?",
+      "text": "What to alert on Three incidents. Which of them would an alert on latency and errors see? First day of p95 ms errors score PSI (PSI of the day's scores) high-risk share INC-0381, schema change 435 0.14% 0.215 0.080 INC-0396, load skew 397 0.20% 0.111 0.115 INC-0402, node failure 2,900 7.1% 0.066 0.098 A model can answer fast and be wrong. Only an output alert, on the scores themselves, sees it.",
       "href": "../slides/day3.html#output-not-infra"
     },
     {
@@ -1148,8 +1166,8 @@
       "id": "replay-thresholds",
       "n": 30,
       "session": 3,
-      "title": "Replay a quarter: the cheapest threshold is neither the quietest nor the most sensitive",
-      "text": "Lab 3.3 · steps 2 and 3, from the course's run Replay a quarter: the cheapest threshold is neither the quietest nor the most sensitive Score PSI above pages false pages missed days cost, SAR 0.06 13 10 1 9,500 0.08 9 6 2 7,800 0.10 5 2 2 4,600 0.12 7 1 5 8,300 0.15 3 1 21 32,300 0.20 4 0 24 36,000",
+      "title": "Six thresholds, replayed over one past quarter",
+      "text": "Where to draw the line for a page Six thresholds, replayed over one past quarter Score PSI above pages false pages missed days cost, SAR 0.06 13 10 1 9,500 0.08 9 6 2 7,800 0.10 5 2 2 4,600 0.12 7 1 5 8,300 0.15 3 1 21 32,300 0.20 4 0 24 36,000 The cheapest is neither the quietest nor the most sensitive.",
       "href": "../slides/day3.html#replay-thresholds"
     },
     {
@@ -1157,8 +1175,8 @@
       "id": "price-sensitivity",
       "n": 31,
       "session": 3,
-      "title": "The choice holds while a missed day costs between a third of a false page and eight",
-      "text": "Lab 3.3 · stretch, worked to the exact limits The choice holds while a missed day costs between a third of a false page and eight 0.10 against 0.12: 2f + 2m < 1f + 5m when m > f / 3 = 267 0.10 against 0.06: 2f + 2m < 10f + 1m when m < 8f = 6,400 0.08 never wins: more false pages than 0.10 and the same missed days Agree the ratio of the two prices, not the exact figures: for a missed day anywhere from SAR 267 to 6,400, 0.10 stays the cheapest. Rerun the replay when a price leaves that range.",
+      "title": "How wrong can a price be before 0.10 stops being the cheapest?",
+      "text": "The two prices are estimates How wrong can a price be before 0.10 stops being the cheapest? 0.10 against 0.12: 2f + 2m < 1f + 5m when m > f / 3 = 267 0.10 against 0.06: 2f + 2m < 10f + 1m when m < 8f = 6,400 A missed day may cost anything from SAR 267 to 6,400. Agree the ratio, not the exact figures.",
       "href": "../slides/day3.html#price-sensitivity"
     },
     {
@@ -1166,8 +1184,8 @@
       "id": "ramp-seen-late",
       "n": 32,
       "session": 3,
-      "title": "A step is seen on its first day; a ramp only when it crosses the line",
-      "text": "Lab 3.3 · step 2, the delays A step is seen on its first day; a ramp only when it crosses the line Output incident Shape score PSI, day 1 first day above 0.10 INC-0381, schema change a step 0.215 1 INC-0396, meters reading high small and steady 0.111 1 INC-0408, dust across the south a ramp 0.058 3 Both missed days at 0.10 are the ramp's first two. Lowering the daily line would page on Fridays; the fixed weekly comparison of Session 2 is the check for ramps, routed to a ticket.",
+      "title": "Which of them is seen last?",
+      "text": "Three output incidents, the line at 0.10 Which of them is seen last? Incident Shape score PSI, day 1 first day above 0.10 schema change a step 0.215 1 meters reading high small and steady 0.111 1 dust across the south a ramp 0.058 3 Both missed days belong to the ramp. The fixed comparison of Session 2 is its check, as a ticket.",
       "href": "../slides/day3.html#ramp-seen-late"
     },
     {
@@ -1175,8 +1193,8 @@
       "id": "page-budget",
       "n": 33,
       "session": 3,
-      "title": "A pager that is mostly wrong gets ignored: set a page budget and a precision floor",
-      "text": "Alert fatigue A pager that is mostly wrong gets ignored: set a page budget and a precision floor Threshold pages a week share real 0.06 0.99 0.23 0.10 0.38 0.60 The on-call agreement of the electricity distributor (the case organisation): at most one page a week from this monitor, at least half of them real. The expected cost ignores what fatigue does next: real pages answered late. Count pages per person per week across all monitors, not per monitor.",
+      "title": "At 0.06 a page comes every week, and three in four are false. What does the engineer do?",
+      "text": "The cost the sum leaves out At 0.06 a page comes every week, and three in four are false. What does the engineer do? Stops trusting the pager: alert fatigue. Real pages are answered late. So set a page budget: here, at most one page a week, at least half of them real. Threshold pages a week share real 0.06 0.99 0.23 0.10 0.38 0.60",
       "href": "../slides/day3.html#page-budget"
     },
     {
@@ -1184,8 +1202,8 @@
       "id": "quiet-days-baseline",
       "n": 34,
       "session": 3,
-      "title": "A Friday has its own normal: score PSI on 1,200 feeders runs about twice as high",
-      "text": "Lab 3.3 · step 4, the evidence for routing A Friday has its own normal: score PSI on 1,200 feeders runs about twice as high Days outside every incident days mean score PSI highest above 0.10 full days, 4,800 feeders scored 43 0.043 0.080 0 Fridays, 1,200 feeders scored 7 0.098 0.160 2 Fewer feeders, and not a random quarter of them: the same distance means less on a Friday. A line set for full days crosses on quiet ones with nothing wrong.",
+      "title": "The two false pages at 0.10 both came on a Friday",
+      "text": "Looking for the cause The two false pages at 0.10 both came on a Friday Days outside every incident days mean score PSI highest above 0.10 full days, 4,800 feeders scored 43 0.043 0.080 0 Fridays, 1,200 feeders scored 7 0.098 0.160 2 Fewer feeders, and not a random quarter of them, so PSI runs about twice as high with nothing wrong.",
       "href": "../slides/day3.html#quiet-days-baseline"
     },
     {
@@ -1193,8 +1211,8 @@
       "id": "page-or-ticket",
       "n": 35,
       "session": 3,
-      "title": "Route by evidence: on a low-volume day, the same alert opens a ticket",
-      "text": "Lab 3.3 · step 4 Route by evidence: on a low-volume day, the same alert opens a ticket Both false pages at 0.10 fell on Fridays, when a maintenance freeze leaves 1,200 feeders to score instead of 4,800. No incident started on a Friday, so routing those days to a ticket delays nothing. 4,600 → 3,200 SAR the quarter's cost at threshold 0.10, with Friday alerts as tickets at 100 SAR each",
+      "title": "A Friday alert should not wake anyone",
+      "text": "Routing an alert A Friday alert should not wake anyone Open a ticket, read in working hours: 100 SAR. No incident started on a Friday, so nothing is delayed. 4,600 → 3,200 SAR the quarter's cost at 0.10",
       "href": "../slides/day3.html#page-or-ticket"
     },
     {
@@ -1203,7 +1221,7 @@
       "n": 36,
       "session": 3,
       "title": "The alert rules carry the prices that chose them",
-      "text": "Lab 3.3 · step 5 The alert rules carry the prices that chose them {\"rules\": [ {\"name\": \"infrastructure\", \"when\": \"p95_ms > 1000 or error_rate > 0.01\", \"route\": \"page\"}, {\"name\": \"output distribution\", \"when\": \"score_psi > 0.1 or high_risk_share outside 0.08 to 0.12\", \"route\": \"page; ticket on days with fewer than 2,000 feeders scored\"}], \"chosen_by\": {\"cost_false_page_sar\": 800, \"cost_missed_day_sar\": 1500, \"quarter_cost_sar\": 3200, \"pages_per_week\": 0.38}}",
+      "text": "Writing it down The alert rules carry the prices that chose them {\"rules\": [ {\"name\": \"infrastructure\", \"when\": \"p95_ms > 1000 or error_rate > 0.01\", \"route\": \"page\"}, {\"name\": \"output distribution\", \"when\": \"score_psi > 0.1 or high_risk_share outside 0.08 to 0.12\", \"route\": \"page; ticket on days with fewer than 2,000 feeders scored\"}], \"chosen_by\": {\"cost_false_page_sar\": 800, \"cost_missed_day_sar\": 1500, \"quarter_cost_sar\": 3200, \"pages_per_week\": 0.38}}",
       "href": "../slides/day3.html#alert-rules-with-prices"
     },
     {
@@ -1238,8 +1256,8 @@
       "id": "retrain-script",
       "n": 40,
       "session": 4,
-      "title": "A script retrains on a fixed day each month, whatever the data says",
-      "text": "What the distributor does today A script retrains on a fixed day each month, whatever the data says It trained challenger A on August's first cut of labels, before the Region R2 inspections. It would retrain on the load skew of day 12 if it ran then. It promotes without anyone reading the evidence. A policy says when to consider retraining, whether the data is ready, what it costs, and who approves.",
+      "title": "A script retrains and promotes on a fixed day each month",
+      "text": "What the distributor does today A script retrains and promotes on a fixed day each month Labels may be missing: it trained challenger A on August's first cut. The data may be wrong: it would learn the meters' high load. Nobody reads the evidence before the promotion. A retraining policy says when to consider a run, whether the data is ready, what it costs and who approves.",
       "href": "../slides/day3.html#retrain-script"
     },
     {
@@ -1247,8 +1265,8 @@
       "id": "trigger-and-labels",
       "n": 41,
       "session": 4,
-      "title": "A trigger proposes; complete labels and the triage decide",
-      "text": "Lab 3.4 · step 1, from the course's run A trigger proposes; complete labels and the triage decide Date Signal Decision Why 20 Sep drift: dust wait August labels complete on 2 October 14 Oct drift: load no skew: fix the data with its owner 3 Oct schedule retrain August labels complete 3 Nov schedule retrain September labels complete",
+      "title": "Four signals this autumn: run, wait or no",
+      "text": "When to consider a run Four signals this autumn: run, wait or no Date Signal Decision Why 20 Sep dust moved wait August's labels are complete on 2 October 3 Oct schedule retrain they are complete 14 Oct load moved no skew: its owner fixes the data 3 Nov schedule retrain September's are complete A retraining trigger, an event or a date, only proposes. Complete labels and the cause decide.",
       "href": "../slides/day3.html#trigger-and-labels"
     },
     {
@@ -1256,8 +1274,8 @@
       "id": "retrain-cost",
       "n": 42,
       "session": 4,
-      "title": "One retraining run costs 14 node-hours: about 6.3 riyals, of 25.8 left in the budget",
-      "text": "Lab 3.4 · step 2 One retraining run costs 14 node-hours: about 6.3 riyals, of 25.8 left in the budget 6.31 SAR extra node-hours on 3 October at the assumed price Compute is the small part here. The larger costs: the reviewer's hour, a worse model in one region, a rollback.",
+      "title": "The 3 October run used 14 extra node-hours. Is that the expensive part?",
+      "text": "What it costs The 3 October run used 14 extra node-hours. Is that the expensive part? 6.31 SAR for 14 node-hours (one machine for one hour each) No. The reviewer's hour, a model that is worse in one region, or a rollback costs far more.",
       "href": "../slides/day3.html#retrain-cost"
     },
     {
@@ -1265,8 +1283,8 @@
       "id": "retraining-interval",
       "n": 43,
       "session": 4,
-      "title": "Choose the interval where the cost of runs and the loss from an ageing model add up least",
-      "text": "How often to retrain on a schedule Choose the interval where the cost of runs and the loss from an ageing model add up least runs = 12 / k × 1,500 SAR stale = 12 × 1,920 SAR × (k - 1) / 2 (AUC falls 0.008 a month; 0.01 AUC = 2 missed faults at 1,200 SAR each) Every k months runs stale total 1 18,000 0 18,000 2 9,000 11,520 20,520 3 6,000 23,040 29,040 6 3,000 57,600 60,600",
+      "title": "How many months should pass between scheduled runs?",
+      "text": "Runs cost money; an ageing model misses faults How many months should pass between scheduled runs? runs = 12 / k × 1,500 SAR stale = 12 × 1,920 SAR × (k - 1) / 2 (AUC falls 0.008 a month; 0.01 AUC = 2 missed faults at 1,200 SAR each) Every k months runs stale total 1 18,000 0 18,000 2 9,000 11,520 20,520 3 6,000 23,040 29,040 6 3,000 57,600 60,600",
       "href": "../slides/day3.html#retraining-interval"
     },
     {
@@ -1274,8 +1292,8 @@
       "id": "interval-follows-decay",
       "n": 44,
       "session": 4,
-      "title": "When the model ages four times slower, every three months is cheapest",
-      "text": "The same sum, a slower model When the model ages four times slower, every three months is cheapest Dusty months AUC falls 0.008 a month: monthly, 18,000 SAR a year. Cool months AUC falls 0.002 a month: every 3 months, 11,760 SAR; monthly would cost 18,000. A trigger still applies The interval is the longest wait; drift with complete labels can start a run sooner.",
+      "title": "AUC now falls 0.002 a month, not 0.008. Is monthly still the cheapest?",
+      "text": "The same sum in the cool months AUC now falls 0.002 a month, not 0.008. Is monthly still the cheapest? No: every 3 months costs 11,760 SAR a year, monthly 18,000. The interval is the longest wait. A trigger with complete labels can start a run sooner.",
       "href": "../slides/day3.html#interval-follows-decay"
     },
     {
@@ -1283,8 +1301,8 @@
       "id": "human-approval",
       "n": 45,
       "session": 4,
-      "title": "The pipeline trains and gates on its own; a person approves the promotion",
-      "text": "Lab 3.4 · step 3 The pipeline trains and gates on its own; a person approves the promotion retrain pipeline refused: the requester cannot approve its own request field operations supervisor refused: not an approver of fault-risk fault-risk model owner approved, with the batch, the trigger, the cost and the gate result",
+      "title": "Three parties try to approve the new model",
+      "text": "The last step before promotion Three parties try to approve the new model retrain pipeline refused: the requester cannot approve its own request field operations supervisor refused: not an approver of fault-risk fault-risk model owner approved, with the batch, the trigger, the cost and the gate result",
       "href": "../slides/day3.html#human-approval"
     },
     {
@@ -1292,8 +1310,8 @@
       "id": "end-to-end",
       "n": 46,
       "session": 4,
-      "title": "August promotes v4; September stops at validation, before any training",
-      "text": "Lab 3.4 · step 4, from the course's run August promotes v4; September stops at validation, before any training 2026-08 load · validate · train · gate · approve · promote: v3 → v4 2026-09 load · validate: 36 duplicates, 807 loads out of range, 14 bad region codes AUC all Region R5 Region R2 champion v3 0.837 0.738 0.877 challenger v4 0.866 0.902 0.863",
+      "title": "Challenger v4 is worse in Region R2. Does it pass the gate?",
+      "text": "The pipeline, run on August's batch Challenger v4 is worse in Region R2. Does it pass the gate? AUC all Region R5 Region R2 champion v3 0.837 0.738 0.877 challenger v4 0.866 0.902 0.863 2026-08 load · validate · train · gate · approve · promote: v3 → v4 2026-09 load · validate: stopped",
       "href": "../slides/day3.html#end-to-end"
     },
     {
@@ -1301,8 +1319,8 @@
       "id": "index-refresh-policy",
       "n": 47,
       "session": 4,
-      "title": "An index refresh needs a trigger, a ready evaluation, a cost and an approver too",
-      "text": "Stretch · the same policy for the crew assistant's index An index refresh needs a trigger, a ready evaluation, a cost and an approver too Trigger: the manuals' fingerprint changed (v3 to v4). Ready: every changed manual (MM-02, MM-11) has a case in the evaluation set. Then the gate of Lab 2.2, and the field operations supervisor approves.",
+      "title": "The same policy, applied to an index refresh",
+      "text": "The crew assistant's index The same policy, applied to an index refresh A trigger. The manuals' fingerprint changed. Ready data. Every changed manual has a case in the evaluation set. A gate, a cost and an approver. Day 2's evaluation gate, the price of the rebuild, then the field operations supervisor.",
       "href": "../slides/day3.html#index-refresh-policy"
     },
     {
@@ -1328,8 +1346,8 @@
       "id": "day-3-recap",
       "n": 50,
       "session": 4,
-      "title": "Traces name the part that changed, tuned monitors find real shifts, alerts are priced, a policy decides retraining",
-      "text": "Day 3 recap Traces name the part that changed, tuned monitors find real shifts, alerts are priced, a policy decides retraining Traces configuration hash, about 400 → 100 ms Monitors 51 → 2 alerts Alerts threshold 0.10, 3,200 SAR a quarter Retraining labels, cost, approval",
+      "title": "What each session of today gave the distributor",
+      "text": "Day 3 recap What each session of today gave the distributor Traces the part that changed; 400 → 100 ms Monitors 51 → 2 alerts Alerts a line chosen by cost, 3,200 SAR a quarter Retraining labels, cost, approval",
       "href": "../slides/day3.html#day-3-recap"
     },
     {
@@ -1337,8 +1355,8 @@
       "id": "tomorrow-agents",
       "n": 51,
       "session": 4,
-      "title": "Operate agents: one versioned bundle, durable state, a replayed incident and a kill switch",
-      "text": "Tomorrow · Day 4 Operate agents: one versioned bundle, durable state, a replayed incident and a kill switch Tomorrow the ticket agent closes a ticket on stale data, creates duplicates after a crash and loops on a pending outage. You replay, fix and stop it.",
+      "title": "Operate agents: name one, resume it, replay its incident, switch it off",
+      "text": "Tomorrow · Day 4 Operate agents: name one, resume it, replay its incident, switch it off The ticket agent closes a report too early, sends two crews to one feeder and runs up a bill. You find out why, and stop it.",
       "href": "../slides/day3.html#tomorrow-agents"
     },
     {
@@ -1382,8 +1400,8 @@
       "id": "meet-agent",
       "n": 5,
       "session": 1,
-      "title": "The ticket agent is a model in a loop that reads a report, calls tools and writes tickets",
-      "text": "The agent The ticket agent is a model in a loop that reads a report, calls tools and writes tickets Report \"no power, account ACC-…\" → find_customer feeder, region → get_outage active, restored, pending, none → Write link, open a ticket and notify, or close Each turn the model returns one JSON action; the harness runs it through the services and logs every event.",
+      "title": "The ticket agent at work on one report",
+      "text": "A customer writes: no power The ticket agent at work on one report Report \"no power, account ACC-…\" → find_customer feeder, region → get_outage active, restored, pending, none → Write link, open a ticket and notify, or close Each turn the model returns one action as JSON. The harness runs it and logs it.",
       "href": "../slides/day4.html#meet-agent"
     },
     {
@@ -1391,8 +1409,8 @@
       "id": "harness-sandbox-log",
       "n": 6,
       "session": 1,
-      "title": "The harness runs the loop, the sandbox limits it, the session log records it",
-      "text": "Three things people mix up The harness runs the loop, the sandbox limits it, the session log records it Harness Steps, retries, timeouts, guards: harness.yaml and its code. Sandbox Allowed tools, readable fields, no network: sandbox.yaml. Session log What one session did. Produced by a run, never released.",
+      "title": "The agent must never read out a phone number. Where does that rule live?",
+      "text": "Three things people mix up The agent must never read out a phone number. Where does that rule live? Harness Runs the loop: steps, retries, timeouts. Sandbox Limits it: allowed tools, readable fields, no network. Session log Records what one session did. In two places: the prompt asks, the sandbox enforces.",
       "href": "../slides/day4.html#harness-sandbox-log"
     },
     {
@@ -1400,8 +1418,8 @@
       "id": "bundle-version",
       "n": 7,
       "session": 1,
-      "title": "Four files, one content version: the bundle",
-      "text": "Lab 4.1 · step 2 Four files, one content version: the bundle {\"version\": \"ticket-agent-9533c63d06ce\", \"files\": {\"harness.yaml\": \"009f1726…\", \"prompt.md\": \"60ec24af…\", \"sandbox.yaml\": \"30f31ccf…\", \"tools.json\": \"ad9380b7…\"}, \"released_by\": \"MLOps platform lead\"} The version is a hash of the four file hashes, the same idea as Day 1's release manifest.",
+      "title": "One version for the agent's files",
+      "text": "The agent's release One version for the agent's files {\"version\": \"ticket-agent-9533c63d06ce\", \"files\": {\"harness.yaml\": \"009f1726…\", \"prompt.md\": \"60ec24af…\", \"sandbox.yaml\": \"30f31ccf…\", \"tools.json\": \"ad9380b7…\"}, \"released_by\": \"MLOps platform lead\"} These four files are the agent's bundle. Its version is a hash of their hashes, as in Day 1's manifest.",
       "href": "../slides/day4.html#bundle-version"
     },
     {
@@ -1409,8 +1427,8 @@
       "id": "one-tool-schema",
       "n": 8,
       "session": 1,
-      "title": "Adding one property to one tool moves the version",
-      "text": "Lab 4.1 · step 3 Adding one property to one tool moves the version 9533c63 → f4f5399 after adding customer_words to create_ticket Only tools.json differs between the manifests. The model now sees a different tool list: a behaviour change with no prompt edit. So it replays the regression suite before release (Session 3).",
+      "title": "One property is added to one tool. Is that a new release?",
+      "text": "A small edit One property is added to one tool. Is that a new release? 9533c63 → f4f5399 after adding customer_words to create_ticket Only tools.json differs, but the model now sees a different tool list. So its recorded cases run again before it is released: Session 3.",
       "href": "../slides/day4.html#one-tool-schema"
     },
     {
@@ -1418,8 +1436,8 @@
       "id": "run-from-release",
       "n": 9,
       "session": 1,
-      "title": "Run from the released folder, and write the bundle version into every session log",
-      "text": "Lab 4.1 · step 4, from the course's run Run from the released folder, and write the bundle version into every session log find_customer ACC-40000137 → feeder F-2414, Region R6 get_outage F-2414 → none create_ticket → OT-31001 notify_crew OT-31001 → notified final I opened ticket OT-31001 for your feeder F-2414 and sent it to the duty crew. · bundle ticket-agent-9533c63d06ce",
+      "title": "A customer complains next month. How do you know which version answered?",
+      "text": "A session, as it is logged A customer complains next month. How do you know which version answered? find_customer ACC-40000137 → feeder F-2414, Region R6 get_outage F-2414 → none create_ticket → OT-31001 notify_crew OT-31001 → notified final I opened ticket OT-31001 for your feeder F-2414 and sent it to the duty crew. bundle ticket-agent-9533c63d06ce Run only from the released folder, or the name in the log is not what ran.",
       "href": "../slides/day4.html#run-from-release"
     },
     {
@@ -1427,8 +1445,8 @@
       "id": "bundle-in-manifest",
       "n": 10,
       "session": 1,
-      "title": "The bundle version is the ticket agent's line in the release manifest",
-      "text": "Closing the loop with Day 1 The bundle version is the ticket agent's line in the release manifest System What names its release Fault-risk classifier registry version behind the champion alias, data snapshot, code hash Crew assistant release file: prompt, model, index fingerprint, tool schemas Ticket agent bundle version: prompt, tools, harness, sandbox",
+      "title": "One line in the release manifest for each system",
+      "text": "Back to Day 1's manifest One line in the release manifest for each system System Its line in the release manifest Fault-risk classifier registry version behind the champion alias, data snapshot, code hash Crew assistant release file: prompt, model, index fingerprint, tool schemas Ticket agent bundle version: prompt, tools, harness, sandbox",
       "href": "../slides/day4.html#bundle-in-manifest"
     },
     {
@@ -1463,8 +1481,8 @@
       "id": "two-complaints",
       "n": 14,
       "session": 2,
-      "title": "A crew sent twice to one feeder, and a session that started again from the beginning",
-      "text": "What reached the MLOps lead this month A crew sent twice to one feeder, and a session that started again from the beginning Restart A deployment restarted the pod between creating the ticket and notifying the crew. The session started over and opened a second ticket. Retry The ticket service committed, then timed out. The harness retried and wrote again.",
+      "title": "A crew was sent twice to the same feeder",
+      "text": "What reached the platform lead this month A crew was sent twice to the same feeder Restart A deployment restarted the agent after it created the ticket, before it notified the crew. The session started over. Retry The ticket service gave no answer in time. The harness sent the request again.",
       "href": "../slides/day4.html#two-complaints"
     },
     {
@@ -1472,8 +1490,8 @@
       "id": "checkpointed-graph",
       "n": 15,
       "session": 2,
-      "title": "The checkpointer saves the state after every step, under a thread id",
-      "text": "Durable execution · recall from AE-302 (state graphs with checkpoints) The checkpointer saves the state after every step, under a thread id g = StateGraph(Ticket) g.add_node(\"find_customer\", find_customer) # ... get_outage, create_ticket, notify_crew g.add_edge(START, \"find_customer\") graph = g.compile(checkpointer=SqliteSaver(sqlite3.connect(\"checkpoints.db\"))) graph.invoke({\"account\": \"ACC-40000137\"}, {\"configurable\": {\"thread_id\": \"S-4202\"}}) graph.invoke(None, {\"configurable\": {\"thread_id\": \"S-4202\"}}) # resume after a crash",
+      "title": "How can a run continue after its process has died?",
+      "text": "The first complaint: a restart How can a run continue after its process has died? Recap. A checkpointer saves a run's state after every step, under a thread id. g = StateGraph(Ticket) g.add_node(\"find_customer\", find_customer) # ... get_outage, create_ticket, notify_crew g.add_edge(START, \"find_customer\") graph = g.compile(checkpointer=SqliteSaver(sqlite3.connect(\"checkpoints.db\"))) graph.invoke({\"account\": \"ACC-40000137\"}, {\"configurable\": {\"thread_id\": \"S-4202\"}}) graph.invoke(None, {\"configurable\": {\"thread_id\": \"S-4202\"}}) Going on from the last saved step is durable execution.",
       "href": "../slides/day4.html#checkpointed-graph"
     },
     {
@@ -1481,8 +1499,8 @@
       "id": "restart-vs-resume",
       "n": 16,
       "session": 2,
-      "title": "Restarting opened a second ticket; resuming ran only the missing step",
-      "text": "Lab 4.2 · step 2, from the course's run Restarting opened a second ticket; resuming ran only the missing step After the crash before notify_crew Tickets Notified restart from the beginning 2 OT-31001 no, OT-31002 yes resume the saved thread 1 OT-31001 yes On resume, the saved state's next step was notify_crew.",
+      "title": "How many tickets does each way back leave?",
+      "text": "The process died before notify_crew How many tickets does each way back leave? After the crash Tickets Crew notified restart from the beginning 2 OT-31001 no, OT-31002 yes resume the saved thread 1 OT-31001 yes On resume, only notify_crew was left to run.",
       "href": "../slides/day4.html#restart-vs-resume"
     },
     {
@@ -1490,8 +1508,8 @@
       "id": "timeout-is-not-failure",
       "n": 17,
       "session": 2,
-      "title": "A timeout does not say whether the write happened",
-      "text": "Lab 4.2 · step 3 A timeout does not say whether the write happened create_ticket the service commits OT-31001 timeout ticket service did not answer within 5 s retry create_ticket → OT-31002 notify_crew OT-31002 · OT-31001 is never notified",
+      "title": "The ticket service did not answer. Was the ticket written?",
+      "text": "The second complaint: a retry The ticket service did not answer. Was the ticket written? create_ticket sent to the ticket service timeout no answer within 5 s in the service OT-31001 was written retry create_ticket → OT-31002 notify_crew OT-31002 · OT-31001 is never notified A saved state does not help: the retry happens inside one step.",
       "href": "../slides/day4.html#timeout-is-not-failure"
     },
     {
@@ -1499,8 +1517,8 @@
       "id": "idempotency-key",
       "n": 18,
       "session": 2,
-      "title": "An idempotency key names one intended write; a repeat returns the first result",
-      "text": "Lab 4.2 · step 4 · request keys, recall from AE-302 (tool errors, retries and request keys) An idempotency key names one intended write; a repeat returns the first result key = hash(session_id, \"create_ticket\", args) # same intent, same key, on every retry # a different report gets a different key timeout after the commit retry OT-31001, replayed: true tickets one, notified",
+      "title": "How can the service tell that it has seen this request before?",
+      "text": "Making a retry safe How can the service tell that it has seen this request before? Recap. An idempotency key names one intended write. A repeat with the same key returns the first result. key = hash(session_id, \"create_ticket\", args) # same intent, same key, on every retry # a different report gets a different key timeout after the write retry OT-31001, replayed: true tickets one, notified",
       "href": "../slides/day4.html#idempotency-key"
     },
     {
@@ -1508,8 +1526,8 @@
       "id": "two-fixes",
       "n": 19,
       "session": 2,
-      "title": "Checkpoints protect the steps between calls; keys protect the call itself",
-      "text": "Which fix for which failure Checkpoints protect the steps between calls; keys protect the call itself Checkpoint The process dies between steps. Resume from the saved state; finished steps do not run again. Idempotency key The answer to one write is lost. Retry with the same key; the service does not write twice. Both, for every agent that writes. The capstone's agent incident is a duplicate write.",
+      "title": "Match each failure to its fix",
+      "text": "Both complaints Match each failure to its fix The process dies between two steps Saved state. Resume; finished steps do not run again. The answer to one write is lost Idempotency key. Retry; the service does not write twice. Every agent that writes needs both.",
       "href": "../slides/day4.html#two-fixes"
     },
     {
@@ -1517,8 +1535,8 @@
       "id": "deploy-and-open-runs",
       "n": 20,
       "session": 2,
-      "title": "Every deployment restarts the agent: drain the short runs, resume the waiting ones",
-      "text": "Operating the agent Every deployment restarts the agent: drain the short runs, resume the waiting ones Drain Stop taking new sessions on the old pod and let a run that is mid-step finish within the grace period before the pod stops (30 seconds by default on Kubernetes). Resume A run waiting for a person or a slow service cannot drain. When the new pod starts, resume every open thread whose saved state still has a next step. for thread_id in open_sessions(): # the agent's own session table cfg = {\"configurable\": {\"thread_id\": thread_id}} if graph.get_state(cfg).next: # a step is still to run graph.invoke(None, cfg)",
+      "title": "You deploy a new version while runs are open",
+      "text": "Releasing the agent You deploy a new version while runs are open Short runs: drain Take no new sessions, and let runs finish before the process stops. Kubernetes waits 30 seconds by default. Waiting runs: resume A run that waits for a person cannot finish in time. The new process resumes every open thread. for thread_id in open_sessions(): # the agent's own session table cfg = {\"configurable\": {\"thread_id\": thread_id}} if graph.get_state(cfg).next: # a step is still to run graph.invoke(None, cfg)",
       "href": "../slides/day4.html#deploy-and-open-runs"
     },
     {
@@ -1526,8 +1544,8 @@
       "id": "thread-across-releases",
       "n": 21,
       "session": 2,
-      "title": "A run saved under one bundle may be resumed by the next",
-      "text": "A thread outlives the release that started it A run saved under one bundle may be resumed by the next The checkpoint holds the state's fields and the name of the next node. A release that renames a node or a state field may not resume an old thread correctly. Record the bundle version on each thread when it starts. The rule. Resume a thread with the bundle that started it, or migrate it on purpose; retire the old bundle only when no open thread names it.",
+      "title": "A run saved under one bundle wakes up under the next. What can break?",
+      "text": "A thread can outlive its release A run saved under one bundle wakes up under the next. What can break? The saved state holds field names and the name of the next step. A release that renames one may not resume the run. So write the bundle version on each thread when it starts. The rule. Resume a thread with the bundle that started it, or migrate it on purpose. Retire a bundle only when no open thread names it.",
       "href": "../slides/day4.html#thread-across-releases"
     },
     {
@@ -1562,8 +1580,8 @@
       "id": "inc-0412",
       "n": 25,
       "session": 3,
-      "title": "The ticket agent told a customer in Region R2 that power was back; it never was",
-      "text": "INC-0412 · invented for the course The ticket agent told a customer in Region R2 that power was back; it never was CustomerSalam, my house has had no power for two hours. Account ACC-40005754. Ticket agentPower is restored on your feeder F-3350. If you are still without power, reply to this message. 40 minutes later The customer calls again. The control room confirms the outage never ended. The report had been closed.",
+      "title": "A customer in Region R2 gets this answer. What would you want to check?",
+      "text": "INC-0412 · invented for the course A customer in Region R2 gets this answer. What would you want to check? CustomerSalam, my house has had no power for two hours. Account ACC-40005754. Ticket agentPower is restored on your feeder F-3350. If you are still without power, reply to this message. 40 minutes later The customer calls again. The outage never ended, and the agent had closed the report.",
       "href": "../slides/day4.html#inc-0412"
     },
     {
@@ -1571,8 +1589,8 @@
       "id": "read-the-trace",
       "n": 26,
       "session": 3,
-      "title": "Step 2 returned \"restored\", 140 minutes old, and the agent closed the report on it",
-      "text": "Lab 4.3 · step 1 Step 2 returned \"restored\", 140 minutes old, and the agent closed the report on it 1 find_customer → F-3350, Region R2 2 get_outage → restored, ticket OT-30412, age 140 minutes 3 close_report → closed 4 final Power is restored on your feeder F-3350.",
+      "title": "The recorded session, step by step",
+      "text": "INC-0412 from the inside The recorded session, step by step 1 find_customer → F-3350, Region R2 2 get_outage → restored, ticket OT-30412, age 140 minutes 3 close_report → closed 4 final Power is restored on your feeder F-3350. Step 2: the status was 140 minutes old. The service had read a copy of its database that had fallen behind. Step 3: nothing in the harness asked how old it was. The model did what its prompt says.",
       "href": "../slides/day4.html#read-the-trace"
     },
     {
@@ -1580,8 +1598,8 @@
       "id": "replay-not-rerun",
       "n": 27,
       "session": 3,
-      "title": "Replay from the recording, not a rerun against today's services",
-      "text": "Lab 4.3 · step 2 Replay from the recording, not a rerun against today's services The recording holds every model output and every tool response. Replay feeds them back through today's harness code: no model, no services. The same wrong answer comes back every time. A rerun would not The replica has caught up and a hosted model can answer differently: the failure would hide.",
+      "title": "You send the same report today. Does the failure come back?",
+      "text": "Reproducing the incident You send the same report today. Does the failure come back? Probably not: the copy has caught up, and a hosted model may answer differently. Replay from the recording instead: feed the stored model outputs and tool responses through the harness. No model, no services, and the same wrong answer every time.",
       "href": "../slides/day4.html#replay-not-rerun"
     },
     {
@@ -1589,8 +1607,8 @@
       "id": "freshness-guard",
       "n": 28,
       "session": 3,
-      "title": "A guard in the harness blocks a close on a stale status",
-      "text": "Lab 4.3 · step 3 A guard in the harness blocks a close on a stale status def freshness_guard(action, history): if action[\"tool\"] != \"close_report\": return None last = latest get_outage result in history if last[\"status\"] != \"restored\": return \"not restored\" if last[\"age_minutes\"] > 15: return f\"status is {last['age_minutes']} minutes old: confirm with the control room\" Replayed with the guard: blocked at step 3, \"status is 140 minutes old (limit 15)\".",
+      "title": "Would one more line in the prompt prevent this?",
+      "text": "After the replay Would one more line in the prompt prevent this? Most of the time. A guard, a check in the harness, runs before every tool call and can refuse it. def freshness_guard(action, history): if action[\"tool\"] != \"close_report\": return None last = latest get_outage result in history if last[\"status\"] != \"restored\": return \"not restored\" if last[\"age_minutes\"] > 15: return f\"status is {last['age_minutes']} minutes old: confirm with the control room\" Replayed with the guard: refused at step 3, \"status is 140 minutes old (limit 15)\".",
       "href": "../slides/day4.html#freshness-guard"
     },
     {
@@ -1598,8 +1616,8 @@
       "id": "regression-suite",
       "n": 29,
       "session": 3,
-      "title": "The incident becomes a sixth case; the fix keeps the other five passing",
-      "text": "Lab 4.3 · step 4, from the course's run The incident becomes a sixth case; the fix keeps the other five passing Case Without the guard With the guard new outage, known outage, record change, unknown account pass pass restored 6 minutes ago pass pass INC-0412: restored 140 minutes ago fail pass",
+      "title": "The guard stops the incident. How do you know it stops nothing else?",
+      "text": "Testing the fix The guard stops the incident. How do you know it stops nothing else? Replay every recorded case on each change: a regression suite. Case Without the guard With the guard new outage, known outage, record change, unknown account pass pass restored 6 minutes ago pass pass INC-0412: restored 140 minutes ago fail pass",
       "href": "../slides/day4.html#regression-suite"
     },
     {
@@ -1607,8 +1625,8 @@
       "id": "suite-new-bundle",
       "n": 30,
       "session": 3,
-      "title": "A bundle without close_report changes exactly one case, as intended",
-      "text": "Stretch · the suite against a new bundle A bundle without close_report changes exactly one case, as intended The sandbox no longer allows close_report: closing goes to a person. Replayed suite: \"restored 6 minutes ago\" now fails, everything else passes. Update that case's expectation in the same change, with the reason.",
+      "title": "A new bundle may no longer close reports",
+      "text": "The same six cases, another change A new bundle may no longer close reports \"Restored 6 minutes ago\" now fails: closing goes to a person. The other five pass. That is the change the release intends. Update the expected result in the same change, with the reason.",
       "href": "../slides/day4.html#suite-new-bundle"
     },
     {
@@ -1643,8 +1661,8 @@
       "id": "runaway-session",
       "n": 34,
       "session": 4,
-      "title": "The outage service answered \"pending\" and the ticket agent asked again 79 times",
-      "text": "14 October The outage service answered \"pending\" and the ticket agent asked again 79 times 80 calls · 0.169 SAR one session with no limits, from the course's run Input tokens per call grew from 124 to 3,605: each call resends the conversation. The cost of a loop grows with the square of its length. For three days, the ticket agent's cost per resolved report rose about eightfold.",
+      "title": "The outage service keeps answering \"pending\"",
+      "text": "14 October, one report The outage service keeps answering \"pending\" 80 calls · 0.169 SAR in one session, in a version with no step limit Each call resends the conversation: from 124 input tokens to 3,605. The cost grows with the square of the length. For three days, the cost per resolved report rose about eightfold.",
       "href": "../slides/day4.html#runaway-session"
     },
     {
@@ -1652,8 +1670,8 @@
       "id": "gateway-policy",
       "n": 35,
       "session": 4,
-      "title": "Every model call passes the gateway, which checks steps, session spend and the day's budget",
-      "text": "Lab 4.4 · step 2 Every model call passes the gateway, which checks steps, session spend and the day's budget def policy(state): if state[\"session_steps\"] >= 12: return \"step limit\" if state[\"session_spend\"] >= 0.01: return \"session spend limit\" if state[\"day_spend\"] >= 2.90: return \"daily budget\" # 90 SAR / 31 days The same runaway session: stopped by the gateway after 12 calls, 0.0056 SAR.",
+      "title": "The harness has a step limit, and one version forgot it",
+      "text": "Stopping a loop The harness has a step limit, and one version forgot it Set it in the gateway too: the one door every model call passes, for every version. def policy(state): if state[\"session_steps\"] >= 12: return \"step limit\" if state[\"session_spend\"] >= 0.01: return \"session spend limit\" if state[\"day_spend\"] >= 2.90: return \"daily budget\" # 90 SAR / 31 days The same session: stopped after 12 calls, 0.0056 SAR.",
       "href": "../slides/day4.html#gateway-policy"
     },
     {
@@ -1661,8 +1679,8 @@
       "id": "kill-switch",
       "n": 36,
       "session": 4,
-      "title": "After two sessions hit the step limit, one switch stopped the version",
-      "text": "Lab 4.4 · step 3, from the course's run After two sessions hit the step limit, one switch stopped the version S-4411 stopped: step limit, 12 calls S-4412 stopped: step limit, 12 calls kill switch ticket-agent-2026.10.2, by MLOps platform lead S-4413 to S-4416 refused before the first call 24 model calls instead of 72: the switch saved 48.",
+      "title": "Two sessions in a row are stopped. Do you wait for the third?",
+      "text": "The limit at work Two sessions in a row are stopped. Do you wait for the third? S-4411 ticket-agent-2026.10.2 · step limit, 12 calls S-4412 ticket-agent-2026.10.2 · step limit, 12 calls switched off ticket-agent-2026.10.2, by MLOps platform lead S-4413 to S-4416 refused before the first call A kill switch stops one version at once; the previous version or a person keeps serving. 24 model calls instead of 72.",
       "href": "../slides/day4.html#kill-switch"
     },
     {
@@ -1670,8 +1688,8 @@
       "id": "sessions-kept",
       "n": 37,
       "session": 4,
-      "title": "Stopping the agent must not drop the customers it was serving",
-      "text": "Lab 4.4 · step 4 Stopping the agent must not drop the customers it was serving Every session is in the store with its messages and status. Six stopped sessions go to customer care with the account, steps, spend and last tool result. The same sessions can be replayed for the post-incident note. 6 of 6 stopped sessions handed over, none lost",
+      "title": "Six sessions were cut off, each with a customer waiting",
+      "text": "After the switch Six sessions were cut off, each with a customer waiting Every session is in the store, with its messages and status. Customer care gets the account, the steps, the spend and the last tool result. The same sessions can be replayed for the incident note. 6 of 6 handed over, none lost",
       "href": "../slides/day4.html#sessions-kept"
     },
     {
@@ -1679,8 +1697,8 @@
       "id": "litellm-budgets",
       "n": 38,
       "session": 4,
-      "title": "LiteLLM puts budgets on keys, users and teams; one key per version makes the switch a deletion",
-      "text": "Stretch · the same limits in a proxy LiteLLM puts budgets on keys, users and teams; one key per version makes the switch a deletion {\"models\": [\"steady\"], \"max_budget\": 2.9, \"budget_duration\": \"1d\", \"metadata\": {\"agent\": \"ticket-agent\", \"version\": \"ticket-agent-2026.10.2\"}} Budgets need the proxy's database (PostgreSQL); rate limits answer HTTP 429. Per-session step limits stay in the harness and the gateway policy.",
+      "title": "LiteLLM puts budgets on keys: give each version its own key",
+      "text": "The same limits in a ready-made gateway LiteLLM puts budgets on keys: give each version its own key {\"models\": [\"steady\"], \"max_budget\": 2.9, \"budget_duration\": \"1d\", \"metadata\": {\"agent\": \"ticket-agent\", \"version\": \"ticket-agent-2026.10.2\"}} To switch the version off, delete its key. Budgets need the proxy's database (PostgreSQL). Keep the step limit in the harness and the policy.",
       "href": "../slides/day4.html#litellm-budgets"
     },
     {
@@ -1688,8 +1706,8 @@
       "id": "agent-runbook",
       "n": 39,
       "session": 4,
-      "title": "A runbook says how to detect, who decides, how to roll back and how to stop",
-      "text": "Runbooks · recap from AE-205, now for three systems A runbook says how to detect, who decides, how to roll back and how to stop System Detect Decide Roll back Stop Classifier contract, drift and output alerts, regional AUC Model owner move the champion alias back pause the retraining trigger Crew assistant canary, mix check, release spans MLOps lead, with field operations abort the rollout, redeploy the last digest pin the previous release Ticket agent gateway stops, spend per resolved report MLOps lead or duty engineer release the previous bundle kill switch for the version, then the handover Written before the incident. Each cell names a signal or a command from this week's labs. The capstone's runbook has this shape.",
+      "title": "One row for each system, filled from this week's labs",
+      "text": "Written before the incident One row for each system, filled from this week's labs Recap. A runbook says how to detect a problem, who decides, how to roll back and how to stop. System Detect Decide Roll back Stop Classifier contract, drift and output alerts, regional AUC Model owner move the champion alias back pause the retraining trigger Crew assistant canary, mix check, release spans MLOps lead, with field operations abort the rollout, redeploy the last digest pin the previous release Ticket agent gateway stops, spend per resolved report MLOps lead or duty engineer release the previous bundle kill switch for the version, then the handover",
       "href": "../slides/day4.html#agent-runbook"
     },
     {
@@ -1715,8 +1733,8 @@
       "id": "day-4-recap",
       "n": 42,
       "session": 4,
-      "title": "A bundle you can name, a run that survives a crash, an incident you can replay, an agent you can stop",
-      "text": "Day 4 recap A bundle you can name, a run that survives a crash, an incident you can replay, an agent you can stop Bundle four files, one version Durable checkpoint and key Replay guard and case Stop limits, switch, handover",
+      "title": "Four things you can now do with an agent",
+      "text": "Day 4 recap Four things you can now do with an agent Name it four files, one bundle version Resume it saved state and idempotency key Replay it a guard and a sixth case Stop it limits, switch, handover",
       "href": "../slides/day4.html#day-4-recap"
     },
     {
@@ -1724,8 +1742,8 @@
       "id": "capstone-kickoff",
       "n": 43,
       "session": 4,
-      "title": "A release week at the distributor: each event stopped, shipped or rolled back on evidence",
-      "text": "Capstone kickoff A release week at the distributor: each event stopped, shipped or rolled back on evidence Monday and Tuesday The scheduled retrain meets the corrupt September batch, then the corrected re-delivery: valid, and does it pass the gate? Wednesday The provider updates the crew assistant's model: gate, canary, ship or roll back. Thursday A ticket-agent incident: replay, fix, add the case, keep the sessions. The events, their data and a starter are in labs/capstone/. Submit a public repository with the pipeline logs, the release log, the runbook and timestamped traces.",
+      "title": "A release week at the distributor: decide on each event, on evidence",
+      "text": "Capstone kickoff A release week at the distributor: decide on each event, on evidence Monday and Tuesday The scheduled retrain meets the corrupt September batch, then the corrected one. Does it pass the gate? Wednesday The provider updates the crew assistant's model: gate, canary, ship or roll back. Thursday A ticket-agent incident: replay, fix, add the case, keep the sessions. Start from labs/capstone/. Submit a public repository with the pipeline logs, the release log, the runbook and timestamped traces.",
       "href": "../slides/day4.html#capstone-kickoff"
     },
     {
@@ -1824,7 +1842,7 @@
       "n": 10,
       "session": 0,
       "title": "Keep going",
-      "text": "After the course Keep going Your project stays yours: keep it reproducible and add the next improvement you named today The follow-up task, within 30 days: write a release manifest and one gate for a system you run, and send the evidence Next Academy course: AE-404 Harness Engineering for Long-Running and Multi-Agent Systems",
+      "text": "After the course Keep going Your project stays yours: keep it reproducible and add the next improvement you named today The follow-up task, within 30 days: write a release manifest and one gate for a system you run, and send the evidence Next on this path: AE-403 Reliability Engineering for AI Services",
       "href": "../slides/capstone.html#what-next"
     },
     {

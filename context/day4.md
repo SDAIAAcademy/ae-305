@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -55,28 +55,30 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 4 of 4, session 1 of 4
 
-#### [day4#meet-agent] The ticket agent is a model in a loop that reads a report, calls tools and writes tickets
+#### [day4#meet-agent] The ticket agent at work on one report
 
-*The agent*
+*A customer writes: no power*
 
 1. **Report** "no power, account ACC-…"
 2. **find_customer** feeder, region
 3. **get_outage** active, restored, pending, none
 4. **Write** link, open a ticket and notify, or close
 
-Each turn the model returns one JSON action; the harness runs it through the services and logs every event.
+Each turn the model returns one action as JSON. The harness runs it and logs it.
 
-#### [day4#harness-sandbox-log] The harness runs the loop, the sandbox limits it, the session log records it
+#### [day4#harness-sandbox-log] The agent must never read out a phone number. Where does that rule live?
 
 *Three things people mix up*
 
-- **Harness.** Steps, retries, timeouts, guards: `harness.yaml` and its code.
-- **Sandbox.** Allowed tools, readable fields, no network: `sandbox.yaml`.
-- **Session log.** What one session did. Produced by a run, never released.
+- **Harness.** Runs the loop: steps, retries, timeouts.
+- **Sandbox.** Limits it: allowed tools, readable fields, no network.
+- **Session log.** Records what one session did.
 
-#### [day4#bundle-version] Four files, one content version: the bundle
+In two places: the prompt asks, the sandbox enforces.
 
-*Lab 4.1 · step 2*
+#### [day4#bundle-version] One version for the agent's files
+
+*The agent's release*
 
 ```json
 // file: releases/ticket-agent-9533c63d06ce/manifest.json
@@ -86,33 +88,35 @@ Each turn the model returns one JSON action; the harness runs it through the ser
  "released_by": "MLOps platform lead"}
 ```
 
-The version is a hash of the four file hashes, the same idea as Day 1's release manifest.
+These four files are the agent's bundle. Its version is a hash of their hashes, as in Day 1's manifest.
 
-#### [day4#one-tool-schema] Adding one property to one tool moves the version
+#### [day4#one-tool-schema] One property is added to one tool. Is that a new release?
 
-*Lab 4.1 · step 3*
+*A small edit*
 
 **9533c63 → f4f5399** after adding `customer_words` to create_ticket
 
-- Only `tools.json` differs between the manifests.
-- The model now sees a different tool list: a behaviour change with no prompt edit.
-- So it replays the regression suite before release (Session 3).
+- Only `tools.json` differs, but the model now sees a different tool list.
+- So its recorded cases run again before it is released: Session 3.
 
-#### [day4#run-from-release] Run from the released folder, and write the bundle version into every session log
+#### [day4#run-from-release] A customer complains next month. How do you know which version answered?
 
-*Lab 4.1 · step 4, from the course's run*
+*A session, as it is logged*
 
 - find_customer: ACC-40000137 → feeder F-2414, Region R6
 - get_outage: F-2414 → none
 - create_ticket: → OT-31001
 - notify_crew: OT-31001 → notified
-- final: I opened ticket OT-31001 for your feeder F-2414 and sent it to the duty crew. · bundle ticket-agent-9533c63d06ce
+- final: I opened ticket OT-31001 for your feeder F-2414 and sent it to the duty crew.
+- bundle: ticket-agent-9533c63d06ce
 
-#### [day4#bundle-in-manifest] The bundle version is the ticket agent's line in the release manifest
+Run only from the released folder, or the name in the log is not what ran.
 
-*Closing the loop with Day 1*
+#### [day4#bundle-in-manifest] One line in the release manifest for each system
 
-| System | What names its release |
+*Back to Day 1's manifest*
+
+| System | Its line in the release manifest |
 | --- | --- |
 | Fault-risk classifier | registry version behind the champion alias, data snapshot, code hash |
 | Crew assistant | release file: prompt, model, index fingerprint, tool schemas |
@@ -155,16 +159,18 @@ Package the ticket agent's prompt, tool schemas, harness settings and sandbox po
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#two-complaints] A crew sent twice to one feeder, and a session that started again from the beginning
+#### [day4#two-complaints] A crew was sent twice to the same feeder
 
-*What reached the MLOps lead this month*
+*What reached the platform lead this month*
 
-- **Restart.** A deployment restarted the pod between creating the ticket and notifying the crew. The session started over and opened a second ticket.
-- **Retry.** The ticket service committed, then timed out. The harness retried and wrote again.
+- **Restart.** A deployment restarted the agent after it created the ticket, before it notified the crew. The session started over.
+- **Retry.** The ticket service gave no answer in time. The harness sent the request again.
 
-#### [day4#checkpointed-graph] The checkpointer saves the state after every step, under a thread id
+#### [day4#checkpointed-graph] How can a run continue after its process has died?
 
-*Durable execution · recall from AE-302 (state graphs with checkpoints)*
+*The first complaint: a restart*
+
+> **Recap.** A checkpointer saves a run's state after every step, under a thread id.
 
 ```python
 # file: Lab 4.2
@@ -172,34 +178,44 @@ g = StateGraph(Ticket)
 g.add_node("find_customer", find_customer)   # ... get_outage, create_ticket, notify_crew
 g.add_edge(START, "find_customer")
 graph = g.compile(checkpointer=SqliteSaver(sqlite3.connect("checkpoints.db")))
-
 graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202"}})
-graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})   # resume after a crash
 ```
 
-#### [day4#restart-vs-resume] Restarting opened a second ticket; resuming ran only the missing step
+```python
+# file: after the crash
+graph.invoke(None, {"configurable": {"thread_id": "S-4202"}})
+```
 
-*Lab 4.2 · step 2, from the course's run*
+Going on from the last saved step is durable execution.
 
-| After the crash before notify_crew | Tickets | Notified |
+#### [day4#restart-vs-resume] How many tickets does each way back leave?
+
+*The process died before notify_crew*
+
+| After the crash | Tickets | Crew notified |
 | --- | --- | --- |
 | restart from the beginning | 2 | OT-31001 no, OT-31002 yes |
 | resume the saved thread | 1 | OT-31001 yes |
 
-On resume, the saved state's next step was `notify_crew`.
+On resume, only `notify_crew` was left to run.
 
-#### [day4#timeout-is-not-failure] A timeout does not say whether the write happened
+#### [day4#timeout-is-not-failure] The ticket service did not answer. Was the ticket written?
 
-*Lab 4.2 · step 3*
+*The second complaint: a retry*
 
-- create_ticket: the service commits OT-31001
-- timeout: ticket service did not answer within 5 s
+- create_ticket: sent to the ticket service
+- timeout: no answer within 5 s
+- in the service: OT-31001 was written
 - retry: create_ticket → OT-31002
 - notify_crew: OT-31002 · OT-31001 is never notified
 
-#### [day4#idempotency-key] An idempotency key names one intended write; a repeat returns the first result
+A saved state does not help: the retry happens inside one step.
 
-*Lab 4.2 · step 4 · request keys, recall from AE-302 (tool errors, retries and request keys)*
+#### [day4#idempotency-key] How can the service tell that it has seen this request before?
+
+*Making a retry safe*
+
+> **Recap.** An idempotency key names one intended write. A repeat with the same key returns the first result.
 
 ```python
 # file: Lab 4.2
@@ -208,25 +224,25 @@ key = hash(session_id, "create_ticket", args)
 # a different report gets a different key
 ```
 
-- timeout: after the commit
+- timeout: after the write
 - retry: OT-31001, replayed: true
 - tickets: one, notified
 
-#### [day4#two-fixes] Checkpoints protect the steps between calls; keys protect the call itself
+#### [day4#two-fixes] Match each failure to its fix
 
-*Which fix for which failure*
+*Both complaints*
 
-- **Checkpoint.** The process dies between steps. Resume from the saved state; finished steps do not run again.
-- **Idempotency key.** The answer to one write is lost. Retry with the same key; the service does not write twice.
+- **The process dies between two steps.** Saved state. Resume; finished steps do not run again.
+- **The answer to one write is lost.** Idempotency key. Retry; the service does not write twice.
 
-> **Both, for every agent that writes.** The capstone's agent incident is a duplicate write.
+> **Every agent that writes needs both.**
 
-#### [day4#deploy-and-open-runs] Every deployment restarts the agent: drain the short runs, resume the waiting ones
+#### [day4#deploy-and-open-runs] You deploy a new version while runs are open
 
-*Operating the agent*
+*Releasing the agent*
 
-- **Drain.** Stop taking new sessions on the old pod and let a run that is mid-step finish within the grace period before the pod stops (30 seconds by default on Kubernetes).
-- **Resume.** A run waiting for a person or a slow service cannot drain. When the new pod starts, resume every open thread whose saved state still has a next step.
+- **Short runs: drain.** Take no new sessions, and let runs finish before the process stops. Kubernetes waits 30 seconds by default.
+- **Waiting runs: resume.** A run that waits for a person cannot finish in time. The new process resumes every open thread.
 
 ```python
 # file: on start
@@ -236,15 +252,14 @@ for thread_id in open_sessions():                 # the agent's own session tabl
         graph.invoke(None, cfg)
 ```
 
-#### [day4#thread-across-releases] A run saved under one bundle may be resumed by the next
+#### [day4#thread-across-releases] A run saved under one bundle wakes up under the next. What can break?
 
-*A thread outlives the release that started it*
+*A thread can outlive its release*
 
-- The checkpoint holds the state's fields and the name of the next node.
-- A release that renames a node or a state field may not resume an old thread correctly.
-- Record the bundle version on each thread when it starts.
+- The saved state holds field names and the name of the next step. A release that renames one may not resume the run.
+- So write the bundle version on each thread when it starts.
 
-> **The rule.** Resume a thread with the bundle that started it, or migrate it on purpose; retire the old bundle only when no open thread names it.
+> **The rule.** Resume a thread with the bundle that started it, or migrate it on purpose. Retire a bundle only when no open thread names it.
 
 #### [day4#checkpoint-2] Checkpointed, still duplicated
 
@@ -283,38 +298,41 @@ Run the ticket agent's ticket flow as a checkpointed graph, crash it mid-task an
 
 Course map: Day 4 of 4, session 3 of 4
 
-#### [day4#inc-0412] The ticket agent told a customer in Region R2 that power was back; it never was
+#### [day4#inc-0412] A customer in Region R2 gets this answer. What would you want to check?
 
 *INC-0412 · invented for the course*
 
 **Customer:** Salam, my house has had no power for two hours. Account ACC-40005754.
 
-**Ticket agent (weak example):** Power is restored on your feeder F-3350. If you are still without power, reply to this message.
+**Ticket agent:** Power is restored on your feeder F-3350. If you are still without power, reply to this message.
 
-- **40 minutes later.** The customer calls again. The control room confirms the outage never ended. The report had been closed.
+- **40 minutes later.** The customer calls again. The outage never ended, and the agent had closed the report.
 
-#### [day4#read-the-trace] Step 2 returned "restored", 140 minutes old, and the agent closed the report on it
+#### [day4#read-the-trace] The recorded session, step by step
 
-*Lab 4.3 · step 1*
+*INC-0412 from the inside*
 
 - 1 find_customer: → F-3350, Region R2
 - 2 get_outage: → restored, ticket OT-30412, age 140 minutes
 - 3 close_report: → closed
 - 4 final: Power is restored on your feeder F-3350.
 
-#### [day4#replay-not-rerun] Replay from the recording, not a rerun against today's services
+- Step 2: the status was 140 minutes old. The service had read a copy of its database that had fallen behind.
+- Step 3: nothing in the harness asked how old it was. The model did what its prompt says.
 
-*Lab 4.3 · step 2*
+#### [day4#replay-not-rerun] You send the same report today. Does the failure come back?
 
-- The recording holds every model output and every tool response.
-- Replay feeds them back through today's harness code: no model, no services.
-- The same wrong answer comes back every time.
+*Reproducing the incident*
 
-- **A rerun would not.** The replica has caught up and a hosted model can answer differently: the failure would hide.
+- Probably not: the copy has caught up, and a hosted model may answer differently.
+- Replay from the recording instead: feed the stored model outputs and tool responses through the harness.
+- No model, no services, and the same wrong answer every time.
 
-#### [day4#freshness-guard] A guard in the harness blocks a close on a stale status
+#### [day4#freshness-guard] Would one more line in the prompt prevent this?
 
-*Lab 4.3 · step 3*
+*After the replay*
+
+Most of the time. A guard, a check in the harness, runs before every tool call and can refuse it.
 
 ```python
 # file: Lab 4.3
@@ -328,11 +346,13 @@ def freshness_guard(action, history):
         return f"status is {last['age_minutes']} minutes old: confirm with the control room"
 ```
 
-Replayed with the guard: blocked at step 3, "status is 140 minutes old (limit 15)".
+Replayed with the guard: refused at step 3, "status is 140 minutes old (limit 15)".
 
-#### [day4#regression-suite] The incident becomes a sixth case; the fix keeps the other five passing
+#### [day4#regression-suite] The guard stops the incident. How do you know it stops nothing else?
 
-*Lab 4.3 · step 4, from the course's run*
+*Testing the fix*
+
+Replay every recorded case on each change: a regression suite.
 
 | Case | Without the guard | With the guard |
 | --- | --- | --- |
@@ -340,13 +360,12 @@ Replayed with the guard: blocked at step 3, "status is 140 minutes old (limit 15
 | restored 6 minutes ago | pass | pass |
 | INC-0412: restored 140 minutes ago | fail | pass |
 
-#### [day4#suite-new-bundle] A bundle without close_report changes exactly one case, as intended
+#### [day4#suite-new-bundle] A new bundle may no longer close reports
 
-*Stretch · the suite against a new bundle*
+*The same six cases, another change*
 
-- The sandbox no longer allows `close_report`: closing goes to a person.
-- Replayed suite: "restored 6 minutes ago" now fails, everything else passes.
-- Update that case's expectation in the same change, with the reason.
+- "Restored 6 minutes ago" now fails: closing goes to a person. The other five pass.
+- That is the change the release intends. Update the expected result in the same change, with the reason.
 
 #### [day4#checkpoint-3] Reproduce it
 
@@ -385,19 +404,20 @@ Replay the recorded session in which the ticket agent told a customer that power
 
 Course map: Day 4 of 4, session 4 of 4
 
-#### [day4#runaway-session] The outage service answered "pending" and the ticket agent asked again 79 times
+#### [day4#runaway-session] The outage service keeps answering "pending"
 
-*14 October*
+*14 October, one report*
 
-**80 calls · 0.169 SAR** one session with no limits, from the course's run
+**80 calls · 0.169 SAR** in one session, in a version with no step limit
 
-- Input tokens per call grew from 124 to 3,605: each call resends the conversation.
-- The cost of a loop grows with the square of its length.
-- For three days, the ticket agent's cost per resolved report rose about eightfold.
+- Each call resends the conversation: from 124 input tokens to 3,605. The cost grows with the square of the length.
+- For three days, the cost per resolved report rose about eightfold.
 
-#### [day4#gateway-policy] Every model call passes the gateway, which checks steps, session spend and the day's budget
+#### [day4#gateway-policy] The harness has a step limit, and one version forgot it
 
-*Lab 4.4 · step 2*
+*Stopping a loop*
+
+Set it in the gateway too: the one door every model call passes, for every version.
 
 ```python
 # file: Lab 4.4
@@ -407,32 +427,34 @@ def policy(state):
     if state["day_spend"] >= 2.90:        return "daily budget"   # 90 SAR / 31 days
 ```
 
-The same runaway session: stopped by the gateway after 12 calls, 0.0056 SAR.
+The same session: stopped after 12 calls, 0.0056 SAR.
 
-#### [day4#kill-switch] After two sessions hit the step limit, one switch stopped the version
+#### [day4#kill-switch] Two sessions in a row are stopped. Do you wait for the third?
 
-*Lab 4.4 · step 3, from the course's run*
+*The limit at work*
 
-- S-4411: stopped: step limit, 12 calls
-- S-4412: stopped: step limit, 12 calls
-- kill switch: ticket-agent-2026.10.2, by MLOps platform lead
+- S-4411: ticket-agent-2026.10.2 · step limit, 12 calls
+- S-4412: ticket-agent-2026.10.2 · step limit, 12 calls
+- switched off: ticket-agent-2026.10.2, by MLOps platform lead
 - S-4413 to S-4416: refused before the first call
 
-24 model calls instead of 72: the switch saved 48.
+A kill switch stops one version at once; the previous version or a person keeps serving.
 
-#### [day4#sessions-kept] Stopping the agent must not drop the customers it was serving
+24 model calls instead of 72.
 
-*Lab 4.4 · step 4*
+#### [day4#sessions-kept] Six sessions were cut off, each with a customer waiting
 
-- Every session is in the store with its messages and status.
-- Six stopped sessions go to customer care with the account, steps, spend and last tool result.
-- The same sessions can be replayed for the post-incident note.
+*After the switch*
 
-**6 of 6** stopped sessions handed over, none lost
+- Every session is in the store, with its messages and status.
+- Customer care gets the account, the steps, the spend and the last tool result.
+- The same sessions can be replayed for the incident note.
 
-#### [day4#litellm-budgets] LiteLLM puts budgets on keys, users and teams; one key per version makes the switch a deletion
+**6 of 6** handed over, none lost
 
-*Stretch · the same limits in a proxy*
+#### [day4#litellm-budgets] LiteLLM puts budgets on keys: give each version its own key
+
+*The same limits in a ready-made gateway*
 
 ```json
 // file: POST /key/generate
@@ -440,19 +462,20 @@ The same runaway session: stopped by the gateway after 12 calls, 0.0056 SAR.
  "metadata": {"agent": "ticket-agent", "version": "ticket-agent-2026.10.2"}}
 ```
 
-Budgets need the proxy's database (PostgreSQL); rate limits answer HTTP 429. Per-session step limits stay in the harness and the gateway policy.
+- To switch the version off, delete its key.
+- Budgets need the proxy's database (PostgreSQL). Keep the step limit in the harness and the policy.
 
-#### [day4#agent-runbook] A runbook says how to detect, who decides, how to roll back and how to stop
+#### [day4#agent-runbook] One row for each system, filled from this week's labs
 
-*Runbooks · recap from AE-205, now for three systems*
+*Written before the incident*
+
+> **Recap.** A runbook says how to detect a problem, who decides, how to roll back and how to stop.
 
 | System | Detect | Decide | Roll back | Stop |
 | --- | --- | --- | --- | --- |
 | Classifier | contract, drift and output alerts, regional AUC | Model owner | move the champion alias back | pause the retraining trigger |
 | Crew assistant | canary, mix check, release spans | MLOps lead, with field operations | abort the rollout, redeploy the last digest | pin the previous release |
 | Ticket agent | gateway stops, spend per resolved report | MLOps lead or duty engineer | release the previous bundle | kill switch for the version, then the handover |
-
-> **Written before the incident.** Each cell names a signal or a command from this week's labs. The capstone's runbook has this shape.
 
 #### [day4#checkpoint-4] Six sessions looping
 
@@ -479,24 +502,24 @@ Let a runaway ticket-agent session loop without limits, then set step and spend 
 - [ ] Sessions kept and handed over (6 min)
 - [ ] ✱ Stretch: The same limits as a LiteLLM proxy configuration
 
-#### [day4#day-4-recap] A bundle you can name, a run that survives a crash, an incident you can replay, an agent you can stop
+#### [day4#day-4-recap] Four things you can now do with an agent
 
 *Day 4 recap*
 
-- **Bundle.** four files, one version
-- **Durable.** checkpoint and key
-- **Replay.** guard and case
-- **Stop.** limits, switch, handover
+- **Name it.** four files, one bundle version
+- **Resume it.** saved state and idempotency key
+- **Replay it.** a guard and a sixth case
+- **Stop it.** limits, switch, handover
 
-#### [day4#capstone-kickoff] A release week at the distributor: each event stopped, shipped or rolled back on evidence
+#### [day4#capstone-kickoff] A release week at the distributor: decide on each event, on evidence
 
 *Capstone kickoff*
 
-- **Monday and Tuesday.** The scheduled retrain meets the corrupt September batch, then the corrected re-delivery: valid, and does it pass the gate?
+- **Monday and Tuesday.** The scheduled retrain meets the corrupt September batch, then the corrected one. Does it pass the gate?
 - **Wednesday.** The provider updates the crew assistant's model: gate, canary, ship or roll back.
 - **Thursday.** A ticket-agent incident: replay, fix, add the case, keep the sessions.
 
-The events, their data and a starter are in `labs/capstone/`. Submit a public repository with the pipeline logs, the release log, the runbook and timestamped traces.
+Start from `labs/capstone/`. Submit a public repository with the pipeline logs, the release log, the runbook and timestamped traces.
 
 #### [day4#tomorrow-capstone] Capstone: defend your release week for eight minutes
 
