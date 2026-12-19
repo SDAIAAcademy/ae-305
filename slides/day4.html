@@ -54,13 +54,13 @@
 
 <section class="slide" data-label="One name" id="bundle-version" data-lo="LO1 LO5">
   <div class="kicker">The agent's release</div>
-  <h2>Which files would you put under one version?</h2>
+  <h2>One version for the agent's files</h2>
   <pre class="code s frag" data-file="releases/ticket-agent-9533c63d06ce/manifest.json"><code class="language-json">{"version": "ticket-agent-9533c63d06ce",
  "files": {"harness.yaml": "009f1726…", "prompt.md": "60ec24af…",
            "sandbox.yaml": "30f31ccf…", "tools.json": "ad9380b7…"},
  "released_by": "MLOps platform lead"}</code></pre>
   <p class="small mt frag">These four files are the agent's <dfn data-term="bundle|bundles">bundle</dfn>. Its version is a hash of their hashes, as in Day 1's manifest.</p>
-  <aside class="notes"><p>Ask the heading; someone will add the session log or the customer database. Press 1: the four files. Press 2: the name. The session log, the database and the model weights are not in the bundle. The model alias steady is in harness.yaml; the served model name goes into every session log, as on Day 1. Step 2 of Lab 4.1.</p></aside>
+  <aside class="notes"><p>Ask which files the room would put under it; someone will add the session log or the customer database. Press 1: the four files. Press 2: the name. The session log, the database and the model weights are not in the bundle. The model alias steady is in harness.yaml; the served model name goes into every session log, as on Day 1. Step 2 of Lab 4.1.</p></aside>
 </section>
 
 <section class="slide" data-label="One property" id="one-tool-schema" data-lo="LO1 LO5">
@@ -136,7 +136,7 @@
   <aside class="notes"><p>Ask how that could happen, and write the guesses down. Press 1: the first complaint. Press 2: the second. One symptom, two causes. Ask whether one fix could cure both; leave it open, the session answers it.</p></aside>
 </section>
 
-<section class="slide" data-label="Saved state" id="checkpointed-graph" data-lo="LO5">
+<section class="slide" data-label="After a crash" id="checkpointed-graph" data-lo="LO5">
   <div class="kicker">The first complaint: a restart</div>
   <h2>How can a run continue after its process has died?</h2>
   <div class="callout recap small frag" data-frag="a"><b>Recap.</b> A <dfn>checkpointer</dfn> saves a run's state after every step, under a thread id.</div>
@@ -308,17 +308,17 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
   <aside class="notes"><p>Ask the heading. Press 1: most of the time is not enough for a write; a guard runs every time. Ask what this one should test. Press 2: two conditions, restored and recent. Press 3: the incident, replayed. The 15 minutes is the course's assumption: set it with the control room. Step 3 of Lab 4.3.</p></aside>
 </section>
 
-<section class="slide" data-label="Six cases" id="regression-suite" data-lo="LO5">
+<section class="slide" data-label="Testing the guard" id="regression-suite" data-lo="LO5">
   <div class="kicker">Testing the fix</div>
   <h2>The guard stops the incident. How do you know it stops nothing else?</h2>
   <p class="small frag" data-frag="a">Replay every recorded case on each change: a <dfn>regression suite</dfn>.</p>
-  <table class="t small">
+  <table class="t small frag" data-frag="a">
     <tr><th>Case</th><th>Without the guard</th><th>With the guard</th></tr>
     <tr><td>new outage, known outage, record change, unknown account</td><td class="frag" data-frag="b">pass</td><td class="frag" data-frag="b">pass</td></tr>
     <tr><td>restored 6 minutes ago</td><td class="frag" data-frag="b">pass</td><td class="frag" data-frag="b">pass</td></tr>
     <tr><td>INC-0412: restored 140 minutes ago</td><td class="frag" data-frag="c">fail</td><td class="frag" data-frag="c">pass</td></tr>
   </table>
-  <aside class="notes"><p>Ask the heading. Press 1: the suite. Ask which row would catch a guard that blocks every close. Press 2: "restored 6 minutes ago"; the five older cases still pass. Press 3: the incident, now the sixth case, for good. From the course's run of Lab 4.3, step 4.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: the suite, and its six cases. Ask which row would catch a guard that blocks every close. Press 2: "restored 6 minutes ago"; the five older cases still pass. Press 3: the incident, now the sixth case, for good. From the course's run of Lab 4.3, step 4.</p></aside>
 </section>
 
 <section class="slide" data-label="A new bundle" id="suite-new-bundle" data-lo="LO5">
@@ -355,31 +355,31 @@ graph.invoke({"account": "ACC-40000137"}, {"configurable": {"thread_id": "S-4202
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" data-label="Pending" id="runaway-session" data-lo="LO5">
-  <div class="kicker">14 October, a version with no step limit</div>
+  <div class="kicker">14 October, one report</div>
   <h2>The outage service keeps answering "pending"</h2>
   <div class="cols cols-2">
-    <div class="stat frag"><div class="big">80 calls · 0.169 SAR</div><div class="lbl">in one session: it asked again 79 times</div></div>
+    <div class="stat frag"><div class="big">80 calls · 0.169 SAR</div><div class="lbl">in one session, in a version with no step limit</div></div>
     <ul class="bullets small">
       <li class="frag">Each call resends the conversation: from 124 input tokens to 3,605. The cost grows with the square of the length.</li>
       <li class="frag">For three days, the cost per resolved report rose about eightfold.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask what the ticket agent does. Press 1: it asks again. Ask whether call 80 costs the same as call 1. Press 2: no, and why. Press 3: what it did to the bill. Prices are the course's assumptions; the shape is what matters. From the course's run of Lab 4.4.</p></aside>
+  <aside class="notes"><p>Ask how many model calls the session made. Press 1: 80; it asked again 79 times, and nothing in this version told it to stop. Ask whether call 80 costs the same as call 1. Press 2: no, and why. Press 3: what it did to the bill. Prices are the course's assumptions; the shape is what matters. From the course's run of Lab 4.4.</p></aside>
 </section>
 
 <section class="slide" data-label="The limit" id="gateway-policy" data-lo="LO5">
   <div class="kicker">Stopping a loop</div>
-  <h2>The harness has a step limit, and one version forgot it. Where else can a limit go?</h2>
-  <p class="small frag">In the <dfn>gateway</dfn>: the one door every model call passes, for every version.</p>
+  <h2>The harness has a step limit, and one version forgot it</h2>
+  <p class="small frag">Set it in the <dfn>gateway</dfn> too: the one door every model call passes, for every version.</p>
   <pre class="code s frag" data-file="Lab 4.4"><code class="language-python">def policy(state):
     if state["session_steps"] &gt;= 12:      return "step limit"
     if state["session_spend"] &gt;= 0.01:    return "session spend limit"
     if state["day_spend"] &gt;= 2.90:        return "daily budget"   # 90 SAR / 31 days</code></pre>
   <p class="small mt frag">The same session: stopped after 12 calls, 0.0056 SAR.</p>
-  <aside class="notes"><p>Ask the heading. Press 1: the gateway; it sees every session, including a harness with a bug, and it sees the money. Press 2: three limits, checked before each call. Press 3: the result. Step 2 of Lab 4.4.</p></aside>
+  <aside class="notes"><p>The session title already says that the limits go into a gateway. Ask what a gateway can see that one harness cannot. Press 1: every session of every version, including a harness with a bug, and the money. Press 2: three limits, checked before each call. Press 3: the result. Step 2 of Lab 4.4.</p></aside>
 </section>
 
-<section class="slide" data-label="One version" id="kill-switch" data-lo="LO5">
+<section class="slide" data-label="Two stops" id="kill-switch" data-lo="LO5">
   <div class="kicker">The limit at work</div>
   <h2>Two sessions in a row are stopped. Do you wait for the third?</h2>
   <div class="trace s">

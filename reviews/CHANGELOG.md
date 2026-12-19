@@ -11,6 +11,7 @@ Revised to the pacing standard: one idea a slide, shown step by step, with the q
 - Changed: the capstone deck's `what-next` names AE-403, which builds on this course.
 - Labs: two sentences in Labs 2.2 and 3.1 no longer assume labs of other courses; Lab 3.1 spells out the Personal Data Protection Law. No code changed.
 - Practice: one option of `q-d4-harness-setting` reworded, since its session comes before the regression suite; the key is unchanged.
+- Practice: `q-d1-index-part` and `q-d2-index-gate` say "pieces" where one wrong option said "chunks"; the keys are unchanged.
 - README: outcomes LO3, LO4 and LO6, the case-study data and the prerequisites now match course.json. The labs README says the two runs are two weeks apart, as their dates do.
 
 ## 2027.3.1 (2026-12-15)

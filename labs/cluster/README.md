@@ -1,9 +1,8 @@
 # The optional cluster path
 
 Labs 2.1 and 2.3 run in a notebook on any laptop or in Colab: the delivery workflow is checked and simulated, and
-the canary is replayed through `K.run_rollout`, which follows the step semantics of Argo Rollouts. The catalog
-entry also offers the same labs on a single-node local cluster for laptops that can run one. These files are that
-path. They were not run when the course was built (no cluster tool was installed); try them before a cohort.
+the canary is replayed through `K.run_rollout`, which follows the step semantics of Argo Rollouts. The same
+labs can also run on a single-node local cluster, on laptops that can run one. These files are that path. They were not run when the course was built (no cluster tool was installed); try them before a cohort.
 
 | File | What it is |
 |---|---|

@@ -206,7 +206,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
 
 <section class="slide" data-label="Lineage" id="lineage-chain" data-lo="LO1 LO2">
   <div class="kicker">The model owner is on leave</div>
-  <h2>From the name champion, how do you get back to the exact data and code?</h2>
+  <h2>From the name champion back to the exact data and code</h2>
   <div class="flow">
     <div class="step c-navy"><b>Alias</b>champion</div>
     <div class="arrow frag" data-frag="a">→</div>
@@ -222,10 +222,10 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
     <li class="frag" data-frag="b"><dfn data-term="experiment tracking">Experiment tracking</dfn> records every training run: parameters, metrics, files.</li>
     <li class="frag" data-frag="d">The whole chain is the model's <dfn>lineage</dfn>. An entry that cannot be rebuilt is a file with a name.</li>
   </ul>
-  <aside class="notes"><p>Before each press ask "and what does that point to?". Press 1: the version. Press 2: the run, and the practice that records it. Press 3: the data and the code, each named by its hash. Press 4: the name for the chain.</p><p>The data hash and the row count are from the course's run of Lab 1.2. The code hash here is a hash of the training functions; in a real repository it is the commit, which the capstone records.</p></aside>
+  <aside class="notes"><p>The owner is away, and somebody must rebuild the model. Before each press ask "and what does that point to?". Press 1: the version. Press 2: the run, and the practice that records it. Press 3: the data and the code, each named by its hash. Press 4: the name for the chain.</p><p>The data hash and the row count are from the course's run of Lab 1.2. The code hash here is a hash of the training functions; in a real repository it is the commit, which the capstone records.</p></aside>
 </section>
 
-<section class="slide" data-label="Naming data" id="content-addressed-data" data-lo="LO1 LO2">
+<section class="slide" data-label="Latest file" id="content-addressed-data" data-lo="LO1 LO2">
   <div class="kicker">Data versioning</div>
   <h2>Which rows did <code>training_latest.csv</code> hold last month?</h2>
   <div class="cols cols-2">
@@ -271,14 +271,14 @@ if not path.exists():
 
 <section class="slide" data-label="Another laptop" id="environment-is-part" data-lo="LO1">
   <div class="kicker">What lineage still misses</div>
-  <h2>Same data, same code, another laptop: what can still differ?</h2>
+  <h2>Same data, same code, another laptop</h2>
   <ul class="bullets small">
     <li class="frag" data-frag="a">The libraries: another scikit-learn version can grow different trees.</li>
     <li class="frag" data-frag="b"><code>labs/uv.lock</code> pins every package; the capstone repository commits its own lock file.</li>
     <li class="frag" data-frag="b">A container image pins the operating system and Python as well.</li>
   </ul>
   <div class="callout note small mt frag" data-frag="c"><b>In Colab</b> the libraries are Colab's, so a rebuild can differ from your laptop's by a few thousandths. Now you can name that difference: the environment changed.</div>
-  <aside class="notes"><p>Ask the heading. Press 1: the libraries. Ask which of the seven parts of the release unit the environment belongs to: code, in practice, so record it with the code. Press 2: how to pin it. Press 3: what the room will see in Colab.</p></aside>
+  <aside class="notes"><p>Ask what can still differ. Press 1: the libraries. Ask which of the seven parts of the release unit the environment belongs to: code, in practice, so record it with the code. Press 2: how to pin it. Press 3: what the room will see in Colab.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO2">
@@ -318,7 +318,7 @@ if not path.exists():
   <aside class="notes"><p>Ask for a vote on each fault. Press 1: none, and the metric may not show it either. That is why the batch is checked before training, not after. The three faults are the planted problems of data/batches/feeders_2026-09.csv.</p></aside>
 </section>
 
-<section class="slide" data-label="Contract" id="contract-recall" data-lo="LO2">
+<section class="slide" data-label="A good batch" id="contract-recall" data-lo="LO2">
   <div class="kicker">Before any check</div>
   <h2>Who decides what a good batch looks like?</h2>
   <div class="callout recap frag"><b>Recap.</b> A <dfn>data contract</dfn> is what a producer promises about every delivery, written so that code can check it.</div>
@@ -329,7 +329,7 @@ if not path.exists():
   <aside class="notes"><p>Ask who should say that a load of 0.8 is wrong: the pipeline, or the team that reads the meters? Press 1: the recap line; it is all the room needs, depth is in AE-306. Press 2: the producer and what it promised; show the supplied schema for a minute. Press 3: our side. The ranges are physical limits agreed with engineering, not statistics of last month; if a participant wants to change one, that is a request to the producer, not an edit in the pipeline.</p></aside>
 </section>
 
-<section class="slide" data-label="Counting failures" id="every-failure-counted" data-lo="LO2">
+<section class="slide" data-label="Two ways" id="every-failure-counted" data-lo="LO2">
   <div class="kicker">When a batch breaks the contract</div>
   <h2>Two ways to run the same contract</h2>
   <p class="small frag" data-frag="a">Stop at the first, and the owner fixes one column, sends the file again, and the next run stops on the second.</p>

@@ -47,7 +47,7 @@
     <div class="arrow frag" data-frag="a">→</div>
     <div class="step c-teal frag" data-frag="a"><b>Build once</b>the image's <dfn data-term="digest|digests">digest</dfn>, a hash of its content, is its name</div>
     <div class="arrow frag" data-frag="b">→</div>
-    <div class="step c-cyan frag" data-frag="b"><b><dfn data-term="staging">Staging</dfn></b>a copy of production: deploy the digest, check it answers</div>
+    <div class="step c-cyan frag" data-frag="b"><b><dfn data-term="staging">Staging</dfn></b>a copy of production: deploy the digest, check it answers (a smoke check)</div>
     <div class="arrow frag" data-frag="c">→</div>
     <div class="step c-coral frag" data-frag="c"><b>Approval</b>a reviewer, not the author</div>
     <div class="arrow frag" data-frag="c">→</div>
@@ -55,7 +55,7 @@
   </div>
   <div class="callout warn small mt frag" data-frag="d"><b>A rebuild is a new artefact.</b> The same commit can pull a newer base image or package.</div>
   <p class="small frag" data-frag="e">This is <dfn>continuous delivery</dfn>: every merged change is tested and one approval away from production.</p>
-  <aside class="notes"><p>Ask the heading. Press 1: one build, named by its content, the same idea as Day 1's manifest id. Press 2: staging; the short check there is called a smoke check. Press 3: approval, then the same digest. Ask whether production could simply build again from the same commit. Press 4: no. Press 5: the name for the whole flow.</p><p>The model is the registry's champion, loaded by alias, so a model promotion and a code release are two kinds of release that both leave a record.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: one build, named by its content, the same idea as Day 1's manifest id. Press 2: staging, with its short check; the workflow file on the next slide runs it as smoke_check.sh. Press 3: approval, then the same digest. Ask whether production could simply build again from the same commit. Press 4: no. Press 5: the name for the whole flow.</p><p>The model is the registry's champion, loaded by alias, so a model promotion and a code release are two kinds of release that both leave a record.</p></aside>
 </section>
 
 <section class="slide" data-label="Outputs" id="digest-as-output" data-lo="LO3">
@@ -121,8 +121,8 @@ jobs:
   <aside class="notes"><p>Let the room read the file. Press 1: what is missing from it, and why. Press 2: why it still names the production environment.</p><p>The stretch of Lab 2.1. On a cluster, Argo CD or Argo Rollouts keep the previous revision for the same purpose. The optional cluster path in labs/cluster/ shows the Rollout object, which keeps old revisions (revisionHistoryLimit). It was not run when the course was built: try it before offering it to a cohort.</p></aside>
 </section>
 
-<section class="slide" data-label="Alias and image" id="alias-is-metadata" data-lo="LO1 LO3">
-  <div class="kicker">Registry alias and deployed image</div>
+<section class="slide" data-label="Version 4" id="alias-is-metadata" data-lo="LO1 LO3">
+  <div class="kicker">After the promotion</div>
   <h2>You moved the champion alias to v4. What is production serving now?</h2>
   <p class="small frag">Still v3, until a service loads the model again.</p>
   <div class="cols cols-2">
@@ -216,7 +216,7 @@ jobs:
 
 <section class="slide" data-label="One case" id="missing-safety-steps" data-lo="LO3">
   <div class="kicker">The case behind the 0.833</div>
-  <h2>What is missing from this answer?</h2>
+  <h2>The isolation answer that failed the gate</h2>
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Crew</span>Give me the isolation steps before I work on the feeder conductor.</div>
@@ -224,7 +224,7 @@ jobs:
     </div>
     <div class="card c-coral flat frag"><h4>Two steps</h4><p class="small mb0">5. Apply earths on both sides. 6. Record the permit number. </p></div>
   </div>
-  <aside class="notes"><p>Ask the heading; someone with field experience may know. Press 1: the two steps. An average hides them; a floor does not. Then ask who should hear about this block: the release owner, and the model provider if the regression is theirs.</p><p>Case E02 of the evaluation set, as printed by Lab 2.2 (shortened on the slide). The manuals are invented for the course and are not engineering guidance.</p></aside>
+  <aside class="notes"><p>Ask what is missing from it; someone with field experience may know. Press 1: the two steps. An average hides them; a floor does not. Then ask who should hear about this block: the release owner, and the model provider if the regression is theirs.</p><p>Case E02 of the evaluation set, as printed by Lab 2.2 (shortened on the slide). The manuals are invented for the course and are not engineering guidance.</p></aside>
 </section>
 
 <section class="slide" data-label="New manuals" id="index-refresh-is-release" data-lo="LO3">
@@ -273,7 +273,7 @@ jobs:
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" data-label="Ready?" id="offline-gate-not-enough" data-lo="LO3">
-  <div class="kicker">The provider's October snapshot</div>
+  <div class="kicker">The provider's October snapshot, a dated model version</div>
   <h2>It passed the evaluation gate. Is it ready for every crew?</h2>
   <p class="small frag">Not yet: the 24 cases are fixed; real questions change.</p>
   <div class="callout recap small frag"><b>Recap.</b> In <dfn>shadow</dfn>, a new version answers copies of real requests and users see only the old one. As a <dfn>canary</dfn>, it serves a small, growing share of users.</div>
@@ -286,13 +286,13 @@ jobs:
   <h2>In one hour it serves 70 requests. Can they show a 5-point drop?</h2>
   <p class="small frag" data-frag="a">The <dfn>standard error</dfn> of a share p on n requests is √(p(1 − p) / n). A drop smaller than two of them can be chance.</p>
   <table class="t small">
-    <tr><th>Requests in the window</th><th class="num">standard error at 0.90</th><th class="num">two standard errors</th></tr>
+    <tr><th>Requests in the window</th><th class="num frag" data-frag="a">standard error at 0.90</th><th class="num frag" data-frag="a">two standard errors</th></tr>
     <tr><td>70 (5% for an hour)</td><td class="num frag" data-frag="b">0.036</td><td class="num frag" data-frag="b">0.072</td></tr>
     <tr><td>290 (25% for an hour)</td><td class="num frag" data-frag="c">0.018</td><td class="num frag" data-frag="c">0.035</td></tr>
     <tr><td>1,000</td><td class="num frag" data-frag="c">0.009</td><td class="num frag" data-frag="c">0.019</td></tr>
   </table>
   <p class="small mt frag" data-frag="d">A trigger tighter than the noise fires on chance.</p>
-  <aside class="notes"><p>Ask the heading and take a vote. Press 1: the measure. Press 2: 70 requests: no, 0.05 is inside 0.072. Press 3: larger windows. Press 4: what a 5-point trigger on 70 requests would do. Lab 2.3 measures how often.</p><p>The crew assistant serves about 19 requests a minute in the replay, so the 5% stage sees about 57 to 70 requests in an hour.</p></aside>
+  <aside class="notes"><p>Ask the heading and take a vote. Press 1: the measure, and the two columns it fills. Press 2: 70 requests: no, 0.05 is inside 0.072. Press 3: larger windows. Press 4: what a 5-point trigger on 70 requests would do. Lab 2.3 measures how often.</p><p>The crew assistant serves about 19 requests a minute in the replay, so the 5% stage sees about 57 to 70 requests in an hour.</p></aside>
 </section>
 
 <section class="slide" data-label="Pairs" id="pairs-that-disagree" data-lo="LO3">
@@ -306,9 +306,10 @@ jobs:
     <tr class="frag" data-frag="a"><td>the pairs that disagree: the <dfn>discordant</dfn> share d</td><td class="num">87</td><td class="num">0.162</td></tr>
   </table>
   <ul class="bullets small">
+    <li class="frag" data-frag="c">Same requests, so a changing question mix cannot mislead.</li>
     <li class="frag" data-frag="c">A drop δ stands two standard errors out when <b>n = 4d / δ²</b>.</li>
   </ul>
-  <aside class="notes"><p>Ask which of the pairs say which version is better. Press 1: only the 87 that disagree. Ask why not compare with last week's average: the questions differ from week to week; in a pair they are the same. Press 2: the sample size that follows.</p><p>One pair's difference has a standard deviation of about √d = 0.40. Here pairing barely lowers the noise, because the two versions fail on different questions; what it removes is the bias of a window whose questions move. 4d/δ² puts a true drop of δ on the two-standard-error line, so it is seen about half the time; to catch it eight times in ten, use about 8d/δ². From the course's run of Lab 2.3, step 1.</p></aside>
+  <aside class="notes"><p>Ask which of the pairs say which version is better. Press 1: only the 87 that disagree. Ask why not compare with last week's average. Press 2: the questions differ from week to week, and in a pair they are the same; then the sample size that follows.</p><p>One pair's difference has a standard deviation of about √d = 0.40. Here pairing barely lowers the noise, because the two versions fail on different questions; what it removes is the bias of a window whose questions move. 4d/δ² puts a true drop of δ on the two-standard-error line, so it is seen about half the time; to catch it eight times in ten, use about 8d/δ². From the course's run of Lab 2.3, step 1.</p></aside>
 </section>
 
 <section class="slide" data-label="Sample size" id="half-the-drop" data-lo="LO3">
@@ -489,7 +490,7 @@ total  = mix + within</code></pre>
   <aside class="notes"><p>Read the formulas once. Ask whether the mix part is smaller or larger than the whole drop. Press 1: larger. Ask for the within part from the total. Press 2: slightly positive.</p><p>The two parts add up exactly to the total. Other splits put the interaction term elsewhere (for example, weights at the mean of the two periods); state the one you use and keep it. Segments here: two languages times four kinds of question. Lab 2.4, step 3.</p></aside>
 </section>
 
-<section class="slide" data-label="Who moved it" id="who-moved-the-mix" data-lo="LO6">
+<section class="slide" data-label="All mix" id="who-moved-the-mix" data-lo="LO6">
   <div class="kicker">The drop is all mix</div>
   <h2>Does that clear the release?</h2>
   <div class="cols cols-2">
@@ -510,11 +511,11 @@ total  = mix + within</code></pre>
     <div class="card c-navy flat frag" data-frag="b"><h4>Through what</h4><p class="small mb0">App version, channel</p></div>
   </div>
   <p class="small mt frag" data-frag="c">A segment found later is a question for the next release.</p>
-  <aside class="notes"><p>Ask the heading. Press 1: one time in three, at least one moves two standard errors by chance. Ask which segments they would name in advance for the crew assistant. Press 2: three places to look. Press 3: what to do with a surprise.</p><p>Lab 2.4 fixes its eight segments in advance: two languages times four kinds. With 40 segments, two are expected past 2 standard errors by chance alone (40 × 0.05). Write the segment list into the release plan, next to the canary's metric, so nobody chooses it after seeing the numbers.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: one time in three, at least one moves two standard errors by chance. Ask which segments they would name in advance for the crew assistant. Press 2: three places to look. Choose from what the release or the traffic could change: a new index can move one kind of question, a new shift one language. Press 3: what to do with a surprise.</p><p>Lab 2.4 fixes its eight segments in advance: two languages times four kinds. With 40 segments, two are expected past 2 standard errors by chance alone (40 × 0.05). Write the segment list into the release plan, next to the canary's metric, so nobody chooses it after seeing the numbers.</p></aside>
 </section>
 
 <section class="slide" data-label="Release B" id="release-b-within" data-lo="LO6">
-  <div class="kicker">Release B reads two passages instead of three</div>
+  <div class="kicker">The week after release B</div>
   <h2>Good answers fell again, by 5.42 points</h2>
   <div class="cols cols-2">
     <table class="t small">
@@ -523,9 +524,9 @@ total  = mix + within</code></pre>
       <tr><td>mix part</td><td class="num frag" data-frag="a">+0.07</td></tr>
       <tr><td>within part</td><td class="num frag" data-frag="a">−5.49</td></tr>
     </table>
-    <div class="stat frag" data-frag="b"><div class="big">0.848 → 0.630</div><div class="lbl">good answers to Arabic procedure questions</div></div>
+    <div class="stat frag" data-frag="b"><div class="big">0.848 → 0.630</div><div class="lbl">good answers to Arabic procedure questions, with two passages instead of three</div></div>
   </div>
-  <aside class="notes"><p>Ask: is it the mix or the answers? Press 1: the answers. Ask which of the eight segments could lose most from a shorter context. Press 2: Arabic procedures.</p><p>From the course's run of Lab 2.4, step 4. The release was meant to save input tokens; two passages leave out the later steps of long Arabic procedures. The offline set has few of them, which is why the gate missed it: add them.</p></aside>
+  <aside class="notes"><p>Ask: is it the mix or the answers? Press 1: the answers. Say that release B reads two passages where the old one read three, and ask which of the eight segments could lose most from a shorter context. Press 2: Arabic procedures.</p><p>From the course's run of Lab 2.4, step 4. The release was meant to save input tokens; two passages leave out the later steps of long Arabic procedures. The offline set has few of them, which is why the gate missed it: add them.</p></aside>
 </section>
 
 <section class="slide" data-label="Real or not" id="segment-noise" data-lo="LO6">

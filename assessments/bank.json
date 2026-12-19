@@ -68,7 +68,7 @@
         "No: only the documents changed, while the code and the prompt stayed the same",
         "No, unless the graded answers get worse once it is in production",
         "Yes: the index is part of what changes behaviour",
-        "Only if the rebuilt index holds more chunks than the previous one"
+        "Only if the rebuilt index holds more pieces than the previous one"
       ],
       "correct": [
         2
@@ -626,7 +626,7 @@
       "type": "single",
       "prompt": "The platform team refreshes the crew assistant's manuals index without changing code, prompt or model. Should the refresh go through the evaluation gate?",
       "options": [
-        "Only if the number of chunks changes",
+        "Only if the number of pieces changes",
         "No: no code changed",
         "No: new manuals can only improve answers",
         "Yes: it changes what the model reads"

@@ -146,8 +146,8 @@ tracer = provider.get_tracer("ops.assistant")</code></pre>
   <aside class="notes"><p>The first row is the case just solved. For each of the others ask what happened and what to do. Press 1: the alias. Press 2: the edit. Press 3: the traffic. The last row matters: when every part matches, the release is not the cause. Keeping every trace with an error and a share of the rest keeps this comparison cheap.</p></aside>
 </section>
 
-<section class="slide" data-label="Personal data" id="no-pii-in-spans" data-lo="LO4">
-  <div class="kicker">What not to record</div>
+<section class="slide" data-label="What crews type" id="no-pii-in-spans" data-lo="LO4">
+  <div class="kicker">What a span may keep</div>
   <h2>Crews type customer details into their questions</h2>
   <ul class="bullets small">
     <li class="frag">Traces are copied to a collector, kept for weeks and read by people outside the team.</li>
@@ -155,7 +155,7 @@ tracer = provider.get_tracer("ops.assistant")</code></pre>
   </ul>
   <pre class="code s frag" data-file="redacted before it is recorded"><code class="language-text">Outage on F-0213; customer called from [phone]
 about account [account], ID [national-id].</code></pre>
-  <aside class="notes"><p>Ask what a span may keep. Press 1: how far spans travel. Press 2: the rule. It follows the Personal Data Protection Law (PDPL): personal data is collected for a stated purpose and no more than it needs; the Data Management and Personal Data Protection Standards set the controls. Press 3: what a redacted question looks like; the stretch of Lab 3.1 writes the redaction. The release attributes are hashes and ids, so they carry no personal data.</p></aside>
+  <aside class="notes"><p>Ask which parts of a question a span may keep. Press 1: how far spans travel. Press 2: the rule. It follows the Personal Data Protection Law (PDPL): personal data is collected for a stated purpose and no more than it needs; the Data Management and Personal Data Protection Standards set the controls. Press 3: what a redacted question looks like; the stretch of Lab 3.1 writes the redaction. The release attributes are hashes and ids, so they carry no personal data.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO4">
@@ -252,14 +252,14 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
 </section>
 
 <section class="slide" data-label="Blind spot" id="rolling-blind-spot" data-lo="LO4">
-  <div class="kicker">What the tuned monitor cannot see</div>
-  <h2>Which shift gets past a rolling reference?</h2>
+  <div class="kicker">After the tuning</div>
+  <h2>What a rolling reference does not see</h2>
   <ul class="bullets small">
-    <li class="frag">A slow one: the reference moves along with it.</li>
+    <li class="frag">A slow shift: the reference moves along with it.</li>
     <li class="frag">So compare once a month with the training snapshot, which does not move.</li>
     <li class="frag">When labels arrive, check the model's metrics by region.</li>
   </ul>
-  <aside class="notes"><p>Ask the heading. Press 1: the slow one. Press 2: the fixed comparison. Press 3: what no input monitor replaces: inputs can move without hurting the model, and the model can fail on steady inputs.</p><p>Three files leave Lab 3.2: the dashboard, the alert rules, and a note the model owner signs: shifts found, alarms removed, what is no longer visible. The lab draws the dashboard as one image and writes the rules as JSON, so both run anywhere; in production the same series go to Prometheus and Grafana, or to a tool such as Evidently.</p></aside>
+  <aside class="notes"><p>Ask which kind of shift gets past it. Press 1: the slow one. Press 2: the fixed comparison. Press 3: what no input monitor replaces: inputs can move without hurting the model, and the model can fail on steady inputs.</p><p>Three files leave Lab 3.2: the dashboard, the alert rules, and a note the model owner signs: shifts found, alarms removed, what is no longer visible. The lab draws the dashboard as one image and writes the rules as JSON, so both run anywhere; in production the same series go to Prometheus and Grafana, or to a tool such as Evidently.</p></aside>
 </section>
 
 <section class="slide" data-label="Day 14" id="shadow-early-outcomes" data-lo="LO4">
@@ -283,7 +283,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
   <table class="t small">
     <tr><th>Evidence</th><th>Result, champion and replacement</th></tr>
     <tr class="frag"><td>A <dfn>backtest</dfn>: score the last month whose labels are complete</td><td>AUC 0.731 and 0.742; Region R2 0.740 and 0.827</td></tr>
-    <tr class="frag"><td>Where today's two top-10% lists disagree</td><td>overlap 0.48; 38% of the new feeders are in Region R2</td></tr>
+    <tr class="frag"><td>Where today's two top-10% lists disagree</td><td>overlap 0.48; 38% of the feeders only the replacement lists are in Region R2</td></tr>
     <tr class="frag"><td>40 random feeders from each disagreement, inspected now</td><td>defects: 8 and 13</td></tr>
   </table>
   <p class="small mt frag">Promote on the first and the third. Score the fortnight again when its outcomes are in.</p>
@@ -330,13 +330,13 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
   <div class="kicker">What to alert on</div>
   <h2>Three incidents. Which of them would an alert on latency and errors see?</h2>
   <table class="t small">
-    <tr><th>First day of</th><th class="num">p95 ms</th><th class="num">errors</th><th class="num">score PSI</th><th class="num">high-risk share</th></tr>
+    <tr><th>First day of</th><th class="num">p95 ms</th><th class="num">errors</th><th class="num">score PSI (PSI of the day's scores)</th><th class="num">high-risk share</th></tr>
     <tr><td>INC-0381, schema change</td><td class="num frag" data-frag="a">435</td><td class="num frag" data-frag="a">0.14%</td><td class="num frag" data-frag="b">0.215</td><td class="num frag" data-frag="b">0.080</td></tr>
     <tr><td>INC-0396, load skew</td><td class="num frag" data-frag="a">397</td><td class="num frag" data-frag="a">0.20%</td><td class="num frag" data-frag="b">0.111</td><td class="num frag" data-frag="b">0.115</td></tr>
     <tr><td>INC-0402, node failure</td><td class="num frag" data-frag="a">2,900</td><td class="num frag" data-frag="a">7.1%</td><td class="num frag" data-frag="b">0.066</td><td class="num frag" data-frag="b">0.098</td></tr>
   </table>
   <p class="small mt frag" data-frag="c">A model can answer fast and be wrong. Only an <dfn data-term="output alert|output alerts">output alert</dfn>, on the scores themselves, sees it.</p>
-  <aside class="notes"><p>Ask the heading. Press 1: only the node failure. Press 2: the classifier's outputs on the same days; compare with a normal day, about 0.10 high risk and score PSI near 0.04. Press 3: the name.</p><p>Score PSI is the PSI of the day's predicted risks; the high-risk share is the share of feeders scored high. INC-0381 wrote vegetation as zero for Region R2: fewer feeders scored high risk, so fewer inspections. Output alerts work before any label arrives.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: only the node failure. Press 2: the classifier's outputs on the same days; compare with a normal day, about 0.10 high risk and score PSI near 0.04. Press 3: the name.</p><p>The scores are the day's predicted risks; the high-risk share is the share of feeders scored high. INC-0381 wrote vegetation as zero for Region R2: fewer feeders scored high risk, so fewer inspections. Output alerts work before any label arrives.</p></aside>
 </section>
 
 <section class="slide" data-label="Six thresholds" id="replay-thresholds" data-lo="LO4">
@@ -552,9 +552,9 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
   <ul class="bullets small">
     <li class="frag"><b>A trigger.</b> The manuals' fingerprint changed.</li>
     <li class="frag"><b>Ready data.</b> Every changed manual has a case in the evaluation set.</li>
-    <li class="frag"><b>A gate and an approver.</b> Day 2's evaluation gate, then the field operations supervisor.</li>
+    <li class="frag"><b>A gate, a cost and an approver.</b> Day 2's evaluation gate, the price of the rebuild, then the field operations supervisor.</li>
   </ul>
-  <aside class="notes"><p>Ask what the policy would want to know before a refresh, one line at a time. Press 1: the trigger (v3 to v4). Press 2: readiness; MM-02 and MM-11 changed. If a changed manual had no case, write cases first: the gate cannot detect a regression it has no case for. Press 3: the gate and the approver. The stretch of Lab 3.4.</p></aside>
+  <aside class="notes"><p>Ask what the policy would want to know before a refresh, one line at a time. Press 1: the trigger (v3 to v4). Press 2: readiness; MM-02 and MM-11 changed. If a changed manual had no case, write cases first: the gate cannot detect a regression it has no case for. Press 3: the gate, what the rebuild and the evaluation run cost, and the approver. The stretch of Lab 3.4.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO2">
@@ -593,6 +593,6 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 <section class="slide dark" data-label="Tomorrow" id="tomorrow-agents">
   <div class="kicker">Tomorrow · Day 4</div>
   <h2>Operate agents: name one, resume it, replay its incident, switch it off</h2>
-  <p class="lead">The ticket agent closes a ticket on old data, creates duplicates after a crash and loops on a pending outage. You find out why, and stop it.</p>
+  <p class="lead">The ticket agent closes a report too early, sends two crews to one feeder and runs up a bill. You find out why, and stop it.</p>
   <aside class="notes"><p>Every Day 4 lab starts from its own reference state, so a participant who missed today can follow.</p></aside>
 </section>
