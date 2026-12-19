@@ -636,7 +636,7 @@
       ],
       "explanation": "The index decides the context; a refresh is a release and is gated like one.",
       "misconceptions": [
-        "Content can change with the same chunk count",
+        "Content can change with the same number of pieces",
         "Treats code as the only part that changes behaviour",
         "A new section can outrank the right one or split a procedure",
         ""
