@@ -1,45 +1,49 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome the room. Ask two questions for a show of hands: who has a model in production today, and who has been woken by one. This is a 300-level course: participants have deployed a service (AE-205), built on language models (AE-203) and built a tool-calling agent (AE-302). The week is about running all three kinds of system, not building them.</p></aside>
+  <aside class="notes"><p>Welcome the room. Ask two questions for a show of hands: who has a model in production today, and who has been woken by one. This is a 300-level course for people who have put a service or a language model application into use. The week is about running three kinds of system, not building them. The few ideas it assumes are refreshed in one slide at the start of Session 1.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>The course map, drawn by the engine from the course plan: four days of four sessions, then the capstone. Walk it one day at a time, in plain words. Day 1: know exactly what is running, and let only good data and better models through. Day 2: get a change to production safely. Day 3: see what the systems do once they run. Day 4: the same for an agent. Every section slide repeats this map in small, with "You are here".</p></aside>
+</section>
+
 <section class="slide" data-label="The week" id="four-days-three-systems">
   <div class="kicker">The course at a glance</div>
-  <h2>Four days of operating three systems, then a release week as the capstone</h2>
+  <h2>Four days with three systems, then a release week</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Day 1 · Version and build</h4><p class="small mb0">The release unit, the registry, validation, promotion gates.</p></div>
-    <div class="card c-cyan"><h4>Day 2 · Deliver</h4><p class="small mb0">Delivery with approval, language model releases, canary sizing and rollback, mix or model.</p></div>
-    <div class="card c-coral"><h4>Day 3 · Observe</h4><p class="small mb0">Traces that name the release, drift monitors, alerts by expected cost, retraining policies.</p></div>
-    <div class="card c-purple"><h4>Day 4 · Operate agents</h4><p class="small mb0">Bundles, durable execution, replay, budgets and kill switches.</p></div>
+    <div class="card c-teal frag" data-frag="a"><h4>Day 1 · Version and build</h4><p class="small mb0">Name exactly what ran. Stop bad data. Replace a model only with a better one.</p></div>
+    <div class="card c-cyan frag" data-frag="a"><h4>Day 2 · Deliver</h4><p class="small mb0">Release what was tested, to a little traffic first. Know when to go back.</p></div>
+    <div class="card c-coral frag" data-frag="b"><h4>Day 3 · Observe</h4><p class="small mb0">See which part changed, wake people only when it matters, decide when to retrain.</p></div>
+    <div class="card c-purple frag" data-frag="b"><h4>Day 4 · Operate agents</h4><p class="small mb0">Name, resume, replay and stop an agent.</p></div>
   </div>
-  <div class="callout tip mt"><b>Day 5 · Capstone.</b> A simulated release week: a corrupt batch, a provider model update and an agent incident arrive. You gate, ship or roll back each, then defend it with one more fault injected live.</div>
-  <aside class="notes"><p>One sentence per day. Point out the rubric now: pipelines and gates 25, delivery and rollback 20, observability 20, agent operations 20, runbook and reproducibility 15. Each day builds one or two of them.</p></aside>
+  <div class="callout tip mt frag"><b>Day 5 · Capstone.</b> A simulated release week. Decide on each event, then defend your decisions with one more fault injected live.</div>
+  <aside class="notes"><p>One sentence per day. Press 1: Days 1 and 2, getting a change out. Press 2: Days 3 and 4, living with it. Press 3: the capstone. Point out the rubric now: pipelines and gates 25, delivery and rollback 20, observability 20, agent operations 20, runbook and reproducibility 15. Each day builds one or two of them.</p></aside>
 </section>
 
 <section class="slide" data-label="Case study" id="three-systems">
   <div class="kicker">One case study all week</div>
   <h2>An electricity distribution company runs three systems in production</h2>
-  <p class="lead">A fictional distributor, the case organisation: six regions, 4,800 feeders, crews in the field and a control room. You operate:</p>
+  <p class="lead">A fictional distributor, the case organisation: six regions, 4,800 feeders (the lines that carry power to customers), field crews and a control room.</p>
   <div class="cols cols-3 gap-s mt-s">
-    <div class="card c-teal flat"><h4>Fault-risk classifier</h4><p class="small mb0">Scores every feeder monthly; the top of the list is inspected first. Retrained on monthly batches.</p></div>
-    <div class="card c-cyan flat"><h4>Crew assistant</h4><p class="small mb0">The field-crew assistant: retrieval over the maintenance manuals and two tools.</p></div>
-    <div class="card c-coral flat"><h4>Ticket agent</h4><p class="small mb0">The outage-ticket agent: finds the customer, checks the outage, opens or closes tickets.</p></div>
+    <div class="card c-teal flat frag"><h4>Fault-risk classifier</h4><p class="small mb0">Scores every feeder; the top of the list is inspected first. Retrained on monthly batches.</p></div>
+    <div class="card c-cyan flat frag"><h4>Crew assistant</h4><p class="small mb0">Answers field crews from the maintenance manuals, with two tools.</p></div>
+    <div class="card c-coral flat frag"><h4>Ticket agent</h4><p class="small mb0">Finds the customer, checks the outage, opens or closes tickets.</p></div>
   </div>
-  <aside class="notes"><p>Name the roles once: the MLOps platform lead owns releases; the fault-risk model owner owns the classifier; the field operations supervisor speaks for the crews; the control-room duty engineer approves risky agent actions; the data protection officer sets retention. All data is synthetic, generated with a fixed seed by labs/prepare_data.py. Do not reveal the planted problems yet.</p></aside>
+  <aside class="notes"><p>Press 1: the classifier. Press 2: the crew assistant. Press 3: the ticket agent. After each press, ask who in the company would notice first if that system went wrong.</p><p>Name the roles once: the MLOps platform lead owns releases; the fault-risk model owner owns the classifier; the field operations supervisor speaks for the crews; the control-room duty engineer approves risky agent actions; the data protection officer sets retention. All data is synthetic, generated with a fixed seed by labs/prepare_data.py. Do not reveal the planted problems yet.</p></aside>
 </section>
 
 <section class="slide" data-label="How we work" id="ai-policy-and-models">
   <div class="kicker">How this course works</div>
-  <h2>Operate with evidence, on free hosted models, with AI as a tutor</h2>
+  <h2>Evidence first, free hosted models, AI as a tutor</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-navy"><h4>Evidence first</h4><p class="small mb0">Every release decision in the labs is taken on a log, a metric or a trace, and written down.</p></div>
-    <div class="card c-teal"><h4>No model on your laptop</h4><p class="small mb0">Language model labs call a free hosted model, or a scripted stand-in when no key works. Training runs on a laptop processor or Colab.</p></div>
-    <div class="card c-coral"><h4>AI as a tutor</h4><p class="small mb0">An assistant may explain logs and give hints. It does not write your pipeline or alert definitions.</p></div>
+    <div class="card c-navy frag"><h4>Evidence first</h4><p class="small mb0">You take every release decision in the labs on a log or a metric, and write it down.</p></div>
+    <div class="card c-teal frag"><h4>No language model on your laptop</h4><p class="small mb0">Labs call a free hosted model, or a scripted stand-in when no key works. The classifier trains on your processor or in Colab.</p></div>
+    <div class="card c-coral frag"><h4>AI as a tutor</h4><p class="small mb0">An assistant may explain logs and give hints. It does not write your pipeline or alert rules.</p></div>
   </div>
-  <div class="callout warn small mt"><b>Supervised checks.</b> The entry and exit checks are done without AI: reading a pipeline log and a trace, and choosing a rollback trigger.</div>
-  <aside class="notes"><p>The AI policy comes from the catalog entry: AI off for the supervised checks, AI as a tutor in the labs, anything in the capstone, which is then defended live against an injected fault. Say why: the defence asks each participant to diagnose an unseen fault from traces and logs, alone.</p></aside>
+  <div class="callout warn small mt frag"><b>Without AI.</b> In the capstone defence you find the injected fault yourself.</div>
+  <aside class="notes"><p>Press 1: evidence. Press 2: the models. Press 3: the AI policy in the labs. Press 4: the defence. In the capstone repository, coding assistants are allowed and their transcripts are kept. Say why the defence is different: each participant diagnoses an unseen fault from logs, alone, which is what an incident demands.</p></aside>
 </section>
 
 <section class="slide" data-label="Setup check" id="setup-check">
@@ -51,101 +55,118 @@ cd ae-305/labs
 uv sync
 uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
     <ul class="bullets small">
-      <li>It lists the packages, finds the twelve monthly batches, the manuals and the recorded agent sessions.</li>
-      <li>It asks the crew assistant one question. "scripted stand-in" is a pass: every lab runs on it.</li>
-      <li>In Colab, open the notebook from the course page; the first cell installs what Colab lacks.</li>
+      <li class="frag">It lists the packages and finds the course data.</li>
+      <li class="frag">It asks the crew assistant one question. "scripted stand-in" is a pass: every lab runs on it.</li>
+      <li class="frag">In Colab, open the notebook from the course site; the first cell installs what is missing.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Run it on the projector first. A free OpenRouter key in labs/.env (or the Colab Secrets panel) switches the language model labs to a free hosted model; without one they run on the scripted stand-in, which is deterministic and is what the course's own runs used. On Windows, if an import fails with a long path, set UV_PROJECT_ENVIRONMENT to a short folder before uv sync.</p></aside>
+  <aside class="notes"><p>Run it on the projector first. Press 1: packages and data (twelve monthly batches, the manuals, the recorded agent sessions). Press 2: the stand-in. Press 3: Colab. A free OpenRouter key in labs/.env (or the Colab Secrets panel) switches the language model labs to a free hosted model; without one they run on the scripted stand-in, which is deterministic and is what the course's own runs used. On Windows, if an import fails with a long path, set UV_PROJECT_ENVIRONMENT to a short folder before uv sync.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" data-label="Same code, new behaviour" id="behaviour-changed-code-did-not" data-lo="LO1">
-  <div class="kicker">Two runs, two weeks apart</div>
-  <h2>Nothing was deployed, yet two systems behave differently</h2>
+<section class="slide" data-label="What this course assumes" id="course-assumes" data-lo="LO1">
+  <div class="kicker">Refresher</div>
+  <h2>What this course assumes you know</h2>
+  <ul class="bullets">
+    <li class="frag">A <dfn>retrieval index</dfn> holds documents cut into searchable pieces; an assistant answers from the pieces it finds.</li>
+    <li class="frag">A <dfn>tool schema</dfn> tells a model what a tool does and which arguments it takes.</li>
+    <li class="frag">A <dfn>harness</dfn> is the code around an agent's model: it runs the loop and the tools, and sets the limits.</li>
+  </ul>
+  <p class="xsmall muted mt-s">More depth: AE-203, AE-302.</p>
+  <aside class="notes"><p>Two minutes: a refresher, not a lesson. Before each press, name the idea and let someone say it in their own words; then show the line. Press 1: retrieval index. Press 2: tool schema. Press 3: harness. The line is all the room needs; depth is in AE-203 (retrieval, tools) and AE-302 (harnesses). Other assumed ideas get their one line on the slide that first needs them.</p></aside>
+</section>
+
+<section class="slide" data-label="Two runs" id="behaviour-changed-code-did-not" data-lo="LO1">
+  <div class="kicker">The same systems, two weeks apart</div>
+  <h2>Two of the three systems now behave differently. What changed?</h2>
   <div class="cols cols-2">
     <div class="stack">
       <div class="stat"><div class="big">212 → 268</div><div class="lbl">feeders the classifier flagged for inspection</div></div>
-      <div class="stat"><div class="big">3</div><div class="lbl">of the crew assistant's weekly probe answers changed</div></div>
+      <div class="stat"><div class="big">3</div><div class="lbl">of the crew assistant's weekly test answers changed</div></div>
     </div>
-    <div class="card c-coral flat"><h4>The question of the day</h4><p class="small mb0">What exactly was running on each date? If you cannot answer from a file, you cannot explain, reproduce or roll back.</p></div>
+    <div class="card c-coral flat frag"><h4>The question of the day</h4><p class="small mb0">What exactly was running on each date? If no file can answer, you cannot explain, reproduce or undo a change.</p></div>
   </div>
-  <aside class="notes"><p>The numbers are from data/runs/run_A and run_B, which Lab 1.1 diffs. Ask the room for hypotheses before showing anything: retraining, a config change, a model change. Keep the list on the board and close it at the end of the session.</p></aside>
+  <aside class="notes"><p>The numbers are from data/runs/run_A and run_B, which Lab 1.1 compares. Ask the room for hypotheses: retraining, a settings change, a model change. Keep the list on the board and close it at the end of the session. Press 1: the question of the day.</p></aside>
 </section>
 
-<section class="slide" data-label="Release unit" id="what-changes-behaviour" data-lo="LO1">
-  <div class="kicker">The release unit</div>
-  <h2>Seven things change behaviour, and all seven are versioned together</h2>
+<section class="slide" data-label="What to record" id="what-changes-behaviour" data-lo="LO1">
+  <div class="kicker">One list for three systems</div>
+  <h2>What would you have to record to explain any change in behaviour?</h2>
   <table class="t small">
     <tr><th>Part</th><th>Classifier</th><th>Crew assistant</th><th>Ticket agent</th></tr>
-    <tr><td>Data</td><td>training snapshot</td><td>the manuals</td><td>customer and outage services</td></tr>
-    <tr><td>Code</td><td>trainer, features</td><td>retrieval, tool code</td><td>harness</td></tr>
-    <tr><td>Configuration</td><td>threshold</td><td>k, temperature</td><td>step limit, retries</td></tr>
-    <tr><td>Model</td><td>registry version</td><td>provider model id</td><td>provider model id</td></tr>
-    <tr><td>Prompt</td><td></td><td>system prompt</td><td>system prompt</td></tr>
-    <tr><td>Retrieval index</td><td></td><td>index build</td><td></td></tr>
-    <tr><td>Tool schemas</td><td></td><td>two tools</td><td>six tools</td></tr>
+    <tr class="frag" data-frag="a"><td>Data</td><td>training snapshot</td><td>the manuals</td><td>customer and outage services</td></tr>
+    <tr class="frag" data-frag="a"><td>Code</td><td>trainer, features</td><td>retrieval, tool code</td><td>harness</td></tr>
+    <tr class="frag" data-frag="a"><td>Configuration</td><td>threshold</td><td>passages read, temperature</td><td>step limit, retries</td></tr>
+    <tr class="frag" data-frag="a"><td>Model</td><td>trained version</td><td>provider's model id</td><td>provider's model id</td></tr>
+    <tr class="frag" data-frag="b"><td>Prompt</td><td></td><td>system prompt</td><td>system prompt</td></tr>
+    <tr class="frag" data-frag="b"><td>Retrieval index</td><td></td><td>index build</td><td></td></tr>
+    <tr class="frag" data-frag="b"><td>Tool schemas</td><td></td><td>two tools</td><td>six tools</td></tr>
   </table>
-  <aside class="notes"><p>Walk one row at a time. The classic ML pipeline versions the first four; language model systems add the last three, and an agent adds its sandbox policy (Day 4). A release is the set, not the model alone.</p></aside>
+  <p class="small mt frag">All seven, versioned together, are the <dfn>release unit</dfn>.</p>
+  <aside class="notes"><p>Ask the room to name the parts and write them down, then compare. Press 1: the four parts every machine learning pipeline has. Press 2: the three that language model systems add. Press 3: the name. A release is the set, not the model alone. An agent adds one more part, its sandbox policy (Day 4).</p></aside>
 </section>
 
-<section class="slide" data-label="Pinned ids" id="alias-is-a-pointer" data-lo="LO1">
-  <div class="kicker">Provider model identifiers</div>
-  <h2>An alias is a pointer that the provider can move</h2>
+<section class="slide" data-label="Model names" id="alias-is-a-pointer" data-lo="LO1">
+  <div class="kicker">Asking a provider for a model</div>
+  <h2>Both runs asked for the same model. Did the same model answer?</h2>
   <div class="cols cols-2">
     <div class="trace s">
       <div class="ev call"><b>run A asked</b><code>hosted/steady-latest</code></div>
       <div class="ev result"><b>answered by</b><code>hosted/steady-2026-09-12</code></div>
       <div class="ev call"><b>run B asked</b><code>hosted/steady-latest</code></div>
-      <div class="ev error"><b>answered by</b><code>hosted/steady-2026-10-14</code></div>
+      <div class="ev error frag" data-frag="a"><b>answered by</b><code>hosted/steady-2026-10-14</code></div>
     </div>
     <ul class="bullets small">
-      <li>Release files that name the alias look identical on both dates.</li>
-      <li>The response says which model answered: record that field on every call.</li>
-      <li>Pin a dated identifier in the release, and change it only through a release.</li>
+      <li class="frag" data-frag="b">An <dfn>alias</dfn> is a name that its owner can point at another model.</li>
+      <li class="frag" data-frag="c">The response says which model answered: record that field on every call.</li>
+      <li class="frag" data-frag="c">Put a dated name in the release, and change it only through a release.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The model names are the course's synthetic ones. Real providers publish dated snapshots and moving aliases; check each provider's model page for its current names before the cohort, since they change often. The OpenAI-shaped APIs return the serving model in the response's model field.</p></aside>
+  <aside class="notes"><p>Ask for a show of hands on the heading. Press 1: run B's answer. Press 2: the name for what happened. Ask how you would notice this next time. Press 3: record the served model, and pin a dated name.</p><p>The model names are the course's synthetic ones. Real providers publish dated snapshots and moving aliases; check each provider's model page for its current names before the cohort, since they change often. OpenAI-shaped APIs return the serving model in the response's model field.</p></aside>
 </section>
 
-<section class="slide" data-label="Manifest" id="manifest-by-hash" data-lo="LO1">
-  <div class="kicker">Lab 1.1 · steps 2 and 3</div>
-  <h2>The manifest hashes every part; its own id is the hash of all of them</h2>
+<section class="slide" data-label="One name" id="manifest-by-hash" data-lo="LO1">
+  <div class="kicker">Naming a release</div>
+  <h2>How do seven parts get one name?</h2>
+  <div class="frag">
+  <p class="small">A hash is a short fingerprint of content. Hash each part:</p>
   <pre class="code s" data-file="Lab 1.1"><code class="language-python">parts = {
-  "classifier": {"registry": "fault-risk@champion v3", "threshold": 0.35, ...},
+  "classifier": {"model": "fault-risk v3", "threshold": 0.35, ...},
   "assistant": {"prompt": sha("prompt.txt"), "tools": sha("tools.json"),
            "index": "v3", "index_fingerprint": Index("v3").fingerprint(),
            "model_requested": rel["model"], "model_resolved": log["response_model"]},
   "agent": {f: sha(f) for f in bundle_files},
-}
-release_id = "rel-" + sha_json(parts)[:12]</code></pre>
-  <aside class="notes"><p>A hand-kept version number changes when someone remembers to bump it. A content hash changes whenever anything changes, including what nobody thought about. Line endings are normalised before hashing so that a Windows and a Linux checkout agree; ask the room why that matters.</p></aside>
+}</code></pre>
+  </div>
+  <pre class="code s frag" data-file="then hash the whole"><code class="language-python">release_id = "rel-" + sha_json(parts)[:12]</code></pre>
+  <p class="small frag">This record is the release <dfn>manifest</dfn>. Change any part and the name changes.</p>
+  <aside class="notes"><p>Ask how their own team numbers a release, and what happens when someone edits a tool and forgets to raise the number. Press 1: a hash for each part. Press 2: a hash of all of them. Press 3: the name, and why it beats a hand-kept number: it also changes when nobody thought about it.</p><p>This is the idea of steps 2 and 3 of Lab 1.1, shortened. Line endings are normalised before hashing so that a Windows and a Linux checkout agree.</p></aside>
 </section>
 
-<section class="slide" data-label="The diff" id="diff-against-change-log" data-lo="LO1">
-  <div class="kicker">Lab 1.1 · step 4, from the course's run</div>
-  <h2>Diff the manifests, then ask the change log which changes were intended</h2>
+<section class="slide" data-label="The difference" id="diff-against-change-log" data-lo="LO1">
+  <div class="kicker">Two manifests side by side</div>
+  <h2>Two parts differ. Which change did somebody intend?</h2>
   <table class="t small">
     <tr><th>Difference</th><th>Run A</th><th>Run B</th><th>In the change log?</th></tr>
-    <tr><td><code>classifier.threshold</code></td><td>0.35</td><td>0.30</td><td>yes: approved by the model owner</td></tr>
-    <tr class="hl"><td><code>assistant.model_resolved</code></td><td>steady-2026-09-12</td><td>steady-2026-10-14</td><td>no</td></tr>
+    <tr><td><code>classifier.threshold</code></td><td>0.35</td><td>0.30</td><td class="frag" data-frag="a">yes: approved by the model owner</td></tr>
+    <tr><td><code>assistant.model_resolved</code></td><td>steady-2026-09-12</td><td>steady-2026-10-14</td><td class="frag" data-frag="b">no</td></tr>
   </table>
-  <div class="callout warn small mt"><b>The unrecorded change.</b> Nobody at the distributor changed the crew assistant. The provider moved the alias between the runs.</div>
-  <aside class="notes"><p>The lower threshold explains the extra flagged feeders; the moved alias explains the changed probe answers. Day 2 returns to this snapshot: the distributor pins the old one and puts the new one through a canary, where it is rolled back.</p></aside>
+  <div class="callout warn small mt frag" data-frag="c"><b>The unrecorded change.</b> Nobody at the distributor changed the crew assistant. The provider moved the alias between the runs.</div>
+  <aside class="notes"><p>Ask which of the two a change log would hold. Press 1: the threshold, approved. Press 2: the model, missing. Press 3: why it is missing. Then return to the hypotheses on the board: the lower threshold explains the extra flagged feeders; the moved alias explains the changed answers.</p><p>From the course's run of Lab 1.1, step 4. Day 2 returns to this snapshot: the distributor pins the old one and releases the new one on purpose.</p></aside>
 </section>
 
 <section class="slide" data-label="Maturity" id="maturity-manual-to-automated" data-lo="LO1">
-  <div class="kicker">Maturity from manual to automated</div>
-  <h2>Each level automates one more step and keeps the evidence of it</h2>
+  <div class="kicker">From manual to automated</div>
+  <h2>Where does your own organisation stand?</h2>
   <div class="ladder" style="--n:4">
-    <div class="rung c-navy off"><b>Manual</b>a notebook and a copied file<small>no record</small></div>
-    <div class="rung c-teal on"><b>Versioned</b>manifest, registry, snapshots<small>Day 1</small></div>
-    <div class="rung c-cyan off"><b>Pipelined</b>validation, gates, delivery<small>Days 1 and 2</small></div>
-    <div class="rung c-coral off"><b>Closed loop</b>monitors trigger retraining<small>Day 3</small></div>
+    <div class="rung c-navy off frag"><b>Manual</b>a notebook and a copied file<small>no record</small></div>
+    <div class="rung c-teal on frag"><b>Versioned</b>every release has a manifest<small>Day 1</small></div>
+    <div class="rung c-cyan off frag"><b>Pipelined</b>checks and delivery run by themselves<small>Days 1 and 2</small></div>
+    <div class="rung c-coral off frag"><b>Closed loop</b>what you observe starts the next run<small>Day 3</small></div>
   </div>
-  <aside class="notes"><p>Ask each table where their own organisation sits for its models, and for its language model applications: usually two different rungs. The point is that automation without the versioned rung automates confusion.</p></aside>
+  <aside class="notes"><p>Press 1, Press 2, Press 3 and Press 4 show one rung each; give each one sentence. Each level automates one more step and keeps the evidence of it. Then let each table say where their organisation sits for its models, and for its language model applications: usually two different rungs. The point is that automation without the versioned rung automates confusion.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO1">
@@ -172,87 +193,92 @@ release_id = "rel-" + sha_json(parts)[:12]</code></pre>
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" data-label="Registry" id="registry-recap" data-lo="LO1 LO2">
-  <div class="kicker">Recap from AE-205</div>
-  <h2>A registry holds versions; an alias says which version does which job</h2>
-  <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Version</h4><p class="small mb0">Immutable: one trained model, its run, its metrics.</p></div>
-    <div class="card c-cyan"><h4>Alias</h4><p class="small mb0">Mutable: <code>champion</code>, <code>challenger-b</code>. Serving loads <code>models:/fault-risk@champion</code>.</p></div>
-    <div class="card c-coral"><h4>Tags</h4><p class="small mb0">The lineage: data snapshot, code hash, months, author, the reason for a promotion.</p></div>
+  <div class="kicker">Where trained models are kept</div>
+  <h2>Three models are stored. Which one is in service?</h2>
+  <div class="callout recap small"><b>Recap.</b> A <dfn data-term="registry|model registry">model registry</dfn> keeps every trained version of a model, with the run that made it.</div>
+  <div class="cols cols-3 gap-s mt-s">
+    <div class="card c-teal frag"><h4>Version</h4><p class="small mb0">One trained model and its metrics. It never changes.</p></div>
+    <div class="card c-cyan frag"><h4>Alias</h4><p class="small mb0">A movable name. <dfn>Champion</dfn> is the version in service, loaded as <code>models:/fault-risk@champion</code>.</p></div>
+    <div class="card c-coral frag"><h4>Tags</h4><p class="small mb0">Notes on a version: its data, its code, who made it, why it was promoted.</p></div>
   </div>
-  <aside class="notes"><p>AE-205 registered two versions; this course starts from lineage. In MLflow, aliases replace the older stage labels for deployment; the official registry page shows the models:/name@alias form. Kubeflow Model Registry is the other example of the slot. Sources: MLflow Model Registry documentation.</p></aside>
+  <aside class="notes"><p>The recap line is all the room needs; depth is in AE-205. Ask how a service could know which of three stored versions to load. Press 1: a version, which does not answer it. Press 2: the alias, the same idea as the provider's alias in Session 1, but here the company moves it. Press 3: the tags, which the next slide follows.</p><p>In MLflow, aliases replace the older stage labels for deployment; the official registry page shows the models:/name@alias form. Kubeflow Model Registry is another example. Source: MLflow Model Registry documentation.</p></aside>
 </section>
 
 <section class="slide" data-label="Lineage" id="lineage-chain" data-lo="LO1 LO2">
-  <div class="kicker">Lineage</div>
-  <h2>Follow the champion back to the exact data and code</h2>
+  <div class="kicker">The model owner is on leave</div>
+  <h2>From the name champion, how do you get back to the exact data and code?</h2>
   <div class="flow">
     <div class="step c-navy"><b>Alias</b>champion</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Version 3</b>registered in August</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Run</b>parameters and metrics</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Snapshot</b>aedaff45… (32,400 rows)</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Code</b>trainer hash</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-teal frag" data-frag="a"><b>Version 3</b>registered in August</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>Run</b>parameters and metrics</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>Data</b>aedaff45… (32,400 rows)</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-purple frag" data-frag="c"><b>Code</b>trainer hash</div>
   </div>
-  <div class="callout tip small mt"><b>Reproduce before you trust.</b> A registry entry that cannot be rebuilt is a file with a name.</div>
-  <aside class="notes"><p>The snapshot hash and the row count are from the course's run of Lab 1.2. The code hash here is a hash of the training functions; in a real repository it is the commit, which the capstone records.</p></aside>
+  <ul class="bullets small mt">
+    <li class="frag" data-frag="b"><dfn>Experiment tracking</dfn> records every training run: parameters, metrics, files.</li>
+    <li class="frag" data-frag="d">The whole chain is the model's <dfn>lineage</dfn>. An entry that cannot be rebuilt is a file with a name.</li>
+  </ul>
+  <aside class="notes"><p>Before each press ask "and what does that point to?". Press 1: the version. Press 2: the run, and the practice that records it. Press 3: the data and the code, each named by its hash. Press 4: the name for the chain.</p><p>The data hash and the row count are from the course's run of Lab 1.2. The code hash here is a hash of the training functions; in a real repository it is the commit, which the capstone records.</p></aside>
 </section>
 
-<section class="slide" data-label="Snapshots" id="content-addressed-data" data-lo="LO1 LO2">
+<section class="slide" data-label="Naming data" id="content-addressed-data" data-lo="LO1 LO2">
   <div class="kicker">Data versioning</div>
-  <h2>Name the data by its content, as DVC and lakeFS do</h2>
+  <h2>Which rows did <code>training_latest.csv</code> hold last month?</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="opskit.snapshot"><code class="language-python">data = df.to_csv(index=False).encode()
+    <pre class="code s frag" data-frag="a" data-file="opskit.snapshot"><code class="language-python">data = df.to_csv(index=False).encode()
 h = sha256(data)
 path = store / h[:2] / f"{h}.csv"
 if not path.exists():
     path.write_bytes(data)</code></pre>
     <ul class="bullets small">
-      <li>The same rows give the same name on any machine.</li>
-      <li>A file called <code>training_latest.csv</code> says nothing about which rows it held last month.</li>
-      <li>The tools add remote storage, branches and garbage collection; the idea is this one line.</li>
+      <li class="frag" data-frag="a">Nobody can say. Name the file by its content instead.</li>
+      <li class="frag">The same rows give the same name on any machine. The stored file is a data snapshot.</li>
+      <li class="frag">DVC and lakeFS work this way, and add remote storage, branches and clean-up.</li>
     </ul>
   </div>
-  <aside class="notes"><p>DVC keeps files in a content-addressed cache and lets git track the small pointer files; lakeFS gives a data lake commits and branches. Both are examples of the slot; the lab uses the bare idea so it runs anywhere.</p></aside>
+  <aside class="notes"><p>Ask the heading and wait: most teams have such a file. Press 1: the answer, and a name made from the content. Press 2: what that buys. Press 3: the tools. DVC keeps files in a store named by content and lets git track small pointer files; lakeFS gives a data lake commits and branches. Both are examples; the lab uses the bare idea so it runs anywhere.</p></aside>
 </section>
 
-<section class="slide" data-label="Strings" id="params-come-back-as-strings" data-lo="LO2">
-  <div class="kicker">A trap in Lab 1.2</div>
-  <h2>Parameters come back from the tracking store as text</h2>
+<section class="slide" data-label="Parameters" id="params-come-back-as-strings" data-lo="LO2">
+  <div class="kicker">Reading a run back</div>
+  <h2>You retrain with the recorded parameters. What goes wrong?</h2>
   <div class="cols cols-2">
     <div class="trace s">
       <div class="ev result"><b>params</b><code>{"max_iter": "150", "learning_rate": "0.05", "recent_weight": "4"}</code></div>
-      <div class="ev error"><b>retrain</b><code>TypeError</code>, or worse, a silent change of meaning</div>
+      <div class="ev error frag" data-frag="a"><b>retrain</b><code>TypeError</code>, or worse, a silent change of meaning</div>
     </div>
-    <div class="card c-coral flat"><h4>Convert on purpose</h4><p class="small mb0">Keep a typed list of the training parameters and convert each one when you read it back.</p></div>
+    <div class="card c-coral flat frag" data-frag="b"><h4>Every value came back as text</h4><p class="small mb0">Keep a typed list of the training parameters and convert each one when you read it.</p></div>
   </div>
-  <aside class="notes"><p>MLflow logs parameters as strings. "4" as a sample weight raises an error; a "False" string is truthy. Lab 1.2 has a NUMERIC map for this.</p></aside>
+  <aside class="notes"><p>Ask the heading and give the room half a minute with the record; the clue is the quotes. Press 1: what happens. Press 2: why, and the fix. MLflow logs parameters as strings. "4" as a sample weight raises an error; a "False" string counts as true. Lab 1.2 has a NUMERIC map for this.</p></aside>
 </section>
 
 <section class="slide" data-label="Proof" id="reproduced-row-by-row" data-lo="LO1 LO2">
-  <div class="kicker">Lab 1.2 · step 4</div>
-  <h2>A reproduction matches on data hash, code hash and every prediction</h2>
-  <div class="cols cols-3">
-    <div class="stat"><div class="big">=</div><div class="lbl">snapshot hash rebuilt from the months</div></div>
-    <div class="stat"><div class="big">=</div><div class="lbl">training code hash</div></div>
-    <div class="stat"><div class="big">0.0</div><div class="lbl">largest difference in predicted risk on 1,200 holdout feeders</div></div>
+  <div class="kicker">After the retraining</div>
+  <h2>What proves that you rebuilt the same model?</h2>
+  <div class="callout recap small"><b>Recap.</b> <dfn data-term="AUC|area under the curve">AUC</dfn>, the area under the ROC curve, says how well scores rank real faults above the rest: 1 is perfect, 0.5 is chance. A <dfn>holdout</dfn> is data kept out of training.</div>
+  <div class="cols cols-3 mt-s">
+    <div class="stat frag" data-frag="a"><div class="big">=</div><div class="lbl">data hash</div></div>
+    <div class="stat frag" data-frag="a"><div class="big">=</div><div class="lbl">training code hash</div></div>
+    <div class="stat frag" data-frag="b"><div class="big">0.0</div><div class="lbl">largest difference in predicted risk, over 1,200 holdout feeders</div></div>
   </div>
-  <p class="small mt">The same code on "the latest training file" (up to August) gives another hash and predictions that differ by up to half the scale.</p>
-  <aside class="notes"><p>From the course's quick-mode run of Lab 1.2: the stretch's largest prediction difference was 0.50. Equal AUCs are not proof: two different models can share one. Row-by-row equality is.</p></aside>
+  <p class="small mt frag" data-frag="c">The same code on "the latest training file" gives another hash, and predictions up to 0.50 apart.</p>
+  <aside class="notes"><p>Read the recap line, then ask: the rebuilt model has the same AUC; is that proof? Take a vote. Two different models can share one AUC, so no. Press 1: equal inputs. Press 2: equal outputs, row by row. Press 3: what the shared file gives, from the stretch of Lab 1.2 (quick-mode run; that file holds every batch up to August). ROC is the receiver operating characteristic curve.</p></aside>
 </section>
 
-<section class="slide" data-label="Environment" id="environment-is-part" data-lo="LO1">
+<section class="slide" data-label="Another laptop" id="environment-is-part" data-lo="LO1">
   <div class="kicker">What lineage still misses</div>
-  <h2>The library versions are part of the release too</h2>
+  <h2>Same data, same code, another laptop: what can still differ?</h2>
   <ul class="bullets small">
-    <li>The same code and data on another scikit-learn version can give different trees.</li>
-    <li><code>labs/uv.lock</code> pins every package; the capstone repository commits its own lock file.</li>
-    <li>A container image digest pins the operating system and Python as well (AE-205).</li>
+    <li class="frag" data-frag="a">The libraries: another scikit-learn version can grow different trees.</li>
+    <li class="frag" data-frag="b"><code>labs/uv.lock</code> pins every package; the capstone repository commits its own lock file.</li>
+    <li class="frag" data-frag="b">A container image pins the operating system and Python as well.</li>
   </ul>
-  <div class="callout note small mt"><b>In Colab</b> the libraries are Colab's, so a rebuild there can differ from your laptop's by a few thousandths: that difference is an environment change, and now you can name it.</div>
-  <aside class="notes"><p>Ask: which of the seven parts of the release unit does the environment belong to? Code, in practice: record it with the code.</p></aside>
+  <div class="callout note small mt frag" data-frag="c"><b>In Colab</b> the libraries are Colab's, so a rebuild can differ from your laptop's by a few thousandths. Now you can name that difference: the environment changed.</div>
+  <aside class="notes"><p>Ask the heading. Press 1: the libraries. Ask which of the seven parts of the release unit the environment belongs to: code, in practice, so record it with the code. Press 2: how to pin it. Press 3: what the room will see in Colab.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO2">
@@ -278,97 +304,101 @@ if not path.exists():
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" data-label="Bad batch" id="corrupt-batch-trains-fine" data-lo="LO2">
+<section class="slide" data-label="September" id="corrupt-batch-trains-fine" data-lo="LO2">
   <div class="kicker">The September batch</div>
-  <h2>A broken batch trains without an error</h2>
+  <h2>Three faults in one file. Which of them stops the training?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>Region R1's load arrived as a fraction: feeder F-0801 reads <code>0.815</code>, not 81.5.</li>
       <li>36 rows arrived twice.</li>
       <li>14 Region R5 rows carry the code <code>"R5 "</code>, with a trailing space.</li>
     </ul>
-    <div class="card c-coral flat"><h4>Training does not complain</h4><p class="small mb0">Every value is a valid number or string. The model learns that Region R1 never has load, and its metric on the same broken data can look fine.</p></div>
+    <div class="card c-coral flat frag"><h4>None of them</h4><p class="small mb0">Every value is a valid number or string. The model learns that Region R1 never has load, and its metric on the same broken data can look fine.</p></div>
   </div>
-  <aside class="notes"><p>The three faults are the planted problems of data/batches/feeders_2026-09.csv. Ask: which one would a metric catch? None reliably: that is why the batch is validated before training, not after.</p></aside>
+  <aside class="notes"><p>Ask for a vote on each fault. Press 1: none, and the metric may not show it either. That is why the batch is checked before training, not after. The three faults are the planted problems of data/batches/feeders_2026-09.csv.</p></aside>
 </section>
 
 <section class="slide" data-label="Contract" id="contract-recall" data-lo="LO2">
-  <div class="kicker">Data contracts · recall from AE-306 (data quality tests and contracts)</div>
-  <h2>The producer's contract is supplied; this pipeline runs it on every delivery</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal"><h4>Agreed upstream</h4><p class="small mb0">The SCADA export team and the data platform wrote the feeder batch contract: types, allowed region codes, physical ranges (load 20 to 150 percent of rating), no nulls. It arrives here as a pandera schema in <code>contracts.py</code>.</p></div>
-    <div class="card c-cyan"><h4>Run here</h4><p class="small mb0">The retraining pipeline is one consumer. Its job is to run the contract on each batch before training, add the batch rules a row schema cannot see, and stop with a report.</p></div>
+  <div class="kicker">Before any check</div>
+  <h2>Who decides what a good batch looks like?</h2>
+  <div class="callout recap frag"><b>Recap.</b> A <dfn>data contract</dfn> is what a producer promises about every delivery, written so that code can check it.</div>
+  <div class="cols cols-2 mt-s">
+    <div class="card c-teal frag"><h4>The producer</h4><p class="small mb0">Here, the SCADA team (supervisory control and data acquisition: the systems that read the meters). Its contract comes as a pandera schema in <code>contracts.py</code>: types, six region codes, load 20 to 150 percent of rating, no nulls.</p></div>
+    <div class="card c-cyan frag"><h4>The consumer</h4><p class="small mb0">This pipeline. It runs the contract on every delivery and does not edit it.</p></div>
   </div>
-  <aside class="notes"><p>AE-306 teaches how to write a contract with a producer and compile it to checks. Do not re-teach it: show the supplied schema for a minute and move to where it runs. The ranges are physical limits agreed with engineering, not statistics of last month; if a participant wants to change one, that is a request to the producer, not an edit in the pipeline.</p></aside>
+  <aside class="notes"><p>Ask who should say that a load of 0.8 is wrong: the pipeline, or the team that reads the meters? Press 1: the recap line; it is all the room needs, depth is in AE-306. Press 2: the producer and what it promised; show the supplied schema for a minute. Press 3: our side. The ranges are physical limits agreed with engineering, not statistics of last month; if a participant wants to change one, that is a request to the producer, not an edit in the pipeline.</p></aside>
 </section>
 
-<section class="slide" data-label="Lazy" id="every-failure-counted" data-lo="LO2">
-  <div class="kicker">Lab 1.3 · step 1, from the course's run</div>
-  <h2>Run it lazily: every failure, counted by column and check</h2>
+<section class="slide" data-label="Counting failures" id="every-failure-counted" data-lo="LO2">
+  <div class="kicker">Running the contract</div>
+  <h2>Stop at the first failure, or collect them all?</h2>
+  <p class="small frag" data-frag="a">Stop at the first, and the owner fixes one column, sends the file again, and the next run stops on the second.</p>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 1.3"><code class="language-python">try:
+    <div class="frag" data-frag="b">
+      <p class="small"><dfn>Lazy validation</dfn> collects every failure before it stops.</p>
+      <pre class="code s" data-file="Lab 1.3"><code class="language-python">try:
     SCHEMA.validate(df, lazy=True)
 except pa.errors.SchemaErrors as e:
     e.failure_cases.groupby(
         ["column", "check"]).size()</code></pre>
-    <table class="t small">
+    </div>
+    <table class="t small frag" data-frag="c">
       <tr><th>September batch</th><th class="num">rows</th></tr>
       <tr><td><code>load_peak_pct</code> in range 20 to 150</td><td class="num">807</td></tr>
       <tr><td><code>region</code> one of R1 to R6</td><td class="num">14</td></tr>
-      <tr><td>July, August</td><td class="num">none</td></tr>
     </table>
   </div>
-  <p class="small mt">Without <code>lazy=True</code> the first failure raises and hides the rest: the owner fixes one column, re-delivers, and the next run stops on the second.</p>
-  <aside class="notes"><p>Real output of the solution run on the regenerated data. pandera is one example of the validation slot; recent versions import the pandas API from pandera.pandas. The table is what goes into the report, grouped so the owner reads two lines, not 821.</p></aside>
+  <aside class="notes"><p>Ask what each choice costs the data owner. Press 1: the cost of stopping early. Press 2: the other way, in code. Press 3: September's report: two lines to read, not 821.</p><p>Real output of Lab 1.3's solution, step 1. July and August give an empty table. pandera is one example of a validation tool; recent versions import the pandas API from pandera.pandas.</p></aside>
 </section>
 
 <section class="slide" data-label="Batch rules" id="batch-rules" data-lo="LO2">
-  <div class="kicker">Lab 1.3 · step 2</div>
-  <h2>Some rules are about the batch, not a row</h2>
+  <div class="kicker">What a row cannot show</div>
+  <h2>Every row passes. How can the batch still be wrong?</h2>
   <div class="cols cols-3">
-    <div class="card c-teal flat"><h4>Row count</h4><p class="small mb0">Within 2% of the 4,800 feeders: a half-delivered file passes every row rule.</p></div>
-    <div class="card c-cyan flat"><h4>Duplicate keys</h4><p class="small mb0">One row per feeder: September has 36 feeders twice, each row valid on its own.</p></div>
-    <div class="card c-navy flat"><h4>The month</h4><p class="small mb0">Every row carries the month the file claims: a re-sent July passes as September otherwise.</p></div>
+    <div class="card c-teal flat frag"><h4>Row count</h4><p class="small mb0">Half a file passes every row rule. Expect 4,800 feeders, within 2%.</p></div>
+    <div class="card c-cyan flat frag"><h4>Duplicate keys</h4><p class="small mb0">One row per feeder: September has 36 feeders twice, each row valid on its own.</p></div>
+    <div class="card c-navy flat frag"><h4>The month</h4><p class="small mb0">Every row carries the month the file claims, or a re-sent July passes as September.</p></div>
   </div>
-  <aside class="notes"><p>These three are the consumer's own rules: they depend on how this pipeline reads a batch (one month, every feeder). Ask: which of the September faults would row rules alone miss? The duplicates.</p></aside>
+  <aside class="notes"><p>Ask for examples. Press 1: the row count. Press 2: the duplicates, the September fault that row rules alone miss. Press 3: the month. These three are the consumer's own rules (Lab 1.3, step 2): they depend on how this pipeline reads a batch, one month and every feeder.</p></aside>
 </section>
 
-<section class="slide" data-label="Stops" id="validation-step-stops-run" data-lo="LO2">
-  <div class="kicker">Lab 1.3 · step 3</div>
-  <h2>Validation is a step that can stop the run</h2>
+<section class="slide" data-label="The pipeline" id="validation-step-stops-run" data-lo="LO2">
+  <div class="kicker">The retraining pipeline</div>
+  <h2>In which order should the steps run?</h2>
   <div class="flow">
     <div class="step c-navy"><b>load</b>the batch</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>validate</b>contract and batch rules</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>train</b>only if valid</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>gate</b>Session 4</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-coral frag" data-frag="a"><b>validate</b>contract and batch rules</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-teal frag" data-frag="b"><b>train</b>only if valid</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>compare</b>with the champion, Session 4</div>
   </div>
-  <p class="small mt">A failed validation raises a stop, writes a report, and leaves the champion untouched. An orchestrator (Prefect, Airflow, Kubeflow Pipelines) records the run as stopped, not failed.</p>
-  <aside class="notes"><p>The lab's K.run_flow is a twenty-line stand-in for an orchestrator, so the lab runs in Colab without a server. Map it aloud: a step is a task, run_flow is a flow, StopRun is a deliberate stop. Stopped and failed differ: stopped means the pipeline did its job.</p></aside>
+  <p class="small mt frag" data-frag="c">A failed check stops the run, writes a report and leaves the champion untouched.</p>
+  <p class="small frag" data-frag="d">An orchestrator, the tool that runs the steps (Prefect, Airflow, Kubeflow Pipelines), records this run as stopped, not failed.</p>
+  <aside class="notes"><p>Ask what comes after load. Press 1: validate. Press 2: train and compare, only on a valid batch. Press 3: what a stop does. Ask whether a stopped run is a failed run. Press 4: no, the pipeline did its job.</p><p>The lab's K.run_flow is a twenty-line stand-in for an orchestrator, so the lab runs in Colab without a server. Map it aloud: a step is a task, run_flow is a flow, StopRun is a deliberate stop.</p></aside>
 </section>
 
 <section class="slide" data-label="Three batches" id="three-batches-result" data-lo="LO2">
-  <div class="kicker">Lab 1.3 · step 4, from the course's run</div>
-  <h2>July and August train; September stops at validation</h2>
+  <div class="kicker">The pipeline on three deliveries</div>
+  <h2>July, August, September: what each run log says</h2>
   <div class="trace s">
-    <div class="ev final"><b>2026-07</b>load ok · validate ok · train ok → SUCCEEDED</div>
-    <div class="ev final"><b>2026-08</b>load ok · validate ok · train ok → SUCCEEDED</div>
-    <div class="ev error"><b>2026-09</b>load ok · validate STOPPED: 3 contract problems</div>
-    <div class="ev result"><b>report</b>36 duplicate feeder_id rows · load_peak_pct: 807 rows outside 20 to 150 · region: 14 rows not an allowed code</div>
+    <div class="ev final frag" data-frag="a"><b>2026-07</b>load ok · validate ok · train ok → SUCCEEDED</div>
+    <div class="ev final frag" data-frag="a"><b>2026-08</b>load ok · validate ok · train ok → SUCCEEDED</div>
+    <div class="ev error frag" data-frag="b"><b>2026-09</b>load ok · validate STOPPED: 3 contract problems</div>
+    <div class="ev result frag" data-frag="c"><b>report</b>36 duplicate feeder_id rows · load_peak_pct: 807 rows outside 20 to 150 · region: 14 rows not an allowed code</div>
   </div>
-  <aside class="notes"><p>Real output of the solution run. 807 rather than 800 because duplicated Region R1 rows fail the range too. August is the drifted month: it passes the contract, because drift is not corruption. Day 3 deals with drift.</p></aside>
+  <aside class="notes"><p>Press 1: two months train. Press 2: September stops, as the last slides led the room to expect. Press 3: the report to the SCADA team, every problem with its count.</p><p>Real output of Lab 1.3's solution, step 4. 807 rather than 800 because duplicated Region R1 rows fail the range too. August passes although the world changed that month: the contract checks that data is well formed, not that it looks like last month. Session 4 starts there.</p></aside>
 </section>
 
-<section class="slide" data-label="Not a fix" id="report-dont-repair" data-lo="LO2">
-  <div class="kicker">What the pipeline must not do</div>
-  <h2>Report the fault to the owner; do not quietly repair it</h2>
+<section class="slide" data-label="One line of code" id="report-dont-repair" data-lo="LO2">
+  <div class="kicker">After the stop</div>
+  <h2>One line of code would drop the duplicates. Should the pipeline run it?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral flat"><h4>Quiet repairs</h4><p class="small mb0">Dropping duplicates, multiplying small loads by 100, stripping spaces: each hides a broken export that will break again.</p></div>
-    <div class="card c-teal flat"><h4>Stop, quarantine, report</h4><p class="small mb0">Keep the failing rows apart, send the counts and one example, retrain when the corrected batch arrives.</p></div>
+    <div class="card c-coral flat frag"><h4>A quiet repair</h4><p class="small mb0">Dropping duplicates, multiplying small loads by 100, stripping spaces: each hides a broken export that will break again.</p></div>
+    <div class="card c-teal flat frag"><h4>Stop, quarantine, report</h4><p class="small mb0"><dfn data-term="quarantine|quarantined">Quarantine</dfn> the failing rows: keep them apart, unused. Send the counts and one example. Retrain when the corrected batch arrives.</p></div>
   </div>
-  <aside class="notes"><p>The stretch writes the quarantine file and the three-line report. Ask: who decides that a load of 0.86 means 86 percent? The data owner, not the pipeline.</p></aside>
+  <aside class="notes"><p>Ask for a vote; many will say yes. Press 1: what a quiet repair costs. Ask who decides that a load of 0.86 means 86 percent: the data owner, not the pipeline. Press 2: what to do instead. The stretch of the lab writes the quarantine file and the three-line report.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO2">
@@ -378,13 +408,13 @@ except pa.errors.SchemaErrors as e:
     <p class="lead">A batch delivers one region's load as a fraction instead of a percentage. Where should the pipeline catch it?</p>
     <div class="opts">
       <div class="opt" data-ok>In a validation step before training that stops the run and names the column</div>
-      <div class="opt" data-why="Trusts the metric to notice: a model trained and scored on the same broken data can look fine">In the promotion gate, when the new model's AUC drops</div>
+      <div class="opt" data-why="Trusts the metric to notice: a model trained and scored on the same broken data can look fine">In the comparison with the champion, when the new model's AUC drops</div>
       <div class="opt" data-why="Moves detection to the people the model serves, after the damage">When crews complain about the inspection list</div>
       <div class="opt" data-why="Repairs a fault the owner has not confirmed and hides the broken export">In a cleaning step that multiplies values below 2 by 100</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The validation step names the broken column before any model is trained on it, and the report goes to the one team that can fix the source.</div>
   </div>
-  <aside class="notes"><p>Answer: A. The gate is a second line, not the first.</p></aside>
+  <aside class="notes"><p>Answer: A. The comparison in Session 4 is a second line, not the first.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
@@ -396,54 +426,55 @@ except pa.errors.SchemaErrors as e:
 
 <section class="slide" data-label="Salt fog" id="salt-fog-drift" data-lo="LO2">
   <div class="kicker">August in Region R5, on the coast</div>
-  <h2>Salt fog started tripping coastal lines, and the champion had never seen it</h2>
+  <h2>Salt fog started tripping coastal lines. How well does the champion cope?</h2>
+  <p class="small">From August, overhead feeders within 10 km of the coast fault far more often. The champion was trained on November to July.</p>
   <div class="cols cols-2">
+    <div class="stat frag"><div class="big">0.742</div><div class="lbl">champion's AUC in Region R5 on the August holdout (0.830 overall)</div></div>
     <ul class="bullets small">
-      <li>From August, overhead feeders within 10 km of the coast fault far more often.</li>
-      <li>The champion was trained on November to July: distance to the coast never mattered.</li>
-      <li>Two challengers were trained in October on February to August.</li>
+      <li class="frag">The world changed after training: that is <dfn>drift</dfn>.</li>
+      <li class="frag">Two <dfn>challengers</dfn>, candidates to replace the champion, were trained on February to August.</li>
     </ul>
-    <div class="stat"><div class="big">0.742</div><div class="lbl">champion's AUC in Region R5 on the August holdout (0.830 overall)</div></div>
   </div>
-  <aside class="notes"><p>Numbers from the course's full run of Lab 1.4 (quick mode gives slightly different values). The cause is planted in the generator; manual MM-11, which arrives with the index refresh on Day 2, describes insulator washing after salt fog warnings, so the two systems tell the same story.</p></aside>
+  <aside class="notes"><p>The champion's AUC is 0.830 overall. Ask for a guess in Region R5. Press 1: the number. Press 2: the name for what happened. Press 3: the two candidates, trained in October.</p><p>Numbers from the course's full run of Lab 1.4 (quick mode gives slightly different values). The cause is planted in the generator; manual MM-11, which arrives with the index refresh on Day 2, describes insulator washing after salt fog warnings, so the two systems tell the same story.</p></aside>
 </section>
 
-<section class="slide" data-label="Gate" id="champion-challenger-gate" data-lo="LO2">
+<section class="slide" data-label="The rule" id="champion-challenger-gate" data-lo="LO2">
   <div class="kicker">Champion and challenger</div>
-  <h2>A challenger is promoted only when it beats the champion on the same holdout</h2>
+  <h2>What must a challenger show before it replaces the champion?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Same holdout</h4><p class="small mb0">The quarter of feeders no model trained on, in the newest month with complete labels.</p></div>
-    <div class="card c-cyan"><h4>Overall</h4><p class="small mb0">Better than the champion's AUC.</p></div>
-    <div class="card c-coral"><h4>By region</h4><p class="small mb0">No region more than 0.03 worse.</p></div>
+    <div class="card c-teal frag"><h4>On the same holdout</h4><p class="small mb0">The quarter of feeders no model trained on, in the newest month whose outcomes are complete.</p></div>
+    <div class="card c-cyan frag"><h4>Better overall</h4><p class="small mb0">A higher AUC than the champion's.</p></div>
+    <div class="card c-coral frag"><h4>Not worse in any region</h4><p class="small mb0">No region more than 0.03 lower: an average can hide a region that pays for everyone else's gain.</p></div>
   </div>
-  <div class="callout note small mt"><b>Why regions.</b> Crews and customers live in regions. An average can hide a region that pays for everyone else's gain.</div>
-  <aside class="notes"><p>The responsible-use line of the entry: promotion gates check each region so a model that degrades for one area is not promoted. The tolerance is the noise of a region's AUC on 200 feeders; the stretch measures it with a bootstrap.</p></aside>
+  <div class="callout note small mt frag"><b>Fixed before the release.</b> These rules are the <dfn>promotion gate</dfn>: promote only what passes.</div>
+  <aside class="notes"><p>Ask for the room's conditions first. Press 1: the same holdout, or the numbers cannot be compared. Press 2: better overall. Ask who could still lose. Press 3: the regional rule, so that a model that degrades for one area is not promoted. Press 4: the name. The 0.03 is explained later in this session.</p></aside>
 </section>
 
 <section class="slide" data-label="The table" id="auc-by-region-table" data-lo="LO2">
-  <div class="kicker">Lab 1.4 · step 2, from the course's run</div>
-  <h2>Both challengers win overall; one loses Region R2</h2>
+  <div class="kicker">AUC on 1,200 August holdout feeders</div>
+  <h2>Which challenger would you promote?</h2>
   <table class="t small">
-    <tr><th></th><th class="num">all</th><th class="num">R1</th><th class="num">R2</th><th class="num">R3</th><th class="num">R4</th><th class="num">R5</th><th class="num">R6</th></tr>
-    <tr><td>champion</td><td class="num">0.830</td><td class="num">0.814</td><td class="num">0.879</td><td class="num">0.748</td><td class="num">0.889</td><td class="num">0.742</td><td class="num">0.774</td></tr>
-    <tr class="hl"><td>challenger-a</td><td class="num">0.851</td><td class="num">0.812</td><td class="num">0.810</td><td class="num">0.809</td><td class="num">0.888</td><td class="num">0.917</td><td class="num">0.784</td></tr>
-    <tr><td>challenger-b</td><td class="num">0.872</td><td class="num">0.815</td><td class="num">0.873</td><td class="num">0.811</td><td class="num">0.890</td><td class="num">0.919</td><td class="num">0.779</td></tr>
+    <tr><th></th><th class="num">all</th><th class="num frag" data-frag="a">R1</th><th class="num frag" data-frag="a">R2</th><th class="num frag" data-frag="a">R3</th><th class="num frag" data-frag="a">R4</th><th class="num frag" data-frag="a">R5</th><th class="num frag" data-frag="a">R6</th></tr>
+    <tr><td>champion</td><td class="num">0.830</td><td class="num frag" data-frag="a">0.814</td><td class="num frag" data-frag="a">0.879</td><td class="num frag" data-frag="a">0.748</td><td class="num frag" data-frag="a">0.889</td><td class="num frag" data-frag="a">0.742</td><td class="num frag" data-frag="a">0.774</td></tr>
+    <tr><td>challenger A</td><td class="num">0.851</td><td class="num frag" data-frag="a">0.812</td><td class="num frag" data-frag="a">0.810</td><td class="num frag" data-frag="a">0.809</td><td class="num frag" data-frag="a">0.888</td><td class="num frag" data-frag="a">0.917</td><td class="num frag" data-frag="a">0.784</td></tr>
+    <tr><td>challenger B</td><td class="num">0.872</td><td class="num frag" data-frag="a">0.815</td><td class="num frag" data-frag="a">0.873</td><td class="num frag" data-frag="a">0.811</td><td class="num frag" data-frag="a">0.890</td><td class="num frag" data-frag="a">0.919</td><td class="num frag" data-frag="a">0.779</td></tr>
   </table>
-  <aside class="notes"><p>Full-mode run, holdout of 1,200 feeders in August. Cover the region columns first and ask the room to pick a challenger from "all" alone; then uncover Region R2.</p></aside>
+  <p class="small mt frag" data-frag="b">Both win overall. A loses 0.069 in Region R2 and fails the gate; B passes.</p>
+  <aside class="notes"><p>Ask, from the "all" column alone: would A do, if B did not exist? Press 1: the regions. Ask the room to apply the gate to each challenger. Press 2: the result.</p><p>Full-mode run of Lab 1.4, step 2; quick mode gives slightly different values and the same decisions.</p></aside>
 </section>
 
-<section class="slide" data-label="Why A fails" id="first-cut-delayed-labels" data-lo="LO2">
-  <div class="kicker">The cause behind challenger A</div>
-  <h2>Challenger A learned from labels that had not arrived yet</h2>
+<section class="slide" data-label="Challenger A" id="first-cut-delayed-labels" data-lo="LO2">
+  <div class="kicker">Looking for the cause</div>
+  <h2>Why did challenger A get worse in Region R2?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>The first cut of the August batch came before the inspections of the most wooded Region R2 feeders, in the mountains, were entered.</li>
-      <li>Their faults read 0, so A learned that wooded mountain feeders are safe.</li>
-      <li>The complete batch came three weeks later; challenger B was trained on it.</li>
+      <li class="frag">The first cut of the August batch came before the inspections of the most wooded mountain feeders were entered.</li>
+      <li class="frag">Their labels, fault or no fault, read 0. So A learned that those feeders are safe.</li>
+      <li class="frag">The complete batch came three weeks later; B was trained on it.</li>
     </ul>
-    <div class="card c-coral flat"><h4>A data problem no contract catches</h4><p class="small mb0">0 is a valid label. The regional comparison shows it; the lineage rule stops it earlier.</p></div>
+    <div class="card c-coral flat frag"><h4>A data problem no contract catches</h4><p class="small mb0">0 is a valid label.</p></div>
   </div>
-  <aside class="notes"><p>The first cut is data/late_labels/feeders_2026-08_first_cut.csv: the top fifth of Region R2 feeders by vegetation have their faults set to 0. Day 3, Session 2 returns to delayed labels and Session 4 makes "labels complete" a condition of the retraining trigger.</p></aside>
+  <aside class="notes"><p>Tell the room that Region R2 is in the mountains, and ask the heading. Press 1: the missing inspections. Press 2: what A learned. Press 3: what B had. Ask whether the data contract would have stopped this batch. Press 4: no.</p><p>The first cut is data/late_labels/feeders_2026-08_first_cut.csv: the top fifth of Region R2 feeders by vegetation have their faults set to 0. Day 3 returns to late labels and makes complete labels a condition of retraining.</p></aside>
 </section>
 
 <section class="slide" data-label="Lineage first" id="lineage-before-metrics" data-lo="LO1 LO2">
@@ -451,39 +482,39 @@ except pa.errors.SchemaErrors as e:
   <h2>The gate reads the lineage before it reads a metric</h2>
   <table class="t small">
     <tr><th>Before any comparison, the challenger has</th><th>A</th><th>B</th></tr>
-    <tr><td>a data snapshot hash that rebuilds its training frame</td><td>yes</td><td>yes</td></tr>
-    <tr><td>a recorded commit</td><td>yes</td><td>yes</td></tr>
-    <tr class="hl"><td>complete labels for every training month</td><td>no: August first cut</td><td>yes</td></tr>
-    <tr><td>the champion's evaluation set: same holdout month and seed</td><td>yes</td><td>yes</td></tr>
+    <tr><td>a data hash that rebuilds its training data</td><td class="frag" data-frag="a">yes</td><td class="frag" data-frag="a">yes</td></tr>
+    <tr><td>a recorded commit</td><td class="frag" data-frag="a">yes</td><td class="frag" data-frag="a">yes</td></tr>
+    <tr><td>the champion's evaluation set: same holdout month and seed</td><td class="frag" data-frag="a">yes</td><td class="frag" data-frag="a">yes</td></tr>
+    <tr><td>complete labels for every training month</td><td class="frag" data-frag="b">no: August first cut</td><td class="frag" data-frag="b">yes</td></tr>
   </table>
-  <p class="small mt">A missing or mismatched line stops the promotion before any AUC is read: a metric without its lineage cannot be compared or rebuilt.</p>
-  <aside class="notes"><p>Challenger A's run records first_cut_months=2026-08 and the note "October retrain on the first cut of August". The regional gate caught it because the missing labels fell in one region; the lineage rule catches it wherever they fall. A challenger scored on another holdout has a number that cannot be compared with the champion's.</p></aside>
+  <p class="small mt frag" data-frag="c">One missing line stops the promotion before any AUC is read.</p>
+  <aside class="notes"><p>The regional table caught A by luck: its missing labels fell in one region. This rule catches them wherever they fall. Press 1: three lines that both challengers have. Press 2: the line A lacks. Press 3: the rule. A metric without its lineage cannot be compared or rebuilt.</p><p>Challenger A's run records first_cut_months=2026-08 and the note "October retrain on the first cut of August". A challenger scored on another holdout has a number that cannot be compared with the champion's.</p></aside>
 </section>
 
 <section class="slide" data-label="Promote" id="promote-by-alias" data-lo="LO2">
-  <div class="kicker">Lab 1.4 · step 4</div>
-  <h2>Promotion moves an alias, and the old champion stays one move away</h2>
-  <pre class="code s" data-file="Lab 1.4"><code class="language-python">old = client.get_model_version_by_alias("fault-risk", "champion").version
+  <div class="kicker">Challenger B passed</div>
+  <h2>How do you promote a model so that you can undo it?</h2>
+  <pre class="code s frag" data-file="Lab 1.4"><code class="language-python">old = client.get_model_version_by_alias("fault-risk", "champion").version
 new = client.get_model_version_by_alias("fault-risk", "challenger-b").version
 client.set_registered_model_alias("fault-risk", "previous-champion", old)
-client.set_registered_model_alias("fault-risk", "champion", new)
-client.set_model_version_tag("fault-risk", new, "promoted_reason",
+client.set_registered_model_alias("fault-risk", "champion", new)</code></pre>
+  <pre class="code s frag" data-file="and write down why"><code class="language-python">client.set_model_version_tag("fault-risk", new, "promoted_reason",
     "passed overall and in every region (holdout 2026-08, tolerance 0.03)")</code></pre>
-  <aside class="notes"><p>Serving loads models:/fault-risk@champion at start, so this move becomes the release when each replica reloads (Day 2, Session 1). A rollback is the same call with the versions swapped. The reason tag is the audit record the entry asks for: every release decision is logged.</p></aside>
+  <aside class="notes"><p>Ask what they would do if the new model misbehaved an hour later. Press 1: two aliases move, so the old champion stays one move away; a rollback is the same call with the versions swapped. Press 2: the reason, kept on the version. Every release decision leaves a record.</p><p>Lab 1.4, step 4. Serving loads models:/fault-risk@champion at start, so the move takes effect when the service loads the model again (Day 2, Session 1).</p></aside>
 </section>
 
-<section class="slide" data-label="Noise" id="tolerance-is-noise" data-lo="LO2">
-  <div class="kicker">The tolerance</div>
-  <h2>A rule with no tolerance rejects every challenger on noise</h2>
+<section class="slide" data-label="Tolerance" id="tolerance-is-noise" data-lo="LO2">
+  <div class="kicker">The 0.03 in the gate</div>
+  <h2>Why not reject every challenger that is worse anywhere?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>200 holdout feeders per region, 16 to 81 of them with a fault in August.</li>
-      <li>Resample them and a region's AUC moves by a few hundredths.</li>
-      <li>Challenger B is at most 0.006 worse in any region (Region R2): noise. A is 0.069 worse there: not noise.</li>
+      <li class="frag">A region has 200 holdout feeders, 16 to 81 of them with a fault in August.</li>
+      <li class="frag">Draw them again at random, with repeats, many times: a region's AUC moves by a few hundredths. This is a <dfn>bootstrap</dfn>.</li>
+      <li class="frag">So a rule with no tolerance rejects good models on noise.</li>
     </ul>
-    <div class="callout tip small"><b>Stretch.</b> Bootstrap the Region R6 gap of challenger B and read whether its interval includes zero.</div>
+    <div class="callout tip small frag"><b>Region R2.</b> B is 0.006 worse: noise. A is 0.069 worse: not noise.</div>
   </div>
-  <aside class="notes"><p>Set the tolerance from a bootstrap on your own holdout, write it into the gate, and do not change it during a release because a candidate fails by a little: that is how gates erode.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: how few feeders a region has. Ask how much its AUC would move with another 200. Press 2: how to measure it. Press 3: what a zero tolerance would do. Press 4: the two challengers read against it; 0.006 is B's largest loss in any region.</p><p>Set the tolerance from a bootstrap on your own holdout, write it into the gate, and do not change it during a release because a candidate fails by a little: that is how gates erode. The stretch of Lab 1.4 bootstraps the Region R6 gap of challenger B.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO2">
@@ -509,18 +540,18 @@ client.set_model_version_tag("fault-risk", new, "promoted_reason",
 <!-- ======================= CLOSING ======================= -->
 <section class="slide" data-label="Recap" id="day-1-recap">
   <div class="kicker">Day 1 recap</div>
-  <h2>Know what ran, rebuild it, stop bad data, and gate by region</h2>
+  <h2>What would you put first in the capstone repository?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>One release unit</h4><p class="small mb0">Seven parts, hashed together; the served model recorded.</p></div>
-    <div class="card c-cyan"><h4>Lineage you can rebuild</h4><p class="small mb0">Alias, version, run, snapshot hash, code hash.</p></div>
-    <div class="card c-coral"><h4>Two gates</h4><p class="small mb0">Validation before training; a regional comparison before promotion.</p></div>
+    <div class="card c-teal frag"><h4>One release unit</h4><p class="small mb0">Seven parts, hashed together; the served model recorded.</p></div>
+    <div class="card c-cyan frag"><h4>Lineage you can rebuild</h4><p class="small mb0">Alias, version, run, data hash, code hash.</p></div>
+    <div class="card c-coral frag"><h4>Two gates</h4><p class="small mb0">Validation before training; a regional comparison before promotion.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for the one artefact of today they would put first in the capstone repository. Pipelines and gates are 25 of the rubric's 100.</p></aside>
+  <aside class="notes"><p>Ask each table for one thing made today. Then Press 1: Session 1. Press 2: Session 2. Press 3: Sessions 3 and 4. Pipelines and gates are 25 of the rubric's 100.</p></aside>
 </section>
 
 <section class="slide dark" data-label="Tomorrow" id="tomorrow-deliver">
   <div class="kicker">Tomorrow · Day 2</div>
-  <h2>Deliver: the same artefact to production, language model releases, a canary sized for its decision, and mix or model</h2>
-  <p class="lead">The delivery workflow is written and simulated in a notebook, so nothing new is needed. The crew assistant's three candidate releases are waiting, and so is the model snapshot from today's unrecorded change.</p>
+  <h2>Deliver: how a tested change reaches production, and when to take it back</h2>
+  <p class="lead">Nothing new to install. Three changes to the crew assistant are waiting, and so is the model behind today's unrecorded change.</p>
   <aside class="notes"><p>No lab tomorrow depends on today's: each starts from its own reference state.</p></aside>
 </section>

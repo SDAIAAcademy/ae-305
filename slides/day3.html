@@ -24,136 +24,138 @@
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" data-label="The crew assistant is slow" id="assistant-is-slow" data-lo="LO4">
+<section class="slide" data-label="A slow assistant" id="assistant-is-slow" data-lo="LO4">
   <div class="kicker">The complaint</div>
-  <h2>Crews say the crew assistant has been slow since September, and everyone blames the model</h2>
-  <div class="cols cols-2">
-    <ul class="bullets small">
-      <li>The crew assistant is a release unit: prompt, model, index, tools and runtime settings.</li>
-      <li>The release log shows no release since 1 October.</li>
-      <li>The question is not only which step is slow, but which part of the release changed.</li>
-    </ul>
-    <div class="card c-coral flat"><h4>Guessing costs</h4><p class="small mb0">Swapping to a faster model would cost a release, an evaluation and a gate, and fix nothing.</p></div>
-  </div>
-  <aside class="notes"><p>Ask the room where they would look first. Most say the model. Keep the answers on the board and come back to them after the lab.</p></aside>
+  <h2>The crew assistant has been slow since September. Where do you look first?</h2>
+  <ul class="bullets small">
+    <li>The crews blame the model.</li>
+    <li>The release log shows no release since 1 October.</li>
+    <li class="frag">Swapping the model costs a release, an evaluation and a gate, for a guess.</li>
+    <li class="frag">Two questions come first. Which step is slow? Which part of the release changed?</li>
+  </ul>
+  <aside class="notes"><p>Ask the heading. Most say the model; keep the answers on the board and come back to them after the lab. Press 1: what acting on the guess costs. Press 2: the two questions this session answers. The parts are Day 1's: prompt, model, index, tools and settings.</p></aside>
 </section>
 
-<section class="slide" data-label="Spans" id="trace-and-spans" data-lo="LO4">
-  <div class="kicker">Recap from AE-205</div>
-  <h2>One trace per request; one span per step, nested under the request</h2>
-  <div class="trace s">
+<section class="slide" data-label="One request" id="trace-and-spans" data-lo="LO4">
+  <div class="kicker">"What is the status of feeder F-0213?"</div>
+  <h2>One question took 612 milliseconds. Where did they go?</h2>
+  <div class="callout recap small"><b>Recap.</b> A <dfn data-term="trace|traces">trace</dfn> is the record of one request. A <dfn data-term="span|spans">span</dfn> is one timed step in it.</div>
+  <div class="trace s mt-s">
     <div class="ev call"><b>invoke_agent crew-assistant</b>612 ms · release assistant-2026.10.1</div>
-    <div class="ev result"><b>· retrieval</b>278 ms · index v3 · 3 hits</div>
-    <div class="ev result"><b>· chat steady</b>91 ms · 327 tokens in, 16 out</div>
-    <div class="ev result"><b>· execute_tool get_feeder_status</b>150 ms</div>
-    <div class="ev result"><b>· chat steady</b>93 ms · 367 tokens in, 15 out</div>
+    <div class="ev result frag" data-frag="a"><b>· retrieval</b>278 ms · index v3 · 3 hits</div>
+    <div class="ev result frag" data-frag="a"><b>· chat steady</b>91 ms · 327 tokens in, 16 out</div>
+    <div class="ev result frag" data-frag="a"><b>· execute_tool get_feeder_status</b>150 ms</div>
+    <div class="ev result frag" data-frag="a"><b>· chat steady</b>93 ms · 367 tokens in, 15 out</div>
   </div>
-  <p class="small mt">"What is the status of feeder F-0213?", from the course's run with the production configuration and the scripted stand-in model.</p>
-  <aside class="notes"><p>AE-205 built spans and found the slowest step. Today the spans also carry the release, so a change in behaviour points at the part of the release that changed. The stand-in model answers in about 90 ms; a hosted model takes seconds.</p></aside>
+  <p class="small mt frag" data-frag="b">The outer span, around all the others, is the <dfn>root span</dfn>. Here it also names the release.</p>
+  <aside class="notes"><p>The recap line is all the room needs; depth is in AE-205. Ask the heading: model, tool or search? Press 1: the steps; retrieval is the longest. Press 2: the root span, and why it matters today: a change in behaviour can point at a release.</p><p>From the course's run with the production configuration and the scripted stand-in model. The stand-in answers in about 90 ms; a hosted model takes seconds.</p></aside>
 </section>
 
-<section class="slide" data-label="Conventions" id="genai-conventions" data-lo="LO4">
-  <div class="kicker">OpenTelemetry GenAI semantic conventions</div>
-  <h2>Name spans and attributes the way back ends already understand</h2>
-  <table class="t small">
-    <tr><th>Operation</th><th>Span name</th><th>Attributes</th></tr>
-    <tr><td>invoke_agent</td><td>invoke_agent crew-assistant</td><td>gen_ai.agent.name</td></tr>
-    <tr><td>retrieval</td><td>retrieval</td><td>gen_ai.retrieval.top_k; the index version and the hits as the distributor's own attributes</td></tr>
-    <tr><td>chat</td><td>chat steady</td><td>gen_ai.request.model, gen_ai.response.model, gen_ai.usage.input_tokens and output_tokens</td></tr>
-    <tr><td>execute_tool</td><td>execute_tool get_feeder_status</td><td>gen_ai.tool.name, an error status</td></tr>
+<section class="slide" data-label="Names" id="genai-conventions" data-lo="LO4">
+  <div class="kicker">What to call a span</div>
+  <h2>Name spans and attributes the way other tools already expect</h2>
+  <p class="small"><dfn>OpenTelemetry</dfn> is the open standard for recording traces. Its <dfn>semantic conventions</dfn> fix the names.</p>
+  <table class="t small frag">
+    <tr><th>Span name</th><th>Attributes</th></tr>
+    <tr><td>invoke_agent crew-assistant</td><td>gen_ai.agent.name</td></tr>
+    <tr><td>retrieval</td><td>gen_ai.retrieval.top_k; index version and hits under our own names</td></tr>
+    <tr><td>chat steady</td><td>gen_ai.request.model, gen_ai.response.model, gen_ai.usage.*</td></tr>
+    <tr><td>execute_tool get_feeder_status</td><td>gen_ai.tool.name, an error status</td></tr>
   </table>
-  <div class="callout warn small mt"><b>Status: Development.</b> The conventions moved to their own repository and can still change. Pin the version you follow.</div>
-  <aside class="notes"><p>Source: OpenTelemetry semantic conventions for generative AI, now in the semantic-conventions-genai repository (checked December 2026). Most spans are named operation then target; a retrieval span is named only retrieval. gen_ai.request.model is what the release asked for; gen_ai.response.model is what answered. When they differ, the provider moved an alias: Day 1's unrecorded snapshot change would have shown on every chat span.</p></aside>
+  <div class="callout warn small mt frag"><b>Status: Development.</b> These names can still change: pin the version you follow.</div>
+  <aside class="notes"><p>Press 1: the names; most spans are named operation then target, a retrieval span only retrieval. Press 2: the warning. gen_ai.request.model is what the release asked for; gen_ai.response.model is what answered. When they differ, the provider moved an alias: Day 1's unrecorded change would have shown on every chat span. The usage attributes are input_tokens and output_tokens.</p><p>Source: OpenTelemetry semantic conventions for generative AI, now in the semantic-conventions-genai repository (checked December 2026).</p></aside>
 </section>
 
-<section class="slide" data-label="Tracer" id="tracer-and-exporter" data-lo="LO4">
-  <div class="kicker">Lab 3.1 · steps 1 and 2</div>
-  <h2>A provider, a processor, an exporter, then a span around each step</h2>
-  <pre class="code s" data-file="Lab 3.1"><code class="language-python">exporter = InMemorySpanExporter()           # production: OTLP to a collector
+<section class="slide" data-label="Recording" id="tracer-and-exporter" data-lo="LO4">
+  <div class="kicker">In code</div>
+  <h2>Set up the recording once, then put a span around each step</h2>
+  <pre class="code s" data-file="Lab 3.1, set up"><code class="language-python">exporter = InMemorySpanExporter()           # production: OTLP to a collector
 provider = TracerProvider()
 provider.add_span_processor(SimpleSpanProcessor(exporter))
-tracer = provider.get_tracer("ops.assistant")
-
-class TracedAssistant(assistant.Assistant):
+tracer = provider.get_tracer("ops.assistant")</code></pre>
+  <pre class="code s frag" data-file="then one span a step"><code class="language-python">class TracedAssistant(assistant.Assistant):
     def retrieve(self, question):
         with tracer.start_as_current_span("retrieval") as span:
             span.set_attribute("gen_ai.operation.name", "retrieval")
             return super().retrieve(question)</code></pre>
-  <aside class="notes"><p>In production a BatchSpanProcessor and an OTLP exporter send spans to a collector; Jaeger, Grafana Tempo, Langfuse and Phoenix accept OTLP. The lab keeps spans in memory so nothing leaves the laptop and no account is needed.</p></aside>
+  <aside class="notes"><p>The exporter says where spans go, the processor when they are sent, the tracer makes them. Press 1: one step wrapped; the assistant's own code does not change. Steps 1 and 2 of Lab 3.1.</p><p>In production a BatchSpanProcessor and an OTLP exporter (OpenTelemetry's own protocol) send spans to a collector; Jaeger, Grafana Tempo, Langfuse and Phoenix accept OTLP. The lab keeps spans in memory, so nothing leaves the laptop and no account is needed.</p></aside>
 </section>
 
 <section class="slide" data-label="Release on the span" id="release-on-root-span" data-lo="LO1 LO4">
-  <div class="kicker">Lab 3.1 · step 3</div>
-  <h2>The root span names every part of the release the process loaded</h2>
-  <table class="t small">
+  <div class="kicker">What the root span says about the release</div>
+  <h2>Is the release id enough?</h2>
+  <p class="small frag">No. It says what was approved. A part changed by hand in production keeps the same id.</p>
+  <table class="t small frag">
     <tr><th>Attribute</th><th>Computed from</th></tr>
-    <tr><td>ops.release</td><td>the release id</td></tr>
     <tr><td>ops.prompt_sha256</td><td>the prompt text in memory</td></tr>
     <tr><td>ops.index_fingerprint</td><td>the index sections loaded</td></tr>
     <tr><td>ops.model</td><td>the model the release asks for</td></tr>
-    <tr class="hl"><td>ops.config_sha256</td><td>runtime settings: retrieval k, temperature, cache_index</td></tr>
+    <tr><td>ops.config_sha256</td><td>settings: retrieval k, temperature, cache_index</td></tr>
   </table>
-  <p class="small mt">A release id cannot show a setting changed under it; hashes of what was loaded can.</p>
-  <aside class="notes"><p>The same parts as Day 1's manifest, computed at run time instead of read from a file. Use your own namespace (ops.*) for attributes the conventions do not define.</p></aside>
+  <p class="small mt frag">Hash what the process loaded, not the file that was approved.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: no, and why. Ask which parts they would add. Press 2: one attribute for each part, next to ops.release. Press 3: the rule; hashing the file would hide the change. The same parts as Day 1's manifest, computed at run time. Use your own namespace (ops.*) for attributes the conventions do not define. Step 3 of Lab 3.1.</p></aside>
 </section>
 
 <section class="slide" data-label="Against the record" id="trace-vs-record" data-lo="LO4">
-  <div class="kicker">Lab 3.1 · step 4, from the course's run</div>
-  <h2>Production's traces match the release record on four parts and differ on one</h2>
+  <div class="kicker">The slow requests against the release record</div>
+  <h2>Which part is not the one that was approved?</h2>
   <div class="cols cols-2">
     <table class="t small">
-      <tr><th>Part</th><th>Record</th><th>Traces</th></tr>
-      <tr><td>release, prompt, index, model</td><td>as approved</td><td>same</td></tr>
-      <tr class="hl"><td>config_sha256</td><td>72bc3313c1e7</td><td>b2398667352f</td></tr>
+      <tr><th>Part</th><th>Same as the record?</th></tr>
+      <tr><td>release id</td><td class="frag" data-frag="a">yes</td></tr>
+      <tr><td>prompt</td><td class="frag" data-frag="a">yes</td></tr>
+      <tr><td>index</td><td class="frag" data-frag="a">yes</td></tr>
+      <tr><td>model</td><td class="frag" data-frag="a">yes</td></tr>
+      <tr><td>configuration</td><td class="frag" data-frag="a">no: 72bc33… became b23986…</td></tr>
     </table>
-    <div class="bars">
-      <div class="row"><span>retrieval</span><div class="bar c-coral" style="--w:68%"></div><span class="val">0.68</span></div>
-      <div class="row"><span>chat</span><div class="bar c-teal" style="--w:27%"></div><span class="val">0.27</span></div>
-      <div class="row"><span>execute_tool</span><div class="bar c-cyan" style="--w:5%"></div><span class="val">0.05</span></div>
+    <div class="frag" data-frag="b">
+      <p class="small">Share of request time</p>
+      <div class="bars">
+        <div class="row"><span>retrieval</span><div class="bar c-coral" style="--w:68%"></div><span class="val">0.68</span></div>
+        <div class="row"><span>chat</span><div class="bar c-teal" style="--w:27%"></div><span class="val">0.27</span></div>
+        <div class="row"><span>execute_tool</span><div class="bar c-cyan" style="--w:5%"></div><span class="val">0.05</span></div>
+      </div>
     </div>
   </div>
-  <p class="small mt">Production runs <code>cache_index=False</code>, set in a September incident: the index is rebuilt on every request.</p>
-  <aside class="notes"><p>The bars are retrieval's share of request time over ten crew questions. The model was blamed; the trace clears it in one comparison. Ask: which part of the release unit should have recorded the change? The configuration.</p></aside>
+  <p class="small mt frag" data-frag="c"><code>cache_index=False</code>, set during a September incident: the index is rebuilt on every request.</p>
+  <aside class="notes"><p>Return to the answers on the board, then ask the heading. Press 1: the configuration. Press 2: where the time goes, over ten crew questions; ask what one setting could do to retrieval. Press 3: the setting. The model was blamed; the trace clears it in one comparison. From the course's run of Lab 3.1, step 4.</p></aside>
 </section>
 
-<section class="slide" data-label="Fixed" id="measure-again" data-lo="LO4">
-  <div class="kicker">Lab 3.1 · step 5</div>
-  <h2>Restore the setting as a configuration release, then measure with the same spans</h2>
+<section class="slide" data-label="The fix" id="measure-again" data-lo="LO4">
+  <div class="kicker">Putting the setting back</div>
+  <h2>It is one word in a settings file. Do you just edit it?</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">about 400 → 100 ms</div><div class="lbl">median request, ten questions; the traces now match the record</div></div>
-    <pre class="code s" data-file="artifacts/D3_1/config_release.json"><code class="language-json">{"kind": "configuration release",
+    <pre class="code s frag" data-file="artifacts/D3_1/config_release.json"><code class="language-json">{"kind": "configuration release",
  "change": "cache_index False to True",
  "approved_by": "the release owner"}</code></pre>
+    <div class="stat frag"><div class="big">about 400 → 100 ms</div><div class="lbl">median request, ten questions; the traces match the record again</div></div>
   </div>
-  <aside class="notes"><p>Same instrument before and after. With a hosted model the median falls by the same quarter of a second. The capstone's release log takes this line as it is.</p></aside>
+  <aside class="notes"><p>Ask the heading; an unrecorded edit is how the problem began. Press 1: a release with one changed part. Press 2: the result, measured with the same spans before and after. With a hosted model the median falls by the same quarter of a second or so. The capstone's release log takes this line as it is. Step 5 of Lab 3.1.</p></aside>
 </section>
 
 <section class="slide" data-label="Who acts" id="which-part-changed" data-lo="LO4">
-  <div class="kicker">Attribution</div>
+  <div class="kicker">Reading other traces</div>
   <h2>The part that changed decides who acts</h2>
   <table class="t small">
     <tr><th>On the trace</th><th>Likely change</th><th>Next step</th></tr>
-    <tr><td>response model ≠ request model</td><td>the provider moved an alias</td><td>pin the snapshot</td></tr>
-    <tr><td>prompt or index hash differs</td><td>an edit outside a release</td><td>roll back to the record</td></tr>
-    <tr class="hl"><td>configuration hash differs</td><td>a setting changed in production</td><td>restore, log a release</td></tr>
-    <tr><td>all match the record</td><td>the traffic changed</td><td>check the mix (Lab 2.4)</td></tr>
+    <tr><td>configuration hash differs</td><td>a setting changed in production</td><td>restore, log a release</td></tr>
+    <tr><td>response model ≠ request model</td><td class="frag" data-frag="a">the provider moved an alias</td><td class="frag" data-frag="a">pin the dated model</td></tr>
+    <tr><td>prompt or index hash differs</td><td class="frag" data-frag="b">an edit outside a release</td><td class="frag" data-frag="b">roll back to the record</td></tr>
+    <tr><td>all match the record</td><td class="frag" data-frag="c">the traffic changed</td><td class="frag" data-frag="c">check the mix, as on Day 2</td></tr>
   </table>
-  <aside class="notes"><p>The last row matters: when every part matches, the release is not the cause, and Day 2's mix check is the next step. A trace sampler that keeps every request with an error and a share of the rest keeps this comparison cheap.</p></aside>
+  <aside class="notes"><p>The first row is the case just solved. For each of the others ask what happened and what to do. Press 1: the alias. Press 2: the edit. Press 3: the traffic. The last row matters: when every part matches, the release is not the cause. Keeping every trace with an error and a share of the rest keeps this comparison cheap.</p></aside>
 </section>
 
 <section class="slide" data-label="Personal data" id="no-pii-in-spans" data-lo="LO4">
   <div class="kicker">What not to record</div>
-  <h2>Spans travel far: keep questions and answers out, or redact them first</h2>
-  <div class="cols cols-2">
-    <ul class="bullets small">
-      <li>Traces are copied to a collector and kept for weeks, read by people outside the team.</li>
-      <li>Crew questions sometimes hold a customer's phone, account number or national ID.</li>
-      <li>Record content only when a purpose needs it, and redact before it is recorded.</li>
-    </ul>
-    <pre class="code s" data-file="stretch"><code class="language-text">Outage on F-0213; customer called from [phone]
+  <h2>Crews type customer details into their questions. What may a span keep?</h2>
+  <ul class="bullets small">
+    <li class="frag">Traces are copied to a collector, kept for weeks and read by people outside the team.</li>
+    <li class="frag">So keep questions and answers out, unless a stated purpose needs them. Then redact first.</li>
+  </ul>
+  <pre class="code s frag" data-file="redacted before it is recorded"><code class="language-text">Outage on F-0213; customer called from [phone]
 about account [account], ID [national-id].</code></pre>
-  </div>
-  <aside class="notes"><p>PDPL: personal data is collected for a stated purpose and no more than it needs. The Data Management and Personal Data Protection Standards set the controls. The release attributes are hashes and ids, so they carry no personal data.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: how far spans travel. Press 2: the rule. It follows the Personal Data Protection Law (PDPL): personal data is collected for a stated purpose and no more than it needs; the Data Management and Personal Data Protection Standards set the controls. Press 3: what a redacted question looks like; the stretch of Lab 3.1 writes the redaction. The release attributes are hashes and ids, so they carry no personal data.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO4">
@@ -180,110 +182,112 @@ about account [account], ID [national-id].</code></pre>
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" data-label="Late labels" id="labels-arrive-late" data-lo="LO4">
-  <div class="kicker">Why watch inputs</div>
-  <h2>A fault is known 30 days after the score, and later in the mountains</h2>
+  <div class="kicker">The classifier scores a feeder today</div>
+  <h2>When do you learn whether the score was right?</h2>
   <div class="flow">
     <div class="step c-navy"><b>Day 0</b>the feeder is scored</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Day 30</b>most labels known</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>About day 60</b>Region R2 (mountains) inspections entered</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-teal frag" data-frag="a"><b>Day 30</b>most labels known</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-coral frag" data-frag="b"><b>About day 60</b>Region R2 (mountains) inspections entered</div>
   </div>
-  <p class="small mt">Until the labels arrive, the only signals are the inputs and the scores. A first cut of the labels is not the truth: Lab 1.4's challenger A learned from one.</p>
-  <aside class="notes"><p>Mountain access is slow, so the most wooded Region R2 feeders are inspected last. Delayed labels are not missing at random; they are missing where the risk is highest.</p></aside>
+  <p class="small mt frag" data-frag="c">Until then, only the inputs and the scores can warn you.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: a month for most feeders. Ask where it takes longer. Press 2: the mountains, where access is slow. Press 3: why this session watches inputs. Delayed labels are not missing at random; they are missing where the risk is highest, which is what misled challenger A on Day 1.</p></aside>
 </section>
 
 <section class="slide" data-label="PSI" id="psi" data-lo="LO4">
-  <div class="kicker">A drift statistic</div>
-  <h2>The population stability index compares a day's distribution with a reference</h2>
+  <div class="kicker">Measuring a move</div>
+  <h2>One number says how far today's data has moved</h2>
+  <p class="small">The <dfn data-term="PSI|population stability index">population stability index</dfn>, PSI, compares a day's distribution with a reference. Identical gives 0.</p>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 3.2"><code class="language-python">edges = quantiles(reference, deciles)
+    <pre class="code s frag" data-file="Lab 3.2"><code class="language-python">edges = quantiles(reference, deciles)
 ref = share of reference per bin
 cur = share of today per bin
 psi = sum((cur - ref) * ln(cur / ref))</code></pre>
-    <table class="t small">
+    <table class="t small frag">
       <tr><th>PSI</th><th>Rule of thumb</th></tr>
       <tr><td>below 0.1</td><td>stable</td></tr>
       <tr><td>0.1 to 0.25</td><td>a moderate move</td></tr>
       <tr><td>above 0.25</td><td>a large move</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>PSI is one choice; the Kolmogorov-Smirnov statistic and the Wasserstein distance are others. The rules of thumb come from credit scoring and are starting points, not laws: Session 2's lab tunes them on a replayed month.</p></aside>
+  <aside class="notes"><p>Press 1: the sum: cut the reference into ten equal groups, then compare today's share of each. Press 2: the usual reading. The rules of thumb come from credit scoring and are starting points, not laws; the lab tunes them on a replayed month. PSI is one choice; the Kolmogorov-Smirnov statistic and the Wasserstein distance are others.</p></aside>
 </section>
 
-<section class="slide" data-label="Naive" id="naive-alerts" data-lo="LO4">
-  <div class="kicker">Lab 3.2 · steps 1 and 2, from the course's run</div>
-  <h2>PSI above 0.1 against the first week: 51 alerts in 23 days</h2>
-  <div class="bars">
-    <div class="row"><span>temperature</span><div class="bar c-amber" style="--w:87%"></div><span class="val">20</span></div>
-    <div class="row"><span>load</span><div class="bar c-coral" style="--w:87%"></div><span class="val">20</span></div>
-    <div class="row"><span>dust</span><div class="bar c-teal" style="--w:48%"></div><span class="val">11</span></div>
+<section class="slide" data-label="First try" id="naive-alerts" data-lo="LO4">
+  <div class="kicker">Three features, 23 days, two real shifts</div>
+  <h2>Alert whenever PSI passes 0.1 against the first week. How many alerts?</h2>
+  <div class="frag">
+    <p class="small"><b>51.</b></p>
+    <div class="bars">
+      <div class="row"><span>temperature</span><div class="bar c-amber" style="--w:87%"></div><span class="val">20</span></div>
+      <div class="row"><span>load</span><div class="bar c-coral" style="--w:87%"></div><span class="val">20</span></div>
+      <div class="row"><span>dust</span><div class="bar c-teal" style="--w:48%"></div><span class="val">11</span></div>
+    </div>
   </div>
-  <p class="small mt">The heat spike of day 8, the quiet day 17 (120 feeders) and October's seasonal cooling all alert, next to the two real shifts.</p>
-  <aside class="notes"><p>A monitor that alerts every day is switched off within a week. The model was trained on a full year, so October cooling is not new to it.</p></aside>
+  <p class="small mt frag">A heat spike on day 8, a quiet day 17 (120 feeders) and October's cooling alert too.</p>
+  <aside class="notes"><p>Ask for a number. Press 1: 51. Ask what else could set it off. Press 2: three false causes; the next slide answers each. A monitor that alerts every day is switched off within a week. The model was trained on a full year, so October cooling is not new to it. From the course's run of Lab 3.2.</p></aside>
 </section>
 
 <section class="slide" data-label="Three rules" id="three-tuning-rules" data-lo="LO4">
-  <div class="kicker">Lab 3.2 · step 3</div>
-  <h2>Each tuning rule removes one kind of false alarm</h2>
+  <div class="kicker">The season, the quiet day, the heat spike</div>
+  <h2>What rule would silence each of the three false causes?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Rolling reference</h4><p class="small mb0">The previous seven days: the season is absorbed, a step is not.</p></div>
-    <div class="card c-cyan"><h4>Minimum sample</h4><p class="small mb0">Fewer than 200 feeders: not judged.</p></div>
-    <div class="card c-coral"><h4>Persistence</h4><p class="small mb0">Above 0.2 on three judged days in a row.</p></div>
+    <div class="card c-teal frag"><h4><dfn>Rolling reference</dfn></h4><p class="small mb0">Compare with the previous seven days: it absorbs a season, not a step.</p></div>
+    <div class="card c-cyan frag"><h4>Minimum sample</h4><p class="small mb0">Do not judge a day with fewer than 200 feeders.</p></div>
+    <div class="card c-coral frag"><h4><dfn>Persistence</dfn></h4><p class="small mb0">Alert only above 0.2 on three judged days in a row.</p></div>
   </div>
-  <div class="stat mt"><div class="big">51 → 2</div><div class="lbl">alerts: load from day 12 (fired day 14), dust from day 22 (fired day 24)</div></div>
-  <aside class="notes"><p>Persistence costs two days of delay. Ask: is two days acceptable for a classifier scored daily and labelled 30 days later? For a fraud model it might not be.</p></aside>
+  <div class="stat mt frag"><div class="big">51 → 2</div><div class="lbl">alerts: load from day 12 (fired day 14), dust from day 22 (fired day 24)</div></div>
+  <aside class="notes"><p>Ask for a rule for the season first. Press 1: a reference that moves. Ask for the quiet day. Press 2: a minimum sample. Ask for the heat spike. Press 3: persistence. Press 4: what is left: the two real shifts.</p><p>Persistence costs two days of delay. Ask: is that acceptable for a classifier scored daily and labelled 30 days later? For a fraud model it might not be.</p></aside>
 </section>
 
-<section class="slide" data-label="Skew" id="drift-or-skew" data-lo="LO4">
-  <div class="kicker">Drift or skew</div>
-  <h2>Load stepped up about 10% overnight while temperatures fell: the meters changed, not the grid</h2>
+<section class="slide" data-label="Load, day 12" id="drift-or-skew" data-lo="LO4">
+  <div class="kicker">The two alerts that remain</div>
+  <h2>Load stepped up 10% overnight while the weather cooled. Did the grid change?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral flat"><h4>Skew</h4><p class="small mb0">Serving computes a feature differently from training. Here: recalibrated meters read high from day 12. Fix the data; retraining would learn the error.</p></div>
-    <div class="card c-teal flat"><h4>Drift</h4><p class="small mb0">The world changes. Here: dust rises from day 21. Watch the labels and consider retraining when they arrive.</p></div>
+    <div class="card c-coral flat frag"><h4>No: skew</h4><p class="small mb0">Recalibrated meters read high. <dfn>Skew</dfn>: serving data is made differently from training data. Fix the data; retraining would learn the error.</p></div>
+    <div class="card c-teal flat frag"><h4>Dust: drift</h4><p class="small mb0">Dust did rise: the world changed. Consider retraining when its labels arrive.</p></div>
   </div>
-  <p class="small mt">Stretch: the median ratio of serving load to the same feeder's batch load steps by about 10% on day 12.</p>
-  <aside class="notes"><p>The ratio is about 0.93 on days 9 to 11 and about 1.03 from day 12. Who to call: the SCADA export team, the same owner as Day 1's data contract.</p></aside>
+  <aside class="notes"><p>Ask the heading; cooler weather should lower the load. Press 1: the meters. Ask what retraining on this data would teach the model. Then ask about the dust. Press 2: drift, as on Day 1.</p><p>The stretch of Lab 3.2 shows the skew directly: the median ratio of serving load to the same feeder's batch load is about 0.93 on days 9 to 11 and about 1.03 from day 12. Who to call: the SCADA team, the owner of Day 1's data contract.</p></aside>
 </section>
 
 <section class="slide" data-label="Blind spot" id="rolling-blind-spot" data-lo="LO4">
   <div class="kicker">What the tuned monitor cannot see</div>
-  <h2>A rolling reference absorbs a slow drift, so keep one fixed comparison too</h2>
+  <h2>Which shift gets past a rolling reference?</h2>
   <ul class="bullets small">
-    <li>Daily: rolling seven-day reference, for steps and fast changes.</li>
-    <li>Monthly: against the training snapshot, for slow moves that matter.</li>
-    <li>When labels arrive: the model's own metrics by region, which inputs cannot replace.</li>
+    <li class="frag">A slow one: the reference moves along with it.</li>
+    <li class="frag">So compare once a month with the training snapshot, which does not move.</li>
+    <li class="frag">When labels arrive, check the model's metrics by region.</li>
   </ul>
-  <div class="callout tip small mt"><b>Three files leave the lab.</b> The dashboard, the alert rules, and the note: shifts found, alarms removed, what is no longer visible. The model owner signs the note.</div>
-  <aside class="notes"><p>Inputs can move without hurting the model, and the model can fail with stable inputs. Session 4 turns the alerts into a retraining decision. The dashboard plots PSI per feature per day with the threshold and the alerts. The lab draws it as one image and writes the rules as a JSON file, so both run anywhere; in production the same series go to Prometheus and Grafana, or to a tool such as Evidently, and the rules become alert rules there.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: the slow one. Press 2: the fixed comparison. Press 3: what no input monitor replaces: inputs can move without hurting the model, and the model can fail on steady inputs.</p><p>Three files leave Lab 3.2: the dashboard, the alert rules, and a note the model owner signs: shifts found, alarms removed, what is no longer visible. The lab draws the dashboard as one image and writes the rules as JSON, so both run anywhere; in production the same series go to Prometheus and Grafana, or to a tool such as Evidently.</p></aside>
 </section>
 
 <section class="slide" data-label="Early outcomes" id="shadow-early-outcomes" data-lo="LO4">
-  <div class="kicker">A replacement scored in shadow</div>
-  <h2>After 14 days of shadow scoring, the outcomes in hand are not a fair sample</h2>
+  <div class="kicker">A replacement, 14 days in shadow</div>
+  <h2>So far it scores an AUC of 0.724, the champion 0.706. Do you promote it?</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">338 of 499</div><div class="lbl">faults of the month reported after 14 days, in a replayed month where both models score every feeder</div></div>
-    <table class="t small">
-      <tr><th>Region R2's share</th><th class="num">value</th></tr>
+    <div class="stat frag"><div class="big">338 of 499</div><div class="lbl">of the month's faults reported after 14 days</div></div>
+    <table class="t small frag">
+      <tr><th>Region R2's share</th><th class="num"></th></tr>
       <tr><td>of the faults reported so far</td><td class="num">0.10</td></tr>
       <tr><td>of all the month's faults</td><td class="num">0.24</td></tr>
     </table>
   </div>
-  <p class="small mt">Early AUC: champion 0.706, replacement 0.724. The missing outcomes sit in Region R2, where the replacement differs most, so this gap says little.</p>
-  <aside class="notes"><p>The replacement adds a dust effect in the mountains. Region R2 faults are found late, by inspection, so a gap measured on early outcomes leaves out exactly the feeders where the two models disagree. Synthetic figures from labs/_tools/decision_figures.py (part A).</p></aside>
+  <p class="small mt frag">Not yet. The missing outcomes sit where the two models differ most.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: a third of the outcomes are missing. Ask which ones. Press 2: the mountain region's. Press 3: so the gap says little. The replacement adds a dust effect in the mountains, and Region R2 faults are found late, by inspection.</p><p>Synthetic figures from labs/_tools/decision_figures.py (part A), a replayed month where both models score every feeder.</p></aside>
 </section>
 
 <section class="slide" data-label="More evidence" id="shadow-more-evidence" data-lo="LO4">
-  <div class="kicker">What to add while the outcomes are late</div>
-  <h2>Add evidence that does not wait: a backtest, the disagreements and a sample inspected now</h2>
+  <div class="kicker">While the outcomes are late</div>
+  <h2>What evidence does not have to wait?</h2>
   <table class="t small">
-    <tr><th>Evidence</th><th>Result</th><th>What it tells you</th></tr>
-    <tr><td>Backtest on the last month with complete labels</td><td>AUC 0.731 → 0.742; Region R2 0.740 → 0.827</td><td>the gain, by region, on mature outcomes</td></tr>
-    <tr><td>Shadow agreement on today's feeders</td><td>top-10% overlap 0.48; 38% of the replacement-only feeders in Region R2</td><td>where the two lists differ</td></tr>
-    <tr class="hl"><td>40 random feeders from each disagreement list, inspected now</td><td>defects 13 (replacement only), 8 (champion only)</td><td>an early, unbiased check on the disagreement</td></tr>
+    <tr><th>Evidence</th><th>Result, champion and replacement</th></tr>
+    <tr class="frag"><td>A <dfn>backtest</dfn>: score the last month whose labels are complete</td><td>AUC 0.731 and 0.742; Region R2 0.740 and 0.827</td></tr>
+    <tr class="frag"><td>Where today's two top-10% lists disagree</td><td>overlap 0.48; 38% of the new feeders are in Region R2</td></tr>
+    <tr class="frag"><td>40 random feeders from each disagreement, inspected now</td><td>defects: 8 and 13</td></tr>
   </table>
-  <p class="small mt">Promote on the backtest and the inspected sample, and still score the shadow fortnight when its outcomes mature.</p>
-  <aside class="notes"><p>13 against 8 out of 40 is a small sample: it points the same way as the backtest, it does not prove the gain alone. The inspected feeders must be drawn at random from each list, or the crews pick the easy ones. Truth, known only because the data is invented: AUC 0.711 and 0.739 at day 60. Parallel example: a spare-transformer forecast whose actuals close at quarter end. Backtest on the last closed quarter, compare the depots where the two forecasts differ most, and count stock at a random few of them now.</p></aside>
+  <p class="small mt frag">Promote on the first and the third. Score the fortnight again when its outcomes are in.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: old months with complete labels. Press 2: the disagreements, which show where to look. Press 3: crews sent to a few of them now. Press 4: the decision.</p><p>13 against 8 out of 40 is a small sample: it points the same way as the backtest, it does not prove the gain alone. The feeders must be drawn at random from each list, or the crews pick the easy ones. Truth, known only because the data is invented: AUC 0.711 and 0.739 at day 60. Parallel example: a spare-transformer forecast whose actuals close at quarter end: backtest on the last closed quarter and count stock now at a few random depots where the forecasts differ.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO4">
@@ -310,124 +314,121 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" data-label="Two errors" id="price-two-errors" data-lo="LO4">
-  <div class="kicker">Alerts by expected cost</div>
-  <h2>An alert makes two kinds of error; put a price on each</h2>
+  <div class="kicker">An alert can be wrong in two ways</div>
+  <h2>Which costs more: a false page, or a day with a problem nobody saw?</h2>
+  <p class="small">A <dfn data-term="page|pages">page</dfn> wakes the engineer on call. A false page wakes them for nothing.</p>
   <table class="t small">
-    <tr><th>Error</th><th>What it costs</th><th class="num">SAR</th></tr>
-    <tr><td>false page</td><td>2 on-call hours at 400</td><td class="num">800</td></tr>
-    <tr class="hl"><td>missed day</td><td>3 feeders not inspected, 500 each</td><td class="num">1,500</td></tr>
-    <tr><td>ticket</td><td>15 minutes in working hours</td><td class="num">100</td></tr>
+    <tr><th>Error</th><th>What it costs</th><th class="num">SAR (Saudi riyals)</th></tr>
+    <tr><td>false page</td><td class="frag" data-frag="a">2 on-call hours at 400</td><td class="num frag" data-frag="a">800</td></tr>
+    <tr><td>missed day</td><td class="frag" data-frag="b">3 feeders not inspected, 500 each</td><td class="num frag" data-frag="b">1,500</td></tr>
   </table>
-  <p class="small mt">Session 2 tuned input monitors by rules; here the page on the outputs is set by what its errors cost.</p>
-  <aside class="notes"><p>The prices are the course's assumptions; in practice the reliability engineer and the on-call lead agree them and write them into the runbook. A missed day is the cost that a quiet monitor hides: no page, no record, until the next review.</p></aside>
+  <p class="small mt frag" data-frag="c"><dfn>Expected cost</dfn> of a threshold = false pages × 800 + missed days × 1,500.</p>
+  <aside class="notes"><p>Ask the heading, then let the room price each. Press 1: the false page. Press 2: the missed day. Press 3: the sum that ranks thresholds. Session 2 tuned input monitors by rules; here the page is set by what its errors cost.</p><p>The prices are the course's assumptions; in practice the reliability engineer and the on-call lead agree them and write them down. A missed day is the cost a quiet monitor hides: no page, no record, until the next review. A ticket, read in working hours, costs 100 (15 minutes); it returns later in the session.</p></aside>
 </section>
 
-<section class="slide" data-label="Fast and wrong" id="output-not-infra" data-lo="LO4">
+<section class="slide" data-label="Three incidents" id="output-not-infra" data-lo="LO4">
   <div class="kicker">What to alert on</div>
-  <h2>On 24 August the classifier was fast, returned no errors, and was wrong</h2>
+  <h2>Three incidents. Which of them would an alert on latency and errors see?</h2>
   <table class="t small">
     <tr><th>First day of</th><th class="num">p95 ms</th><th class="num">errors</th><th class="num">score PSI</th><th class="num">high-risk share</th></tr>
-    <tr class="hl"><td>INC-0381, schema change</td><td class="num">435</td><td class="num">0.14%</td><td class="num">0.215</td><td class="num">0.080</td></tr>
-    <tr><td>INC-0396, load skew</td><td class="num">397</td><td class="num">0.20%</td><td class="num">0.111</td><td class="num">0.115</td></tr>
-    <tr><td>INC-0402, node failure</td><td class="num">2,900</td><td class="num">7.1%</td><td class="num">0.066</td><td class="num">0.098</td></tr>
+    <tr><td>INC-0381, schema change</td><td class="num frag" data-frag="a">435</td><td class="num frag" data-frag="a">0.14%</td><td class="num frag" data-frag="b">0.215</td><td class="num frag" data-frag="b">0.080</td></tr>
+    <tr><td>INC-0396, load skew</td><td class="num frag" data-frag="a">397</td><td class="num frag" data-frag="a">0.20%</td><td class="num frag" data-frag="b">0.111</td><td class="num frag" data-frag="b">0.115</td></tr>
+    <tr><td>INC-0402, node failure</td><td class="num frag" data-frag="a">2,900</td><td class="num frag" data-frag="a">7.1%</td><td class="num frag" data-frag="b">0.066</td><td class="num frag" data-frag="b">0.098</td></tr>
   </table>
-  <p class="small mt">Infrastructure alerts watch the service; only an output alert sees a model that answers quickly and wrongly.</p>
-  <aside class="notes"><p>A normal full day: about 0.10 of feeders scored high risk, score PSI near 0.04 against the reference of Session 2. INC-0381 wrote vegetation as zero for Region R2: fewer feeders scored high risk, so fewer inspections. Output alerts work before any label arrives, which matters when labels take 30 days.</p></aside>
+  <p class="small mt frag" data-frag="c">A model can answer fast and be wrong. Only an <dfn>output alert</dfn>, on the scores themselves, sees it.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: only the node failure. Press 2: the classifier's outputs on the same days; compare with a normal day, about 0.10 high risk and score PSI near 0.04. Press 3: the name.</p><p>Score PSI is the PSI of the day's predicted risks; the high-risk share is the share of feeders scored high. INC-0381 wrote vegetation as zero for Region R2: fewer feeders scored high risk, so fewer inspections. Output alerts work before any label arrives.</p></aside>
 </section>
 
-<section class="slide" data-label="Replay" id="replay-thresholds" data-lo="LO4">
-  <div class="kicker">Lab 3.3 · steps 2 and 3, from the course's run</div>
-  <h2>Replay a quarter: the cheapest threshold is neither the quietest nor the most sensitive</h2>
+<section class="slide" data-label="Six thresholds" id="replay-thresholds" data-lo="LO4">
+  <div class="kicker">A past quarter, replayed at each threshold</div>
+  <h2>Page when score PSI passes which line?</h2>
   <table class="t small">
     <tr><th>Score PSI above</th><th class="num">pages</th><th class="num">false pages</th><th class="num">missed days</th><th class="num">cost, SAR</th></tr>
-    <tr><td>0.06</td><td class="num">13</td><td class="num">10</td><td class="num">1</td><td class="num">9,500</td></tr>
-    <tr><td>0.08</td><td class="num">9</td><td class="num">6</td><td class="num">2</td><td class="num">7,800</td></tr>
-    <tr class="hl"><td>0.10</td><td class="num">5</td><td class="num">2</td><td class="num">2</td><td class="num">4,600</td></tr>
-    <tr><td>0.12</td><td class="num">7</td><td class="num">1</td><td class="num">5</td><td class="num">8,300</td></tr>
-    <tr><td>0.15</td><td class="num">3</td><td class="num">1</td><td class="num">21</td><td class="num">32,300</td></tr>
-    <tr><td>0.20</td><td class="num">4</td><td class="num">0</td><td class="num">24</td><td class="num">36,000</td></tr>
+    <tr><td>0.06</td><td class="num">13</td><td class="num">10</td><td class="num">1</td><td class="num frag" data-frag="a">9,500</td></tr>
+    <tr><td>0.08</td><td class="num">9</td><td class="num">6</td><td class="num">2</td><td class="num frag" data-frag="a">7,800</td></tr>
+    <tr><td>0.10</td><td class="num">5</td><td class="num">2</td><td class="num">2</td><td class="num frag" data-frag="a">4,600</td></tr>
+    <tr><td>0.12</td><td class="num">7</td><td class="num">1</td><td class="num">5</td><td class="num frag" data-frag="a">8,300</td></tr>
+    <tr><td>0.15</td><td class="num">3</td><td class="num">1</td><td class="num">21</td><td class="num frag" data-frag="a">32,300</td></tr>
+    <tr><td>0.20</td><td class="num">4</td><td class="num">0</td><td class="num">24</td><td class="num frag" data-frag="a">36,000</td></tr>
   </table>
-  <aside class="notes"><p>Cost = false pages × 800 + missed days × 1,500, over 92 days with three output incidents. 0.20 never pages for nothing and misses the load skew for all 16 days. 0.12 pages more than 0.10 because the skew hovers around 0.12 and pages again each time it crosses. The next slide asks how wrong the prices can be before the choice changes.</p></aside>
+  <p class="small mt frag" data-frag="b">The cheapest is neither the quietest nor the most sensitive.</p>
+  <aside class="notes"><p>Give each table two rows to price with the last slides' sum. Press 1: all six costs. Press 2: the reading. Over 92 days with three output incidents. 0.20 never pages for nothing and misses the load skew for all 16 days. 0.12 pages more than 0.10 because the skew hovers around 0.12 and pages again each time it crosses. From the course's run of Lab 3.3, steps 2 and 3.</p></aside>
 </section>
 
 <section class="slide" data-label="Price range" id="price-sensitivity" data-lo="LO4">
-  <div class="kicker">Lab 3.3 · stretch, worked to the exact limits</div>
-  <h2>The choice holds while a missed day costs between a third of a false page and eight</h2>
-  <pre class="code s" data-file="f = 800 for a false page, m for a missed day"><code class="language-text">0.10 against 0.12:  2f + 2m  &lt;  1f + 5m   when  m &gt; f / 3 = 267
-0.10 against 0.06:  2f + 2m  &lt;  10f + 1m  when  m &lt; 8f    = 6,400
-0.08 never wins: more false pages than 0.10 and the same missed days</code></pre>
-  <p class="small mt">Agree the ratio of the two prices, not the exact figures: for a missed day anywhere from SAR 267 to 6,400, 0.10 stays the cheapest. Rerun the replay when a price leaves that range.</p>
-  <aside class="notes"><p>The stretch searches prices from 100 to 5,000 in steps of 100 and prints 300 to 5,000; the algebra gives the exact limits, and the top of the grid is not a limit. At m = 267 the two thresholds tie at about SAR 2,130. 0.15 and 0.20 lose whenever m is above 42 and 73 (f/19 and 2f/22). Ask: which price is the team least sure of? Usually the missed day, which is why a wide range is good news.</p></aside>
+  <div class="kicker">The two prices are estimates</div>
+  <h2>How wrong can a price be before 0.10 stops being the cheapest?</h2>
+  <pre class="code s frag" data-file="f = 800 for a false page, m for a missed day"><code class="language-text">0.10 against 0.12:  2f + 2m  &lt;  1f + 5m   when  m &gt; f / 3 = 267
+0.10 against 0.06:  2f + 2m  &lt;  10f + 1m  when  m &lt; 8f    = 6,400</code></pre>
+  <p class="small mt frag">A missed day may cost anything from SAR 267 to 6,400. Agree the ratio, not the exact figures.</p>
+  <aside class="notes"><p>Ask which price the team is least sure of; usually the missed day. Then the heading. Press 1: the two limits. Press 2: a wide range, which is good news; replay again when a price leaves it.</p><p>0.08 never wins: more false pages than 0.10 and the same missed days. 0.15 and 0.20 lose whenever m is above 42 and 73 (f/19 and 2f/22). The stretch of Lab 3.3 searches prices from 100 to 5,000 in steps of 100 and prints 300 to 5,000; the algebra gives the exact limits, and the top of the grid is not a limit. At m = 267 the two thresholds tie at about SAR 2,130.</p></aside>
 </section>
 
-<section class="slide" data-label="Ramp" id="ramp-seen-late" data-lo="LO4">
-  <div class="kicker">Lab 3.3 · step 2, the delays</div>
-  <h2>A step is seen on its first day; a ramp only when it crosses the line</h2>
+<section class="slide" data-label="First day seen" id="ramp-seen-late" data-lo="LO4">
+  <div class="kicker">Three output incidents, the line at 0.10</div>
+  <h2>Which of them is seen last?</h2>
   <table class="t small">
-    <tr><th>Output incident</th><th>Shape</th><th class="num">score PSI, day 1</th><th class="num">first day above 0.10</th></tr>
-    <tr><td>INC-0381, schema change</td><td>a step</td><td class="num">0.215</td><td class="num">1</td></tr>
-    <tr><td>INC-0396, meters reading high</td><td>small and steady</td><td class="num">0.111</td><td class="num">1</td></tr>
-    <tr class="hl"><td>INC-0408, dust across the south</td><td>a ramp</td><td class="num">0.058</td><td class="num">3</td></tr>
+    <tr><th>Incident</th><th>Shape</th><th class="num">score PSI, day 1</th><th class="num">first day above 0.10</th></tr>
+    <tr><td>schema change</td><td>a step</td><td class="num frag" data-frag="a">0.215</td><td class="num frag" data-frag="a">1</td></tr>
+    <tr><td>meters reading high</td><td>small and steady</td><td class="num frag" data-frag="a">0.111</td><td class="num frag" data-frag="a">1</td></tr>
+    <tr><td>dust across the south</td><td>a ramp</td><td class="num frag" data-frag="b">0.058</td><td class="num frag" data-frag="b">3</td></tr>
   </table>
-  <p class="small mt">Both missed days at 0.10 are the ramp's first two. Lowering the daily line would page on Fridays; the fixed weekly comparison of Session 2 is the check for ramps, routed to a ticket.</p>
-  <aside class="notes"><p>From data/monitor/classifier_quarter.csv: the ramp reads 0.058, 0.069, 0.104 on its first three days. At 0.12 the steady skew is seen on day 2 and the ramp on day 5, which is where 0.12's five missed days come from. A ramp against a rolling reference may never cross at all: Session 2's blind spot.</p></aside>
+  <p class="small mt frag" data-frag="c">Both missed days belong to the ramp. The fixed comparison of Session 2 is its check, as a ticket.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: two seen at once. Press 2: the ramp, on day 3. Ask whether to lower the line. Press 3: no; a lower line pages for nothing, as the last table showed, so a ramp gets its own check.</p><p>INC-0381, INC-0396 and INC-0408, from data/monitor/classifier_quarter.csv: the ramp reads 0.058, 0.069, 0.104 on its first three days. At 0.12 the steady skew is seen on day 2 and the ramp on day 5, which is where 0.12's five missed days come from.</p></aside>
 </section>
 
-<section class="slide" data-label="Fatigue" id="page-budget" data-lo="LO4">
-  <div class="kicker">Alert fatigue</div>
-  <h2>A pager that is mostly wrong gets ignored: set a page budget and a precision floor</h2>
-  <div class="cols cols-2">
-    <table class="t small">
-      <tr><th>Threshold</th><th class="num">pages a week</th><th class="num">share real</th></tr>
-      <tr><td>0.06</td><td class="num">0.99</td><td class="num">0.23</td></tr>
-      <tr class="hl"><td>0.10</td><td class="num">0.38</td><td class="num">0.60</td></tr>
-    </table>
-    <ul class="bullets small">
-      <li>The on-call agreement of the electricity distributor (the case organisation): at most one page a week from this monitor, at least half of them real.</li>
-      <li>The expected cost ignores what fatigue does next: real pages answered late.</li>
-      <li>Count pages per person per week across all monitors, not per monitor.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>Site Reliability Engineering (Beyer and others, 2016), chapter 6, sets the bar: every page should be actionable and need a person's judgement; problems that are not urgent belong on a dashboard or in a ticket.</p></aside>
+<section class="slide" data-label="Trust" id="page-budget" data-lo="LO4">
+  <div class="kicker">The cost the sum leaves out</div>
+  <h2>At 0.06 a page comes every week, and three in four are false. What does the engineer do?</h2>
+  <ul class="bullets small">
+    <li class="frag" data-frag="a">Stops trusting the pager: <dfn>alert fatigue</dfn>. Real pages are answered late.</li>
+    <li class="frag" data-frag="b">So set a <dfn>page budget</dfn>: here, at most one page a week, at least half of them real.</li>
+  </ul>
+  <table class="t small frag" data-frag="c">
+    <tr><th>Threshold</th><th class="num">pages a week</th><th class="num">share real</th></tr>
+    <tr><td>0.06</td><td class="num">0.99</td><td class="num">0.23</td></tr>
+    <tr><td>0.10</td><td class="num">0.38</td><td class="num">0.60</td></tr>
+  </table>
+  <aside class="notes"><p>Ask the heading. Press 1: the name. Press 2: the distributor's on-call agreement for this monitor. Press 3: only 0.10 fits it. Count pages per person per week across all monitors, not per monitor.</p><p>Site Reliability Engineering (Beyer and others, 2016), chapter 6, sets the bar: every page should be actionable and need a person's judgement; problems that are not urgent belong on a dashboard or in a ticket.</p></aside>
 </section>
 
-<section class="slide" data-label="Quiet days" id="quiet-days-baseline" data-lo="LO4">
-  <div class="kicker">Lab 3.3 · step 4, the evidence for routing</div>
-  <h2>A Friday has its own normal: score PSI on 1,200 feeders runs about twice as high</h2>
-  <table class="t small">
+<section class="slide" data-label="Fridays" id="quiet-days-baseline" data-lo="LO4">
+  <div class="kicker">The two false pages at 0.10</div>
+  <h2>Both came on a Friday. What is different about a Friday?</h2>
+  <table class="t small frag">
     <tr><th>Days outside every incident</th><th class="num">days</th><th class="num">mean score PSI</th><th class="num">highest</th><th class="num">above 0.10</th></tr>
     <tr><td>full days, 4,800 feeders scored</td><td class="num">43</td><td class="num">0.043</td><td class="num">0.080</td><td class="num">0</td></tr>
-    <tr class="hl"><td>Fridays, 1,200 feeders scored</td><td class="num">7</td><td class="num">0.098</td><td class="num">0.160</td><td class="num">2</td></tr>
+    <tr><td>Fridays, 1,200 feeders scored</td><td class="num">7</td><td class="num">0.098</td><td class="num">0.160</td><td class="num">2</td></tr>
   </table>
-  <p class="small mt">Fewer feeders, and not a random quarter of them: the same distance means less on a Friday. A line set for full days crosses on quiet ones with nothing wrong.</p>
-  <aside class="notes"><p>Recomputed from the lab's data. The two Fridays above 0.10 are the two false pages at 0.10: 7 August, and 14 August, a very hot day (weather, not a problem). Two ways out: a separate line for quiet days, or the same line routed to a ticket on them, which the next slide prices. Six of the quarter's thirteen Fridays fell inside incidents and are left out here.</p></aside>
+  <p class="small mt frag">Fewer feeders, and not a random quarter of them, so PSI runs about twice as high with nothing wrong.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: a maintenance freeze leaves a quarter of the feeders to score. Press 2: what that does to the number.</p><p>Recomputed from the lab's data. The two pages: 7 August, and 14 August, a very hot day (weather, not a problem). Six of the quarter's thirteen Fridays fell inside incidents and are left out here. Two ways out: a separate line for quiet days, or the same line routed elsewhere, which comes next.</p></aside>
 </section>
 
 <section class="slide" data-label="Routing" id="page-or-ticket" data-lo="LO4">
-  <div class="kicker">Lab 3.3 · step 4</div>
-  <h2>Route by evidence: on a low-volume day, the same alert opens a ticket</h2>
+  <div class="kicker">Routing an alert</div>
+  <h2>What should a Friday alert do, if not wake someone?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Both false pages at 0.10 fell on Fridays, when a maintenance freeze leaves 1,200 feeders to score instead of 4,800.</li>
-      <li>No incident started on a Friday, so routing those days to a ticket delays nothing.</li>
+      <li class="frag">Open a ticket, read in working hours: 100 SAR.</li>
+      <li class="frag">No incident started on a Friday, so nothing is delayed.</li>
     </ul>
-    <div class="stat"><div class="big">4,600 → 3,200 SAR</div><div class="lbl">the quarter's cost at threshold 0.10, with Friday alerts as tickets at 100 SAR each</div></div>
+    <div class="stat frag"><div class="big">4,600 → 3,200 SAR</div><div class="lbl">the quarter's cost at 0.10</div></div>
   </div>
-  <aside class="notes"><p>Routing is not suppression: the ticket is read in working hours, and if Saturday confirms the shift the page follows. Raising the threshold for every day instead would delay the real incidents, which start on full days.</p></aside>
+  <aside class="notes"><p>Ask the heading; someone will say "nothing". Press 1: a ticket. Ask what that risks. Press 2: the quarter's evidence. Press 3: what it saves. Routing is not suppression: if Saturday confirms the shift, the page follows. Raising the threshold for every day instead would delay the real incidents, which start on full days. Step 4 of Lab 3.3.</p></aside>
 </section>
 
 <section class="slide" data-label="Rules" id="alert-rules-with-prices" data-lo="LO4">
-  <div class="kicker">Lab 3.3 · step 5</div>
+  <div class="kicker">Writing it down</div>
   <h2>The alert rules carry the prices that chose them</h2>
   <pre class="code s" data-file="artifacts/D3_3/alerts.json"><code class="language-json">{"rules": [
   {"name": "infrastructure", "when": "p95_ms > 1000 or error_rate > 0.01",
    "route": "page"},
   {"name": "output distribution",
    "when": "score_psi > 0.1 or high_risk_share outside 0.08 to 0.12",
-   "route": "page; ticket on days with fewer than 2,000 feeders scored"}],
- "chosen_by": {"cost_false_page_sar": 800, "cost_missed_day_sar": 1500,
+   "route": "page; ticket on days with fewer than 2,000 feeders scored"}],</code></pre>
+  <pre class="code s frag" data-file="and why"><code class="language-json"> "chosen_by": {"cost_false_page_sar": 800, "cost_missed_day_sar": 1500,
                "quarter_cost_sar": 3200, "pages_per_week": 0.38}}</code></pre>
-  <aside class="notes"><p>When a price changes, for example the on-call rota doubles, the replay is rerun and the threshold moves with it. Burn-rate alerts on service-level objectives are AE-403's subject; this session is the model's outputs.</p></aside>
+  <aside class="notes"><p>Read the two rules. Press 1: the reasons, in the same file. When a price changes, for example the on-call rota doubles, the replay is rerun and the threshold moves with it. Step 5 of Lab 3.3. Alerts on service-level objectives are AE-403's subject; this session is the model's outputs.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO4">
@@ -455,47 +456,43 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
 
 <section class="slide" data-label="Old script" id="retrain-script" data-lo="LO2">
   <div class="kicker">What the distributor does today</div>
-  <h2>A script retrains on a fixed day each month, whatever the data says</h2>
-  <div class="cols cols-2">
-    <ul class="bullets small">
-      <li>It trained challenger A on August's first cut of labels, before the Region R2 inspections.</li>
-      <li>It would retrain on the load skew of day 12 if it ran then.</li>
-      <li>It promotes without anyone reading the evidence.</li>
-    </ul>
-    <div class="card c-teal flat"><h4>A policy says</h4><p class="small mb0">when to consider retraining, whether the data is ready, what it costs, and who approves.</p></div>
-  </div>
-  <aside class="notes"><p>Recap from Day 1: the registry lineage showed the author of challenger A as "scheduled retrain script".</p></aside>
+  <h2>A script retrains and promotes on a fixed day each month. What can go wrong?</h2>
+  <ul class="bullets small">
+    <li class="frag">Labels may be missing: it trained challenger A on August's first cut.</li>
+    <li class="frag">The data may be wrong: it would learn the meters' high load.</li>
+    <li class="frag">Nobody reads the evidence before the promotion.</li>
+  </ul>
+  <div class="callout tip small mt frag"><b>A retraining policy</b> says when to consider a run, whether the data is ready, what it costs and who approves.</div>
+  <aside class="notes"><p>Ask the heading; the week so far holds three answers. Press 1: the labels. Press 2: the data. Press 3: the approval. Press 4: what replaces the script. On Day 1 the registry lineage showed the author of challenger A as "scheduled retrain script".</p></aside>
 </section>
 
-<section class="slide" data-label="Trigger" id="trigger-and-labels" data-lo="LO2">
-  <div class="kicker">Lab 3.4 · step 1, from the course's run</div>
-  <h2>A trigger proposes; complete labels and the triage decide</h2>
+<section class="slide" data-label="Four signals" id="trigger-and-labels" data-lo="LO2">
+  <div class="kicker">When to consider a run</div>
+  <h2>Four signals this autumn. Which ones start a retraining?</h2>
   <table class="t small">
     <tr><th>Date</th><th>Signal</th><th>Decision</th><th>Why</th></tr>
-    <tr><td>20 Sep</td><td>drift: dust</td><td>wait</td><td>August labels complete on 2 October</td></tr>
-    <tr><td>14 Oct</td><td>drift: load</td><td>no</td><td>skew: fix the data with its owner</td></tr>
-    <tr class="hl"><td>3 Oct</td><td>schedule</td><td>retrain</td><td>August labels complete</td></tr>
-    <tr class="hl"><td>3 Nov</td><td>schedule</td><td>retrain</td><td>September labels complete</td></tr>
+    <tr><td>20 Sep</td><td>dust moved</td><td class="frag" data-frag="a">wait</td><td class="frag" data-frag="a">August's labels are complete on 2 October</td></tr>
+    <tr><td>3 Oct</td><td>schedule</td><td class="frag" data-frag="b">retrain</td><td class="frag" data-frag="b">they are complete</td></tr>
+    <tr><td>14 Oct</td><td>load moved</td><td class="frag" data-frag="c">no</td><td class="frag" data-frag="c">skew: its owner fixes the data</td></tr>
+    <tr><td>3 Nov</td><td>schedule</td><td class="frag" data-frag="d">retrain</td><td class="frag" data-frag="d">September's are complete</td></tr>
   </table>
-  <aside class="notes"><p>The label calendar is part of the policy: 30 days for most feeders, about a month more for Region R2. Ask: which signal would the old script have acted on wrongly? All four.</p></aside>
+  <p class="small mt frag" data-frag="e">A <dfn>retraining trigger</dfn>, an event or a date, only proposes. Complete labels and the cause decide.</p>
+  <aside class="notes"><p>Ask for each row: run, wait or no? Press 1: wait. Press 2: run. Press 3: no. Press 4: run. Press 5: the rule. The label calendar is part of the policy: 30 days for most feeders, about a month more for Region R2. From the course's run of Lab 3.4, step 1.</p></aside>
 </section>
 
 <section class="slide" data-label="Cost" id="retrain-cost" data-lo="LO2">
-  <div class="kicker">Lab 3.4 · step 2</div>
-  <h2>One retraining run costs 14 node-hours: about 6.3 riyals, of 25.8 left in the budget</h2>
+  <div class="kicker">What it costs</div>
+  <h2>The 3 October run used 14 extra node-hours. Is that the expensive part?</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">6.31 SAR</div><div class="lbl">extra node-hours on 3 October at the assumed price</div></div>
-    <ul class="bullets small">
-      <li>Compute is the small part here.</li>
-      <li>The larger costs: the reviewer's hour, a worse model in one region, a rollback.</li>
-    </ul>
+    <div class="stat frag"><div class="big">6.31 SAR</div><div class="lbl">for 14 node-hours (one machine for one hour each)</div></div>
+    <p class="small frag">No. The reviewer's hour, a model that is worse in one region, or a rollback costs far more.</p>
   </div>
-  <aside class="notes"><p>The figure comes from October's cost log in the lab data: 3 October used about 14 node-hours more than a normal day. Prices are course assumptions. A spend alert would fire on this run unless the policy declares it as a planned job. For a fine-tuned language model the compute line can dominate: estimate it before running.</p></aside>
+  <aside class="notes"><p>Ask for a guess at the price. Press 1: about six riyals, of 25.8 left in the month's budget. Press 2: what costs more. Prices are course assumptions; the figure is from October's cost log, step 2 of Lab 3.4. A spend alert would fire on this run unless the policy declares it as a planned job. For a fine-tuned language model the compute line can dominate: estimate it before running.</p></aside>
 </section>
 
 <section class="slide" data-label="Interval" id="retraining-interval" data-lo="LO2">
-  <div class="kicker">How often to retrain on a schedule</div>
-  <h2>Choose the interval where the cost of runs and the loss from an ageing model add up least</h2>
+  <div class="kicker">Runs cost money; an ageing model misses faults</div>
+  <h2>How many months should pass between scheduled runs?</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Per year"><code class="language-text">runs  = 12 / k × 1,500 SAR
 stale = 12 × 1,920 SAR × (k - 1) / 2
@@ -504,63 +501,60 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
          at 1,200 SAR each)</code></pre>
     <table class="t small">
       <tr><th>Every k months</th><th class="num">runs</th><th class="num">stale</th><th class="num">total</th></tr>
-      <tr class="hl"><td>1</td><td class="num">18,000</td><td class="num">0</td><td class="num">18,000</td></tr>
-      <tr><td>2</td><td class="num">9,000</td><td class="num">11,520</td><td class="num">20,520</td></tr>
-      <tr><td>3</td><td class="num">6,000</td><td class="num">23,040</td><td class="num">29,040</td></tr>
-      <tr><td>6</td><td class="num">3,000</td><td class="num">57,600</td><td class="num">60,600</td></tr>
+      <tr><td>1</td><td class="num">18,000</td><td class="num frag" data-frag="a">0</td><td class="num frag" data-frag="b">18,000</td></tr>
+      <tr><td>2</td><td class="num">9,000</td><td class="num frag" data-frag="a">11,520</td><td class="num frag" data-frag="b">20,520</td></tr>
+      <tr><td>3</td><td class="num">6,000</td><td class="num frag" data-frag="a">23,040</td><td class="num frag" data-frag="b">29,040</td></tr>
+      <tr><td>6</td><td class="num">3,000</td><td class="num frag" data-frag="a">57,600</td><td class="num frag" data-frag="b">60,600</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>A run costs 1,500 SAR here: people's time for the gate and the approval, compute and the release. Compute is the 6 SAR of the last slide. All costs and the decay rate are course assumptions; estimate the decay with a backtest (train on one month, score the next few). The label delay adds the same age to every row, so it does not change the choice. Figures from labs/_tools/decision_figures.py (part C).</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: what waiting costs. Press 2: the totals; monthly is cheapest here. Ask what would change that.</p><p>A run costs 1,500 SAR: people's time for the gate and the approval, compute and the release. All costs and the decay rate are course assumptions; estimate the decay with a backtest (train on one month, score the next few). The label delay adds the same age to every row, so it does not change the choice. Figures from labs/_tools/decision_figures.py (part C).</p></aside>
 </section>
 
-<section class="slide" data-label="Decay decides" id="interval-follows-decay" data-lo="LO2">
-  <div class="kicker">The same sum, a slower model</div>
-  <h2>When the model ages four times slower, every three months is cheapest</h2>
-  <div class="cols cols-3 gap-s">
-    <div class="card c-coral"><h4>Dusty months</h4><p class="small mb0">AUC falls 0.008 a month: monthly, 18,000 SAR a year.</p></div>
-    <div class="card c-teal"><h4>Cool months</h4><p class="small mb0">AUC falls 0.002 a month: every 3 months, 11,760 SAR; monthly would cost 18,000.</p></div>
-    <div class="card c-cyan"><h4>A trigger still applies</h4><p class="small mb0">The interval is the longest wait; drift with complete labels can start a run sooner.</p></div>
-  </div>
-  <aside class="notes"><p>Ask: what makes the interval shorter? A faster decay, a cheaper run or a costlier missed fault. Every 2 months in the cool months costs 11,880 SAR, almost the same as 3: when totals are this close, pick the interval that fits the label calendar and the reviewers' time.</p></aside>
+<section class="slide" data-label="Slower ageing" id="interval-follows-decay" data-lo="LO2">
+  <div class="kicker">The same sum in the cool months</div>
+  <h2>AUC now falls 0.002 a month, not 0.008. Is monthly still the cheapest?</h2>
+  <ul class="bullets small">
+    <li class="frag">No: every 3 months costs 11,760 SAR a year, monthly 18,000.</li>
+    <li class="frag">The interval is the longest wait. A trigger with complete labels can start a run sooner.</li>
+  </ul>
+  <aside class="notes"><p>Ask the heading. Press 1: no. Ask what else makes the interval shorter: a faster decay, a cheaper run or a costlier missed fault. Press 2: schedule and trigger together. Every 2 months in the cool months costs 11,880 SAR, almost the same as 3: when totals are this close, pick the interval that fits the label calendar and the reviewers' time.</p></aside>
 </section>
 
 <section class="slide" data-label="Approval" id="human-approval" data-lo="LO2">
-  <div class="kicker">Lab 3.4 · step 3</div>
-  <h2>The pipeline trains and gates on its own; a person approves the promotion</h2>
+  <div class="kicker">The last step before promotion</div>
+  <h2>Three parties try to approve the new model. Who may?</h2>
   <div class="trace s">
-    <div class="ev guard"><b>retrain pipeline</b>refused: the requester cannot approve its own request</div>
-    <div class="ev guard"><b>field operations supervisor</b>refused: not an approver of fault-risk</div>
-    <div class="ev final"><b>fault-risk model owner</b>approved, with the batch, the trigger, the cost and the gate result</div>
+    <div class="ev call"><b>retrain pipeline</b><span class="frag" data-frag="a">refused: the requester cannot approve its own request</span></div>
+    <div class="ev call"><b>field operations supervisor</b><span class="frag" data-frag="b">refused: not an approver of fault-risk</span></div>
+    <div class="ev call"><b>fault-risk model owner</b><span class="frag" data-frag="c">approved, with the batch, the trigger, the cost and the gate result</span></div>
   </div>
-  <aside class="notes"><p>The approval is recorded as tags on the registry version, so the evidence travels with the model. Same principle as Day 2's production approval: the author does not approve.</p></aside>
+  <aside class="notes"><p>Ask about each line before its press. Press 1: the pipeline. Press 2: the supervisor. Press 3: the model owner. The pipeline trains and gates on its own; a person approves. The approval is recorded as tags on the registry version, so the evidence travels with the model. Same principle as Day 2: the author does not approve. Step 3 of Lab 3.4.</p></aside>
 </section>
 
 <section class="slide" data-label="End to end" id="end-to-end" data-lo="LO2">
-  <div class="kicker">Lab 3.4 · step 4, from the course's run</div>
-  <h2>August promotes v4; September stops at validation, before any training</h2>
-  <div class="cols cols-2">
-    <div class="trace s">
-      <div class="ev result"><b>2026-08</b>load · validate · train · gate · approve · promote: v3 → v4</div>
-      <div class="ev error"><b>2026-09</b>load · validate: 36 duplicates, 807 loads out of range, 14 bad region codes</div>
-    </div>
-    <table class="t small">
-      <tr><th>AUC</th><th class="num">all</th><th class="num">Region R5</th><th class="num">Region R2</th></tr>
-      <tr><td>champion v3</td><td class="num">0.837</td><td class="num">0.738</td><td class="num">0.877</td></tr>
-      <tr class="hl"><td>challenger v4</td><td class="num">0.866</td><td class="num">0.902</td><td class="num">0.863</td></tr>
-    </table>
+  <div class="kicker">August's batch, through the whole pipeline</div>
+  <h2>Challenger v4 is worse in Region R2. Does it pass the gate?</h2>
+  <table class="t small">
+    <tr><th>AUC</th><th class="num">all</th><th class="num">Region R5</th><th class="num">Region R2</th></tr>
+    <tr><td>champion v3</td><td class="num">0.837</td><td class="num">0.738</td><td class="num">0.877</td></tr>
+    <tr><td>challenger v4</td><td class="num">0.866</td><td class="num">0.902</td><td class="num">0.863</td></tr>
+  </table>
+  <div class="trace s mt">
+    <div class="ev result frag"><b>2026-08</b>load · validate · train · gate · approve · promote: v3 → v4</div>
+    <div class="ev error frag"><b>2026-09</b>load · validate: stopped</div>
   </div>
-  <aside class="notes"><p>Quick-mode numbers (fewer trees); the full run gives slightly different values and the same decisions. Region R2 is 0.014 lower, inside the 0.03 tolerance. The new version's tags: months, data snapshot, code hash, trigger, cost, approved_by, promoted_from.</p></aside>
+  <aside class="notes"><p>Ask the heading; the tolerance is on Day 1's gate. Press 1: it passes; 0.014 lower is inside 0.03. Ask how far September's batch gets. Press 2: validation, with Day 1's three faults: 36 duplicates, 807 loads out of range, 14 bad region codes.</p><p>Quick-mode numbers from Lab 3.4, step 4 (fewer trees); the full run gives slightly different values and the same decisions. The new version's tags: months, data snapshot, code hash, trigger, cost, approved_by, promoted_from.</p></aside>
 </section>
 
 <section class="slide" data-label="Index refresh" id="index-refresh-policy" data-lo="LO2">
-  <div class="kicker">Stretch · the same policy for the crew assistant's index</div>
-  <h2>An index refresh needs a trigger, a ready evaluation, a cost and an approver too</h2>
+  <div class="kicker">The crew assistant's index</div>
+  <h2>What would the same policy ask before an index refresh?</h2>
   <ul class="bullets small">
-    <li>Trigger: the manuals' fingerprint changed (v3 to v4).</li>
-    <li>Ready: every changed manual (MM-02, MM-11) has a case in the evaluation set.</li>
-    <li>Then the gate of Lab 2.2, and the field operations supervisor approves.</li>
+    <li class="frag"><b>A trigger.</b> The manuals' fingerprint changed.</li>
+    <li class="frag"><b>Ready data.</b> Every changed manual has a case in the evaluation set.</li>
+    <li class="frag"><b>A gate and an approver.</b> Day 2's evaluation gate, then the field operations supervisor.</li>
   </ul>
-  <aside class="notes"><p>If a changed manual had no case, the policy says write cases first: the gate cannot detect a regression it has no case for.</p></aside>
+  <aside class="notes"><p>Ask the heading, one line of the policy at a time. Press 1: the trigger (v3 to v4). Press 2: readiness; MM-02 and MM-11 changed. If a changed manual had no case, write cases first: the gate cannot detect a regression it has no case for. Press 3: the gate and the approver. The stretch of Lab 3.4.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO2">
@@ -586,19 +580,19 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 <!-- ======================= CLOSING ======================= -->
 <section class="slide" data-label="Recap" id="day-3-recap">
   <div class="kicker">Day 3 recap</div>
-  <h2>Traces name the part that changed, tuned monitors find real shifts, alerts are priced, a policy decides retraining</h2>
+  <h2>What did each session of today give the distributor?</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Traces</h4><p class="small mb0">configuration hash, about 400 → 100 ms</p></div>
-    <div class="card c-cyan"><h4>Monitors</h4><p class="small mb0">51 → 2 alerts</p></div>
-    <div class="card c-amber"><h4>Alerts</h4><p class="small mb0">threshold 0.10, 3,200 SAR a quarter</p></div>
-    <div class="card c-coral"><h4>Retraining</h4><p class="small mb0">labels, cost, approval</p></div>
+    <div class="card c-teal frag"><h4>Traces</h4><p class="small mb0">the part that changed; 400 → 100 ms</p></div>
+    <div class="card c-cyan frag"><h4>Monitors</h4><p class="small mb0">51 → 2 alerts</p></div>
+    <div class="card c-amber frag"><h4>Alerts</h4><p class="small mb0">a line chosen by cost, 3,200 SAR a quarter</p></div>
+    <div class="card c-coral frag"><h4>Retraining</h4><p class="small mb0">labels, cost, approval</p></div>
   </div>
-  <aside class="notes"><p>Observability is 20 of the rubric's 100. The capstone runs this monitor and this pipeline on a new week.</p></aside>
+  <aside class="notes"><p>Ask each table for one session. Press 1, Press 2, Press 3 and Press 4: Sessions 1 to 4. Observability is 20 of the rubric's 100. The capstone runs this monitor and this pipeline on a new week.</p></aside>
 </section>
 
 <section class="slide dark" data-label="Tomorrow" id="tomorrow-agents">
   <div class="kicker">Tomorrow · Day 4</div>
-  <h2>Operate agents: one versioned bundle, durable state, a replayed incident and a kill switch</h2>
-  <p class="lead">Tomorrow the ticket agent closes a ticket on stale data, creates duplicates after a crash and loops on a pending outage. You replay, fix and stop it.</p>
+  <h2>Operate agents: name one, resume it, replay its incident, switch it off</h2>
+  <p class="lead">The ticket agent closes a ticket on old data, creates duplicates after a crash and loops on a pending outage. You find out why, and stop it.</p>
   <aside class="notes"><p>Every Day 4 lab starts from its own reference state, so a participant who missed today can follow.</p></aside>
 </section>

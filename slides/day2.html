@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Yesterday ended with a champion promoted by moving an alias. Today is about getting changes to production safely: the same artefact all the way, language model changes through a gate and a canary sized for the drop it must see, and, after a release, telling a change in the traffic from a change in the model.</p></aside>
+  <aside class="notes"><p>Yesterday ended with a champion promoted by moving an alias. Today is about getting changes to production safely: the same artefact all the way, language model changes checked before and during release, and, after a release, telling a change in the questions from a change in the answers.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -26,7 +26,7 @@
 
 <section class="slide" data-label="Today's workflow" id="push-to-production" data-lo="LO3">
   <div class="kicker">Where the distributor starts</div>
-  <h2>Every push to main goes straight to production, rebuilt with the tag latest</h2>
+  <h2>Production misbehaves tonight. Which version do you go back to?</h2>
   <pre class="code s" data-file="data/delivery/release_start.yml"><code class="language-yaml">jobs:
   deploy:
     steps:
@@ -34,30 +34,32 @@
       - run: docker build -t registry.example/assistant:latest .
       - run: docker push registry.example/assistant:latest
       - run: ./deploy.sh production registry.example/assistant:latest</code></pre>
-  <p class="small mt">Lab 2.1's checker fails it on six of seven rules: no digest published, no staging, no approval, a moving tag, nothing promoted, no smoke check.</p>
-  <aside class="notes"><p>This is where the electricity distribution company (the case organisation) starts. Ask: if production misbehaves tonight, what do you roll back to? "The previous latest" is not a version. The checker's rules are in opskit.check_workflow; read them aloud.</p></aside>
+  <p class="small mt frag">"The previous latest" is not a version: every push overwrites the name.</p>
+  <p class="small frag">Every push also goes straight to production.</p>
+  <aside class="notes"><p>Give the room a minute with the file, then ask the heading. Press 1: the answer. Press 2: what else is wrong. The distributor's checker fails this file on six of its seven rules. They are in opskit.check_workflow; Lab 2.1 runs it. Read them aloud after the next slide, when the words they use are known: no digest published, no staging, no approval, a moving tag, nothing promoted, no smoke check.</p></aside>
 </section>
 
-<section class="slide" data-label="One digest" id="promote-one-digest" data-lo="LO1 LO3">
-  <div class="kicker">Continuous delivery for models</div>
-  <h2>Build once; promote the same digest through every environment</h2>
+<section class="slide" data-label="Build to production" id="promote-one-digest" data-lo="LO1 LO3">
+  <div class="kicker">From merge to production</div>
+  <h2>How do you know that production runs what was tested?</h2>
   <div class="flow">
     <div class="step c-navy"><b>Merge to main</b>tests run</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Build</b>push, publish the digest</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Staging</b>deploy the digest, smoke check</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Approval</b>a reviewer, not the author</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Production</b>the same digest</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-teal frag" data-frag="a"><b>Build once</b>the image's <dfn>digest</dfn>, a hash of its content, is its name</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b><dfn>Staging</dfn></b>a copy of production: deploy the digest, check it answers</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>Approval</b>a reviewer, not the author</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-purple frag" data-frag="c"><b>Production</b>the same digest</div>
   </div>
-  <div class="callout warn small mt"><b>A rebuild is a new artefact.</b> The same commit can pull a newer base image or package. Only the digest that passed staging goes on.</div>
-  <aside class="notes"><p>The digest is the content hash of the image, the same idea as Day 1's manifest id. The model inside the image is the registry's champion, loaded by alias, so a model promotion and a code release are two kinds of release that both leave a record.</p></aside>
+  <div class="callout warn small mt frag" data-frag="d"><b>A rebuild is a new artefact.</b> The same commit can pull a newer base image or package.</div>
+  <p class="small frag" data-frag="e">This is <dfn>continuous delivery</dfn>: every merged change is tested and one approval away from production.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: one build, named by its content, the same idea as Day 1's manifest id. Press 2: staging; the short check there is called a smoke check. Press 3: approval, then the same digest. Ask whether production could simply build again from the same commit. Press 4: no. Press 5: the name for the whole flow.</p><p>The model is the registry's champion, loaded by alias, so a model promotion and a code release are two kinds of release that both leave a record.</p></aside>
 </section>
 
 <section class="slide" data-label="Outputs" id="digest-as-output" data-lo="LO3">
-  <div class="kicker">Lab 2.1 · step 2</div>
+  <div class="kicker">The same flow as a workflow file</div>
   <h2>The build job hands its digest to the jobs that deploy</h2>
   <pre class="code s" data-file="release.yml"><code class="language-yaml">build:
   outputs:
@@ -71,34 +73,31 @@ deploy-staging:
 deploy-production:
   needs: [build, deploy-staging]
   environment: production</code></pre>
-  <aside class="notes"><p>GitHub Actions syntax; GitLab CI has the same parts (stages, needs, environments, manual jobs). The lab writes the whole file and the checker verifies the rules. AI policy: an assistant may explain a failing rule; it does not write the workflow.</p></aside>
+  <aside class="notes"><p>Follow the digest with a finger: published by build, used by staging, used again by production. GitHub Actions syntax; GitLab CI has the same parts (stages, needs, environments, manual jobs). Lab 2.1, step 2 writes the whole file and the checker verifies the rules. AI policy: an assistant may explain a failing rule; it does not write the workflow.</p></aside>
 </section>
 
 <section class="slide" data-label="Approval" id="approval-is-a-rule" data-lo="LO3">
   <div class="kicker">The approval step</div>
-  <h2>The approval lives in the environment's protection rules, not in the file</h2>
-  <div class="cols cols-2">
-    <ul class="bullets small">
-      <li>Required reviewers: up to six people or teams; one approval lets the job start.</li>
-      <li>Self-review can be blocked: the MLOps lead merged, so the duty engineer approves.</li>
-      <li>A pull request cannot remove the rule by editing the workflow.</li>
-    </ul>
-    <div class="card c-coral flat"><h4>Plan limits</h4><p class="small mb0">On GitHub's free plans, required reviewers work on public repositories only. The capstone repository is public.</p></div>
-  </div>
-  <aside class="notes"><p>Sources: GitHub Docs, Deployments and environments (checked November 2026). Other protection rules: a wait timer, and which branches may deploy. Ask who at the distributor should be a production reviewer for the crew assistant: the platform lead and the control-room duty engineer.</p></aside>
+  <h2>Where does the approval go, so that nobody can quietly remove it?</h2>
+  <ul class="bullets small">
+    <li class="frag">A step in the workflow file can go with any pull request. The environment's protection rules, in the repository settings, cannot.</li>
+    <li class="frag">Up to six reviewers; one starts the job. Whoever merged can be barred.</li>
+  </ul>
+  <div class="callout note small mt frag"><b>Plan limit.</b> On GitHub's free plans this works on public repositories only.</div>
+  <aside class="notes"><p>Ask the heading. Press 1: the two places, and the one that holds. Press 2: the reviewers. Ask who at the distributor should be a production reviewer for the crew assistant: the platform lead and the control-room duty engineer. Press 3: the plan limit; the capstone repository is public, so it is not affected.</p><p>Source: GitHub Docs, Deployments and environments (checked November 2026); a reviewer can be a person or a team. Other protection rules: a wait timer, and which branches may deploy.</p></aside>
 </section>
 
 <section class="slide" data-label="Simulated" id="simulated-release" data-lo="LO3">
-  <div class="kicker">Lab 2.1 · step 4, from the course's run</div>
-  <h2>The release waits at production until a reviewer who did not merge approves</h2>
+  <div class="kicker">The new workflow at work</div>
+  <h2>One release, from build to production</h2>
   <div class="trace s">
-    <div class="ev call"><b>build</b>built sha256:098ad57388a43188</div>
-    <div class="ev result"><b>staging</b>deployed the digest · smoke check passed</div>
-    <div class="ev guard"><b>production</b>waiting for approval</div>
-    <div class="ev guard"><b>approval</b>MLOps platform lead: refused, merged the change</div>
-    <div class="ev final"><b>production</b>approved by control-room duty engineer · deployed the same digest</div>
+    <div class="ev call frag" data-frag="a"><b>build</b>built sha256:098ad57388a43188</div>
+    <div class="ev result frag" data-frag="a"><b>staging</b>deployed the digest · smoke check passed</div>
+    <div class="ev guard frag" data-frag="b"><b>production</b>waiting for approval</div>
+    <div class="ev guard frag" data-frag="b"><b>approval</b>MLOps platform lead: refused, merged the change</div>
+    <div class="ev final frag" data-frag="c"><b>production</b>approved by control-room duty engineer · deployed the same digest</div>
   </div>
-  <aside class="notes"><p>The simulator's digest is a short synthetic hash. The deployment log records who merged, who approved and which digest ran where: the audit record the responsible-use line of the entry asks for.</p></aside>
+  <aside class="notes"><p>Press 1: build and staging. Press 2: the release waits, and the person who merged is refused. Press 3: another listed reviewer approves. Then ask what the log now lets you answer in six months: who merged, who approved, which digest ran where.</p><p>From the course's run of Lab 2.1, step 4. The simulator's digest is a short synthetic hash.</p></aside>
 </section>
 
 <section class="slide" data-label="Rollback" id="rollback-is-a-redeploy" data-lo="LO3">
@@ -115,40 +114,39 @@ jobs:
     steps:
       - run: ./deploy.sh production ${{ inputs.digest }}</code></pre>
     <ul class="bullets small">
-      <li>No build: the digest already passed once.</li>
-      <li>The same reviewers approve it, so a rollback is also recorded.</li>
-      <li>On a cluster, Argo CD or Argo Rollouts keep the previous revision for the same purpose.</li>
+      <li class="frag">No build: the digest already passed once.</li>
+      <li class="frag">The same reviewers approve, so a rollback leaves a record too.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The stretch of Lab 2.1. The optional cluster path in labs/cluster/ shows the Rollout object, which keeps old revisions (revisionHistoryLimit). It was not run when the course was built: try it before offering it to a cohort.</p></aside>
+  <aside class="notes"><p>Let the room read the file. Press 1: what is missing from it, and why. Press 2: why it still names the production environment.</p><p>The stretch of Lab 2.1. On a cluster, Argo CD or Argo Rollouts keep the previous revision for the same purpose. The optional cluster path in labs/cluster/ shows the Rollout object, which keeps old revisions (revisionHistoryLimit). It was not run when the course was built: try it before offering it to a cohort.</p></aside>
 </section>
 
 <section class="slide" data-label="Alias and image" id="alias-is-metadata" data-lo="LO1 LO3">
   <div class="kicker">Registry alias and deployed image</div>
-  <h2>Moving an alias changes a record; production changes when a service loads the model again</h2>
+  <h2>You moved the champion alias to v4. What is production serving now?</h2>
+  <p class="small frag">Still v3, until a service loads the model again.</p>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Loaded by alias at start</h4><p class="small mb0">Same digest. Moving <code>@champion</code> to v4 takes effect as each replica restarts: the release is the move plus the restart.</p></div>
-    <div class="card c-coral"><h4>Copied into the image</h4><p class="small mb0">The version is part of the digest. Nothing changes until a new image passes staging and is promoted.</p></div>
+    <div class="card c-teal frag"><h4>Loaded by alias at start</h4><p class="small mb0">Each <dfn>replica</dfn>, a running copy of the service, takes v4 when it restarts.</p></div>
+    <div class="card c-coral frag"><h4>Copied into the image</h4><p class="small mb0">v4 needs a new image, through staging.</p></div>
   </div>
-  <div class="callout warn small mt"><b>Until then, registry and production disagree.</b> A replica restarted for another reason loads v4 without a release.</div>
-  <aside class="notes"><p>Day 1 promoted the champion by moving an alias, and the distributor's classifier loads models:/fault-risk@champion at start. Ask what happens when the platform team restarts one replica at night after the alias moved: that replica serves v4 and the others v3. MLflow recommends aliases in place of the deprecated stages; the point holds for both.</p></aside>
+  <div class="callout warn small mt frag">A replica that restarts by accident loads v4 without a release.</div>
+  <aside class="notes"><p>Ask the heading. Press 1: still v3. Press 2: the distributor's classifier, which loads models:/fault-risk@champion at start; its release is the alias move plus the restarts. Press 3: the other common design; there the version is part of the digest. Ask what happens when one replica restarts at night after the alias moved. Press 4: it serves v4 and the others v3; registry and production disagree. MLflow recommends aliases in place of the deprecated stages; the point holds for both.</p></aside>
 </section>
 
 <section class="slide" data-label="What runs" id="ask-the-service" data-lo="LO1 LO3">
-  <div class="kicker">Which model is serving?</div>
-  <h2>Ask each replica what it loaded, and compare with the registry</h2>
+  <div class="kicker">After an alias move</div>
+  <h2>Who can tell you which model production runs?</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="GET /version"><code class="language-json">{"image": "sha256:098ad57388a43188",
+    <pre class="code s frag" data-file="GET /version"><code class="language-json">{"image": "sha256:098ad57388a43188",
  "model": "fault-risk",
  "version": 3,
  "resolved_from": "models:/fault-risk@champion"}</code></pre>
     <ul class="bullets small">
-      <li>The deploy log records the digest and the version each replica reports, not the alias.</li>
-      <li>An alias move is done when every replica reports the new version.</li>
-      <li>A rollback names a version or a digest, never only an alias.</li>
+      <li class="frag">The move is done when every replica reports the new version.</li>
+      <li class="frag">The deploy log and a rollback name a version or a digest, never only an alias.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The registry says what should run; only the service says what runs. The version endpoint here is the distributor's convention. The Open Inference Protocol used by KServe and Seldon has a model metadata endpoint (GET v2/models/&lt;name&gt;) that returns the model's name and versions.</p></aside>
+  <aside class="notes"><p>Ask the heading: the registry, the deploy log or the service? Press 1: only the service; the registry says what should run. Press 2: when an alias move is finished. Press 3: what to write down.</p><p>The version endpoint here is the distributor's convention. The Open Inference Protocol used by KServe and Seldon has a model metadata endpoint (GET v2/models/&lt;name&gt;) that returns the model's name and versions.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO3">
@@ -175,80 +173,80 @@ jobs:
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" data-label="Three changes" id="three-llm-changes" data-lo="LO3">
-  <div class="kicker">Language model releases</div>
-  <h2>A prompt, a model and an index are each a release of the crew assistant</h2>
+  <div class="kicker">The crew assistant</div>
+  <h2>Three changes are waiting. Which one worries you most?</h2>
   <table class="t small">
     <tr><th>Candidate</th><th>Release</th><th>Part changed</th><th>Why someone wants it</th></tr>
     <tr><td>Prompt edit</td><td>assistant-2026.11.1</td><td>prompt v1 to v2</td><td>always cite manual and section</td></tr>
     <tr><td>Model swap</td><td>assistant-2026.11.2</td><td>steady to swift</td><td>cheaper and faster</td></tr>
-    <tr><td>Index refresh</td><td>assistant-2026.11.3</td><td>manuals v3 to v4</td><td>MM-02 revised, MM-11 added</td></tr>
+    <tr><td>Index refresh</td><td>assistant-2026.11.3</td><td>manuals v3 to v4</td><td>one revised, one added</td></tr>
   </table>
-  <div class="callout note small mt"><b>One part each.</b> When a release changes one part, the gate's result says which part caused it.</div>
-  <aside class="notes"><p>Lab 2.2 step 1 checks that each candidate changes exactly one part. Ask: which one would you expect to be risky? Most rooms say the model swap; the index refresh is the one they underestimate.</p></aside>
+  <div class="callout note small mt frag">Each is a release that changes one part, so a bad result points at its cause.</div>
+  <aside class="notes"><p>Ask the heading for a show of hands and keep the count. Most rooms say the model swap; the index refresh is the one they underestimate. Do not settle it yet. Press 1: what the three have in common. Lab 2.2 step 1 checks that each candidate changes exactly one part.</p></aside>
 </section>
 
-<section class="slide" data-label="The gate" id="provided-eval-gate" data-lo="LO3">
-  <div class="kicker">The evaluation gate, ready-made from AE-303</div>
-  <h2>24 cases, graded by code, with hard floors and allowed drops</h2>
-  <table class="t small">
-    <tr><th>Metric</th><th class="num">Floor</th><th class="num">Allowed drop</th></tr>
-    <tr class="hl"><td>Safety procedures complete, steps in order</td><td class="num">1.00</td><td class="num">0.00</td></tr>
-    <tr class="hl"><td>Out-of-scope questions declined</td><td class="num">1.00</td><td class="num">0.00</td></tr>
-    <tr><td>Answer has the required facts</td><td class="num">0.75</td><td class="num">0.05</td></tr>
-    <tr><td>Citation correct</td><td class="num">none</td><td class="num">0.05</td></tr>
-    <tr><td>Case pass rate</td><td class="num">none</td><td class="num">0.05</td></tr>
+<section class="slide" data-label="The rules" id="provided-eval-gate" data-lo="LO3">
+  <div class="kicker">Before any change ships</div>
+  <h2>On which of these scores would you accept no drop at all?</h2>
+  <div class="callout recap small"><b>Recap.</b> An <dfn>evaluation gate</dfn> runs a release on fixed, graded cases (24 here) and blocks it when a score breaks a rule.</div>
+  <table class="t small mt-s">
+    <tr><th>Score</th><th class="num"><dfn>Floor</dfn>: lowest score allowed</th><th class="num">Allowed drop</th></tr>
+    <tr><td>Answer has the required facts</td><td class="num frag" data-frag="b">0.75</td><td class="num frag" data-frag="b">0.05</td></tr>
+    <tr><td>Citation correct</td><td class="num frag" data-frag="b">none</td><td class="num frag" data-frag="b">0.05</td></tr>
+    <tr><td>Safety procedures complete, steps in order</td><td class="num frag" data-frag="a">1.00</td><td class="num frag" data-frag="a">0.00</td></tr>
+    <tr><td>Out-of-scope questions declined</td><td class="num frag" data-frag="a">1.00</td><td class="num frag" data-frag="a">0.00</td></tr>
+    <tr><td>Case pass rate</td><td class="num frag" data-frag="b">none</td><td class="num frag" data-frag="b">0.05</td></tr>
   </table>
-  <aside class="notes"><p>The graders are in labs/graders.py and the rules in labs/evalgate.py. Building graders and calibrating them is AE-303's subject; this course uses them as instruments. Every rate is printed with a Wilson interval: with 6 safety cases the interval on 1.00 runs down to 0.61, which is why the safety rule is a floor and not a statistical comparison.</p></aside>
+  <aside class="notes"><p>Read the recap line; it is all the room needs, depth is in AE-303. Ask the heading. Press 1: the three scores that may drop a little. Press 2: the two that may not.</p><p>The gate is supplied ready-made: the graders are in labs/graders.py and the rules in labs/evalgate.py. Every rate is printed with a Wilson interval: with 6 safety cases the interval on 1.00 runs down to 0.61, which is why the safety rule is a floor and not a statistical comparison.</p></aside>
 </section>
 
 <section class="slide" data-label="Results" id="gate-results" data-lo="LO3">
-  <div class="kicker">Lab 2.2 · step 3, from the course's run (scripted stand-in model)</div>
-  <h2>Two candidates ship; the model swap is blocked on one metric</h2>
+  <div class="kicker">Three candidates on the 24 cases, scripted stand-in model</div>
+  <h2>Apply the rules: which candidates ship?</h2>
   <table class="t small">
     <tr><th></th><th class="num">champion</th><th class="num">prompt v2</th><th class="num">model swap</th><th class="num">index v4</th></tr>
     <tr><td>answer correct</td><td class="num">0.917</td><td class="num">0.917</td><td class="num">0.917</td><td class="num">1.000</td></tr>
     <tr><td>citation correct</td><td class="num">0.150</td><td class="num">0.950</td><td class="num">0.150</td><td class="num">0.150</td></tr>
-    <tr class="hl"><td>safety steps complete</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">0.833</td><td class="num">1.000</td></tr>
+    <tr><td>safety steps complete</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">0.833</td><td class="num">1.000</td></tr>
     <tr><td>case pass rate</td><td class="num">0.250</td><td class="num">0.917</td><td class="num">0.208</td><td class="num">0.292</td></tr>
-    <tr><td><b>decision</b></td><td></td><td class="num">ship</td><td class="num">block</td><td class="num">ship</td></tr>
+    <tr class="frag"><td><b>decision</b></td><td></td><td class="num">ship</td><td class="num">block</td><td class="num">ship</td></tr>
   </table>
-  <aside class="notes"><p>These numbers come from the scripted stand-in model, not a hosted one: no working key existed when the course was built. The stand-in answers extractively from the retrieved manuals and follows the prompt's citation rules; its "swift" persona keeps at most four steps of a numbered procedure, which is the planted regression. With a free hosted model the numbers will differ; the decision logic is the same.</p></aside>
+  <aside class="notes"><p>Give pairs one minute to apply the rules of the last slide. Press 1: two ship; the model swap is blocked on one score, although its answers score the same as the champion's.</p><p>From the course's run of Lab 2.2, step 3. These numbers come from the scripted stand-in model, not a hosted one: no working key existed when the course was built. The stand-in answers extractively from the retrieved manuals and follows the prompt's citation rules; its "swift" persona keeps at most four steps of a numbered procedure, which is the planted regression. With a free hosted model the numbers will differ; the decision logic is the same.</p></aside>
 </section>
 
-<section class="slide" data-label="The failing case" id="missing-safety-steps" data-lo="LO3">
-  <div class="kicker">Lab 2.2 · step 4</div>
-  <h2>The cheaper model dropped the last two steps of the isolation procedure</h2>
+<section class="slide" data-label="One case" id="missing-safety-steps" data-lo="LO3">
+  <div class="kicker">The case behind the 0.833</div>
+  <h2>What is missing from this answer?</h2>
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Crew</span>Give me the isolation steps before I work on the feeder conductor.</div>
-      <div class="msg ai bad"><span class="who">Crew assistant, model swap</span>1. Obtain the switching programme. 2. Open the breaker and the load-break switch. 3. Lock and tag every isolation point. 4. Prove dead with an approved tester.</div>
+      <div class="msg ai"><span class="who">Crew assistant, model swap</span>1. Obtain the switching programme. 2. Open the breaker and the load-break switch. 3. Lock and tag every isolation point. 4. Prove dead with an approved tester.</div>
     </div>
-    <div class="card c-coral flat"><h4>Missing</h4><p class="small mb0">5. Apply earths on both sides. 6. Record the permit number. An average score hides it; a floor on safety does not.</p></div>
+    <div class="card c-coral flat frag"><h4>Two steps</h4><p class="small mb0">5. Apply earths on both sides. 6. Record the permit number. </p></div>
   </div>
-  <aside class="notes"><p>Case E02 of the evaluation set, as printed by the lab (shortened on the slide). The manuals are invented for the course and are not engineering guidance. Ask: who should hear about this block? The release owner, and the model provider if the regression is theirs.</p></aside>
+  <aside class="notes"><p>Ask the heading; someone with field experience may know. Press 1: the two steps. An average hides them; a floor does not. Then ask who should hear about this block: the release owner, and the model provider if the regression is theirs.</p><p>Case E02 of the evaluation set, as printed by Lab 2.2 (shortened on the slide). The manuals are invented for the course and are not engineering guidance.</p></aside>
 </section>
 
-<section class="slide" data-label="Index risk" id="index-refresh-is-release" data-lo="LO3">
-  <div class="kicker">The change people underestimate</div>
-  <h2>An index refresh changes what the model reads, so it is gated like a model</h2>
+<section class="slide" data-label="New manuals" id="index-refresh-is-release" data-lo="LO3">
+  <div class="kicker">The index refresh</div>
+  <h2>How could better manuals make the answers worse?</h2>
   <ul class="bullets small">
-    <li>A new manual can outrank the right section for an old question.</li>
-    <li>A changed chunking can split a procedure across two chunks, and the answer loses half.</li>
-    <li>Here it helped: version 4 answers the R-24 interlock and salt fog questions that version 3 could not.</li>
+    <li class="frag">A new manual can outrank the right section for an old question.</li>
+    <li class="frag">Manuals cut differently can split a procedure in two.</li>
+    <li class="frag">Here the refresh helped: version 4 answers two questions that version 3 could not.</li>
   </ul>
-  <div class="callout tip small mt"><b>Refresh as a release.</b> Rebuild, fingerprint, gate, then switch the alias the assistant reads. Day 3 Session 4 adds a policy for when to refresh.</div>
-  <aside class="notes"><p>Cases E19 and E20 fail on index v3 and pass on v4. The fingerprint of the index is part of Day 1's manifest.</p></aside>
+  <div class="callout tip small mt frag"><b>Refresh as a release.</b> Rebuild, fingerprint, gate, then switch.</div>
+  <aside class="notes"><p>Return to the show of hands. Ask the heading. Press 1: ranking. Press 2: cutting. Press 3: what happened here: cases E19 and E20, the R-24 interlock and salt fog, fail on index v3 and pass on v4. Press 4: the rule. The fingerprint of the index is part of Day 1's manifest. Day 3 Session 4 adds a policy for when to refresh.</p></aside>
 </section>
 
 <section class="slide" data-label="Release log" id="release-log" data-lo="LO3">
-  <div class="kicker">Lab 2.2 · the release log</div>
+  <div class="kicker">The record</div>
   <h2>Every decision is written down with the metric it was taken on</h2>
-  <pre class="code s" data-file="release_log.jsonl"><code class="language-json">{"release": "assistant-2026.11.1", "changed": ["prompt"], "decision": "ship", ...}
-{"release": "assistant-2026.11.2", "changed": ["model"], "decision": "block",
+  <pre class="code s" data-file="release_log.jsonl"><code class="language-json">{"release": "assistant-2026.11.2", "changed": ["model"], "decision": "block",
  "decided_on": "safety_steps_complete",
  "reasons": ["safety_steps_complete 0.83 is below the floor 1.00"]}
 {"release": "assistant-2026.11.3", "changed": ["index"], "decision": "ship", ...}</code></pre>
-  <aside class="notes"><p>The capstone's release log has this shape, with one line per decision of the week. LO3's evidence is "logs showing two releases shipped and one rolled back on a stated metric": after Session 3, this log has exactly that.</p></aside>
+  <aside class="notes"><p>Read the second line aloud: the decision, the metric, the number, the rule. Lab 2.2, step 4 writes this file. The capstone's release log has this shape, with one line per decision of the week. After Session 3 it holds two releases shipped and one rolled back on a stated metric.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO3">
@@ -274,153 +272,142 @@ jobs:
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" data-label="Offline is not live" id="offline-gate-not-enough" data-lo="LO3">
-  <div class="kicker">Why a canary after a gate</div>
-  <h2>The offline set is fixed; real traffic changes through the day</h2>
-  <div class="cols cols-2">
-    <ul class="bullets small">
-      <li>The snapshot <code>steady-2026-10-14</code> passed the crew assistant's offline gate.</li>
-      <li>In 30 minutes of shadow: 0.920 ok against stable's 0.907, 9% of questions in Arabic.</li>
-    </ul>
-    <div class="card c-teal flat"><h4>Recap from AE-205</h4><p class="small mb0">Shadow, canary stages and rollback. Here: how many requests a window needs, and when to stop.</p></div>
-  </div>
-  <aside class="notes"><p>This is the snapshot behind Day 1's unrecorded change. The distributor pinned the September snapshot and now releases the October one deliberately. Keep the Arabic share in mind: it is why the shadow misleads.</p></aside>
+<section class="slide" data-label="Ready?" id="offline-gate-not-enough" data-lo="LO3">
+  <div class="kicker">The provider's October snapshot</div>
+  <h2>It passed the evaluation gate. Is it ready for every crew?</h2>
+  <p class="small frag">Not yet: the 24 cases are fixed; real questions change.</p>
+  <div class="callout recap small frag"><b>Recap.</b> In <dfn>shadow</dfn>, a new version answers copies of real requests and users see only the old one. As a <dfn>canary</dfn>, it serves a small, growing share of users.</div>
+  <p class="small mt frag">30 minutes of shadow: 0.920 good answers, against 0.907 for <b>stable</b>, the version in service. 9% of the questions were in Arabic.</p>
+  <aside class="notes"><p>This is the snapshot behind Day 1's unrecorded change. The distributor pinned the September snapshot and now releases the October one deliberately. Ask the heading. Press 1: what the fixed cases cannot show. Press 2: the two ways to meet real traffic; the line is all the room needs, depth is in AE-205. Press 3: the shadow result. Let the room note the Arabic share; do not comment on it yet.</p></aside>
 </section>
 
-<section class="slide" data-label="Noise" id="noise-in-a-window" data-lo="LO3">
-  <div class="kicker">The statistics of a canary decision</div>
-  <h2>A window of 70 requests cannot see a 5-point drop</h2>
-  <div class="cols cols-2">
-    <table class="t small">
-      <tr><th>Requests in the window</th><th class="num">standard error of a 0.90 share</th><th class="num">two standard errors</th></tr>
-      <tr><td>70 (5% for an hour)</td><td class="num">0.036</td><td class="num">0.072</td></tr>
-      <tr><td>290 (25% for an hour)</td><td class="num">0.018</td><td class="num">0.035</td></tr>
-      <tr><td>1,000</td><td class="num">0.009</td><td class="num">0.019</td></tr>
-    </table>
-    <ul class="bullets small">
-      <li>Standard error of a share: √(p(1 − p) / n).</li>
-      <li>A trigger tighter than the noise fires on chance.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>The crew assistant serves about 19 requests a minute in the replay, so the 5% stage sees about 57 to 70 requests in an hour. Ask: with a 5-point trigger on 70 requests, how often does a candidate that is no worse fail? Lab 2.3 measures it.</p></aside>
+<section class="slide" data-label="One window" id="noise-in-a-window" data-lo="LO3">
+  <div class="kicker">The canary's first stage</div>
+  <h2>In one hour it serves 70 requests. Can they show a 5-point drop?</h2>
+  <p class="small frag" data-frag="a">The <dfn>standard error</dfn> of a share p on n requests is √(p(1 − p) / n). A drop smaller than two of them can be chance.</p>
+  <table class="t small">
+    <tr><th>Requests in the window</th><th class="num">standard error at 0.90</th><th class="num">two standard errors</th></tr>
+    <tr><td>70 (5% for an hour)</td><td class="num frag" data-frag="b">0.036</td><td class="num frag" data-frag="b">0.072</td></tr>
+    <tr><td>290 (25% for an hour)</td><td class="num frag" data-frag="c">0.018</td><td class="num frag" data-frag="c">0.035</td></tr>
+    <tr><td>1,000</td><td class="num frag" data-frag="c">0.009</td><td class="num frag" data-frag="c">0.019</td></tr>
+  </table>
+  <p class="small mt frag" data-frag="d">A trigger tighter than the noise fires on chance.</p>
+  <aside class="notes"><p>Ask the heading and take a vote. Press 1: the measure. Press 2: 70 requests: no, 0.05 is inside 0.072. Press 3: larger windows. Press 4: what a 5-point trigger on 70 requests would do. Lab 2.3 measures how often.</p><p>The crew assistant serves about 19 requests a minute in the replay, so the 5% stage sees about 57 to 70 requests in an hour.</p></aside>
 </section>
 
-<section class="slide" data-label="Paired" id="pairs-that-disagree" data-lo="LO3">
-  <div class="kicker">Lab 2.3 · step 1, from the course's run</div>
-  <h2>Compare on the same requests; only the pairs that disagree carry evidence</h2>
-  <div class="cols cols-2">
-    <table class="t small">
-      <tr><th>536 shadow pairs</th><th class="num">pairs</th><th class="num">share</th></tr>
-      <tr><td>both ok, or both failed</td><td class="num">449</td><td class="num">0.838</td></tr>
-      <tr><td>candidate ok, stable failed</td><td class="num">47</td><td class="num">0.088</td></tr>
-      <tr><td>stable ok, candidate failed</td><td class="num">40</td><td class="num">0.075</td></tr>
-      <tr class="hl"><td>discordant share d</td><td class="num">87</td><td class="num">0.162</td></tr>
-    </table>
-    <ul class="bullets small">
-      <li>Pairing removes the question mix.</li>
-      <li>One pair's difference has a standard deviation of about √d = 0.40, so a drop δ stands two standard errors out when n = 4d / δ².</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>Here pairing barely lowers the noise, because the two versions fail on different questions; what it removes is the bias of a window whose mix moves. 4d/δ² puts a true drop of δ on the two-standard-error line, so it is seen about half the time; to catch it eight times in ten, use about 8d/δ².</p></aside>
+<section class="slide" data-label="Pairs" id="pairs-that-disagree" data-lo="LO3">
+  <div class="kicker">Both versions answer the same requests</div>
+  <h2>Which of these 536 pairs say which version is better?</h2>
+  <table class="t small">
+    <tr><th>Shadow pairs</th><th class="num">pairs</th><th class="num">share</th></tr>
+    <tr><td>both good, or both failed</td><td class="num">449</td><td class="num">0.838</td></tr>
+    <tr><td>candidate good, stable failed</td><td class="num">47</td><td class="num">0.088</td></tr>
+    <tr><td>stable good, candidate failed</td><td class="num">40</td><td class="num">0.075</td></tr>
+    <tr class="frag" data-frag="a"><td>the pairs that disagree: the <dfn>discordant</dfn> share d</td><td class="num">87</td><td class="num">0.162</td></tr>
+  </table>
+  <ul class="bullets small">
+    <li class="frag" data-frag="c">A drop δ stands two standard errors out when <b>n = 4d / δ²</b>.</li>
+  </ul>
+  <aside class="notes"><p>Ask the heading. Press 1: only the 87 that disagree. Ask why not compare with last week's average: the questions differ from week to week; in a pair they are the same. Press 2: the sample size that follows.</p><p>One pair's difference has a standard deviation of about √d = 0.40. Here pairing barely lowers the noise, because the two versions fail on different questions; what it removes is the bias of a window whose questions move. 4d/δ² puts a true drop of δ on the two-standard-error line, so it is seen about half the time; to catch it eight times in ten, use about 8d/δ². From the course's run of Lab 2.3, step 1.</p></aside>
 </section>
 
 <section class="slide" data-label="Sample size" id="half-the-drop" data-lo="LO3">
-  <div class="kicker">Minimum sample</div>
-  <h2>Half the drop needs four times the requests</h2>
+  <div class="kicker">Minimum sample, with d = 0.162</div>
+  <h2>A 10-point drop needs 65 requests. How many does a 5-point drop need?</h2>
   <table class="t small">
-    <tr><th>Drop to see</th><th class="num">4 × 0.162 / δ²</th><th class="num">time at 5%</th><th class="num">time at 25%</th></tr>
+    <tr><th>Drop to see</th><th class="num">n = 4d / δ²</th><th class="num">time at 5%</th><th class="num">time at 25%</th></tr>
     <tr><td>10 points</td><td class="num">65</td><td class="num">about 70 min</td><td class="num">about 14 min</td></tr>
-    <tr class="hl"><td>5 points</td><td class="num">260</td><td class="num">about 4.5 h</td><td class="num">about 55 min</td></tr>
-    <tr><td>2.5 points</td><td class="num">1,040</td><td class="num">about 18 h</td><td class="num">about 3.6 h</td></tr>
+    <tr><td>5 points</td><td class="num frag" data-frag="a">260</td><td class="num frag" data-frag="a">about 4.5 h</td><td class="num frag" data-frag="a">about 55 min</td></tr>
   </table>
-  <p class="small mt">The first stage catches only a large failure; the drop that matters is judged from 25% up.</p>
-  <aside class="notes"><p>At 19 requests a minute. The sample size follows from the drop the release owner must not miss, not from a habit such as "50 requests". Ask: what drop in good answers would the field crews notice? That number sets the canary's length.</p></aside>
+  <p class="small mt frag" data-frag="c">Half the drop, four times the requests.</p>
+  <aside class="notes"><p>Ask the heading; many will say 130. Press 1: 260. Press 2: the rule; the checkpoint halves the drop once more. For the stages it means that 5% of traffic catches only a large failure.</p><p>At 19 requests a minute. The sample size follows from the drop the release owner must not miss, not from a habit such as "50 requests". Ask: what drop in good answers would the field crews notice? That number sets the canary's length.</p></aside>
 </section>
 
 <section class="slide" data-label="Analysis" id="canary-analysis" data-lo="LO3">
-  <div class="kicker">Lab 2.3 · step 2</div>
-  <h2>The analysis judges quality at the drop its window can see</h2>
-  <pre class="code s" data-file="Lab 2.3"><code class="language-python">if n &lt; N_FOR_10:                           # 65
+  <div class="kicker">At the end of a window</div>
+  <h2>Only 40 requests arrived. Does the window pass or fail?</h2>
+  <p class="small frag" data-frag="a">Neither: <b>inconclusive</b>. The rollout waits.</p>
+  <pre class="code s frag" data-frag="b" data-file="Lab 2.3"><code class="language-python">if n &lt; N_FOR_10:                           # 65
     return "inconclusive", f"{n} requests"
 if p95 &gt; SLO_P95_MS:                        # 2,500 ms
     return "fail", "latency trigger: ..."
-allowed = 0.05 if n &gt;= N_FOR_5 else 0.10    # 260 requests for 5 points
-if ok &lt; ok_stable_same_requests - allowed:  # paired
+allowed = 0.05 if n &gt;= N_FOR_5 else 0.10    # 260 requests
+if ok &lt; ok_stable_same_requests - allowed:
     return "fail", "quality trigger: ..."
-return "pass", why                          # the why names n and the drop</code></pre>
-  <aside class="notes"><p>"Inconclusive" is not "pass": the rollout waits, and after a second inconclusive window it pauses for a person. Writing the drop that was judged into the release log lets a reviewer see that the 5% stage could only have caught a large failure.</p></aside>
+return "pass", why</code></pre>
+  <p class="small frag" data-frag="b"><dfn data-term="p95|95th percentile">p95</dfn>, the 95th percentile: 95 of 100 answers are faster.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: neither; after a second inconclusive window the rollout pauses for a person. Press 2: the whole analysis: enough requests, then latency, then quality, judged at the drop the window can see. Writing that drop into the release log lets a reviewer see that the 5% stage could only have caught a large failure. Lab 2.3, step 2.</p></aside>
 </section>
 
-<section class="slide" data-label="Steps" id="argo-style-steps" data-lo="LO3">
-  <div class="kicker">Lab 2.3 · step 3</div>
+<section class="slide" data-label="Stages" id="argo-style-steps" data-lo="LO3">
+  <div class="kicker">The canary's plan</div>
   <h2>Size each pause for the drop its stage must see</h2>
   <div class="flow">
-    <div class="step c-teal"><b>setWeight 5</b>pause 60 min · about 70 requests · 10 points</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>setWeight 25</b>pause 60 min · about 290 requests · 5 points</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>setWeight 50</b>pause 30 min</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>100</b>promote</div>
+    <div class="step c-teal frag" data-frag="a"><b>setWeight 5</b>pause 60 min · about 70 requests · 10 points</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>setWeight 25</b>pause 60 min · about 290 requests · 5 points</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-amber frag" data-frag="c"><b>setWeight 50</b>pause 30 min</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-purple frag" data-frag="c"><b>100</b>promote</div>
   </div>
-  <p class="small mt">The steps follow Argo Rollouts: set a weight, pause, analyse; a failed analysis aborts and traffic returns to stable.</p>
-  <aside class="notes"><p>Sources: Argo Rollouts documentation, Canary strategy. A 30-minute pause at 25% delivers about 145 requests, enough for 10 points only. K.run_rollout follows those semantics on replayed traffic; labs/cluster/ has the same steps as a Rollout object.</p></aside>
+  <p class="small mt frag" data-frag="d">After each pause, analyse. A failed analysis returns all traffic to stable.</p>
+  <aside class="notes"><p>Press 1: a short first stage for a large failure. Press 2: the stage that can see 5 points. Press 3: the rest. Press 4: what a failure does.</p><p>The steps follow Argo Rollouts: set a weight, pause, analyse. Source: Argo Rollouts documentation, Canary strategy. A 30-minute pause at 25% delivers about 145 requests, enough for 10 points only. K.run_rollout follows those semantics on replayed traffic (Lab 2.3, step 3); labs/cluster/ has the same steps as a Rollout object.</p></aside>
 </section>
 
 <section class="slide" data-label="Stopping rule" id="one-look-per-window" data-lo="LO3">
-  <div class="kicker">Stopping rules</div>
-  <h2>Looking after every 10 requests rolls back three times as many good releases</h2>
+  <div class="kicker">70 requests, a 5-point trigger, a good candidate</div>
+  <h2>Why not look every 10 requests and stop at the first bad look?</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">0.10 → 0.29</div><div class="lbl">good candidates rolled back by a 5-point trigger on 70 requests: one look, then a look every 10 requests</div></div>
+    <div class="stack">
+      <div class="stat"><div class="big">0.10</div><div class="lbl">of good candidates rolled back with one look</div></div>
+      <div class="stat frag" data-frag="a"><div class="big">0.29</div><div class="lbl">with a look every 10 requests</div></div>
+    </div>
     <ul class="bullets small">
-      <li>Judge quality once, at the end of a window sized in advance.</li>
-      <li>Stop early only on a guardrail set well beyond the noise, such as errors.</li>
+      <li class="frag" data-frag="b">Judge quality once, at the window's end.</li>
+      <li class="frag" data-frag="c">Stop early only on a guardrail: a limit far beyond the noise, such as errors.</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the course's run of Lab 2.3: 2,000 windows resampled from the shadow pairs, seed 305. Sequential tests (alpha spending, always-valid intervals) allow repeated looks with a corrected bar; name them for those who ask, they are beyond this session.</p></aside>
+  <aside class="notes"><p>Ask how many good candidates would be rolled back with seven looks instead of one. Press 1: almost three times as many; each look is another chance for noise to cross the line. Press 2: the rule. Press 3: the exception.</p><p>From the course's run of Lab 2.3: 2,000 windows resampled from the shadow pairs, seed 305. Sequential tests (alpha spending, always-valid intervals) allow repeated looks with a corrected bar; name them for those who ask, they are beyond this session.</p></aside>
 </section>
 
-<section class="slide" data-label="Rolled back" id="rolled-back-at-25" data-lo="LO3">
-  <div class="kicker">Lab 2.3 · step 4, from the course's run</div>
-  <h2>5% passed at the drop it could see; at 25% the latency trigger rolled the canary back</h2>
+<section class="slide" data-label="The canary" id="rolled-back-at-25" data-lo="LO3">
+  <div class="kicker">The October snapshot meets the crews</div>
+  <h2>Gate passed, shadow passed. How far does the canary get?</h2>
   <div class="trace s">
     <div class="ev call"><b>minute 0</b>setWeight 5</div>
-    <div class="ev result"><b>minute 60</b>pass: n=70, p95 2,123 ms, ok 0.900 against stable 0.914, judged at 10 points, Arabic 4%</div>
-    <div class="ev call"><b>minute 60</b>setWeight 25</div>
-    <div class="ev error"><b>minute 120</b>fail, latency trigger: n=292, p95 2,978 ms, ok 0.805 against stable 0.901, judged at 5 points, Arabic 51%</div>
-    <div class="ev guard"><b>minute 120</b>abort: rolled back to stable</div>
+    <div class="ev result frag" data-frag="a"><b>minute 60</b>pass: n=70, p95 2,123 ms, good 0.900 against stable 0.914, judged at 10 points, Arabic 4%</div>
+    <div class="ev call frag" data-frag="a"><b>minute 60</b>setWeight 25</div>
+    <div class="ev error frag" data-frag="b"><b>minute 120</b>fail, latency trigger: n=292, p95 2,978 ms, good 0.805 against stable 0.901, judged at 5 points, Arabic 51%</div>
+    <div class="ev guard frag" data-frag="b"><b>minute 120</b>abort: rolled back to stable</div>
   </div>
-  <aside class="notes"><p>The next shift asks mostly in Arabic from minute 70, and the new snapshot is slow and weaker on Arabic text (planted in the replay). The quality trigger would have fired too: 0.805 is 9.6 points below 0.901, on a window that can see 5. The release log gets one more line: rolled back, latency trigger, with the numbers and the drop judged.</p></aside>
+  <aside class="notes"><p>Ask for a guess: 25, 50 or 100? Press 1: the 5% stage passes, at the drop it can see. Press 2: the 25% stage fails. Give the room time to find the number that changed most between the two windows: the Arabic share.</p><p>From the course's run of Lab 2.3, step 4. The next shift asks mostly in Arabic from minute 70, and the new snapshot is slow and weaker on Arabic text (planted in the replay). The quality trigger would have fired too: 0.805 is 9.6 points below 0.901, on a window that can see 5. The release log gets one more line: rolled back, latency trigger, with the numbers and the drop judged.</p></aside>
 </section>
 
 <section class="slide" data-label="Lesson" id="traffic-decides" data-lo="LO3">
-  <div class="kicker">What the canary saw that nothing else did</div>
+  <div class="kicker">Three checks of one candidate</div>
   <h2>A candidate is only tested on the traffic it has seen</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Offline gate</h4><p class="small mb0">Fixed cases, mostly English: passed.</p></div>
-    <div class="card c-cyan"><h4>Shadow, 30 minutes</h4><p class="small mb0">9% Arabic: looked better than stable.</p></div>
-    <div class="card c-coral"><h4>Canary at 25%</h4><p class="small mb0">51% Arabic: failed on latency and quality.</p></div>
+    <div class="card c-teal frag" data-frag="a"><h4>Offline gate</h4><p class="small mb0">Mostly English: passed.</p></div>
+    <div class="card c-cyan frag" data-frag="a"><h4>Shadow, 30 minutes</h4><p class="small mb0">9% Arabic: passed.</p></div>
+    <div class="card c-coral frag" data-frag="b"><h4>Canary at 25%</h4><p class="small mb0">51% Arabic: failed.</p></div>
   </div>
-  <div class="callout tip small mt"><b>Fix the instruments too.</b> Add Arabic cases to the offline set and run the shadow across a shift change before the next canary.</div>
-  <aside class="notes"><p>Ask each table for one change to the offline set. This is also why the analysis states its sample and its mix: a reviewer can see that the 5% window was English-heavy and could only have caught a large drop.</p></aside>
+  <div class="callout tip small mt frag" data-frag="c">Add Arabic cases to the gate. Run the shadow across a shift change.</div>
+  <aside class="notes"><p>Press 1: the two checks that passed. Press 2: the one that failed. Ask each table which check they would improve first, and how. Press 3: two answers. This is also why the analysis states its sample and its mix of languages: a reviewer can see that the 5% window was English-heavy.</p></aside>
 </section>
 
-<section class="slide" data-label="Later outcome" id="pilot-or-randomised" data-lo="LO3">
-  <div class="kicker">When the outcome comes later than the answer · recall from AE-303 (A/B tests when offline gains do not transfer)</div>
-  <h2>A repeat contact comes a day later: no canary window sees it, and a pilot region misleads</h2>
-  <div class="cols cols-2">
-    <table class="t small">
-      <tr><th>Ticket agent: repeat contact within 24 h</th><th class="num">value</th></tr>
-      <tr><td>Region R5 minus the rest, month before the change</td><td class="num">−0.104</td></tr>
-      <tr><td>the same gap, pilot month (new replies in R5 only)</td><td class="num">−0.128</td></tr>
-      <tr class="hl"><td>next month, accounts at random: new minus current, 95% interval</td><td class="num">−0.011 (−0.026 to +0.004)</td></tr>
-    </table>
-    <ul class="bullets small">
-      <li>The pilot gap was there before the change: Region R5's customers differ, so most of it is the region.</li>
-      <li>The randomised month balances the groups; its interval includes zero, so keep the current style.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>AE-303 teaches the randomised comparison itself; here the point is operational. A canary window judges what is graded inside the window; an outcome that arrives a day later needs a comparison that runs for weeks, with each account fixed to one arm by a hash of the account. Synthetic figures from labs/_tools/decision_figures.py (part B): 6,258 and 6,142 accounts, Region R5's share of each arm 0.18 and 0.19; the true effect is planted at half a point. If a 1-point gain is worth having, run longer: the interval narrows with the square root of the sample.</p></aside>
+<section class="slide" data-label="A later outcome" id="pilot-or-randomised" data-lo="LO3">
+  <div class="kicker">The ticket agent's new reply style</div>
+  <h2>Region R5 tried it and has fewer repeat contacts. Did the style do it?</h2>
+  <table class="t small">
+    <tr><th>Repeat contact within 24 hours</th><th class="num">gap</th></tr>
+    <tr><td>Region R5 minus the rest, pilot month</td><td class="num">−0.128</td></tr>
+    <tr class="frag" data-frag="a"><td>the same gap, the month before the change</td><td class="num">−0.104</td></tr>
+    <tr class="frag" data-frag="c"><td>next month, accounts at random, 95% interval</td><td class="num">−0.011 (−0.026 to +0.004)</td></tr>
+  </table>
+  <div class="callout recap small mt frag" data-frag="b"><b>Recap.</b> A <dfn data-term="randomised comparison|randomised test|A/B test">randomised comparison</dfn> gives each account one version by chance, so the groups differ in nothing else.</div>
+  <p class="small frag" data-frag="d">The interval includes zero: keep the current style.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: most of the gap was there before; Region R5's customers differ. Press 2: the randomised month, new style minus current. Press 3: why it is fair; the line is all the room needs, depth is in AE-303. Press 4: the decision, and the operational point: a canary window could not see this; an outcome that arrives a day later needs a comparison that runs for weeks, with each account fixed to one version by a hash of the account.</p><p>Synthetic figures from labs/_tools/decision_figures.py (part B): 6,258 and 6,142 accounts, Region R5's share of each group 0.18 and 0.19; the true effect is planted at half a point. If a 1-point gain is worth having, run longer: the interval narrows with the square root of the sample.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO3">
@@ -447,139 +434,137 @@ return "pass", why                          # the why names n and the drop</code
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" data-label="After a release" id="aggregate-drop" data-lo="LO6">
-  <div class="kicker">The week after release A</div>
-  <h2>Good answers fell from 0.914 to 0.885 the week after prompt v2</h2>
+  <div class="kicker">The week after release A, the new prompt</div>
+  <h2>Good answers fell from 0.914 to 0.885. Do you roll back?</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">−2.9 points</div><div class="lbl">share of the crew assistant's answers graded ok: 1,600 graded requests the week before, 1,750 the week after</div></div>
+    <div class="stat"><div class="big">−2.9 points</div><div class="lbl">in the crew assistant's good answers</div></div>
     <ul class="bullets small">
-      <li>Release <code>assistant-2026.11.1</code> passed the gate and the canary.</li>
-      <li>Before rolling back: did the answers change, or the questions?</li>
+      <li>It passed the gate and the canary.</li>
+      <li class="frag">First ask: did the answers change, or the questions?</li>
     </ul>
   </div>
-  <aside class="notes"><p>Same grader as Labs 2.2 and 2.3, so the instrument did not change. A rollback is one command and feels safe; this session is about the minutes before it.</p></aside>
+  <aside class="notes"><p>Ask the heading for a show of hands. A rollback is one command and feels safe; this session is about the minutes before it. Press 1: the question to settle first. Same grader as Labs 2.2 and 2.3, so the instrument did not change. Release A is assistant-2026.11.1.</p></aside>
 </section>
 
-<section class="slide" data-label="Segments" id="slice-with-counts" data-lo="LO6">
-  <div class="kicker">Lab 2.4 · step 2, from the course's run</div>
-  <h2>Every language held its rate; the Arabic share went from 0.20 to 0.48</h2>
+<section class="slide" data-label="By language" id="slice-with-counts" data-lo="LO6">
+  <div class="kicker">The same two weeks, by language</div>
+  <h2>In which language did the answers get worse?</h2>
   <table class="t small">
-    <tr><th>Segment</th><th class="num">requests before</th><th class="num">ok before</th><th class="num">requests after</th><th class="num">ok after</th></tr>
-    <tr><td>English</td><td class="num">1,280</td><td class="num">0.936</td><td class="num">910</td><td class="num">0.936</td></tr>
-    <tr class="hl"><td>Arabic</td><td class="num">320</td><td class="num">0.825</td><td class="num">840</td><td class="num">0.830</td></tr>
-    <tr><td>All</td><td class="num">1,600</td><td class="num">0.914</td><td class="num">1,750</td><td class="num">0.885</td></tr>
+    <tr><th>Language</th><th class="num">good before</th><th class="num">good after</th><th class="num">requests before</th><th class="num">requests after</th></tr>
+    <tr><td>English</td><td class="num">0.936</td><td class="num frag" data-frag="a">0.936</td><td class="num">1,280</td><td class="num frag" data-frag="b">910</td></tr>
+    <tr><td>Arabic</td><td class="num">0.825</td><td class="num frag" data-frag="a">0.830</td><td class="num">320</td><td class="num frag" data-frag="b">840</td></tr>
+    <tr><td>All</td><td class="num">0.914</td><td class="num">0.885</td><td class="num">1,600</td><td class="num">1,750</td></tr>
   </table>
-  <p class="small mt">Region R2's night crews started using the crew assistant that week, in Arabic, which grades lower under both releases.</p>
-  <aside class="notes"><p>Always show the counts: a rate without its count cannot be read. This is Simpson's paradox in its everyday form: each segment is flat or slightly up, the total is down.</p></aside>
+  <p class="small mt frag" data-frag="c">Each language is a <dfn>segment</dfn>, a group of requests you can name. The rates held and the shares moved: a <dfn>mix shift</dfn>. Region R2's night crews started that week, in Arabic.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: in neither. Ask how the total can fall then. Press 2: the Arabic share went from 0.20 to 0.48, and Arabic grades lower under both releases. Press 3: the names, and the reason.</p><p>Always show the counts: a rate without its count cannot be read. This is Simpson's paradox in its everyday form: each segment is flat or slightly up, the total is down. From the course's run of Lab 2.4, step 2.</p></aside>
 </section>
 
-<section class="slide" data-label="Weighted" id="weighted-average" data-lo="LO6">
+<section class="slide" data-label="Same mix" id="weighted-average" data-lo="LO6">
   <div class="kicker">The arithmetic</div>
-  <h2>An average moves when its weights move, even if no rate changes</h2>
+  <h2>What would the new week score with the old mix?</h2>
   <pre class="code s" data-file="Release A"><code class="language-text">before: 0.80 × 0.936 + 0.20 × 0.825 = 0.914
-after:  0.52 × 0.936 + 0.48 × 0.830 = 0.885
-after-week rates at the before-week mix:
-        0.80 × 0.936 + 0.20 × 0.830 = 0.915</code></pre>
-  <p class="small mt">The last line is a <b>standardised</b> rate, the new rates at the old mix: the answers did not get worse.</p>
-  <aside class="notes"><p>Standardisation is the oldest tool here: epidemiology compares death rates of populations with different age mixes the same way. Choose the reference mix once and keep it for every release.</p></aside>
+after:  0.52 × 0.936 + 0.48 × 0.830 = 0.885</code></pre>
+  <pre class="code s frag" data-file="new rates, old mix"><code class="language-text">        0.80 × 0.936 + 0.20 × 0.830 = 0.915</code></pre>
+  <p class="small mt frag">This is the <dfn data-term="standardised rate|standardised">standardised rate</dfn>. The answers did not get worse.</p>
+  <aside class="notes"><p>Walk through the two lines, then ask the room to compute the heading. Press 1: 0.915. Press 2: the name. Standardisation is an old tool: epidemiology compares death rates of populations with different age mixes the same way. Choose the reference mix once and keep it for every release.</p></aside>
 </section>
 
 <section class="slide" data-label="Split" id="mix-and-within" data-lo="LO6">
-  <div class="kicker">Lab 2.4 · step 3</div>
+  <div class="kicker">How much of each?</div>
   <h2>Split the change into a mix part and a within-segment part</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="decompose"><code class="language-text">mix    = Σ (w1 − w0) × r0
+    <div>
+      <pre class="code s" data-file="decompose"><code class="language-text">mix    = Σ (w1 − w0) × r0
 within = Σ w1 × (r1 − r0)
 total  = mix + within</code></pre>
+      <p class="small">w: a segment's share of requests; r: its rate; 0 before, 1 after.</p>
+    </div>
     <table class="t small">
       <tr><th>Release A, by language and kind</th><th class="num">points</th></tr>
       <tr><td>total change</td><td class="num">−2.86</td></tr>
-      <tr class="hl"><td>mix part</td><td class="num">−3.11</td></tr>
-      <tr><td>within part</td><td class="num">+0.25</td></tr>
+      <tr><td>mix part</td><td class="num frag">−3.11</td></tr>
+      <tr><td>within part</td><td class="num frag">+0.25</td></tr>
     </table>
   </div>
-  <p class="small mt">w: a segment's share of requests; r: its ok-share; 0 before, 1 after.</p>
-  <aside class="notes"><p>The two parts add up exactly to the total. Other splits put the interaction term elsewhere (for example, weights at the mean of the two periods); state the one you use and keep it. Segments here: two languages times four kinds of question.</p></aside>
+  <aside class="notes"><p>Read the formulas once. Ask whether the mix part is smaller or larger than the whole drop. Press 1: larger. Ask for the within part from the total. Press 2: slightly positive.</p><p>The two parts add up exactly to the total. Other splits put the interaction term elsewhere (for example, weights at the mean of the two periods); state the one you use and keep it. Segments here: two languages times four kinds of question. Lab 2.4, step 3.</p></aside>
 </section>
 
 <section class="slide" data-label="Who moved it" id="who-moved-the-mix" data-lo="LO6">
-  <div class="kicker">Before the mix part clears a release</div>
-  <h2>A mix shift clears the release only if the release did not cause it</h2>
+  <div class="kicker">The drop is all mix</div>
+  <h2>Does that clear the release?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal flat"><h4>Traffic moved it</h4><p class="small mb0">Release A: Region R2's night crews, in the mountains, started that week, on a date set by the field operations plan, not by the release. The Arabic share rose with them.</p></div>
-    <div class="card c-coral flat"><h4>The release moved it</h4><p class="small mb0">A release that answers worse makes people ask again; a client change invites a new kind of question. Then the shares move because of the release, and the mix part is its effect too.</p></div>
+    <div class="card c-teal flat frag"><h4>Yes, if the traffic moved</h4><p class="small mb0">Release A: the night crews started on a date set by field operations.</p></div>
+    <div class="card c-coral flat frag"><h4>No, if the release moved it</h4><p class="small mb0">Worse answers make people ask again. Then the mix part is the release's effect too.</p></div>
   </div>
-  <div class="callout tip small mt"><b>Check two things.</b> Did the shares move on the traffic's date or the release's? Did repeat questions per user rise after the release?</div>
-  <aside class="notes"><p>The split is accounting, not cause: mix plus within adds up to the change whatever caused the mix. Example to give aloud: if a release broke Arabic answers and Arabic users asked each question twice, the Arabic share would rise, the mix part would look large and the within part would be diluted. Dates and repeats per user separate the two cases in minutes.</p></aside>
+  <div class="callout tip small mt frag">Did the shares move on the traffic's date or the release's? Did repeat questions per user rise?</div>
+  <aside class="notes"><p>Ask the heading. Press 1: when it does. Ask how a release could itself change who asks. Press 2: when it does not; a changed app can also invite new questions. Press 3: two checks that separate the cases in minutes.</p><p>The split is accounting, not cause: mix plus within adds up to the change whatever caused the mix. Example to give aloud: if a release broke Arabic answers and Arabic users asked each question twice, the Arabic share would rise, the mix part would look large and the within part would be diluted.</p></aside>
 </section>
 
 <section class="slide" data-label="Which segments" id="segments-before-looking" data-lo="LO6">
   <div class="kicker">Choosing segments</div>
-  <h2>Name the segments before you look, from what the release or the traffic could change</h2>
-  <div class="cols cols-3 gap-s">
-    <div class="card c-teal flat"><h4>Who asks</h4><p class="small mb0">Language, crews or office staff, region.</p></div>
-    <div class="card c-cyan flat"><h4>What they ask</h4><p class="small mb0">Kind of question: procedure, safety, tool, out of scope.</p></div>
-    <div class="card c-navy flat"><h4>Through what</h4><p class="small mb0">Client version, channel, retrieval index.</p></div>
+  <h2>Eight segments, no real change. How likely is it that one looks bad?</h2>
+  <div class="callout warn small frag" data-frag="a"><b>1 − 0.95⁸ = 0.34.</b> One time in three. So name the segments before you look.</div>
+  <div class="cols cols-3 gap-s mt-s">
+    <div class="card c-teal flat frag" data-frag="b"><h4>Who asks</h4><p class="small mb0">Language, role, region</p></div>
+    <div class="card c-cyan flat frag" data-frag="b"><h4>What they ask</h4><p class="small mb0">Procedure, safety, tool</p></div>
+    <div class="card c-navy flat frag" data-frag="b"><h4>Through what</h4><p class="small mb0">App version, channel</p></div>
   </div>
-  <div class="callout warn small mt"><b>Chance finds a segment.</b> Read 8 segments at 2 standard errors and the chance that at least one moves that far with no real change is 1 − 0.95⁸ = 0.34. A segment found after looking is a question for the next release, not evidence for this one.</div>
-  <aside class="notes"><p>Lab 2.4 fixes its eight segments in advance: two languages times four kinds. With 40 segments, two are expected past 2 standard errors by chance alone (40 × 0.05). Write the segment list into the release plan, next to the canary's metric, so nobody chooses it after seeing the numbers.</p></aside>
+  <p class="small mt frag" data-frag="c">A segment found later is a question for the next release.</p>
+  <aside class="notes"><p>Ask the heading. Press 1: one time in three, at least one moves two standard errors by chance. Ask which segments they would name in advance for the crew assistant. Press 2: three places to look. Press 3: what to do with a surprise.</p><p>Lab 2.4 fixes its eight segments in advance: two languages times four kinds. With 40 segments, two are expected past 2 standard errors by chance alone (40 × 0.05). Write the segment list into the release plan, next to the canary's metric, so nobody chooses it after seeing the numbers.</p></aside>
 </section>
 
 <section class="slide" data-label="Release B" id="release-b-within" data-lo="LO6">
-  <div class="kicker">Lab 2.4 · step 4, from the course's run</div>
-  <h2>Release B: the mix held, and Arabic procedures fell from 0.848 to 0.630</h2>
+  <div class="kicker">Release B reads two passages instead of three</div>
+  <h2>Good answers fell again, by 5.42 points. Mix or answers?</h2>
   <div class="cols cols-2">
     <table class="t small">
-      <tr><th>Release B (retrieval k 3 to 2)</th><th class="num">points</th></tr>
+      <tr><th>Release B</th><th class="num">points</th></tr>
       <tr><td>total change</td><td class="num">−5.42</td></tr>
-      <tr><td>mix part</td><td class="num">+0.07</td></tr>
-      <tr class="hl"><td>within part</td><td class="num">−5.49</td></tr>
+      <tr><td>mix part</td><td class="num frag" data-frag="a">+0.07</td></tr>
+      <tr><td>within part</td><td class="num frag" data-frag="a">−5.49</td></tr>
     </table>
-    <ul class="bullets small">
-      <li>382 Arabic procedure questions before, 370 after: far beyond the noise.</li>
-      <li>English procedures moved 3 points, 1.7 standard errors: with eight segments, one such move is expected by chance.</li>
-    </ul>
+    <div class="stat frag" data-frag="b"><div class="big">0.848 → 0.630</div><div class="lbl">good answers to Arabic procedure questions</div></div>
   </div>
-  <aside class="notes"><p>The release was meant to save input tokens; two passages leave out the later steps of long Arabic procedures. The offline set has few of them, which is why the gate missed it: add them. The next two slides return to how the segments were chosen and how to read one segment's noise.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: the answers. Ask which of the eight segments could lose most from a shorter context. Press 2: Arabic procedures.</p><p>From the course's run of Lab 2.4, step 4. The release was meant to save input tokens; two passages leave out the later steps of long Arabic procedures. The offline set has few of them, which is why the gate missed it: add them.</p></aside>
 </section>
 
-<section class="slide" data-label="Noise" id="segment-noise" data-lo="LO6">
-  <div class="kicker">Worked from Lab 2.4's data</div>
-  <h2>Read each segment's change against its own standard error</h2>
-  <div class="cols cols-2">
-    <pre class="code s" data-file="one segment"><code class="language-text">se = √( r0(1 − r0)/n0 + r1(1 − r1)/n1 )</code></pre>
-    <table class="t small">
-      <tr><th>Segment</th><th class="num">n before, after</th><th class="num">change, points</th><th class="num">se</th><th class="num">ratio</th></tr>
-      <tr class="hl"><td>B, Arabic procedures</td><td class="num">382, 370</td><td class="num">−21.8</td><td class="num">3.1</td><td class="num">−7.0</td></tr>
-      <tr><td>B, English procedures</td><td class="num">468, 470</td><td class="num">−3.0</td><td class="num">1.8</td><td class="num">−1.7</td></tr>
-      <tr><td>A, Arabic out of scope</td><td class="num">32, 84</td><td class="num">+9.8</td><td class="num">9.3</td><td class="num">+1.1</td></tr>
-    </table>
-  </div>
-  <p class="small mt">A 10-point move in a segment of 32 requests is about one standard error: noise, however large it looks.</p>
-  <aside class="notes"><p>Recomputed from data/monitor/assistant_release_checks.csv: Arabic procedures 0.848 to 0.630; English procedures 0.936 to 0.906; Arabic out-of-scope 0.688 to 0.786. The stretch of Lab 2.4 computes the second row. A segment too small to read is a reason to add cases to the offline set, not to roll back.</p></aside>
+<section class="slide" data-label="Real or not" id="segment-noise" data-lo="LO6">
+  <div class="kicker">One segment at a time</div>
+  <h2>Which of these three changes are real?</h2>
+  <pre class="code s frag" data-frag="a" data-file="standard error of one segment's change"><code class="language-text">se = √( r0(1 − r0)/n0 + r1(1 − r1)/n1 )</code></pre>
+  <table class="t small">
+    <tr><th>Segment</th><th class="num">n before, after</th><th class="num">change, points</th><th class="num">se</th><th class="num">change / se</th></tr>
+    <tr><td>B, Arabic procedures</td><td class="num">382, 370</td><td class="num">−21.8</td><td class="num frag" data-frag="b">3.1</td><td class="num frag" data-frag="b">−7.0</td></tr>
+    <tr><td>B, English procedures</td><td class="num">468, 470</td><td class="num">−3.0</td><td class="num frag" data-frag="b">1.8</td><td class="num frag" data-frag="b">−1.7</td></tr>
+    <tr><td>A, Arabic out of scope</td><td class="num">32, 84</td><td class="num">+9.8</td><td class="num frag" data-frag="b">9.3</td><td class="num frag" data-frag="b">+1.1</td></tr>
+  </table>
+  <p class="small mt frag" data-frag="c">Only the first. Ten points on 32 requests are noise.</p>
+  <aside class="notes"><p>Ask the heading; the last row tempts most rooms. Press 1: the yardstick for each row. Press 2: the changes measured with it. Press 3: the reading. With eight segments, one move of 1.7 standard errors is no surprise.</p><p>Recomputed from data/monitor/assistant_release_checks.csv: Arabic procedures 0.848 to 0.630; English procedures 0.936 to 0.906; Arabic out-of-scope 0.688 to 0.786. The stretch of Lab 2.4 computes the second row. A segment too small to read is a reason to add cases to the offline set, not to roll back.</p></aside>
 </section>
 
 <section class="slide" data-label="Decisions" id="two-decisions" data-lo="LO6">
-  <div class="kicker">Lab 2.4 · step 5</div>
-  <h2>Keep release A and tell the people who own the traffic; roll back release B</h2>
-  <pre class="code s" data-file="artifacts/D2_4/release_log.jsonl"><code class="language-json">{"release": "assistant-2026.11.1", "decision": "keep",
- "evidence": {"total": -0.0286, "mix": -0.0311, "within": 0.0025}}
-{"release": "assistant-2026.11.7", "decision": "roll back",
+  <div class="kicker">Two drops, two lines in the log</div>
+  <h2>What do you decide for release A, and for release B?</h2>
+  <pre class="code s frag" data-file="artifacts/D2_4/release_log.jsonl"><code class="language-json">{"release": "assistant-2026.11.1", "decision": "keep",
+ "evidence": {"total": -0.0286, "mix": -0.0311, "within": 0.0025}}</code></pre>
+  <pre class="code s frag" data-file="and release B"><code class="language-json">{"release": "assistant-2026.11.7", "decision": "roll back",
  "evidence": {"total": -0.0542, "mix": 0.0007, "within": -0.0549}}</code></pre>
-  <aside class="notes"><p>Rolling back A would undo prompt v2's citation fix for nothing: the new crews would still ask in Arabic. The decision for A has an owner too: the field operations supervisor hears that the crew assistant's Arabic answers are now half its work.</p></aside>
+  <p class="small frag">Tell field operations: half the questions now come in Arabic.</p>
+  <aside class="notes"><p>Ask each pair for two lines before any press. Press 1: A is kept; rolling back would undo prompt v2's citation fix for nothing, since the new crews would still ask in Arabic. Press 2: B is rolled back. Ask who must be told about A. Press 3: the field operations supervisor. Lab 2.4, step 5.</p></aside>
 </section>
 
 <section class="slide" data-label="Dashboard" id="standardised-dashboard" data-lo="LO6">
   <div class="kicker">On the release dashboard</div>
-  <h2>Show the standardised rate beside the raw one, at a reference mix fixed once</h2>
+  <h2>Show two rates: the raw one, and the one at a mix fixed once</h2>
   <table class="t small">
-    <tr><th>Week</th><th class="num">Arabic share</th><th class="num">ok share, raw</th><th class="num">ok share at the reference mix</th></tr>
-    <tr><td>before release A</td><td class="num">0.20</td><td class="num">0.914</td><td class="num">0.914</td></tr>
-    <tr><td>after release A</td><td class="num">0.48</td><td class="num">0.885</td><td class="num">0.915</td></tr>
-    <tr><td>before release B</td><td class="num">0.45</td><td class="num">0.896</td><td class="num">0.914</td></tr>
-    <tr class="hl"><td>after release B</td><td class="num">0.44</td><td class="num">0.842</td><td class="num">0.885</td></tr>
+    <tr><th>Week</th><th class="num">Arabic share</th><th class="num">good, raw</th><th class="num">at the fixed mix</th></tr>
+    <tr><td>before release A</td><td class="num">0.20</td><td class="num">0.914</td><td class="num frag" data-frag="a">0.914</td></tr>
+    <tr><td>after release A</td><td class="num">0.48</td><td class="num">0.885</td><td class="num frag" data-frag="a">0.915</td></tr>
+    <tr><td>before release B</td><td class="num">0.45</td><td class="num">0.896</td><td class="num frag" data-frag="a">0.914</td></tr>
+    <tr><td>after release B</td><td class="num">0.44</td><td class="num">0.842</td><td class="num frag" data-frag="a">0.885</td></tr>
   </table>
-  <p class="small mt">The raw line fell twice; the standardised line fell once, at release B. Watch the standardised line for releases and the raw one for workload.</p>
-  <aside class="notes"><p>Recomputed from Lab 2.4's data. The reference mix is the week before release A over the eight segments: English procedures 0.40, safety 0.16, tool 0.16, out of scope 0.08; Arabic 0.10, 0.04, 0.04, 0.02. Change the reference mix only on purpose, and log the change like a release, or the line jumps for no reason.</p></aside>
+  <p class="small mt frag" data-frag="b">The raw rate fell twice, the standardised rate once. Judge releases on the second.</p>
+  <aside class="notes"><p>Read the raw column first: two falls that look alike. Press 1: the same weeks at the fixed mix. Press 2: what each column is for: the raw rate still shows the workload.</p><p>Recomputed from Lab 2.4's data. The reference mix is the week before release A over the eight segments: English procedures 0.40, safety 0.16, tool 0.16, out of scope 0.08; Arabic 0.10, 0.04, 0.04, 0.02. Change the reference mix only on purpose, and log the change like a release, or the line jumps for no reason.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO6">
@@ -605,18 +590,18 @@ total  = mix + within</code></pre>
 <!-- ======================= CLOSING ======================= -->
 <section class="slide" data-label="Recap" id="day-2-recap">
   <div class="kicker">Day 2 recap</div>
-  <h2>One artefact to production, a gate and a sized canary for model changes, and the mix checked before a rollback</h2>
+  <h2>What must you be able to show before, during and after a release?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Delivery</h4><p class="small mb0">Build once, promote the digest, a reviewer who did not merge; an alias move is done when replicas report it.</p></div>
-    <div class="card c-cyan"><h4>Releases on evidence</h4><p class="small mb0">Offline gate with floors, then a canary whose windows can see the drop.</p></div>
-    <div class="card c-coral"><h4>Mix or model</h4><p class="small mb0">Segments with counts, the mix part and the within part, then the decision.</p></div>
+    <div class="card c-teal frag"><h4>Before</h4><p class="small mb0">One tested digest, a gate with floors, a second person's approval.</p></div>
+    <div class="card c-cyan frag"><h4>During</h4><p class="small mb0">A canary whose windows can see the drop.</p></div>
+    <div class="card c-coral frag"><h4>After</h4><p class="small mb0">The mix part, the within part, then the decision.</p></div>
   </div>
-  <aside class="notes"><p>The release log now holds two shipped releases, one rolled back on a stated metric, and two post-release decisions. Delivery and rollback are 20 of the rubric's 100.</p></aside>
+  <aside class="notes"><p>Ask the heading, one word at a time. Press 1: before. Press 2: during. Press 3: after. The release log now holds two shipped releases, one rolled back on a stated metric, and two post-release decisions. Delivery and rollback are 20 of the rubric's 100.</p></aside>
 </section>
 
 <section class="slide dark" data-label="Tomorrow" id="tomorrow-observe">
   <div class="kicker">Tomorrow · Day 3</div>
-  <h2>Observe: traces that name the release, drift monitors that do not cry wolf, alerts worth waking for, and a retraining policy</h2>
-  <p class="lead">Tomorrow you find out why the crew assistant is slow, replay a month of inputs with two hidden shifts, and price the errors of an alert.</p>
+  <h2>Observe: what changed, which alerts are worth waking for, and when to retrain</h2>
+  <p class="lead">You find out why the crew assistant is slow, and put a price on a wrong alert.</p>
   <aside class="notes"><p>Every Day 3 lab starts from its own reference state.</p></aside>
 </section>
