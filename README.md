@@ -20,10 +20,10 @@ Participants run three systems of a fictional electricity distribution company i
 |---|---|---|---|
 | LO1 | Prepare a release manifest that versions data, code, configuration, model, prompt, retrieval index and tool schemas as one unit, given two runs of the three systems that behave differently | Applied | a manifest and the unrecorded change found between the runs |
 | LO2 | Build a retraining pipeline, started by a drift or schedule trigger, with data validation and a promotion gate that compares challenger and champion overall and by region, given monthly feeder batches, one of them corrupt and one drifted | Performance | a triggered run that promotes on the drifted batch and stops on the corrupt one, with registry lineage |
-| LO3 | Deliver language model changes through an evaluation gate and a canary stage with an automatic rollback trigger, given a prompt edit, a model swap and an index refresh, one of which regresses | Performance | logs showing two releases shipped and one rolled back on a stated metric |
-| LO4 | Configure request tracing, drift monitors and online evaluation with a review queue, and tune alert thresholds, given a replayed month of traffic with two planted shifts | Applied | a dashboard, alert rules and a note on shifts found and false alarms removed |
+| LO3 | Deliver language model changes through an evaluation gate and a canary whose stages are sized for the drop they must detect, with an automatic rollback trigger, given a prompt edit, a model swap and an index refresh, one of which regresses | Performance | logs showing two releases shipped and one rolled back on a stated metric |
+| LO4 | Instrument requests with spans that carry the release unit, configure drift and skew monitors, and set alert thresholds on output distributions by the expected cost of misses and false pages, given replayed traffic with planted shifts and a quarter of monitor values with its incidents | Applied | a trace comparison that names the part of the release that changed, alert rules with the prices that chose them, and a note on shifts found and false alarms removed |
 | LO5 | Diagnose an agent incident by replaying recorded traces and fix it with idempotent tools, durable state or a budget, given a recorded failure of the ticket agent | Performance | the failure reproduced, a fix and a new regression case |
-| LO6 | Measure cost per successful outcome and resource use for each system and set budget alerts, given a month of token, compute and outcome logs | Applied | a cost table by system and team, with alert rules |
+| LO6 | Explain a change in a quality metric after a release by separating the shift in traffic mix from the change within segments, and decide whether to keep or roll back the release, given graded requests from the weeks before and after two releases | Applied | a mix and within-segment split for each release, and a keep or roll-back line in the release log |
 
 <!-- academy:units -->
 ## Units
@@ -39,7 +39,7 @@ Participants run three systems of a fictional electricity distribution company i
 
 ## Case study
 
-**An electricity distribution company.** The case organisation is a fictional electricity distributor with six regions and 4,800 feeders that runs three systems: a feeder fault-risk classifier retrained on monthly batches, the crew assistant, a field-crew assistant over the maintenance manuals with two tools, and the ticket agent, an outage-ticket agent. Participants version, gate, release, observe and repair all three on synthetic data generated with a fixed seed: twelve monthly batches with one corrupt and one drifted, two versions of the manuals, a replayed month of traffic with two planted shifts, recorded agent traces with one incident, and a month of cost logs.
+**An electricity distribution company.** The case organisation is a fictional electricity distributor with six regions and 4,800 feeders that runs three systems: a feeder fault-risk classifier retrained on monthly batches, the crew assistant, a field-crew assistant over the maintenance manuals with two tools, and the ticket agent, an outage-ticket agent. Participants version, gate, release, observe and repair all three on synthetic data generated with a fixed seed: twelve monthly batches with one corrupt and one drifted, two versions of the manuals, a replayed month of traffic with two planted shifts, graded requests around two releases, a quarter of monitor values with its incidents, recorded agent traces with one incident, and a month of cost logs.
 
 The roles of the case: the MLOps platform lead (owns releases), the owner of the fault-risk model, the field operations supervisor, the control-room duty engineer (approves risky agent actions) and the data protection officer. The company is invented.
 
@@ -51,7 +51,7 @@ The guided pre-work takes about two hours:
    question and says whether a free hosted model key works. Without a key every lab still runs, on a scripted stand-in
    model.
 2. Refresh two things from the prerequisite courses: building a container image with a CI workflow (AE-205), and
-   reading an evaluation report with pass rates and intervals (AE-203). The checkpoints of Day 1 assume both.
+   reading an evaluation report with pass rates and intervals (AE-203). Day 1 opens with a one-slide refresher, and other assumed ideas are recalled in one line where they are first used.
 3. Read the case study above and bring one question about how your own entity releases a model or an assistant
    today.
 
@@ -104,9 +104,9 @@ participant's README.
 
 - AE-205 Deploying AI Services: Containers, Serving and Monitoring
 - AE-203 Building Applications on Language Models
+- AE-302 Agentic Systems Engineering: Loops, Context and Harnesses
 - Builds a container image and a continuous-integration workflow
 - Reads an evaluation report with pass rates and intervals
-- Has built a tool-calling agent, as in AE-302 or equivalent
 
 <!-- academy:tools -->
 ## Tools

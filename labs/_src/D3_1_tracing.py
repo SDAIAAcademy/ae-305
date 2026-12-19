@@ -268,8 +268,8 @@ K.check(len([k for k in root.attributes if k.startswith("ops.")]) == 5, "the roo
 # its current configuration.
 #
 # ✏️ **Exercise** · Write `compare(spans, record)` returning, for the root spans, each `ops.*` attribute whose
-# value differs from the record, with the values seen in the traces. Then read the time breakdown (the helper from
-# AE-205's tracing lab) to see which step the change slowed.
+# value differs from the record, with the values seen in the traces. Then read the time breakdown (a supplied helper
+# that adds up the time of each kind of span) to see which step the change slowed.
 
 # %%
 approved = assistant.Assistant(RELEASE, cache_index=True)
@@ -413,7 +413,8 @@ except NotImplementedError:
 #    owner pins the snapshot or runs the change through the gate and a canary.</details>
 # 3. Why put the question in a span attribute only after redaction, and never the full prompt by default?
 #    <details><summary>Answer</summary>Traces are copied to a collector and kept for weeks by people outside the
-#    team; personal data in them is collected and stored without a purpose (PDPL).</details>
+#    team; personal data in them is collected and stored without a purpose, and the Personal Data
+#    Protection Law (PDPL) requires one.</details>
 #
 # ## Carry forward
 #

@@ -1,5 +1,18 @@
 # Changes
 
+## 2027.4.0 (2026-12-19)
+
+Revised to the pacing standard: one idea a slide, shown step by step, with the question asked before its answer. Slide ids, checkpoint keys, outcomes and measured figures are unchanged.
+
+- Added: `course-map` after the agenda of day 1 and `course-assumes`, a three-line refresher (retrieval index, tool schema, harness), at the start of session 1. Other assumed ideas are recalled in one line on the slide that first needs them.
+- Added: 63 terms, each defined once where the room first meets it (`terms` in course.json).
+- Changed: content slides of all days reveal in steps that the notes follow press by press; about half the headings now ask the question the slide answers. Wording of days 2 and 3 tightened to at most 2,600 words each.
+- Changed: `trigger-and-labels` lists its signals by date; `ai-policy-and-models` no longer mentions supervised entry and exit checks, which the course does not have.
+- Changed: the capstone deck's `what-next` names AE-403, which builds on this course.
+- Labs: two sentences in Labs 2.2 and 3.1 no longer assume labs of other courses; Lab 3.1 spells out the Personal Data Protection Law. No code changed.
+- Practice: one option of `q-d4-harness-setting` reworded, since its session comes before the regression suite; the key is unchanged.
+- README: outcomes LO3, LO4 and LO6, the case-study data and the prerequisites now match course.json. The labs README says the two runs are two weeks apart, as their dates do.
+
 ## 2027.3.1 (2026-12-15)
 
 - Lab kit: `opskit.py` trains the fault-risk model on one OpenMP thread (`OMP_NUM_THREADS`, default 1; set it in `.env` or the shell to use more). With a thread per core, training on a busy machine was many times slower (756 s against 21.8 s with one thread in the course's test run). The models are identical with 1, 2, 4 and the default 14 threads, so every decision and figure on the slides is unchanged; Labs 1.2, 1.3, 1.4 and 3.4 were run again. The labs README lists the setting.

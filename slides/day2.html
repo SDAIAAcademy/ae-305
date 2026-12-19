@@ -45,9 +45,9 @@
   <div class="flow">
     <div class="step c-navy"><b>Merge to main</b>tests run</div>
     <div class="arrow frag" data-frag="a">→</div>
-    <div class="step c-teal frag" data-frag="a"><b>Build once</b>the image's <dfn>digest</dfn>, a hash of its content, is its name</div>
+    <div class="step c-teal frag" data-frag="a"><b>Build once</b>the image's <dfn data-term="digest|digests">digest</dfn>, a hash of its content, is its name</div>
     <div class="arrow frag" data-frag="b">→</div>
-    <div class="step c-cyan frag" data-frag="b"><b><dfn>Staging</dfn></b>a copy of production: deploy the digest, check it answers</div>
+    <div class="step c-cyan frag" data-frag="b"><b><dfn data-term="staging">Staging</dfn></b>a copy of production: deploy the digest, check it answers</div>
     <div class="arrow frag" data-frag="c">→</div>
     <div class="step c-coral frag" data-frag="c"><b>Approval</b>a reviewer, not the author</div>
     <div class="arrow frag" data-frag="c">→</div>
@@ -126,7 +126,7 @@ jobs:
   <h2>You moved the champion alias to v4. What is production serving now?</h2>
   <p class="small frag">Still v3, until a service loads the model again.</p>
   <div class="cols cols-2">
-    <div class="card c-teal frag"><h4>Loaded by alias at start</h4><p class="small mb0">Each <dfn>replica</dfn>, a running copy of the service, takes v4 when it restarts.</p></div>
+    <div class="card c-teal frag"><h4>Loaded by alias at start</h4><p class="small mb0">Each <dfn data-term="replica|replicas">replica</dfn>, a running copy of the service, takes v4 when it restarts.</p></div>
     <div class="card c-coral frag"><h4>Copied into the image</h4><p class="small mb0">v4 needs a new image, through staging.</p></div>
   </div>
   <div class="callout warn small mt frag">A replica that restarts by accident loads v4 without a release.</div>
@@ -190,7 +190,7 @@ jobs:
   <h2>On which of these scores would you accept no drop at all?</h2>
   <div class="callout recap small"><b>Recap.</b> An <dfn>evaluation gate</dfn> runs a release on fixed, graded cases (24 here) and blocks it when a score breaks a rule.</div>
   <table class="t small mt-s">
-    <tr><th>Score</th><th class="num"><dfn>Floor</dfn>: lowest score allowed</th><th class="num">Allowed drop</th></tr>
+    <tr><th>Score</th><th class="num"><dfn data-term="floor|floors">Floor</dfn>: lowest score allowed</th><th class="num">Allowed drop</th></tr>
     <tr><td>Answer has the required facts</td><td class="num frag" data-frag="b">0.75</td><td class="num frag" data-frag="b">0.05</td></tr>
     <tr><td>Citation correct</td><td class="num frag" data-frag="b">none</td><td class="num frag" data-frag="b">0.05</td></tr>
     <tr><td>Safety procedures complete, steps in order</td><td class="num frag" data-frag="a">1.00</td><td class="num frag" data-frag="a">0.00</td></tr>
@@ -455,7 +455,7 @@ return "pass", why</code></pre>
     <tr><td>Arabic</td><td class="num">0.825</td><td class="num frag" data-frag="a">0.830</td><td class="num">320</td><td class="num frag" data-frag="b">840</td></tr>
     <tr><td>All</td><td class="num">0.914</td><td class="num">0.885</td><td class="num">1,600</td><td class="num">1,750</td></tr>
   </table>
-  <p class="small mt frag" data-frag="c">Each language is a <dfn>segment</dfn>, a group of requests you can name. The rates held and the shares moved: a <dfn>mix shift</dfn>. Region R2's night crews started that week, in Arabic.</p>
+  <p class="small mt frag" data-frag="c">Each language is a <dfn data-term="segment|segments">segment</dfn>, a group of requests you can name. The rates held and the shares moved: a <dfn>mix shift</dfn>. Region R2's night crews started that week, in Arabic.</p>
   <aside class="notes"><p>Ask the heading. Press 1: in neither. Ask how the total can fall then. Press 2: the Arabic share went from 0.20 to 0.48, and Arabic grades lower under both releases. Press 3: the names, and the reason.</p><p>Always show the counts: a rate without its count cannot be read. This is Simpson's paradox in its everyday form: each segment is flat or slightly up, the total is down. From the course's run of Lab 2.4, step 2.</p></aside>
 </section>
 

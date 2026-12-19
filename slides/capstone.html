@@ -15,27 +15,27 @@
 <section class="slide" id="rubric" data-label="The rubric">
   <div class="kicker">How presentations are scored</div>
   <h2>The rubric</h2>
-  <div class="bars">
+  <div class="bars frag">
     <div class="row"><span>Pipelines and gates</span><div class="bar c-teal" style="--w:100%"></div><span class="val">25%</span></div>
     <div class="row"><span>Delivery and rollback</span><div class="bar c-cyan" style="--w:80%"></div><span class="val">20%</span></div>
     <div class="row"><span>Observability</span><div class="bar c-coral" style="--w:80%"></div><span class="val">20%</span></div>
     <div class="row"><span>Agent operations</span><div class="bar c-purple" style="--w:80%"></div><span class="val">20%</span></div>
     <div class="row"><span>Runbook and reproducibility</span><div class="bar c-amber" style="--w:60%"></div><span class="val">15%</span></div>
   </div>
-  <div class="callout tip mt"><b>Show results from at least two measured runs.</b> A claim without a number is a plan, not a result.</div>
-  <aside class="notes">Walk through each criterion with one example of what full marks look like.</aside>
+  <div class="callout tip mt frag"><b>Show results from at least two measured runs.</b> A claim without a number is a plan, not a result.</div>
+  <aside class="notes"><p>Press 1: the five criteria and their weights; the first four are Days 1 to 4. Walk through them with one example of what full marks look like. Press 2: the measured runs.</p></aside>
 </section>
 
 <section class="slide" id="format" data-label="Format">
   <div class="kicker">Format</div>
   <h2>8 minutes for each defence, questions included</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>1 · The release log · 2 min</h4><p class="small mb0">Each decision of the week, the metric it was taken on, the evidence file.</p></div>
-    <div class="card c-cyan"><h4>2 · The injected fault · 5 min</h4><p class="small mb0">Find it from traces and logs, say what you would do and who decides, do the first step.</p></div>
-    <div class="card c-coral"><h4>3 · The runbook · 1 min</h4><p class="small mb0">What this week would change in it.</p></div>
+    <div class="card c-teal frag"><h4>1 · The release log · 2 min</h4><p class="small mb0">Each decision of the week, the metric it was taken on, the evidence file.</p></div>
+    <div class="card c-cyan frag"><h4>2 · The injected fault · 5 min</h4><p class="small mb0">Find it from traces and logs, say what you would do and who decides, do the first step.</p></div>
+    <div class="card c-coral frag"><h4>3 · The runbook · 1 min</h4><p class="small mb0">What this week would change in it.</p></div>
   </div>
-  <div class="callout note mt"><b>Peer feedback.</b> After each defence, everyone writes one strength, one question and one suggestion.</div>
-  <aside class="notes"><p>Inject the fault into a copy of the participant's setup, never into their repository. Pick from the assessor's list, and vary it across participants who present one after another. The participant diagnoses without an assistant during the defence.</p></aside>
+  <div class="callout note mt frag"><b>Peer feedback.</b> After each defence, everyone writes one strength, one question and one suggestion.</div>
+  <aside class="notes"><p>Press 1: the log. Press 2: the fault. Press 3: the runbook. Press 4: the room's part.</p><p>Inject the fault into a copy of the participant's setup, never into their repository. Pick from the assessor's list, and vary it across participants who present one after another. The participant diagnoses without an assistant during the defence.</p></aside>
 </section>
 
 <section class="slide" id="release-week" data-label="The week">
@@ -43,12 +43,12 @@
   <h2>Four events, four decisions, each on a stated metric</h2>
   <table class="t small">
     <tr><th>Day</th><th>Event</th><th>The reference run decided</th></tr>
-    <tr><td>Monday</td><td>scheduled retrain on the corrupt September batch</td><td>stopped at validation: duplicates, Region R1 load as fractions, bad region codes</td></tr>
-    <tr><td>Tuesday</td><td>the corrected re-delivery</td><td>gate rejects: Region R1 0.037 below the champion, tolerance 0.03</td></tr>
-    <tr><td>Wednesday</td><td>the provider's new snapshot for the crew assistant</td><td>shipped: offline gate, then 5%, 25% and 50% passed</td></tr>
-    <tr><td>Thursday</td><td>INC-0419, two tickets for one report</td><td>open until the participant's fix gives one ticket</td></tr>
+    <tr><td>Monday</td><td>scheduled retrain on the corrupt September batch</td><td class="frag">stopped at validation: duplicates, Region R1 load as fractions, bad region codes</td></tr>
+    <tr><td>Tuesday</td><td>the corrected re-delivery</td><td class="frag">gate rejects: Region R1 0.037 below the champion, tolerance 0.03</td></tr>
+    <tr><td>Wednesday</td><td>the provider's new snapshot for the crew assistant</td><td class="frag">shipped: offline gate, then 5%, 25% and 50% passed</td></tr>
+    <tr><td>Thursday</td><td>INC-0419, two tickets for one report</td><td class="frag">open until the participant's fix gives one ticket</td></tr>
   </table>
-  <aside class="notes"><p>Tuesday is the judgement call: a regional drop just past the tolerance while Region R5 improves sharply. Look for a noise test (bootstrap) and a decision that does not change the rule mid-release. Widening the tolerance to make it pass is the answer that loses marks.</p></aside>
+  <aside class="notes"><p>Every repository is submitted by now, so the reference run can be shown. Ask for a show of hands on each event before its press: what did you decide? Press 1: Monday. Press 2: Tuesday. Press 3: Wednesday. Press 4: Thursday.</p><p>Tuesday is the judgement call: a regional drop just past the tolerance while Region R5 improves sharply. Look for a noise test (bootstrap) and a decision that does not change the rule mid-release. Widening the tolerance to make it pass is the answer that loses marks.</p></aside>
 </section>
 
 <section class="slide order" id="running-order" data-label="Running order">
@@ -89,22 +89,22 @@
   <div class="kicker">Trainer review</div>
   <h2>What the presentations showed</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several projects got right.</p></div>
-    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most projects would fix next.</p></div>
-    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+    <div class="card c-teal frag"><h4>Strongest patterns</h4><p class="small mb0">What several projects got right.</p></div>
+    <div class="card c-coral frag"><h4>Common gaps</h4><p class="small mb0">What most projects would fix next.</p></div>
+    <div class="card c-purple frag"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
   </div>
-  <aside class="notes">Fill these in from your scoring notes during the last break. Name projects for strengths; keep gaps anonymous.</aside>
+  <aside class="notes"><p>Prepare the three points from your scoring notes during the last break. Press 1: strengths, with the projects named. Press 2: gaps, kept anonymous. Press 3: the surprise.</p></aside>
 </section>
 
 <section class="slide" id="what-next" data-label="After the course">
   <div class="kicker">After the course</div>
   <h2>Keep going</h2>
   <ul class="bullets">
-    <li><b>Your project stays yours:</b> keep it reproducible and add the next improvement you named today</li>
-    <li><b>The follow-up task, within 30 days:</b> write a release manifest and one gate for a system you run, and send the evidence</li>
-    <li><b>Next Academy course:</b> AE-404 Harness Engineering for Long-Running and Multi-Agent Systems</li>
+    <li class="frag"><b>Your project stays yours:</b> keep it reproducible and add the next improvement you named today</li>
+    <li class="frag"><b>The follow-up task, within 30 days:</b> write a release manifest and one gate for a system you run, and send the evidence</li>
+    <li class="frag"><b>Next on this path:</b> AE-403 Reliability Engineering for AI Services</li>
   </ul>
-  <aside class="notes"><p>The follow-up task is tracked: collect the links at 30 days. Synthetic or anonymised evidence only; nothing internal leaves the participant's entity.</p></aside>
+  <aside class="notes"><p>Press 1: the project. Press 2: the follow-up task. Press 3: the next course. AE-401 (inference performance and cost) and AE-402 (architecture) also build on this one.</p><p>The follow-up task is tracked: collect the links at 30 days. Synthetic or anonymised evidence only; nothing internal leaves the participant's entity.</p></aside>
 </section>
 
 <section class="slide dark" id="thanks" data-label="Thank you">

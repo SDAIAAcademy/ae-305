@@ -1570,7 +1570,7 @@
         "Nothing: the harness is infrastructure, and a bundle versions only the prompt text and the tool schemas",
         "Twenty steps is too many; the change is right if the limit stays at 15 or fewer",
         "The change belongs in the prompt, which should tell the model to finish within 20 steps",
-        "The step limit is part of the bundle, so it needs a new bundle version and the regression suite"
+        "The step limit is part of the bundle, so it needs a new bundle version and a replay of the recorded cases"
       ],
       "correct": [
         3

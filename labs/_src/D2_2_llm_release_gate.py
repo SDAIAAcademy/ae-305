@@ -5,7 +5,7 @@
 #
 # Three changes to the crew assistant wait for release: a prompt edit, a model swap to a cheaper and faster model, and an index
 # refresh with version 4 of the manuals. Each is a new release of the same assistant. You run the champion and the
-# three candidates through the evaluation gate supplied by the platform team (built the AE-303 way), read the
+# three candidates through the evaluation gate supplied by the platform team, read the
 # results by category, and write the release log: what shipped, what was blocked, and on which metric.
 #
 # **Reference state.** `data/assistant/releases/*.json`, the 24 offline cases in `data/eval/assistant_eval.jsonl`, and the

@@ -233,9 +233,9 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
   <div class="kicker">The season, the quiet day, the heat spike</div>
   <h2>What rule would silence each of the three false causes?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal frag"><h4><dfn>Rolling reference</dfn></h4><p class="small mb0">Compare with the previous seven days: it absorbs a season, not a step.</p></div>
+    <div class="card c-teal frag"><h4><dfn data-term="rolling reference">Rolling reference</dfn></h4><p class="small mb0">Compare with the previous seven days: it absorbs a season, not a step.</p></div>
     <div class="card c-cyan frag"><h4>Minimum sample</h4><p class="small mb0">Do not judge a day with fewer than 200 feeders.</p></div>
-    <div class="card c-coral frag"><h4><dfn>Persistence</dfn></h4><p class="small mb0">Alert only above 0.2 on three judged days in a row.</p></div>
+    <div class="card c-coral frag"><h4><dfn data-term="persistence">Persistence</dfn></h4><p class="small mb0">Alert only above 0.2 on three judged days in a row.</p></div>
   </div>
   <div class="stat mt frag"><div class="big">51 → 2</div><div class="lbl">alerts: load from day 12 (fired day 14), dust from day 22 (fired day 24)</div></div>
   <aside class="notes"><p>Ask for a rule for the season first. Press 1: a reference that moves. Ask for the quiet day. Press 2: a minimum sample. Ask for the heat spike. Press 3: persistence. Press 4: what is left: the two real shifts.</p><p>Persistence costs two days of delay. Ask: is that acceptable for a classifier scored daily and labelled 30 days later? For a fraud model it might not be.</p></aside>
@@ -245,7 +245,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
   <div class="kicker">The two alerts that remain</div>
   <h2>Load stepped up 10% overnight while the weather cooled. Did the grid change?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral flat frag"><h4>No: skew</h4><p class="small mb0">Recalibrated meters read high. <dfn>Skew</dfn>: serving data is made differently from training data. Fix the data; retraining would learn the error.</p></div>
+    <div class="card c-coral flat frag"><h4>No: skew</h4><p class="small mb0">Recalibrated meters read high. <dfn data-term="skew">Skew</dfn>: serving data is made differently from training data. Fix the data; retraining would learn the error.</p></div>
     <div class="card c-teal flat frag"><h4>Dust: drift</h4><p class="small mb0">Dust did rise: the world changed. Consider retraining when its labels arrive.</p></div>
   </div>
   <aside class="notes"><p>Ask the heading; cooler weather should lower the load. Press 1: the meters. Ask what retraining on this data would teach the model. Then ask about the dust. Press 2: drift, as on Day 1.</p><p>The stretch of Lab 3.2 shows the skew directly: the median ratio of serving load to the same feeder's batch load is about 0.93 on days 9 to 11 and about 1.03 from day 12. Who to call: the SCADA team, the owner of Day 1's data contract.</p></aside>
@@ -315,14 +315,14 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
 
 <section class="slide" data-label="Two errors" id="price-two-errors" data-lo="LO4">
   <div class="kicker">An alert can be wrong in two ways</div>
-  <h2>Which costs more: a false page, or a day with a problem nobody saw?</h2>
+  <h2>Which costs more: a false alarm, or a day with a problem nobody saw?</h2>
   <p class="small">A <dfn data-term="page|pages">page</dfn> wakes the engineer on call. A false page wakes them for nothing.</p>
   <table class="t small">
     <tr><th>Error</th><th>What it costs</th><th class="num">SAR (Saudi riyals)</th></tr>
     <tr><td>false page</td><td class="frag" data-frag="a">2 on-call hours at 400</td><td class="num frag" data-frag="a">800</td></tr>
     <tr><td>missed day</td><td class="frag" data-frag="b">3 feeders not inspected, 500 each</td><td class="num frag" data-frag="b">1,500</td></tr>
   </table>
-  <p class="small mt frag" data-frag="c"><dfn>Expected cost</dfn> of a threshold = false pages × 800 + missed days × 1,500.</p>
+  <p class="small mt frag" data-frag="c"><dfn data-term="expected cost">Expected cost</dfn> of a threshold = false pages × 800 + missed days × 1,500.</p>
   <aside class="notes"><p>Ask the heading, then let the room price each. Press 1: the false page. Press 2: the missed day. Press 3: the sum that ranks thresholds. Session 2 tuned input monitors by rules; here the page is set by what its errors cost.</p><p>The prices are the course's assumptions; in practice the reliability engineer and the on-call lead agree them and write them down. A missed day is the cost a quiet monitor hides: no page, no record, until the next review. A ticket, read in working hours, costs 100 (15 minutes); it returns later in the session.</p></aside>
 </section>
 
@@ -335,7 +335,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
     <tr><td>INC-0396, load skew</td><td class="num frag" data-frag="a">397</td><td class="num frag" data-frag="a">0.20%</td><td class="num frag" data-frag="b">0.111</td><td class="num frag" data-frag="b">0.115</td></tr>
     <tr><td>INC-0402, node failure</td><td class="num frag" data-frag="a">2,900</td><td class="num frag" data-frag="a">7.1%</td><td class="num frag" data-frag="b">0.066</td><td class="num frag" data-frag="b">0.098</td></tr>
   </table>
-  <p class="small mt frag" data-frag="c">A model can answer fast and be wrong. Only an <dfn>output alert</dfn>, on the scores themselves, sees it.</p>
+  <p class="small mt frag" data-frag="c">A model can answer fast and be wrong. Only an <dfn data-term="output alert|output alerts">output alert</dfn>, on the scores themselves, sees it.</p>
   <aside class="notes"><p>Ask the heading. Press 1: only the node failure. Press 2: the classifier's outputs on the same days; compare with a normal day, about 0.10 high risk and score PSI near 0.04. Press 3: the name.</p><p>Score PSI is the PSI of the day's predicted risks; the high-risk share is the share of feeders scored high. INC-0381 wrote vegetation as zero for Region R2: fewer feeders scored high risk, so fewer inspections. Output alerts work before any label arrives.</p></aside>
 </section>
 
