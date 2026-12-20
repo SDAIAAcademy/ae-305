@@ -4,7 +4,7 @@
 
 Facts checked against the labs' full runs and official documentation, and corrected. Slide ids, checkpoint and practice keys, outcomes, lab data and every computed value are unchanged.
 
-- Day 1: `content-addressed-data` and Lab 1.2 no longer say that lakeFS names data files by their hash; it names commits so.
+- Day 1: `content-addressed-data`, Lab 1.2 and `opskit.py` no longer say that lakeFS names data files by their hash; it names commits so.
 - Day 2: `one-look-per-window` and Lab 2.3 say that the looks start at the 20th request, which makes six looks, not seven. The notes of `index-refresh-is-release` say that E20 still fails as a case on index v4.
 - Day 3: `page-or-ticket` and Lab 3.3 say that no output incident started on a Friday; the infrastructure incident did. The rules file of `alert-rules-with-prices` and Lab 3.3 names its figures `alerts_per_week` (0.38) and `alert_precision` (0.60), since two of the five alerts become tickets. `checkpoint-3` asks for the choice on cost alone, and its notes compare both thresholds with the page budget. The notes of `page-budget` say "of these two".
 - Day 4: `two-complaints`, the preview at the end of day 3, Lab 4.2, the capstone README and INC-0419 speak of two tickets for one report, not two crews: the first ticket never reached a crew. The notes of `runaway-session` count 79 status requests in 80 calls.

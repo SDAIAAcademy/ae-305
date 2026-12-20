@@ -186,7 +186,7 @@ def code_hash() -> str:
 
 
 def snapshot(df, store) -> tuple[str, Path]:
-    """Write a training frame into a content-addressed store, as DVC or lakeFS would: the name is the hash."""
+    """Write a training frame into a content-addressed store, as DVC does: the name is the hash."""
     store = Path(store)
     store.mkdir(parents=True, exist_ok=True)
     data = df.to_csv(index=False, lineterminator="\n").encode("utf-8")
