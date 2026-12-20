@@ -237,10 +237,10 @@ if not path.exists():
     <ul class="bullets small">
       <li class="frag" data-frag="a">Nobody can say. Name the file by its content instead.</li>
       <li class="frag">The same rows give the same name on any machine. The stored file is a data snapshot.</li>
-      <li class="frag">DVC and lakeFS work this way, and add remote storage, branches and clean-up.</li>
+      <li class="frag">DVC and lakeFS build on this, and add remote storage, branches and clean-up.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask the heading and wait: most teams have such a file. Press 1: the answer, and a name made from the content. Press 2: what that buys. Press 3: the tools. DVC keeps files in a store named by content and lets git track small pointer files; lakeFS gives a data lake commits and branches. Both are examples; the lab uses the bare idea so it runs anywhere.</p></aside>
+  <aside class="notes"><p>Ask the heading and wait: most teams have such a file. Press 1: the answer, and a name made from the content. Press 2: what that buys. Press 3: the tools. DVC keeps files in a store named by content and lets git track small pointer files; lakeFS gives a data lake commits and branches, and names each commit, not each data file, by a hash of its content. Both are examples; the lab uses the bare idea so it runs anywhere.</p></aside>
 </section>
 
 <section class="slide" data-label="Parameters" id="params-come-back-as-strings" data-lo="LO2">

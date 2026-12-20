@@ -87,7 +87,7 @@ K.check(isinstance(lin["params"]["max_iter"], int), "parameters are numbers agai
 # %% [markdown]
 # ## 2 · Rebuild the data snapshot and check its hash (6')
 #
-# The snapshot store is content-addressed, as DVC or lakeFS keep data: the file's name is its hash. A colleague
+# The snapshot store is content-addressed, as DVC keeps data: the file's name is its hash. A colleague
 # can rebuild the training frame from the monthly batches, or fetch it from the store, and either way the hash
 # says whether it is the same data.
 #

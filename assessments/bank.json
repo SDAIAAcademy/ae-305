@@ -839,7 +839,7 @@
       "correct": [
         2
       ],
-      "explanation": "Fifteen looks raise false rollbacks from 4% to 19% of good releases, so about one good release in five waits a week for nothing. Starting at request 100 still leaves ten looks. A 100-request window cannot see 5 points. A guardrail with a hard limit catches a broken release early without testing quality again and again.",
+      "explanation": "Fifteen looks raise false rollbacks from 4% to 19% of good releases, so about one good release in five waits a week for nothing. Starting at request 100 still leaves eleven looks. A 100-request window cannot see 5 points. A guardrail with a hard limit catches a broken release early without testing quality again and again.",
       "misconceptions": [
         "Keeps repeated looks, which still inflate false rollbacks",
         "Trades the sample the window needs for speed",
@@ -1307,7 +1307,7 @@
       "options": [
         "Promote the last challenger that was trained before the alert",
         "Retrain now on the first cut of August's labels",
-        "Ignore the alert until the next scheduled monthly retraining",
+        "Close the alert as noise and plan no retraining on August",
         "Wait for complete labels, then retrain and gate"
       ],
       "correct": [

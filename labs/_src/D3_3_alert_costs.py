@@ -234,7 +234,7 @@ rules = {"monitor": "fault-risk classifier",
                    {"name": "output distribution", "when": f"score_psi > {BEST} or high_risk_share outside 0.08 to 0.12",
                     "route": "page; ticket on days with fewer than 2,000 feeders scored"}],
          "chosen_by": {"cost_false_page_sar": COST_FALSE_PAGE, "cost_missed_day_sar": COST_MISSED_DAY,
-                       "quarter_cost_sar": routed_cost, "pages_per_week": round(per_week, 2), "precision": round(precision, 2)}}
+                       "quarter_cost_sar": routed_cost, "alerts_per_week": round(per_week, 2), "alert_precision": round(precision, 2)}}
 K.write_json(OUT / "alerts.json", rules)
 K.save_reference("D3_3_alerts", {"best": BEST, "table": table.to_dict(orient="records"), "seen": seen, "rules": rules})
 outputs = [s for s in seen if s["kind"] == "output"]
@@ -269,8 +269,8 @@ except NotImplementedError:
 #    <details><summary>Answer</summary>About SAR 36,000: it misses the September skew for 16 days and the October
 #    ramp for 8. Zero false pages is not the goal; the lowest expected cost is.</details>
 # 2. Why route Friday alerts to a ticket instead of raising the threshold for every day?
-#    <details><summary>Answer</summary>A higher threshold for every day delays the real incidents, which start on
-#    full days. Routing keeps the sensitivity where the evidence is strong and stops waking people where it is
+#    <details><summary>Answer</summary>A higher threshold for every day delays the output incidents, which all
+#    started on full days. Routing keeps the sensitivity where the evidence is strong and stops waking people where it is
 #    weak.</details>
 # 3. On 24 August the service's latency and error rate were normal. What alerted, and what would have been missed
 #    without it?

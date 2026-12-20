@@ -3,8 +3,8 @@
 #
 # Day 4 · Session 2 (Durable execution and safe retries) · 25 min.
 #
-# Two complaints reached the MLOps platform lead this month: a crew was sent twice to the same feeder because the ticket agent opened two
-# tickets for one report, and a session that stopped during a deployment started again from the beginning. You run
+# Two complaints reached the MLOps platform lead this month: the ticket agent opened two tickets for one report
+# after a timeout, and a session that stopped during a deployment started again from the beginning. You run
 # The ticket agent's ticket flow as a LangGraph graph with a SQLite checkpointer, crash it between two writes and resume it,
 # then reproduce the duplicate ticket that a retry after a timeout creates and fix the tool with an idempotency key.
 #

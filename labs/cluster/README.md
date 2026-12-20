@@ -8,7 +8,7 @@ labs can also run on a single-node local cluster, on laptops that can run one. T
 |---|---|
 | `kind-config.yaml` | a one-node kind cluster named `ops` (k3d works the same way) |
 | `rollout.yaml` | The crew assistant as an Argo Rollouts `Rollout` with the canary steps of Lab 2.3 |
-| `analysis-template.yaml` | the latency and quality triggers of Lab 2.3 as an `AnalysisTemplate` on Prometheus |
+| `analysis-template.yaml` | the latency trigger of Lab 2.3 as an `AnalysisTemplate` on Prometheus, with a fixed quality floor of 0.85 in place of the lab's comparison with stable |
 
 Steps, on a laptop with Docker:
 

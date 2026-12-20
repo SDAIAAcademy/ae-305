@@ -86,7 +86,8 @@ print(f"{len(shadow)} pairs in shadow; discordant share {d:.3f}; a 10-point drop
 # %% [markdown]
 # How often would a quality trigger of 5 points roll back a candidate that is no worse, on a window of 70
 # requests (what the 5% stage delivers in an hour)? The cell resamples 70 shadow pairs 2,000 times: once with one
-# look at the end of the window, once looking after every 10 requests and stopping at the first look that fails.
+# look at the end of the window, once looking after every 10 requests, from the 20th, and stopping at the first look
+# that fails.
 
 # %%
 rng = random.Random(305)
@@ -258,9 +259,9 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. The shadow's discordant share was about 0.16. How many requests does a window need to see a 2.5-point drop?
-#    <details><summary>Answer</summary>About 4 × 0.16 / 0.025² ≈ 1,040: half of 5 points needs four times the
-#    259 requests.</details>
+# 1. The shadow's discordant share was about 0.162. How many requests does a window need to see a 2.5-point drop?
+#    <details><summary>Answer</summary>About 4 × 0.162 / 0.025² ≈ 1,040: half of 5 points needs four times the
+#    260 requests.</details>
 # 2. Why compare quality with the stable version's outcome on the same requests, not with last week's average?
 #    <details><summary>Answer</summary>The mix of questions changes through the day; a paired comparison removes
 #    the mix and leaves the version, and only the discordant pairs add noise.</details>

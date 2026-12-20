@@ -184,7 +184,7 @@ K.check(abs(split_b["within"]) > 5 * abs(split_b["mix"]), "check B: the drop is 
 
 # %% [markdown]
 # 🔍 Two drops of a few points each, and opposite causes. Two passages instead of three leave out the later steps
-# of long Arabic procedures: the answers in that segment lost about a fifth of their good grades.
+# of long Arabic procedures: the answers in that segment lost about a quarter of their good grades.
 
 # %% [markdown]
 # ## 5 · Write the two decisions in the release log (3')

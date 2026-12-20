@@ -389,7 +389,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
     <tr><td>0.06</td><td class="num">0.99</td><td class="num">0.23</td></tr>
     <tr><td>0.10</td><td class="num">0.38</td><td class="num">0.60</td></tr>
   </table>
-  <aside class="notes"><p>Ask the heading. Press 1: the name. Press 2: the distributor's on-call agreement for this monitor. Press 3: only 0.10 fits it. Count pages per person per week across all monitors, not per monitor.</p><p>Site Reliability Engineering (Beyer and others, 2016), chapter 6, sets the bar: every page should be actionable and need a person's judgement; problems that are not urgent belong on a dashboard or in a ticket.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: the name. Press 2: the distributor's on-call agreement for this monitor. Press 3: of these two, only 0.10 fits it. Count pages per person per week across all monitors, not per monitor.</p><p>Site Reliability Engineering (Beyer and others, 2016), chapter 6, sets the bar: every page should be actionable and need a person's judgement; problems that are not urgent belong on a dashboard or in a ticket.</p></aside>
 </section>
 
 <section class="slide" data-label="Fridays" id="quiet-days-baseline" data-lo="LO4">
@@ -410,11 +410,11 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li class="frag">Open a ticket, read in working hours: 100 SAR.</li>
-      <li class="frag">No incident started on a Friday, so nothing is delayed.</li>
+      <li class="frag">No output incident started on a Friday, so nothing is delayed.</li>
     </ul>
     <div class="stat frag"><div class="big">4,600 → 3,200 SAR</div><div class="lbl">the quarter's cost at 0.10</div></div>
   </div>
-  <aside class="notes"><p>Ask what it should do instead; someone will say "nothing". Press 1: a ticket. Ask what that risks. Press 2: the quarter's evidence. Press 3: what it saves. Routing is not suppression: if Saturday confirms the shift, the page follows. Raising the threshold for every day instead would delay the real incidents, which start on full days. Step 4 of Lab 3.3.</p></aside>
+  <aside class="notes"><p>Ask what it should do instead; someone will say "nothing". Press 1: a ticket. Ask what that risks. Press 2: the quarter's evidence. Press 3: what it saves. Routing is not suppression: if Saturday confirms the shift, the page follows. Raising the threshold for every day instead would delay the output incidents, which all started on full days. Step 4 of Lab 3.3.</p></aside>
 </section>
 
 <section class="slide" data-label="Rules" id="alert-rules-with-prices" data-lo="LO4">
@@ -427,15 +427,15 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
    "when": "score_psi > 0.1 or high_risk_share outside 0.08 to 0.12",
    "route": "page; ticket on days with fewer than 2,000 feeders scored"}],</code></pre>
   <pre class="code s frag" data-file="and why"><code class="language-json"> "chosen_by": {"cost_false_page_sar": 800, "cost_missed_day_sar": 1500,
-               "quarter_cost_sar": 3200, "pages_per_week": 0.38}}</code></pre>
-  <aside class="notes"><p>Read the two rules. Press 1: the reasons, in the same file. When a price changes, for example the on-call rota doubles, the replay is rerun and the threshold moves with it. Step 5 of Lab 3.3. Alerts on service-level objectives are AE-403's subject; this session is the model's outputs.</p></aside>
+               "quarter_cost_sar": 3200, "alerts_per_week": 0.38}}</code></pre>
+  <aside class="notes"><p>Read the two rules. Press 1: the reasons, in the same file. The 0.38 counts every alert; two of the five now open a ticket. When a price changes, for example the on-call rota doubles, the replay is rerun and the threshold moves with it. Step 5 of Lab 3.3. Alerts on service-level objectives are AE-403's subject; this session is the model's outputs.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
   <h2>Two thresholds, one price list</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Over a quarter, threshold X gives 6 false pages and 2 missed days; threshold Y gives 1 false page and 5 missed days. A false page costs SAR 800 and a missed day SAR 1,500. Which do you choose?</p>
+    <p class="lead">Over a quarter, threshold X gives 6 false pages and 2 missed days; threshold Y gives 1 false page and 5 missed days. A false page costs SAR 800 and a missed day SAR 1,500. Which do you choose on cost alone?</p>
     <div class="opts">
       <div class="opt" data-why="Minimises one error and ignores the price of the other">Y: five fewer false pages</div>
       <div class="opt" data-why="Counts errors without pricing them">Y: 6 errors in all against 8</div>
@@ -444,7 +444,7 @@ psi = sum((cur - ref) * ln(cur / ref))</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> X: 6 × 800 + 2 × 1,500 = 7,800. Y: 1 × 800 + 5 × 1,500 = 8,300. X costs SAR 500 less.</div>
   </div>
-  <aside class="notes"><p>Answer: C. Then check X against the page budget: 8 pages in 13 weeks is within one a week.</p></aside>
+  <aside class="notes"><p>Answer: C. Then bring in the page budget. X has the counts of 0.08 in the replay: 9 pages in 13 weeks is within one a week, but only 3 of the 9 are real, fewer than half. Y has the counts of 0.12, with 6 of 7 real. Cost and the budget can disagree; 0.10 is cheaper than both and fits the budget.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
@@ -564,7 +564,7 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
     <p class="lead">On 20 September a drift alert fires on dust for August's feeders. August's labels are complete on 2 October; a first cut exists. What does the policy do?</p>
     <div class="opts">
       <div class="opt" data-why="Repeats challenger A: learns that uninspected feeders never fault">Retrain now on the first cut</div>
-      <div class="opt" data-why="Discards a real signal instead of scheduling it">Ignore the alert: the schedule will retrain anyway</div>
+      <div class="opt" data-why="Discards a real signal instead of scheduling it">Close the alert as noise: August needs no retraining</div>
       <div class="opt" data-why="Changes the model without new evidence">Lower the champion's threshold until labels arrive</div>
       <div class="opt" data-ok>Wait for the complete labels, then retrain and gate</div>
     </div>
@@ -593,6 +593,6 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 <section class="slide dark" data-label="Tomorrow" id="tomorrow-agents">
   <div class="kicker">Tomorrow · Day 4</div>
   <h2>Operate agents: name one, resume it, replay its incident, switch it off</h2>
-  <p class="lead">The ticket agent closes a report too early, sends two crews to one feeder and runs up a bill. You find out why, and stop it.</p>
+  <p class="lead">The ticket agent closes a report too early, opens two tickets for one report and runs up a bill. You find out why, and stop it.</p>
   <aside class="notes"><p>Every Day 4 lab starts from its own reference state, so a participant who missed today can follow.</p></aside>
 </section>

@@ -16,7 +16,7 @@ internal document from your entity.
 | Monday | fault-risk classifier | the scheduled retrain on September (`data/batches/feeders_2026-09.csv`) | Does the pipeline stop, and what goes to the data owner? |
 | Tuesday | fault-risk classifier | the SCADA team's corrected export (`capstone/week/feeders_2026-09_redelivered.csv`) | Does the challenger pass the gate overall and in every region? If not, what do you do? |
 | Wednesday | The crew assistant | the provider moves the alias `steady` to the snapshot `steady-2026-11-03` (`capstone/week/assistant_release_2026.11.5.json`, `canary_week.jsonl`) | Does it pass the offline gate and every canary stage? |
-| Thursday | The ticket agent | incident INC-0419: two crews paged for one report (`capstone/week/INC-0419.json`) | What caused it, what fixes it, and how do you prove it is fixed? |
+| Thursday | The ticket agent | incident INC-0419: two tickets for one report (`capstone/week/INC-0419.json`) | What caused it, what fixes it, and how do you prove it is fixed? |
 
 ## Minimum requirements
 

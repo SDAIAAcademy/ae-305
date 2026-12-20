@@ -64,7 +64,7 @@ for ok, rule in K.check_workflow(start):
 # - `build`: tests, builds and pushes the image, and publishes `digest` as a job output
 #   (`outputs: {digest: ${{ steps.push.outputs.digest }}}`)
 # - `deploy-staging`: `needs: build`, `environment: staging`, deploys the digest and runs a smoke check
-# - `deploy-production`: `needs: deploy-staging`, `environment: production`, deploys the same digest
+# - `deploy-production`: `needs: [build, deploy-staging]`, `environment: production`, deploys the same digest
 #
 # Neither deploy job builds again, and nothing uses the tag `latest`.
 

@@ -236,7 +236,7 @@ jobs:
     <li class="frag">Here the refresh helped: version 4 answers two questions that version 3 could not.</li>
   </ul>
   <div class="callout tip small mt frag"><b>Refresh as a release.</b> Rebuild, fingerprint, gate, then switch.</div>
-  <aside class="notes"><p>Return to the show of hands. Ask the heading. Press 1: ranking. Press 2: cutting. Press 3: what happened here: cases E19 and E20, the R-24 interlock and salt fog, fail on index v3 and pass on v4. Press 4: the rule. The fingerprint of the index is part of Day 1's manifest. Day 3 Session 4 adds a policy for when to refresh.</p></aside>
+  <aside class="notes"><p>Return to the show of hands. Ask the heading. Press 1: ranking. Press 2: cutting. Press 3: what happened here: cases E19 and E20, the R-24 interlock and salt fog, miss their facts on index v3 and have them on v4 (E20 still fails as a case: it has no citation). Press 4: the rule. The fingerprint of the index is part of Day 1's manifest. Day 3 Session 4 adds a policy for when to refresh.</p></aside>
 </section>
 
 <section class="slide" data-label="Release log" id="release-log" data-lo="LO3">
@@ -362,14 +362,14 @@ return "pass", why</code></pre>
   <div class="cols cols-2">
     <div class="stack">
       <div class="stat"><div class="big">0.10</div><div class="lbl">of good candidates rolled back with one look</div></div>
-      <div class="stat frag" data-frag="a"><div class="big">0.29</div><div class="lbl">with a look every 10 requests</div></div>
+      <div class="stat frag" data-frag="a"><div class="big">0.29</div><div class="lbl">with a look every 10 requests, from the 20th</div></div>
     </div>
     <ul class="bullets small">
       <li class="frag" data-frag="b">Judge quality once, at the window's end.</li>
       <li class="frag" data-frag="c">Stop early only on a guardrail: a limit far beyond the noise, such as errors.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask how many good candidates would be rolled back with seven looks instead of one. Press 1: almost three times as many; each look is another chance for noise to cross the line. Press 2: the rule. Press 3: the exception.</p><p>From the course's run of Lab 2.3: 2,000 windows resampled from the shadow pairs, seed 305. Sequential tests (alpha spending, always-valid intervals) allow repeated looks with a corrected bar; name them for those who ask, they are beyond this session.</p></aside>
+  <aside class="notes"><p>Ask how many good candidates would be rolled back with six looks (at 20, 30 and so on to 70) instead of one. Press 1: almost three times as many; each look is another chance for noise to cross the line. Press 2: the rule. Press 3: the exception.</p><p>From the course's run of Lab 2.3: 2,000 windows resampled from the shadow pairs, seed 305. Sequential tests (alpha spending, always-valid intervals) allow repeated looks with a corrected bar; name them for those who ask, they are beyond this session.</p></aside>
 </section>
 
 <section class="slide" data-label="The canary" id="rolled-back-at-25" data-lo="LO3">

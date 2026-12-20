@@ -81,7 +81,7 @@ def incident_0419():
     folder.rmdir()
     M.save_recording(r, WEEK / "INC-0419.json", meta={
         "synthetic": True, "incident": "INC-0419",
-        "summary": "Two crews were paged for one customer report on feeder F-4293. The ticket service timed out "
+        "summary": "Two tickets were opened for one customer report on feeder F-4293. The ticket service timed out "
                    "after committing the first ticket; the harness retried and opened a second.",
         "tickets_created": [t["ticket_id"] for t in tickets]})
     return [t["ticket_id"] for t in tickets]

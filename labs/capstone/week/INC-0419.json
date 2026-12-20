@@ -1,7 +1,7 @@
 {
  "synthetic": true,
  "incident": "INC-0419",
- "summary": "Two crews were paged for one customer report on feeder F-4293. The ticket service timed out after committing the first ticket; the harness retried and opened a second.",
+ "summary": "Two tickets were opened for one customer report on feeder F-4293. The ticket service timed out after committing the first ticket; the harness retried and opened a second.",
  "tickets_created": [
   "OT-31001",
   "OT-31002"
