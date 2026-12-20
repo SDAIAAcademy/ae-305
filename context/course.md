@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.4.0"
+version: "2027.4.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -278,7 +278,7 @@ if not path.exists():
 
 - Nobody can say. Name the file by its content instead.
 - The same rows give the same name on any machine. The stored file is a data snapshot.
-- DVC and lakeFS work this way, and add remote storage, branches and clean-up.
+- DVC and lakeFS build on this, and add remote storage, branches and clean-up.
 
 #### [day1#params-come-back-as-strings] You retrain with the recorded parameters. What goes wrong?
 
@@ -978,7 +978,7 @@ After each pause, analyse. A failed analysis returns all traffic to stable.
 *70 requests, a 5-point trigger, a good candidate*
 
 - **0.10** of good candidates rolled back with one look
-- **0.29** with a look every 10 requests
+- **0.29** with a look every 10 requests, from the 20th
 
 - Judge quality once, at the window's end.
 - Stop early only on a guardrail: a limit far beyond the noise, such as errors.
@@ -1670,7 +1670,7 @@ Fewer feeders, and not a random quarter of them, so PSI runs about twice as high
 *Routing an alert*
 
 - Open a ticket, read in working hours: 100 SAR.
-- No incident started on a Friday, so nothing is delayed.
+- No output incident started on a Friday, so nothing is delayed.
 
 **4,600 → 3,200 SAR** the quarter's cost at 0.10
 
@@ -1691,14 +1691,14 @@ Fewer feeders, and not a random quarter of them, so PSI runs about twice as high
 ```json
 // file: and why
  "chosen_by": {"cost_false_page_sar": 800, "cost_missed_day_sar": 1500,
-               "quarter_cost_sar": 3200, "pages_per_week": 0.38}}
+               "quarter_cost_sar": 3200, "alerts_per_week": 0.38}}
 ```
 
 #### [day3#checkpoint-3] Two thresholds, one price list
 
 *Checkpoint*
 
-**Question:** Over a quarter, threshold X gives 6 false pages and 2 missed days; threshold Y gives 1 false page and 5 missed days. A false page costs SAR 800 and a missed day SAR 1,500. Which do you choose?
+**Question:** Over a quarter, threshold X gives 6 false pages and 2 missed days; threshold Y gives 1 false page and 5 missed days. A false page costs SAR 800 and a missed day SAR 1,500. Which do you choose on cost alone?
 
 - A. Y: five fewer false pages
 - B. Y: 6 errors in all against 8
@@ -1825,7 +1825,7 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 **Question:** On 20 September a drift alert fires on dust for August's feeders. August's labels are complete on 2 October; a first cut exists. What does the policy do?
 
 - A. Retrain now on the first cut
-- B. Ignore the alert: the schedule will retrain anyway
+- B. Close the alert as noise: August needs no retraining
 - C. Lower the champion's threshold until labels arrive
 - D. Wait for the complete labels, then retrain and gate
 
@@ -1856,7 +1856,7 @@ Write the retraining trigger with a cost estimate and a human approval, and test
 
 *Tomorrow · Day 4*
 
-The ticket agent closes a report too early, sends two crews to one feeder and runs up a bill. You find out why, and stop it.
+The ticket agent closes a report too early, opens two tickets for one report and runs up a bill. You find out why, and stop it.
 
 ## Day 4: Operate agents
 
@@ -2006,7 +2006,7 @@ Package the ticket agent's prompt, tool schemas, harness settings and sandbox po
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#two-complaints] A crew was sent twice to the same feeder
+#### [day4#two-complaints] Two tickets were opened for one report
 
 *What reached the platform lead this month*
 

@@ -15,6 +15,7 @@ spec:
           address: http://prometheus.monitoring:9090
           query: |
             histogram_quantile(0.95, sum(rate(assistant_answer_seconds_bucket{track="canary"}[5m])) by (le))
+    # A fixed quality floor. Lab 2.3 compares with the stable version on the same requests instead.
     - name: graded-ok
       interval: 5m
       failureLimit: 0

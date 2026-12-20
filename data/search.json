@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-19T21:32:48Z",
-    "version": "2027.4.0",
-    "commit": "4577c36"
+    "at": "2026-12-20T08:52:25Z",
+    "version": "2027.4.1",
+    "commit": "59c4b22"
   },
   "lang": "en",
   "dir": "ltr",
@@ -195,7 +195,7 @@
       "n": 21,
       "session": 2,
       "title": "Which rows did training_latest.csv hold last month?",
-      "text": "Data versioning Which rows did training_latest.csv hold last month? data = df.to_csv(index=False).encode() h = sha256(data) path = store / h[:2] / f\"{h}.csv\" if not path.exists(): path.write_bytes(data) Nobody can say. Name the file by its content instead. The same rows give the same name on any machine. The stored file is a data snapshot. DVC and lakeFS work this way, and add remote storage, branches and clean-up.",
+      "text": "Data versioning Which rows did training_latest.csv hold last month? data = df.to_csv(index=False).encode() h = sha256(data) path = store / h[:2] / f\"{h}.csv\" if not path.exists(): path.write_bytes(data) Nobody can say. Name the file by its content instead. The same rows give the same name on any machine. The stored file is a data snapshot. DVC and lakeFS build on this, and add remote storage, branches and clean-up.",
       "href": "../slides/day1.html#content-addressed-data"
     },
     {
@@ -717,7 +717,7 @@
       "n": 31,
       "session": 3,
       "title": "One look at the end, or one every 10 requests",
-      "text": "70 requests, a 5-point trigger, a good candidate One look at the end, or one every 10 requests 0.10 of good candidates rolled back with one look 0.29 with a look every 10 requests Judge quality once, at the window's end. Stop early only on a guardrail: a limit far beyond the noise, such as errors.",
+      "text": "70 requests, a 5-point trigger, a good candidate One look at the end, or one every 10 requests 0.10 of good candidates rolled back with one look 0.29 with a look every 10 requests, from the 20th Judge quality once, at the window's end. Stop early only on a guardrail: a limit far beyond the noise, such as errors.",
       "href": "../slides/day2.html#one-look-per-window"
     },
     {
@@ -1212,7 +1212,7 @@
       "n": 35,
       "session": 3,
       "title": "A Friday alert should not wake anyone",
-      "text": "Routing an alert A Friday alert should not wake anyone Open a ticket, read in working hours: 100 SAR. No incident started on a Friday, so nothing is delayed. 4,600 → 3,200 SAR the quarter's cost at 0.10",
+      "text": "Routing an alert A Friday alert should not wake anyone Open a ticket, read in working hours: 100 SAR. No output incident started on a Friday, so nothing is delayed. 4,600 → 3,200 SAR the quarter's cost at 0.10",
       "href": "../slides/day3.html#page-or-ticket"
     },
     {
@@ -1221,7 +1221,7 @@
       "n": 36,
       "session": 3,
       "title": "The alert rules carry the prices that chose them",
-      "text": "Writing it down The alert rules carry the prices that chose them {\"rules\": [ {\"name\": \"infrastructure\", \"when\": \"p95_ms > 1000 or error_rate > 0.01\", \"route\": \"page\"}, {\"name\": \"output distribution\", \"when\": \"score_psi > 0.1 or high_risk_share outside 0.08 to 0.12\", \"route\": \"page; ticket on days with fewer than 2,000 feeders scored\"}], \"chosen_by\": {\"cost_false_page_sar\": 800, \"cost_missed_day_sar\": 1500, \"quarter_cost_sar\": 3200, \"pages_per_week\": 0.38}}",
+      "text": "Writing it down The alert rules carry the prices that chose them {\"rules\": [ {\"name\": \"infrastructure\", \"when\": \"p95_ms > 1000 or error_rate > 0.01\", \"route\": \"page\"}, {\"name\": \"output distribution\", \"when\": \"score_psi > 0.1 or high_risk_share outside 0.08 to 0.12\", \"route\": \"page; ticket on days with fewer than 2,000 feeders scored\"}], \"chosen_by\": {\"cost_false_page_sar\": 800, \"cost_missed_day_sar\": 1500, \"quarter_cost_sar\": 3200, \"alerts_per_week\": 0.38}}",
       "href": "../slides/day3.html#alert-rules-with-prices"
     },
     {
@@ -1230,7 +1230,7 @@
       "n": 37,
       "session": 3,
       "title": "Two thresholds, one price list",
-      "text": "Checkpoint Two thresholds, one price list Over a quarter, threshold X gives 6 false pages and 2 missed days; threshold Y gives 1 false page and 5 missed days. A false page costs SAR 800 and a missed day SAR 1,500. Which do you choose? Y: five fewer false pages Y: 6 errors in all against 8 X: SAR 7,800 against SAR 8,300 Y: X's false pages break a budget of one page a week",
+      "text": "Checkpoint Two thresholds, one price list Over a quarter, threshold X gives 6 false pages and 2 missed days; threshold Y gives 1 false page and 5 missed days. A false page costs SAR 800 and a missed day SAR 1,500. Which do you choose on cost alone? Y: five fewer false pages Y: 6 errors in all against 8 X: SAR 7,800 against SAR 8,300 Y: X's false pages break a budget of one page a week",
       "href": "../slides/day3.html#checkpoint-3"
     },
     {
@@ -1329,7 +1329,7 @@
       "n": 48,
       "session": 4,
       "title": "A drift alert on the 20th",
-      "text": "Checkpoint A drift alert on the 20th On 20 September a drift alert fires on dust for August's feeders. August's labels are complete on 2 October; a first cut exists. What does the policy do? Retrain now on the first cut Ignore the alert: the schedule will retrain anyway Lower the champion's threshold until labels arrive Wait for the complete labels, then retrain and gate",
+      "text": "Checkpoint A drift alert on the 20th On 20 September a drift alert fires on dust for August's feeders. August's labels are complete on 2 October; a first cut exists. What does the policy do? Retrain now on the first cut Close the alert as noise: August needs no retraining Lower the champion's threshold until labels arrive Wait for the complete labels, then retrain and gate",
       "href": "../slides/day3.html#checkpoint-4"
     },
     {
@@ -1356,7 +1356,7 @@
       "n": 51,
       "session": 4,
       "title": "Operate agents: name one, resume it, replay its incident, switch it off",
-      "text": "Tomorrow · Day 4 Operate agents: name one, resume it, replay its incident, switch it off The ticket agent closes a report too early, sends two crews to one feeder and runs up a bill. You find out why, and stop it.",
+      "text": "Tomorrow · Day 4 Operate agents: name one, resume it, replay its incident, switch it off The ticket agent closes a report too early, opens two tickets for one report and runs up a bill. You find out why, and stop it.",
       "href": "../slides/day3.html#tomorrow-agents"
     },
     {
@@ -1481,8 +1481,8 @@
       "id": "two-complaints",
       "n": 14,
       "session": 2,
-      "title": "A crew was sent twice to the same feeder",
-      "text": "What reached the platform lead this month A crew was sent twice to the same feeder Restart A deployment restarted the agent after it created the ticket, before it notified the crew. The session started over. Retry The ticket service gave no answer in time. The harness sent the request again.",
+      "title": "Two tickets were opened for one report",
+      "text": "What reached the platform lead this month Two tickets were opened for one report Restart A deployment restarted the agent after it created the ticket, before it notified the crew. The session started over. Retry The ticket service gave no answer in time. The harness sent the request again.",
       "href": "../slides/day4.html#two-complaints"
     },
     {

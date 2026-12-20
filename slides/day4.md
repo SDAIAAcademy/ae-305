@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -159,7 +159,7 @@ Package the ticket agent's prompt, tool schemas, harness settings and sandbox po
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#two-complaints] A crew was sent twice to the same feeder
+#### [day4#two-complaints] Two tickets were opened for one report
 
 *What reached the platform lead this month*
 

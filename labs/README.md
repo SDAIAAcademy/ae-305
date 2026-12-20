@@ -131,8 +131,8 @@ Synthetic and deterministic (`prepare_data.py`, standard library only, seed 305)
 
 ## Optional: a single-node cluster
 
-`cluster/` holds a kind configuration, a Rollout and an AnalysisTemplate for Argo Rollouts, with the same steps and
-triggers as Lab 2.3. It needs Docker and kind. It is not needed for any lab, and it was not run when the course was
+`cluster/` holds a kind configuration, a Rollout and an AnalysisTemplate for Argo Rollouts, with the steps and
+the latency trigger of Lab 2.3; its quality trigger is a fixed floor of 0.85, not a comparison with stable. It needs Docker and kind. It is not needed for any lab, and it was not run when the course was
 built: try it before offering it to a cohort.
 
 ## Capstone

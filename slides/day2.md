@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -403,7 +403,7 @@ After each pause, analyse. A failed analysis returns all traffic to stable.
 *70 requests, a 5-point trigger, a good candidate*
 
 - **0.10** of good candidates rolled back with one look
-- **0.29** with a look every 10 requests
+- **0.29** with a look every 10 requests, from the 20th
 
 - Judge quality once, at the window's end.
 - Stop early only on a guardrail: a limit far beyond the noise, such as errors.

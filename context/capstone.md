@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "capstone"
 day: 5
 language: "en"

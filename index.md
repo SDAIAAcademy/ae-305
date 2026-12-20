@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.4.0"
+version: "2027.4.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-305/index.html"
@@ -200,4 +200,4 @@ A simulated release week in which a corrupt batch, a provider model update and a
 
 SDAIA Academy · AI Engineering Track · Operating Machine Learning and Language Model Systems
 
-Course version 2027.4.0 · engine 1.1.1 · built 2026-12-19 · commit 4577c36
+Course version 2027.4.1 · engine 1.1.2 · built 2026-12-20 · commit 59c4b22

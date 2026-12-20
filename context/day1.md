@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -262,7 +262,7 @@ if not path.exists():
 
 - Nobody can say. Name the file by its content instead.
 - The same rows give the same name on any machine. The stored file is a data snapshot.
-- DVC and lakeFS work this way, and add remote storage, branches and clean-up.
+- DVC and lakeFS build on this, and add remote storage, branches and clean-up.
 
 #### [day1#params-come-back-as-strings] You retrain with the recorded parameters. What goes wrong?
 

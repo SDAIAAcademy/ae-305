@@ -118,8 +118,8 @@
    "cost_false_page_sar": 800,
    "cost_missed_day_sar": 1500,
    "quarter_cost_sar": 3200.0,
-   "pages_per_week": 0.38,
-   "precision": 0.6
+   "alerts_per_week": 0.38,
+   "alert_precision": 0.6
   }
  }
 }
