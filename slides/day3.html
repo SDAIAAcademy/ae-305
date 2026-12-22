@@ -536,14 +536,14 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
   <h2>Challenger v4 is worse in Region R2. Does it pass the gate?</h2>
   <table class="t small">
     <tr><th>AUC</th><th class="num">all</th><th class="num">Region R5</th><th class="num">Region R2</th></tr>
-    <tr><td>champion v3</td><td class="num">0.837</td><td class="num">0.738</td><td class="num">0.877</td></tr>
-    <tr><td>challenger v4</td><td class="num">0.866</td><td class="num">0.902</td><td class="num">0.863</td></tr>
+    <tr><td>champion v3</td><td class="num">0.830</td><td class="num">0.742</td><td class="num">0.879</td></tr>
+    <tr><td>challenger v4</td><td class="num">0.872</td><td class="num">0.919</td><td class="num">0.873</td></tr>
   </table>
   <div class="trace s mt">
     <div class="ev result frag"><b>2026-08</b>load · validate · train · gate · approve · promote: v3 → v4</div>
     <div class="ev error frag"><b>2026-09</b>load · validate: stopped</div>
   </div>
-  <aside class="notes"><p>Ask the heading; the tolerance is on Day 1's gate. Press 1: it passes; 0.014 lower is inside 0.03. Ask how far September's batch gets. Press 2: validation, with Day 1's three faults: 36 duplicates, 807 loads out of range, 14 bad region codes.</p><p>Quick-mode numbers from Lab 3.4, step 4 (fewer trees); the full run gives slightly different values and the same decisions. The new version's tags: months, data snapshot, code hash, trigger, cost, approved_by, promoted_from.</p></aside>
+  <aside class="notes"><p>Ask the heading; the tolerance is on Day 1's gate. Press 1: it passes; 0.006 lower is inside 0.03. Ask how far September's batch gets. Press 2: validation, with Day 1's three faults: 36 duplicates, 807 loads out of range, 14 bad region codes.</p><p>Numbers from the full run of Lab 3.4, step 4: the same models as Day 1's table, where v4 is challenger B. Quick mode (fewer trees) gives slightly different values and the same decisions. The new version's tags: months, data snapshot, code hash, trigger, cost, approved_by, promoted_from.</p></aside>
 </section>
 
 <section class="slide" data-label="Index refresh" id="index-refresh-policy" data-lo="LO2">

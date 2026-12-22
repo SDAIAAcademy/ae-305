@@ -100,6 +100,8 @@ On Thursday the ticket agent opens two tickets for one report. `labs/capstone/RE
 reproducibility 15), the starter commands and the timeline. `labs/capstone/TEMPLATE_README.md` is the shape of the
 participant's README.
 
+**Assessment.** The capstone repository, scored on the five-criterion rubric: 75%. The live defence, in which the assessor injects a fault and the participant diagnoses it from traces and logs: 25%. Passing takes 70% overall, with at least 60% on the capstone rubric.
+
 ## Prerequisites
 
 - AE-205 Deploying AI Services: Containers, Serving and Monitoring
