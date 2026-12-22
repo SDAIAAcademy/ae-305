@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T08:52:25Z",
-    "version": "2027.4.1",
-    "commit": "59c4b22"
+    "at": "2026-12-22T13:00:56Z",
+    "version": "2027.5.0",
+    "commit": "3aa4db5"
   },
   "lang": "en",
   "dir": "ltr",
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 2,
       "title": "What proves that you rebuilt the same model?",
-      "text": "After the retraining What proves that you rebuilt the same model? Recap. AUC, the area under the ROC curve, says how well scores rank real faults above the rest: 1 is perfect, 0.5 is chance. A holdout is data kept out of training. = data hash = training code hash 0.0 largest difference in predicted risk, over 1,200 holdout feeders The same code on \"the latest training file\" gives another hash, and predictions up to 0.50 apart.",
+      "text": "After the retraining What proves that you rebuilt the same model? Recap. AUC, the area under the ROC curve, says how well scores rank real faults above the rest: 1 is perfect, 0.5 is chance. A holdout is data kept out of training. = data hash = training code hash 0.0 largest difference in predicted risk, over 1,200 holdout feeders The same code on \"the latest training file\" gives another hash, and predictions up to 0.65 apart.",
       "href": "../slides/day1.html#reproduced-row-by-row"
     },
     {
@@ -1311,7 +1311,7 @@
       "n": 46,
       "session": 4,
       "title": "Challenger v4 is worse in Region R2. Does it pass the gate?",
-      "text": "The pipeline, run on August's batch Challenger v4 is worse in Region R2. Does it pass the gate? AUC all Region R5 Region R2 champion v3 0.837 0.738 0.877 challenger v4 0.866 0.902 0.863 2026-08 load · validate · train · gate · approve · promote: v3 → v4 2026-09 load · validate: stopped",
+      "text": "The pipeline, run on August's batch Challenger v4 is worse in Region R2. Does it pass the gate? AUC all Region R5 Region R2 champion v3 0.830 0.742 0.879 challenger v4 0.872 0.919 0.873 2026-08 load · validate · train · gate · approve · promote: v3 → v4 2026-09 load · validate: stopped",
       "href": "../slides/day3.html#end-to-end"
     },
     {
@@ -1779,7 +1779,7 @@
       "n": 3,
       "session": 0,
       "title": "The rubric",
-      "text": "How presentations are scored The rubric Pipelines and gates 25% Delivery and rollback 20% Observability 20% Agent operations 20% Runbook and reproducibility 15% Show results from at least two measured runs. A claim without a number is a plan, not a result.",
+      "text": "How presentations are scored The rubric Pipelines and gates 25% Delivery and rollback 20% Observability 20% Agent operations 20% Runbook and reproducibility 15% Show results from at least two measured runs. A claim without a number is a plan, not a result. The result. The repository is 75%, the live defence 25%. To pass: 70% overall, with at least 60% on this rubric.",
       "href": "../slides/capstone.html#rubric"
     },
     {

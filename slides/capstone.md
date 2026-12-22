@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.4.1"
+version: "2027.5.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -44,6 +44,8 @@ AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo ·
 | Runbook and reproducibility | 15% |
 
 > **Show results from at least two measured runs.** A claim without a number is a plan, not a result.
+
+> **The result.** The repository is 75%, the live defence 25%. To pass: 70% overall, with at least 60% on this rubric.
 
 #### [capstone#format] 8 minutes for each defence, questions included
 

@@ -13,6 +13,7 @@ import inspect
 import json
 import math
 import os
+import re
 import shutil
 import sqlite3
 import sys
@@ -382,6 +383,10 @@ def check_workflow(text: str) -> list[tuple[bool, str]]:
     if stg and prd:
         res.append((stg[0] in needs(prd[0]), "production needs staging"))
         res.append((bool(build) and build[0] in needs(stg[0]), "staging needs the build"))
+        # GitHub fills needs.<job>.outputs only for jobs listed in this job's own needs; otherwise the digest is empty
+        reads = {j: set(re.findall(r"needs\.([\w-]+)\.outputs", json.dumps(jobs[j]))) for j in stg + prd}
+        res.append((all(r and r <= set(needs(j)) for j, r in reads.items()),
+                    "staging and production each list in needs the job whose digest they read"))
     body = json.dumps(jobs)
     res.append((":latest" not in body, "no deploy uses a moving tag such as :latest"))
     deploy_steps = [json.dumps(jobs[j].get("steps", [])) for j in stg + prd]

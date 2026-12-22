@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T08:52:25Z",
-    "version": "2027.4.1",
-    "commit": "59c4b22"
+    "at": "2026-12-22T13:00:56Z",
+    "version": "2027.5.0",
+    "commit": "3aa4db5"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 205,
-    "words": 13048,
+    "words": 13069,
     "notes": 183,
     "notes_ratio": 0.89,
     "activities": 19,
@@ -20,7 +20,7 @@
     "components": {
       "cards": 76,
       "pills": 0,
-      "callouts": 49,
+      "callouts": 50,
       "tables": 39,
       "code": 36,
       "tokens": 0,
@@ -42,7 +42,7 @@
       "columns": 71,
       "images": 0,
       "drawings": 16,
-      "fragments": 533
+      "fragments": 534
     },
     "minutes": 800
   },
@@ -881,7 +881,7 @@
       "label": "Capstone",
       "title": "Capstone: a release week and its defence",
       "slides": 11,
-      "words": 427,
+      "words": 448,
       "notes": 9,
       "notes_ratio": 0.82,
       "activities": 0,
@@ -890,7 +890,7 @@
       "components": {
         "cards": 6,
         "pills": 0,
-        "callouts": 2,
+        "callouts": 3,
         "tables": 2,
         "code": 0,
         "tokens": 0,
@@ -912,7 +912,7 @@
         "columns": 2,
         "images": 0,
         "drawings": 0,
-        "fragments": 16
+        "fragments": 17
       },
       "minutes": null,
       "sessions": []

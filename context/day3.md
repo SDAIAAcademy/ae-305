@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.4.1"
+version: "2027.5.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -583,8 +583,8 @@ stale = 12 × 1,920 SAR × (k - 1) / 2
 
 | AUC | all | Region R5 | Region R2 |
 | --- | --- | --- | --- |
-| champion v3 | 0.837 | 0.738 | 0.877 |
-| challenger v4 | 0.866 | 0.902 | 0.863 |
+| champion v3 | 0.830 | 0.742 | 0.879 |
+| challenger v4 | 0.872 | 0.919 | 0.873 |
 
 - 2026-08: load · validate · train · gate · approve · promote: v3 → v4
 - 2026-09: load · validate: stopped

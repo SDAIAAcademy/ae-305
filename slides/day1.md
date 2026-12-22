@@ -1,7 +1,7 @@
 ---
 course: "Operating Machine Learning and Language Model Systems"
 code: "AE-305"
-version: "2027.4.1"
+version: "2027.5.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -283,7 +283,7 @@ if not path.exists():
 - **=** training code hash
 - **0.0** largest difference in predicted risk, over 1,200 holdout feeders
 
-The same code on "the latest training file" gives another hash, and predictions up to 0.50 apart.
+The same code on "the latest training file" gives another hash, and predictions up to 0.65 apart.
 
 #### [day1#environment-is-part] Same data, same code, another laptop
 
