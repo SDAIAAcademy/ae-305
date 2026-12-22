@@ -2,7 +2,7 @@
 
 ## 2027.5.0 (2026-12-22)
 
-- Changed: two slides now show the figures of the full lab run, which participants see by default, not those of quick mode. Day 1 `reproduced-row-by-row`: predictions up to 0.65 apart (was 0.50). Day 3 `end-to-end`: champion 0.830, 0.742 and 0.879, challenger 0.872, 0.919 and 0.873 for all, Region R5 and Region R2 (were 0.837, 0.738, 0.877 and 0.866, 0.902, 0.863), so Region R2 is 0.006 lower (was 0.014). The gate decides the same.
+- Changed: two slides now show the figures of the full lab run, which participants see by default, not those of quick mode. Day 1 `reproduced-row-by-row`: predictions up to 0.65 apart (was 0.50). Day 3 `end-to-end`: champion 0.830, 0.742 and 0.879, challenger 0.872, 0.919 and 0.873 for all, Region R5 and Region R2 (were 0.837, 0.738, 0.877 and 0.866, 0.902, 0.863), so Region R2 is 0.006 lower (was 0.014). The gate decides the same. The Day 3 notes say that v4 there is the challenger B of Day 1, which Lab 1.4 registers as v5.
 - Changed (lab code): the workflow checker of Lab 2.1 has one more rule. A deploy job must list in `needs` the job whose digest it reads, because GitHub leaves the digest empty otherwise. A production job that needs only `deploy-staging` passed before and fails now. The reference workflow passes all ten rules, and the distributor's old file still fails six of seven.
 - Added: the README and the rubric slide of the capstone deck state the marks (repository 75%, live defence 25%) and the pass rule (70% overall, with at least 60% on the capstone rubric).
 
